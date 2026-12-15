@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Current stage | None. The roadmap is adopted. No stage has started. |
-| Proposed next stage | P0, preparation and validation of the fixed dataset. It needs a stage brief and approval first. |
+| Current stage | P0, preparation and validation of the fixed dataset. The brief is proposed and waits for approval: [`docs/research/P0.md`](research/P0.md). |
+| Proposed next stage | None until P0 is done. |
 | Last updated | 2026-12-15 |
 
 The per-stage progress table is in [§11](#11-progress). Decisions are in [§12](#12-decision-log), and decisions waiting for review are in [§13](#13-open-decisions).
@@ -73,7 +73,7 @@ These facts are established in feasibility §3 unless noted otherwise.
 | Draft | Ten champions sorted into five roles per side, using Riot's `teamPosition`. Up to five bans per team in `pickTurn` order. |
 | Players | Ten PUUIDs per game, in role order. 7,378,095 unique players. |
 | Rank mix | `n_diamond_plus`, measured against the ladder at collection time. `n_emerald`, set only for games the Emerald collector found. `crawled_from`, the ladder whose players led the crawl to the game. |
-| Crawl bookkeeping | `roster` holds one current-ladder row per Diamond+ player, overwritten at each refresh. `progress` records how far back each crawled player's match list was read. Whether these tables are part of the fixed dataset is [OD-6](#13-open-decisions). |
+| Crawl bookkeeping | `roster` holds one current-ladder row per Diamond+ player, overwritten at each refresh. `progress` records how far back each crawled player's match list was read. They are part of the fixed dataset, read-only, for auditing selection and coverage only (D-012). |
 | Quality | 11,450,376 games last at least 15 minutes. Zero integrity failures. |
 
 ### What the dataset can never contain
@@ -131,7 +131,7 @@ These items were in the earlier plan or in feasibility §6 and §7. The fixed sc
 | [`docs/FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) | A dated snapshot of what the data supported on 2026-12-15. | Do not edit. Its measurements are the baseline this roadmap cites as established. This roadmap replaces its §7 plan. Its §6 collection plan and its advice to keep collecting do not apply (D-006). |
 | [`CLAUDE.md`](../CLAUDE.md) | The working agreement for every session. | Change it only by agreement. |
 
-Where stage briefs and stage reports live is open decision [OD-1](#13-open-decisions).
+Each stage has one file under `docs/research/` that holds its brief and, later, its report (D-013).
 
 ---
 
@@ -227,14 +227,14 @@ The order follows from dependencies.
 | 2. A validation audit that reproduces the feasibility counts and checks field consistency (patch against game version, ten distinct players and champions per game, ban and pick overlap, role completeness). | Trust in the data before any modelling |
 | 3. A memory-mapped data layer that generalizes `extract.py` to every game and every stored field, with stable player ids | Every analysis |
 | 4. A dataset profile report: games per day by region and crawl source, rank-mix distribution, history coverage of crawled and incidental players | The limitations in §2, measured rather than assumed |
-| 5. CUDA PyTorch in `.venv` (it has `torch 2.14.1+cpu` today) | Q1 model training |
+| 5. A verification of the claim that crawled players have complete histories within the window (D-015) | Q3, the player-disjoint split in Q1.3 |
 
-P0 excludes inclusion rules, the split registry, the evaluation protocol and all model work. Those belong to Q1.2, Q1.3 and later. See D-004. It also excludes the chronological player-history index, which Q3 builds when it needs it.
+P0 excludes CUDA PyTorch, which waits until a stage needs GPU training (D-014). It also excludes inclusion rules, the split registry, the evaluation protocol and all model work. Those belong to Q1.2, Q1.3 and later. See D-004. It also excludes the chronological player-history index, which Q3 builds when it needs it.
 
 ### Questions the P0 brief must answer
 
 - **Freezing.** Keep the database in place and open it read-only, with the manifest's SHA-256 as the guard, or make a frozen copy? A copy costs 16.8 GB of the 56 GB free on 2026-12-15.
-- **The bookkeeping tables.** Do `roster`, `progress`, `skipped` and `meta` belong to the fixed dataset? See [OD-6](#13-open-decisions).
+- **The bookkeeping tables.** They belong to the fixed dataset for auditing only (D-012). How does the data layer keep them out of predictive features?
 - **Player ids.** Replace the 32-bit `hash()` ids with a stable keyed hash or a dense integer index, so results stop depending on `PYTHONHASHSEED`. Ten 64-bit ids per game for 11.6M games cost about 930 MB on disk.
 - **Array layout.** One file per field, or one structured array per game? What fits the 1.5 GB process budget for reading?
 - **Open pull requests.** PR #2 (`scale-pipeline`) and PR #3 (`rank-mix`) are open and stacked on `data-collector`. Their CSV export and featurizer may be replaced by the data layer. See [OD-2](#13-open-decisions).
@@ -246,7 +246,7 @@ P0 excludes inclusion rules, the split registry, the evaluation protocol and all
 - A round-trip test passes. A decoded sample of games from the data layer matches the SQLite rows exactly.
 - The data layer's peak memory while reading is measured and under 1.5 GB.
 - One command produces the dataset profile report.
-- `torch.cuda.is_available()` returns `True` in `.venv`, and a small training step runs on the GPU.
+- The completeness of crawled players' histories is measured, and the result is stated as established, qualified or refuted, with numbers.
 - `docs/PROJECT_OVERVIEW.md` §4 describes the fixed dataset and marks the collector as retired.
 
 ---
@@ -413,7 +413,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
   - every model is antisymmetric under a team swap;
   - each model reduces exactly to its predecessor when its new parameters are zero;
   - on synthetic drafts with planted effects, each model recovers the planted effects and does not invent effects that were not planted.
-- The full ladder runs end to end on a small sample on the GPU.
+- CUDA PyTorch is installed in `.venv` (D-014), and the full ladder runs end to end on a small sample on the GPU.
 - The decision log records whether M6 is worth building.
 
 ### 1.5 Evaluation, ablations and scaling experiments
@@ -536,7 +536,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 **The first Q3 stage establishes what the histories can identify** before any effect is estimated. It measures history completeness and the size of each bias above, and it decides which questions survive.
 
-**Likely methods.** Within-player fixed effects, hierarchical experience curves (monotone in log prior games, shrunk toward a pooled curve), event studies around pickups, and explicit selection or censoring models.
+**Likely methods.** Within-player fixed effects, hierarchical experience curves shrunk toward a pooled curve, event studies around pickups, and explicit selection or censoring models. A monotone curve in log prior games is a candidate modelling assumption, not a given. Q3 compares it with unrestricted alternatives, such as a curve with one free parameter per experience bin, and keeps it only if the data support it (D-016).
 
 **The comparison that matters for the engine.** "Comfort or counterpick?" puts the size of experience effects next to the size of lane-matchup effects from Q1. A two-standard-deviation bad matchup costs roughly 3 to 4 pp (feasibility §5). The raw gradient from 0 to 20-49 prior games on a champion is about 3 pp, but it is confounded. Q3's bounds decide whether the two can be compared at all.
 
@@ -566,7 +566,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 | Stage | Status | Started | Finished | Record |
 |---|---|---|---|---|
-| P0 Fixed-dataset preparation and infrastructure | Not started | | | |
+| P0 Fixed-dataset preparation and infrastructure | Brief proposed | 2026-12-15 | | [`research/P0.md`](research/P0.md) |
 | 1.1 Problem formulation | Not started | | | |
 | 1.2 Data preparation and representation | Not started | | | |
 | 1.3 Experimental design, validation and leakage prevention | Not started | | | |
@@ -598,17 +598,22 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-008 | 2026-12-15 | Rescope Q3 to player experience reconstructed from chronological in-window histories. Its first stage measures what the histories can identify. | Mastery and rank history will not exist. In-window histories are the only proficiency signal. They carry left-censoring, incomplete histories for incidental players and selection on climbing (feasibility §3.6), so identification comes before estimation. The alternative, dropping Q3, would leave Q4 with no basis for personalization. | Decided |
 | D-009 | 2026-12-15 | Keep Q4 and E0. Mark each engine component achievable or speculative under the fixed dataset. Search over pick order becomes speculative. Profiles come from the dataset or from manual entry. | The engine remains the project's goal. Its value and policy models need only drafts. Pick order and advice validation need data the scope excludes, so the roadmap labels them rather than dropping them. | Decided |
 | D-010 | 2026-12-15 | Remove meta evolution from the active roadmap. Amends D-001. | Five patches and 61 days of falling volume cannot support it (feasibility §5, direction 6). It needed months of uniform collection, which D-006 rules out. | Decided |
+| D-011 | 2026-12-15 | Adopt the Speculative claim label. The user reviewed and confirmed D-007 to D-010. | The label separates objectives the fixed dataset can test from those it cannot. The alternative, folding them into Hypothesis, would hide that some hypotheses can never be refuted here. | Decided |
+| D-012 | 2026-12-15 | The bookkeeping tables (`roster`, `progress`, `skipped`, `meta`) are in scope, read-only, for auditing and for understanding selection and coverage. No predictive feature may use them. Resolves OD-6. | `progress` and `roster` are the only record of who was crawled and when, which selection and coverage analyses need. They were written days or weeks after the games, so using them as features would leak future information. The same concern applies to fields in `matches` that were computed at collection time, such as `n_diamond_plus`. OD-8 asks whether Q1 may use those. The alternative, excluding them, would leave crawl selection unmeasurable. | Decided |
+| D-013 | 2026-12-15 | Each stage has one file under `docs/research/`, created when its brief is written, that holds the brief and later the report. Resolves OD-1. | One file per stage keeps the reasoning and the result together, and the roadmap links to it. The alternative, briefs inside the roadmap, would make the roadmap too long to scan. | Decided |
+| D-014 | 2026-12-15 | Defer CUDA PyTorch until a stage needs GPU training, expected in Q1.4. Amends D-007. | P0 trains nothing. Installing CUDA early adds a large dependency with no use yet. | Decided |
+| D-015 | 2026-12-15 | P0 verifies, rather than assumes, that crawled players have complete histories within the window. | Q3 and the player-disjoint split rest on that claim. Feasibility §3.6 states it from the collector's design, not from a measurement. | Decided |
+| D-016 | 2026-12-15 | Q3 treats a monotone learning curve as a candidate modelling assumption and compares it with unrestricted alternatives. | Monotonicity is plausible for skill but not guaranteed. Selection and stopping rules can bend an observed curve, and feasibility §3.6 shows a raw curve that falls after 50 games. Imposing the shape would hide that. | Decided |
 
 ---
 
 ## 13. Open decisions
 
-These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5.
+These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, and D-013 resolved OD-1.
 
 | ID | Question | Claude's recommendation | Needed by |
 |---|---|---|---|
-| OD-1 | Where do stage briefs and stage reports live? | One file per stage under `docs/research/`, created when the stage starts. The roadmap links to each. | P0 brief |
 | OD-2 | What happens to open PRs #2 (`scale-pipeline`) and #3 (`rank-mix`)? | Review them in the P0 brief. The P0 data layer may replace their CSV-based featurizer and export work. The `rank_mix` question may fold into Q1.5's rank subgroup analysis. | P0 brief |
 | OD-4 | Build E0 before Q3? | Decide after Q2. Lean towards yes, because Q3 is the riskiest study and E0 shows which engine parts need personalization. | End of Q2 |
-| OD-6 | Do the collector's bookkeeping tables (`roster`, `progress`, `skipped`, `meta`) belong to the fixed dataset? | Yes, read-only and as recorded. `progress` and `roster` identify crawled players and how complete their histories are, which Q3 needs to describe its selection. `roster` tiers are rank at collection time, never rank at game time. | P0 brief |
 | OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Q4 design |
+| OD-8 | May predictive models use fields in `matches` computed at collection time (`n_diamond_plus`, `n_emerald`, `crawled_from`)? They were counted against the ladder days after each game, so a win that promoted a player can raise the count. Q1's context term M0 plans to use rank mix. | Decide in Q1.3, with a measurement. These are totals for the whole game, not per team, so they can predict the winning side only through side-specific terms such as the side advantage. Compare `Δ` with and without them under the player-disjoint split. P0 only labels them as recorded after the game. | Q1.3 |
