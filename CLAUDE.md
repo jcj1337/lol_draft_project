@@ -2,6 +2,15 @@
 
 This project is building an AI drafting engine for League of Legends, analogous to a chess engine. The user designs it together with Claude and uses it to deepen their understanding of machine learning, statistics and software architecture. That learning goal is as important as the results.
 
+## Research scope: one fixed dataset
+
+The project uses only the 11,615,690 matches in `data/collector/drafts.sqlite`. Roadmap §2 and decision D-006 define the scope and list what the dataset cannot contain.
+
+- Do not query the Riot API, collect matches, fetch external datasets or take champion-mastery snapshots.
+- Do not run or modify `scripts/collect_drafts.py` or `scripts/collect_emerald.py`. The collector is retired.
+- If a question needs data the dataset lacks, say so. Then propose what the dataset can answer instead. Do not suggest collecting more data.
+- Results describe patches 16.19 to 16.23 and the sampled players. Label any wider claim as speculative.
+
 ## Read first
 
 - `docs/ROADMAP.md` is the plan, the progress table, the decision log and the open decisions. Read its Status section at the start of every session.
@@ -25,7 +34,7 @@ Present the brief and wait for approval before writing any code for the stage. T
 2. The underlying mathematical and statistical intuition.
 3. The proposed approach and how it works.
 4. Reasonable alternatives and their tradeoffs.
-5. Assumptions, potential failure modes and subtle sources of error.
+5. Assumptions, potential failure modes and subtle sources of error, including the limits of the fixed dataset that apply.
 6. Exactly which files, components and experiments you intend to create or modify.
 
 How to explain:
@@ -33,7 +42,8 @@ How to explain:
 - Explain technical concepts from first principles where they are new to the project. Use equations, concrete League examples and diagrams when they help.
 - Label every claim as one of the following:
   - **Established.** Measured in this project, with the citation.
-  - **Hypothesis.** To be tested, with the result that would refute it.
+  - **Hypothesis.** To be tested on the fixed dataset, with the result that would refute it.
+  - **Speculative.** Not testable on the fixed dataset. Name the missing data or the untestable assumption.
   - **Proposed.** Your recommendation, not yet accepted.
   - **Decided.** Accepted by the user and in the decision log.
 - Give your own recommendation. Then list the consequential decisions under a heading the user cannot miss, such as "Decisions for you", with your recommended answer for each.
@@ -42,10 +52,10 @@ How to explain:
 
 - Wait for explicit approval before you implement a stage.
 - Also wait for approval before any substantive methodological or architectural change. That includes changes to:
-  - a dataset definition or inclusion rule;
+  - the fixed-dataset scope, or an inclusion rule;
   - a split, a metric or the evaluation protocol;
   - a model family or functional form;
-  - the database schema or the collector's behaviour;
+  - the data layer's format or the dataset manifest;
   - a module boundary or public interface;
   - adding a dependency;
   - anything that deviates from the approved brief.
@@ -83,7 +93,7 @@ Then stop.
 
 ## Project constraints
 
-- **The collector.** `python -m scripts.collect_drafts collect` runs from this checkout when it is live. Check whether it is running before you assume either way. Do code work on a branch or in a git worktree. Open `data/collector/drafts.sqlite` read-only, as `sqlite3.connect("file:<path>?mode=ro", uri=True)`.
+- **The database.** Open `data/collector/drafts.sqlite` read-only, as `sqlite3.connect("file:<path>?mode=ro", uri=True)`. Never write to it. Do code work on a branch or in a git worktree.
 - **Memory.** The machine has 16 GB of RAM, usually with under 3 GB free. Keep processes under about 1.5 GB. Leave full-scale runs to the user, who closes other apps first. Do not load the 11M-game data through CSV or pandas. Use memory-mapped arrays, as `scripts/feasibility_audit/extract.py` does.
 - **Feasibility scripts.** Run them with `PYTHONHASHSEED=0` so player hashes match across processes.
 - **Python.** Use `.venv\Scripts\python`. As of 2026-12-15, `.venv` has a CPU-only torch build.
