@@ -1,0 +1,145 @@
+== A. coverage
+rows 11615690 quality flags {'dup_puuid_in_game': 0, 'dup_champ_in_game': 0, 'banned_and_picked': 0, 'ban_len_not5': 0}
+export-eligible (>=15 min) 11,450,376 (98.577%); <15min 165,314
+duration quantiles (min) [11.3, 15.7, 24.8, 28.8, 32.9, 39.6, 44.8]
+patch 16.19: 3,304,169  eligible 3,258,310  2026-09-24..2026-10-07  blue_win 0.5028  emerald-crawled 36.13%
+patch 16.20: 3,356,418  eligible 3,308,532  2026-10-06..2026-10-21  blue_win 0.5034  emerald-crawled 36.30%
+patch 16.21: 2,751,418  eligible 2,712,889  2026-10-20..2026-11-04  blue_win 0.5030  emerald-crawled 31.61%
+patch 16.22: 1,900,161  eligible 1,871,225  2026-11-03..2026-11-18  blue_win 0.5020  emerald-crawled 26.61%
+patch 16.23:   303,524  eligible   299,420  2026-11-17..2026-11-23  blue_win 0.5005  emerald-crawled 4.46%
+blue win (eligible) 0.5028 +- 0.0003
+  KR    2,800,481 24.11% blue_win 0.5086
+  EUW1  2,299,055 19.79% blue_win 0.4954
+  VN2   1,578,052 13.59% blue_win 0.5138
+  NA1   1,378,306 11.87% blue_win 0.4973
+  EUN1    881,852  7.59% blue_win 0.4959
+  BR1     504,568  4.34% blue_win 0.4988
+  TR1     456,791  3.93% blue_win 0.5017
+  LA1     354,211  3.05% blue_win 0.5000
+  SG2     314,916  2.71% blue_win 0.4991
+  JP1     309,426  2.66% blue_win 0.5177
+  LA2     270,860  2.33% blue_win 0.4983
+  TW2     253,299  2.18% blue_win 0.4979
+  OC1     213,687  1.84% blue_win 0.5027
+  ME1         151  0.00% blue_win 0.4667
+  RU           35  0.00% blue_win 0.5143
+  region AMERICAS  2,507,945 21.59%
+  region EUROPE    3,637,884 31.32%
+  region ASIA      3,109,907 26.77%
+  region SEA       2,359,954 20.32%
+crawled_from emerald 3800897 diamond_plus 7814793
+n_diamond_plus histogram [3302965, 2150762, 846247, 543684, 421918, 375592, 382220, 444264, 581046, 832897, 1734095]
+n_diamond_plus hist (diamond-crawled) [884, 1973251, 776144, 500074, 387789, 344368, 350898, 410573, 544697, 792743, 1733372]
+n_diamond_plus hist (emerald-crawled) [3302081, 177511, 70103, 43610, 34129, 31224, 31322, 33691, 36349, 40154, 723]
+n_emerald hist (emerald-crawled) [1313, 847038, 545939, 400498, 324735, 288761, 281300, 298597, 322349, 303381, 186986]
+collection lag hours quantiles [3.3, 53.9, 209.5, 428.2, 877.6]
+game_version builds per patch {'16.20': 1, '16.19': 3, '16.21': 4, '16.22': 1, '16.23': 5}
+days spanned 61 first 2026-09-24 last 2026-11-23
+daily games per region (min/median/max over days with any data):
+  AMERICAS  min 230 median 40,668 max 70,224 zero-days 0
+  EUROPE    min 5 median 66,076 max 96,932 zero-days 0
+  ASIA      min 16 median 52,434 max 77,566 zero-days 0
+  SEA       min 48 median 42,453 max 54,553 zero-days 0
+weekly games by region (rows AMERICAS,EUROPE,ASIA,SEA):
+   AMER    398k    432k    405k    335k    284k    249k    199k    151k     55k
+   EURO    571k    588k    575k    524k    474k    399k    297k    183k     27k
+   ASIA    423k    454k    442k    404k    383k    348k    312k    262k     82k
+   SEA    311k    335k    329k    314k    298k    271k    240k    193k     68k
+  week starts ['2026-09-24', '2026-10-01', '2026-10-08', '2026-10-15', '2026-10-22', '2026-10-29', '2026-11-05', '2026-11-12', '2026-11-19']
+
+== B. champions
+distinct champions picked 173 champ index size 173
+patch 16.19: role-champ cells with >=1% pick: 203 per-role [50, 45, 41, 28, 39] | games/cell quantiles(5,25,50,75) [40185, 73633, 117000, 188056] | cells n>=1000: 571 n>=200: 726 n>=1: 865
+patch 16.20: role-champ cells with >=1% pick: 202 per-role [49, 46, 40, 29, 38] | games/cell quantiles(5,25,50,75) [41332, 75310, 117752, 195569] | cells n>=1000: 570 n>=200: 726 n>=1: 865
+patch 16.21: role-champ cells with >=1% pick: 202 per-role [49, 46, 42, 27, 38] | games/cell quantiles(5,25,50,75) [33200, 60723, 99430, 158798] | cells n>=1000: 546 n>=200: 709 n>=1: 865
+patch 16.22: role-champ cells with >=1% pick: 200 per-role [49, 45, 41, 27, 38] | games/cell quantiles(5,25,50,75) [24321, 43402, 67104, 109145] | cells n>=1000: 500 n>=200: 658 n>=1: 865
+patch 16.23: role-champ cells with >=1% pick: 202 per-role [50, 45, 41, 27, 39] | games/cell quantiles(5,25,50,75) [3641, 6853, 10742, 17343] | cells n>=1000: 297 n>=200: 465 n>=1: 855
+picks in a role holding <10% of that champion's picks: 5.27%
+picks in a role holding <5%: 2.67%
+flex champions (>=15% of picks in 2+ roles): 60: ['Galio', 'Vladimir', 'FiddleSticks', 'Kayle', 'Ryze', 'Warwick', 'Karthus', 'Chogath', 'Amumu', 'Anivia', 'Shaco', 'Irelia', 'Corki', 'Veigar', 'Trundle', 'Swain', 'Maokai', 'Elise', 'Brand', 'Vayne', 'Cassiopeia', 'Skarner', 'Heimerdinger', 'Nasus', 'Udyr', 'Poppy', 'Gragas', 'Pantheon', 'Akali', 'Talon', 'Riven', 'KogMaw', 'Shen', 'Lux', 'Xerath', 'Volibear', 'Varus', 'Viktor', 'Ziggs', 'Jayce', 'Diana', 'Quinn', 'AurelionSol', 'Zoe', 'Zyra', 'Yasuo', 'Velkoz', 'Taliyah', 'Camille', 'TahmKench', 'Zed', 'Ekko', 'Qiyana', 'Sylas', 'Yone', 'Mel', 'Gwen', 'Aurora', 'Hwei', 'Naafiri']
+champion-strength SD (pp, excess over binomial noise, cells n>=200):
+  top  16.19:4.16(165) 16.20:3.93(165) 16.21:3.70(164) 16.22:3.40(156) 16.23:2.41(123)
+  jg   16.19:5.33(110) 16.20:5.13(109) 16.21:4.50(103) 16.22:4.52(99) 16.23:2.38(80)
+  mid  16.19:3.72(160) 16.20:3.41(161) 16.21:3.61(160) 16.22:2.99(151) 16.23:1.83(107)
+  adc  16.19:3.70(133) 16.20:3.96(131) 16.21:3.21(128) 16.22:2.67(110) 16.23:2.28(60)
+  sup  16.19:6.83(158) 16.20:7.31(160) 16.21:6.88(154) 16.22:5.81(142) 16.23:3.88(95)
+
+ban slots used: mean 9.47/10, games with all 10 bans 61.54%
+ban rate per game (either team, counts duplicates): [('Locke', np.float64(0.325)), ('Yasuo', np.float64(0.26)), ('Zed', np.float64(0.25)), ('Pyke', np.float64(0.248)), ('Caitlyn', np.float64(0.225)), ('Shaco', np.float64(0.21)), ('LeeSin', np.float64(0.205)), ('Leblanc', np.float64(0.205)), ('Morgana', np.float64(0.204)), ('Sylas', np.float64(0.198)), ('Malphite', np.float64(0.186)), ('Nasus', np.float64(0.178))]
+champions with ban rate >20%: 9, >10%: 30; top-10 share of bans 24.59%
+games where both teams banned the same champion: 4,036,350 (34.75%)
+
+== C. pairs
+lane matchup top-top         tau=2.21pp n50=     511 per-patch: cells(n>0)=11774 cells(n>=100)=2847 occ@n>=100=93.4% occ@n>=1000=69.7% occ@n>=n50=80.0% by-patch=[np.float64(2.1), np.float64(2.48), np.float64(2.11), np.float64(2.14)]
+lane matchup jg-jg           tau=1.39pp n50=    1299 per-patch: cells(n>0)=6994 cells(n>=100)=2108 occ@n>=100=97.5% occ@n>=1000=77.4% occ@n>=n50=71.7% by-patch=[np.float64(1.21), np.float64(1.43), np.float64(1.49), np.float64(1.41)]
+lane matchup mid-mid         tau=2.02pp n50=     610 per-patch: cells(n>0)=10807 cells(n>=100)=2413 occ@n>=100=94.6% occ@n>=1000=73.9% occ@n>=n50=80.8% by-patch=[np.float64(2.11), np.float64(2.18), np.float64(2.08), np.float64(1.69)]
+lane matchup adc-adc         tau=1.53pp n50=    1075 per-patch: cells(n>0)=6538 cells(n>=100)=1025 occ@n>=100=97.4% occ@n>=1000=89.3% occ@n>=n50=88.9% by-patch=[np.float64(1.69), np.float64(1.6), np.float64(1.43), np.float64(1.36)]
+lane matchup sup-sup         tau=1.32pp n50=    1445 per-patch: cells(n>0)=9804 cells(n>=100)=1943 occ@n>=100=95.4% occ@n>=1000=79.3% occ@n>=n50=73.7% by-patch=[np.float64(1.27), np.float64(1.35), np.float64(1.29), np.float64(1.35)]
+cross-role enemy top-jg      tau=1.00pp n50=    2521 per-patch: cells(n>0)=17473 cells(n>=100)=5094 occ@n>=100=95.9% occ@n>=1000=72.9% occ@n>=n50=44.7% by-patch=[np.float64(1.12), np.float64(0.94), np.float64(1.06), np.float64(0.84)]
+cross-role enemy top-mid     tau=0.70pp n50=    5146 per-patch: cells(n>0)=22137 cells(n>=100)=5420 occ@n>=100=94.3% occ@n>=1000=71.3% occ@n>=n50=17.2% by-patch=[np.float64(0.82), np.float64(0.7), np.float64(0.59), np.float64(0.65)]
+cross-role enemy top-adc     tau=0.90pp n50=    3093 per-patch: cells(n>0)=17143 cells(n>=100)=3566 occ@n>=100=96.5% occ@n>=1000=81.5% occ@n>=n50=59.2% by-patch=[np.float64(0.93), np.float64(1.03), np.float64(0.73), np.float64(0.88)]
+cross-role enemy top-sup     tau=0.54pp n50=    8429 per-patch: cells(n>0)=20908 cells(n>=100)=4856 occ@n>=100=94.8% occ@n>=1000=74.5% occ@n>=n50=8.6% by-patch=[np.float64(0.0), np.float64(0.84), np.float64(0.61), np.float64(0.5)]
+cross-role enemy jg-mid      tau=1.01pp n50=    2475 per-patch: cells(n>0)=16883 cells(n>=100)=4601 occ@n>=100=96.0% occ@n>=1000=75.1% occ@n>=n50=52.2% by-patch=[np.float64(0.9), np.float64(1.06), np.float64(0.87), np.float64(1.17)]
+cross-role enemy jg-adc      tau=1.08pp n50=    2141 per-patch: cells(n>0)=13722 cells(n>=100)=2870 occ@n>=100=97.4% occ@n>=1000=85.3% occ@n>=n50=73.3% by-patch=[np.float64(1.16), np.float64(1.03), np.float64(1.07), np.float64(1.06)]
+cross-role enemy jg-sup      tau=1.07pp n50=    2164 per-patch: cells(n>0)=16140 cells(n>=100)=4025 occ@n>=100=96.3% occ@n>=1000=78.5% occ@n>=n50=61.5% by-patch=[np.float64(1.13), np.float64(0.9), np.float64(1.17), np.float64(1.08)]
+cross-role enemy mid-adc     tau=0.86pp n50=    3352 per-patch: cells(n>0)=16387 cells(n>=100)=3236 occ@n>=100=96.6% occ@n>=1000=83.0% occ@n>=n50=61.4% by-patch=[np.float64(0.62), np.float64(0.81), np.float64(1.06), np.float64(0.9)]
+cross-role enemy mid-sup     tau=0.83pp n50=    3612 per-patch: cells(n>0)=20134 cells(n>=100)=4405 occ@n>=100=95.1% occ@n>=1000=76.4% occ@n>=n50=45.1% by-patch=[np.float64(0.78), np.float64(0.85), np.float64(0.94), np.float64(0.74)]
+cross-role enemy adc-sup     tau=1.42pp n50=    1241 per-patch: cells(n>0)=15174 cells(n>=100)=2892 occ@n>=100=96.8% occ@n>=1000=85.0% occ@n>=n50=82.7% by-patch=[np.float64(1.41), np.float64(1.51), np.float64(1.29), np.float64(1.46)]
+ally synergy top-jg          tau=0.73pp n50=    4648 per-patch: cells(n>0)=17692 cells(n>=100)=5067 occ@n>=100=95.8% occ@n>=1000=72.9% occ@n>=n50=20.9% by-patch=[np.float64(0.85), np.float64(0.48), np.float64(0.74), np.float64(0.81)]
+ally synergy top-mid         tau=0.66pp n50=    5677 per-patch: cells(n>0)=22694 cells(n>=100)=5321 occ@n>=100=94.0% occ@n>=1000=71.6% occ@n>=n50=14.6% by-patch=[np.float64(0.85), np.float64(0.57), np.float64(0.57), np.float64(0.62)]
+ally synergy top-adc         tau=0.42pp n50=   14345 per-patch: cells(n>0)=17696 cells(n>=100)=3552 occ@n>=100=96.5% occ@n>=1000=81.7% occ@n>=n50=10.3% by-patch=[np.float64(0.23), np.float64(0.36), np.float64(0.67), np.float64(0.23)]
+ally synergy top-sup         tau=0.31pp n50=   25381 per-patch: cells(n>0)=21309 cells(n>=100)=4811 occ@n>=100=94.7% occ@n>=1000=74.6% occ@n>=n50=0.0% by-patch=[np.float64(0.32), np.float64(0.42), np.float64(0.46), np.float64(0.0)]
+ally synergy jg-mid          tau=0.96pp n50=    2703 per-patch: cells(n>0)=17145 cells(n>=100)=4592 occ@n>=100=96.0% occ@n>=1000=75.2% occ@n>=n50=50.2% by-patch=[np.float64(0.94), np.float64(0.75), np.float64(1.07), np.float64(1.05)]
+ally synergy jg-adc          tau=0.92pp n50=    2947 per-patch: cells(n>0)=13926 cells(n>=100)=2828 occ@n>=100=97.4% occ@n>=1000=85.6% occ@n>=n50=65.6% by-patch=[np.float64(1.04), np.float64(1.09), np.float64(0.7), np.float64(0.8)]
+ally synergy jg-sup          tau=0.81pp n50=    3774 per-patch: cells(n>0)=16424 cells(n>=100)=4009 occ@n>=100=96.3% occ@n>=1000=78.4% occ@n>=n50=43.2% by-patch=[np.float64(0.68), np.float64(0.82), np.float64(0.93), np.float64(0.81)]
+ally synergy mid-adc         tau=0.73pp n50=    4734 per-patch: cells(n>0)=16912 cells(n>=100)=3255 occ@n>=100=96.5% occ@n>=1000=83.2% occ@n>=n50=52.8% by-patch=[np.float64(0.85), np.float64(0.68), np.float64(0.79), np.float64(0.55)]
+ally synergy mid-sup         tau=0.55pp n50=    8247 per-patch: cells(n>0)=20489 cells(n>=100)=4407 occ@n>=100=95.0% occ@n>=1000=76.3% occ@n>=n50=15.0% by-patch=[np.float64(0.27), np.float64(0.49), np.float64(0.69), np.float64(0.65)]
+ally synergy adc-sup         tau=1.42pp n50=    1245 per-patch: cells(n>0)=16834 cells(n>=100)=2823 occ@n>=100=96.7% occ@n>=1000=84.8% occ@n>=n50=82.5% by-patch=[np.float64(1.53), np.float64(1.36), np.float64(1.44), np.float64(1.33)]
+
+== D. additive marginal model (counting only, half A estimates, half B evaluates)
+half-B games 5,725,406: fitted slope 1.020, logloss improvement vs constant 4.85 x1e-3
+  share of games with favourite >= 0.55: 29.769%
+  share of games with favourite >= 0.60: 4.513%
+  share of games with favourite >= 0.65: 0.392%
+  calibration (pred bin: n, mean pred, observed blue win):
+   [0.00,0.35) n=   10,125 pred=0.333 obs=0.321
+   [0.35,0.40) n=  107,421 pred=0.383 obs=0.385
+   [0.40,0.45) n=  676,997 pred=0.431 obs=0.432
+   [0.45,0.50) n=1,961,557 pred=0.478 obs=0.478
+   [0.50,0.55) n=2,059,425 pred=0.523 obs=0.523
+   [0.55,0.60) n=  769,038 pred=0.569 obs=0.570
+   [0.60,0.65) n=  128,518 pred=0.617 obs=0.618
+   [0.65,1.00) n=   12,325 pred=0.667 obs=0.672
+  AUC 0.5549
+
+rank buckets by n_diamond_plus (equal-size subsamples, within-bucket half A/B):
+  bucket sizes {'ndp 0-2': 6204337, 'ndp 3-5': 1322307, 'ndp 6-7': 815273, 'ndp 8-10': 3108459} subsample 815273
+  ndp 0-2   blue_win 0.5081 slope 0.816 improvement 3.54e-3 champ-strength SD 2.44pp
+  ndp 3-5   blue_win 0.4994 slope 0.774 improvement 3.09e-3 champ-strength SD 2.39pp
+  ndp 6-7   blue_win 0.4983 slope 0.811 improvement 3.07e-3 champ-strength SD 2.37pp
+  ndp 8-10  blue_win 0.4976 slope 0.789 improvement 3.02e-3 champ-strength SD 2.26pp
+
+champion WR agreement across rank groups (role-champ cells, patches pooled per patch, n>=500 in both):
+  cells 2002 split-half reliability ndp>=8 0.744, ndp<=2 0.787, raw cross r 0.684, disattenuated 0.894
+
+== E. meta
+  16.19 cells 568: WR first-half vs second-half r=0.900; corr(WR1, log pickrate change)=-0.037; SD log pickrate change 0.097
+     16.19 2nd half -> 16.20 1st half: WR r=0.911 pickrate log r=0.998
+  16.20 cells 567: WR first-half vs second-half r=0.908; corr(WR1, log pickrate change)=0.161; SD log pickrate change 0.079
+     16.20 2nd half -> 16.21 1st half: WR r=0.892 pickrate log r=0.997
+  16.21 cells 539: WR first-half vs second-half r=0.904; corr(WR1, log pickrate change)=0.175; SD log pickrate change 0.093
+     16.21 2nd half -> 16.22 1st half: WR r=0.872 pickrate log r=0.997
+  16.22 cells 493: WR first-half vs second-half r=0.871; corr(WR1, log pickrate change)=0.213; SD log pickrate change 0.100
+
+regional agreement per patch (role-champ cells with >=300 games in every region):
+  16.19 cells 485 log-pickrate r: AM-EU=0.99 AM-AS=0.93 AM-SE=0.94 EU-AS=0.93 EU-SE=0.94 AS-SE=0.94 | WR r: AM-EU=0.81 AM-AS=0.74 AM-SE=0.77 EU-AS=0.79 EU-SE=0.77 AS-SE=0.75
+  16.20 cells 491 log-pickrate r: AM-EU=0.99 AM-AS=0.93 AM-SE=0.94 EU-AS=0.93 EU-SE=0.94 AS-SE=0.94 | WR r: AM-EU=0.81 AM-AS=0.78 AM-SE=0.76 EU-AS=0.79 EU-SE=0.76 AS-SE=0.76
+  16.21 cells 464 log-pickrate r: AM-EU=0.99 AM-AS=0.93 AM-SE=0.95 EU-AS=0.93 EU-SE=0.94 AS-SE=0.94 | WR r: AM-EU=0.82 AM-AS=0.76 AM-SE=0.74 EU-AS=0.79 EU-SE=0.77 AS-SE=0.76
+  16.22 cells 414 log-pickrate r: AM-EU=0.99 AM-AS=0.92 AM-SE=0.95 EU-AS=0.92 EU-SE=0.94 AS-SE=0.93 | WR r: AM-EU=0.74 AM-AS=0.69 AM-SE=0.71 EU-AS=0.72 EU-SE=0.67 AS-SE=0.66
+
+per-day sample for a role-champ at 3% pick rate in role: games/day by region (median day):
+  AMERICAS  1220 games/day -> SE of daily WR 1.4pp
+  EUROPE    1982 games/day -> SE of daily WR 1.1pp
+  ASIA      1573 games/day -> SE of daily WR 1.3pp
+  SEA       1274 games/day -> SE of daily WR 1.4pp
+done

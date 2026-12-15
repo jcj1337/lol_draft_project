@@ -1,0 +1,13 @@
+== (i) within-patch split, 4M training games, pair cells restricted by minimum games
+  min_n=   50: strength 4.73, +pairs 7.45, gain +2.72+-0.08
+  min_n= 1000: strength 4.73, +pairs 6.70, gain +1.97+-0.07
+  min_n= 5000: strength 4.73, +pairs 5.08, gain +0.35+-0.03
+
+== (ii) cross-patch: train 16.19-16.21 pooled (one table), test 16.22 (val = random 15% of 16.22)
+  strength  improvement 4.50+-0.14 (m=50, slope 0.94)
+  +lanes    improvement 6.87+-0.18 (m=50, slope 0.99)
+  +all 35   improvement 10.38+-0.22 (m=50, slope 0.99)
+  gain +lanes: +2.37+-0.10
+  gain +all 35: +5.88+-0.16
+  train games 9,279,731, test games 1,590,410
+done

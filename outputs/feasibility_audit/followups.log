@@ -1,0 +1,67 @@
+== (a) pick-weighted signal SDs, cells with >=1% pick share, patches 16.19-16.22
+  strength top  pick-weighted SD 1.11pp
+  strength jg   pick-weighted SD 1.31pp
+  strength mid  pick-weighted SD 1.30pp
+  strength adc  pick-weighted SD 1.46pp
+  strength sup  pick-weighted SD 1.31pp
+  lane top-top     pick-weighted tau 2.09pp  unweighted(meta cells) 2.04pp  cells 1187/patch
+  lane jg-jg       pick-weighted tau 1.27pp  unweighted(meta cells) 1.29pp  cells 1012/patch
+  lane mid-mid     pick-weighted tau 1.78pp  unweighted(meta cells) 1.70pp  cells 820/patch
+  lane adc-adc     pick-weighted tau 1.13pp  unweighted(meta cells) 1.33pp  cells 371/patch
+  lane sup-sup     pick-weighted tau 1.33pp  unweighted(meta cells) 1.33pp  cells 712/patch
+  enemy top-jg     pick-weighted tau 0.86pp  unweighted(meta cells) 0.91pp  cells 2233/patch
+  enemy top-mid    pick-weighted tau 0.77pp  unweighted(meta cells) 0.78pp  cells 2012/patch
+  enemy top-adc    pick-weighted tau 0.69pp  unweighted(meta cells) 0.87pp  cells 1364/patch
+  enemy top-sup    pick-weighted tau 0.59pp  unweighted(meta cells) 0.63pp  cells 1880/patch
+  enemy jg-mid     pick-weighted tau 1.03pp  unweighted(meta cells) 1.03pp  cells 1858/patch
+  enemy jg-adc     pick-weighted tau 0.82pp  unweighted(meta cells) 1.06pp  cells 1262/patch
+  enemy jg-sup     pick-weighted tau 0.97pp  unweighted(meta cells) 1.08pp  cells 1736/patch
+  enemy mid-adc    pick-weighted tau 0.75pp  unweighted(meta cells) 0.86pp  cells 1134/patch
+  enemy mid-sup    pick-weighted tau 0.79pp  unweighted(meta cells) 0.84pp  cells 1564/patch
+  enemy adc-sup    pick-weighted tau 1.23pp  unweighted(meta cells) 1.45pp  cells 1060/patch
+  ally top-jg      pick-weighted tau 0.59pp  unweighted(meta cells) 0.70pp  cells 2234/patch
+  ally top-mid     pick-weighted tau 0.51pp  unweighted(meta cells) 0.53pp  cells 2012/patch
+  ally top-adc     pick-weighted tau 0.39pp  unweighted(meta cells) 0.45pp  cells 1363/patch
+  ally top-sup     pick-weighted tau 0.43pp  unweighted(meta cells) 0.47pp  cells 1879/patch
+  ally jg-mid      pick-weighted tau 0.86pp  unweighted(meta cells) 0.93pp  cells 1858/patch
+  ally jg-adc      pick-weighted tau 0.60pp  unweighted(meta cells) 0.79pp  cells 1262/patch
+  ally jg-sup      pick-weighted tau 0.60pp  unweighted(meta cells) 0.73pp  cells 1736/patch
+  ally mid-adc     pick-weighted tau 0.59pp  unweighted(meta cells) 0.80pp  cells 1134/patch
+  ally mid-sup     pick-weighted tau 0.53pp  unweighted(meta cells) 0.51pp  cells 1564/patch
+  ally adc-sup     pick-weighted tau 1.27pp  unweighted(meta cells) 1.35pp  cells 1059/patch
+
+== (b) blue-side win rate with 95% CI
+  KR    0.5086 +- 0.0006
+  EUW1  0.4954 +- 0.0007
+  VN2   0.5138 +- 0.0008
+  NA1   0.4973 +- 0.0008
+  EUN1  0.4959 +- 0.0011
+  BR1   0.4988 +- 0.0014
+  TR1   0.5017 +- 0.0015
+  LA1   0.5000 +- 0.0017
+  SG2   0.4991 +- 0.0018
+  JP1   0.5177 +- 0.0018
+  LA2   0.4983 +- 0.0019
+  TW2   0.4979 +- 0.0020
+  OC1   0.5027 +- 0.0021
+  ndp 0-2: 0.5069 +- 0.0004
+  ndp 3-5: 0.4992 +- 0.0009
+  ndp 6-7: 0.4983 +- 0.0011
+  ndp 8-10: 0.4973 +- 0.0006
+
+== (c) counting-only learning curve; test 2,863,181 games, val 801,126, train pool 7,786,069
+   improvement over constant on test (x1e-3, +- 1.96 SE) and gain vs strength at the same size
+  n=  100,000 | strength:  1.70+-0.07 (m=200,slope=0.55) | +lanes:  1.72+-0.07 (m=200,slope=0.55) gain +0.01+-0.00 | +all 35 pair groups:  1.74+-0.07 (m=200,slope=0.55) gain +0.03+-0.01
+  n=  250,000 | strength:  2.62+-0.09 (m=200,slope=0.74) | +lanes:  2.76+-0.09 (m=200,slope=0.75) gain +0.14+-0.01 | +all 35 pair groups:  2.84+-0.09 (m=200,slope=0.76) gain +0.22+-0.01
+  n=  500,000 | strength:  3.29+-0.10 (m=50,slope=0.74) | +lanes:  3.63+-0.10 (m=50,slope=0.76) gain +0.33+-0.02 | +all 35 pair groups:  3.81+-0.10 (m=50,slope=0.78) gain +0.52+-0.02
+  n=1,000,000 | strength:  3.90+-0.10 (m=50,slope=0.85) | +lanes:  4.52+-0.11 (m=50,slope=0.88) gain +0.62+-0.03 | +all 35 pair groups:  5.00+-0.12 (m=50,slope=0.90) gain +1.10+-0.04
+  n=2,000,000 | strength:  4.39+-0.11 (m=50,slope=0.92) | +lanes:  5.36+-0.12 (m=50,slope=0.96) gain +0.97+-0.04 | +all 35 pair groups:  6.22+-0.13 (m=50,slope=0.97) gain +1.82+-0.06
+  n=4,000,000 | strength:  4.73+-0.11 (m=50,slope=0.97) | +lanes:  6.10+-0.13 (m=50,slope=1.00) gain +1.37+-0.06 | +all 35 pair groups:  7.47+-0.14 (m=50,slope=1.00) gain +2.74+-0.08
+  n=7,786,069 | strength:  4.94+-0.12 (m=50,slope=0.99) | +lanes:  6.68+-0.13 (m=50,slope=1.02) gain +1.74+-0.06 | +all 35 pair groups:  8.62+-0.15 (m=50,slope=1.01) gain +3.68+-0.10
+
+== (d) rank buckets, equal-size subsamples, strength-only counting model, 3 seeds
+  ndp 0-2   improvement 4.16e-3 (seeds [np.float64(4.2), np.float64(3.91), np.float64(4.38)], per-seed 1.96SE 0.45)
+  ndp 3-5   improvement 3.32e-3 (seeds [np.float64(3.11), np.float64(3.35), np.float64(3.51)], per-seed 1.96SE 0.41)
+  ndp 6-7   improvement 3.30e-3 (seeds [np.float64(3.11), np.float64(3.4), np.float64(3.4)], per-seed 1.96SE 0.38)
+  ndp 8-10  improvement 3.04e-3 (seeds [np.float64(3.27), np.float64(2.93), np.float64(2.92)], per-seed 1.96SE 0.37)
+done

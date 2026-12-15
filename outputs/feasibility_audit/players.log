@@ -1,0 +1,54 @@
+partition 0 done: 7,177,379 appearances, 460,509 players
+partition 1 done: 7,189,380 appearances, 461,778 players
+partition 2 done: 7,130,719 appearances, 460,654 players
+partition 3 done: 7,141,480 appearances, 460,082 players
+partition 4 done: 7,157,512 appearances, 461,827 players
+partition 5 done: 7,123,846 appearances, 461,199 players
+partition 6 done: 7,103,193 appearances, 459,541 players
+partition 7 done: 7,148,065 appearances, 462,303 players
+partition 8 done: 7,153,353 appearances, 460,922 players
+partition 9 done: 7,165,262 appearances, 461,142 players
+partition 10 done: 7,165,540 appearances, 460,894 players
+partition 11 done: 7,166,434 appearances, 462,514 players
+partition 12 done: 7,197,970 appearances, 460,536 players
+partition 13 done: 7,151,449 appearances, 461,923 players
+partition 14 done: 7,170,646 appearances, 460,739 players
+partition 15 done: 7,161,532 appearances, 461,532 players
+
+== players (export-eligible games)
+unique player hashes 7,378,095 (32-bit hash; expected collisions ~6,337)
+crawled players in data 440,237 of 496,864 crawled; incidental 6,937,858
+  all        games/player quantiles(25,50,75,90,99) [1, 4, 13, 37, 183] >=20: 1,349,623 >=50: 541,968 >=100: 220,404 >=200: 60,231 share of appearances 100.0%
+  crawled    games/player quantiles(25,50,75,90,99) [14, 48, 117, 206, 434] >=20: 305,864 >=50: 217,232 >=100: 130,535 >=200: 47,268 share of appearances 31.5%
+  incidental games/player quantiles(25,50,75,90,99) [1, 4, 11, 28, 112] >=20: 1,043,759 >=50: 324,736 >=100: 89,869 >=200: 12,963 share of appearances 68.5%
+crawled players: active span days quantiles(25,50,75,90) [26.0, 46.1, 55.0, 57.7]; patches played hist [0, 50664, 64717, 79095, 105623, 140138]
+(player, champion) pairs 40,652,553: >=10 1,835,287 >=20 690,160 >=50 158,409 >=100 41,456 >=200 6,796 max 813
+appearance share whose (player,champ) has >= N in-window games: 20: 26.1%, 50: 12.5%, 100: 5.6%
+players per champion with >=50 in-window games on it, quantiles(10,25,50,75,90) across champions: [320, 518, 792, 1180, 1611] | >=100: [82, 134, 218, 320, 420]
+  fewest: [('Renata', 101), ('Ryze', 232), ('Nilah', 248), ('Corki', 249), ('Mel', 251), ('Braum', 255), ('Trundle', 259), ('Taric', 275)]
+
+win rate by prior in-window games on the same champion (raw, confounded):
+  crawled    [0,1):0.5000(n=7.10M) [1,3):0.5094(n=6.26M) [3,5):0.5146(n=3.45M) [5,10):0.5198(n=4.87M) [10,20):0.5259(n=4.67M) [20,50):0.5315(n=5.17M) [50,100):0.5324(n=2.72M) [100,200):0.5271(n=1.45M) [200,1000000000):0.5190(n=0.43M)
+  incidental [0,1):0.4780(n=33.55M) [1,3):0.4940(n=17.41M) [3,5):0.5019(n=7.14M) [5,10):0.5064(n=8.09M) [10,20):0.5110(n=5.93M) [20,50):0.5135(n=4.49M) [50,100):0.5145(n=1.36M) [100,200):0.5179(n=0.37M) [200,1000000000):0.5287(n=0.04M)
+crawled: win rate by prior in-window games in total:
+  [0,1):0.5326(n=0.44M) [1,3):0.5281(n=0.85M) [3,5):0.5257(n=0.81M) [5,10):0.5250(n=1.87M) [10,20):0.5244(n=3.27M) [20,50):0.5226(n=7.67M) [50,100):0.5181(n=8.41M) [100,200):0.5116(n=8.21M) [200,1000000000):0.5040(n=4.59M)
+
+one-tricks (>=30 in-window games, >=60% on the champion):
+  share of all appearances 9.24%; one-trick WR 0.5346 vs others 0.4965
+  highest one-trick share (champ, share, WR inflation pp): [('Udyr', np.float64(0.307), np.float64(1.3)), ('Briar', np.float64(0.288), np.float64(0.87)), ('FiddleSticks', np.float64(0.288), np.float64(0.62)), ('Singed', np.float64(0.284), np.float64(0.63)), ('Kled', np.float64(0.278), np.float64(0.72)), ('Nunu', np.float64(0.275), np.float64(1.41)), ('Heimerdinger', np.float64(0.273), np.float64(0.71)), ('Zac', np.float64(0.27), np.float64(1.06)), ('Warwick', np.float64(0.267), np.float64(0.47)), ('Ivern', np.float64(0.261), np.float64(0.97)), ('Urgot', np.float64(0.259), np.float64(0.8)), ('Evelynn', np.float64(0.256), np.float64(0.88))]
+  across champions with >=20k games: mean |inflation| 0.41pp, max 1.42pp, corr(share, inflation) 0.83
+
+champion pickups by crawled players (>=14 days after first game, >=20 prior games, >=20 games on it):
+  total 21,310; per champion quantiles(10,25,50,75,90) [41, 58, 98, 161, 248]
+
+crawled players with >=100 games: 130,535; champions with >=10 games: quantiles(25,50,75) [2.0, 4.0, 5.0]; players with >=2 champions at >=20 games: 71,504
+roster tiers ['CHALLENGER', 'DIAMOND', 'GRANDMASTER', 'MASTER'] [2803, 924242, 6713, 106935]
+
+== repeated co-occurrence (duo proxy), export-eligible games
+same-team distinct player pairs 213,027,785; seen >=3: 1,681,660 >=5: 799,467 >=10: 337,826
+opposite-team distinct pairs   279,430,035; seen >=3: 628,444 >=5: 63,611 >=10: 4,651
+same-team pair-slots that belong to a pair seen together >=5 times, by role pair:
+  top-jg:5.01% top-mid:5.03% top-adc:2.75% top-sup:2.23% jg-mid:6.81% jg-adc:3.58% jg-sup:3.27% mid-adc:3.67% mid-sup:2.54% adc-sup:11.67%
+games with a repeated same-team pair on a team: 63.79%; blue-only 21.58%, red-only 23.72%
+  blue win when only blue has a repeated pair 0.5296 (n=2,470,694); when only red has one 0.4791 (n=2,715,877); neither 0.5010
+done
