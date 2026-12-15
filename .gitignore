@@ -5,3 +5,7 @@ data/collector/
 .DS_Store
 outputs/recommender/
 outputs/verify/
+
+# Derived arrays built by scripts/p0/build.py (P0)
+data/arrays/
+data/arrays.partial/
