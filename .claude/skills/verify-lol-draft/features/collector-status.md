@@ -10,7 +10,7 @@ A user checks what the collector has stored: the database path, match counts by 
 
 ## How to get to it (user POV)
 
-- Run `.venv\Scripts\python -m scripts.collect_drafts status` from the repo root.
+- Run `.venv\Scripts\python -m legacy.collector.collect_drafts status` from the repo root.
 
 ## Driving it with verify.py
 
@@ -19,9 +19,9 @@ Preconditions:
 - `verify.py doctor` exits 0, and it reports the real database as present, because the fixture samples from it.
 
 - **Whole journey.** Run `.venv\Scripts\python .claude\skills\verify-lol-draft\scripts\verify.py run collector-status`. Every check prints `PASS`.
-- **Isolated status.** The journey builds a 3,000-game fixture in `<work>\data\collector\drafts.sqlite`, then runs `python -m scripts.collect_drafts status` with `<work>` as the current directory and `PYTHONPATH=<repo>`. Stdout's first line is `Database: <work>\data\collector\drafts.sqlite`, not the real path.
+- **Isolated status.** The journey builds a 3,000-game fixture in `<work>\data\collector\drafts.sqlite`, then runs `python -m legacy.collector.collect_drafts status` with `<work>` as the current directory and `PYTHONPATH=<repo>`. Stdout's first line is `Database: <work>\data\collector\drafts.sqlite`, not the real path.
 - **Counts agree.** Under `Matches by ladder crawled:`, the counts for `diamond_plus` and `emerald` equal `by_crawled_from` in the evidence's `fixture.json`.
-- **By hand.** Run `verify.py fixture $env:TEMP\verify-lol-draft\manual`. Then, in PowerShell, run `$env:PYTHONPATH = (Get-Location).Path; Push-Location $env:TEMP\verify-lol-draft\manual; & "$env:PYTHONPATH\.venv\Scripts\python" -m scripts.collect_drafts status; Pop-Location; Remove-Item Env:PYTHONPATH`.
+- **By hand.** Run `verify.py fixture $env:TEMP\verify-lol-draft\manual`. Then, in PowerShell, run `$env:PYTHONPATH = (Get-Location).Path; Push-Location $env:TEMP\verify-lol-draft\manual; & "$env:PYTHONPATH\.venv\Scripts\python" -m legacy.collector.collect_drafts status; Pop-Location; Remove-Item Env:PYTHONPATH`.
 - **Proof.** Open `outputs\verify\<run-id>\collector-status\transcript.txt`.
 
 ## Gotchas

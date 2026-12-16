@@ -22,7 +22,7 @@ from scripts.p0.build import SLOTS, connect
 from src import dataset
 from src.dataset import FIELDS, NO_BAN, puuid_hash
 
-# The collector's schema (SCHEMA in scripts/collect_drafts.py), copied because the collector is retired.
+# The collector's schema (SCHEMA in legacy/collector/collect_drafts.py), copied because the collector is retired.
 SCHEMA = f"""
 CREATE TABLE matches (
     match_id TEXT PRIMARY KEY, platform TEXT NOT NULL, region TEXT NOT NULL, game_creation INTEGER NOT NULL,

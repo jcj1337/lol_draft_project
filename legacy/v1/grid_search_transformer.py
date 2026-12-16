@@ -11,17 +11,17 @@ import pandas as pd
 import torch
 from torch import nn
 
-from src.embedding_ids import (
+from legacy.v1.embedding_ids import (
     load_cleaned_csv,
     build_champion_ids,
     DraftDataset,
     NUMERIC_FEATURE_COLS,
 )
-from src.model import DraftTransformer
+from legacy.v1.model import DraftTransformer
 
 
-DATA_DIR = Path("data/cleaned")
-OUTPUT_DIR = Path("outputs/grid_search")
+DATA_DIR = Path("legacy/v1/data/cleaned")
+OUTPUT_DIR = Path("legacy/v1/outputs/grid_search")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42

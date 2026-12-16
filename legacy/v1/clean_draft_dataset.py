@@ -11,8 +11,8 @@ from src.champion_labels import (
 import re
 import pandas as pd
 
-INTERIM_DIR = Path("data/processed")
-PROCESSED_DIR = Path("data/cleaned")
+INTERIM_DIR = Path("legacy/v1/data/processed")
+PROCESSED_DIR = Path("legacy/v1/data/cleaned")
 
 BLUE_CHAMP_COLS = ["blue_top", "blue_jg", "blue_mid", "blue_adc", "blue_sup"]
 RED_CHAMP_COLS = ["red_top", "red_jg", "red_mid", "red_adc", "red_sup"]

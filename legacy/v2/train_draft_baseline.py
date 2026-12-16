@@ -3,7 +3,7 @@ Draft-only baseline: L2 logistic regressions on champion / matchup / synergy fea
 evaluated on a random split inside each patch (test = 15% of every patch).
 
 Run from the project root:
-    python -m scripts.train_draft_baseline
+    python -m legacy.v2.train_draft_baseline
 """
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ import pandas as pd
 from scipy import sparse
 from sklearn.linear_model import LogisticRegression
 
-from src.draft_eval import compute_metrics, paired_bootstrap_ci, per_row_log_loss
-from src.draft_features import (
+from legacy.v2.draft_eval import compute_metrics, paired_bootstrap_ci, per_row_log_loss
+from legacy.v2.draft_features import (
     LABEL_COL,
     ROLES,
     DraftFeaturizer,
@@ -30,8 +30,8 @@ from src.draft_features import (
 # -----------------------------
 # Config
 # -----------------------------
-RAW_CSV = Path("data/processed/draft_dataset_multiregion_diamondplus_110000.csv")
-OUTPUT_DIR = Path("outputs/draft_baseline")
+RAW_CSV = Path("legacy/v1/data/processed/draft_dataset_multiregion_diamondplus_110000.csv")
+OUTPUT_DIR = Path("legacy/v2/outputs/draft_baseline")
 
 SEED = 42
 

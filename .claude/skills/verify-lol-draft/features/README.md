@@ -7,7 +7,7 @@ This directory is the maintained source for verifying the user-facing behaviour 
 - The current directory is the repo root, `lol_draft_project`.
 - `.venv\Scripts\python .claude\skills\verify-lol-draft\scripts\verify.py doctor` exits 0.
 - Collector commands run from a scratch directory that holds a fixture at `data\collector\drafts.sqlite`, with `PYTHONPATH` set to the repo root. Never run a collector command from the repo root during verification, because there it would open the real database for writing.
-- The recommender gets absolute `--csv` and `--model` paths inside a scratch directory. Never let `fit` write the default `outputs\recommender\model.pkl`, because that is the user's model.
+- The recommender gets absolute `--csv` and `--model` paths inside a scratch directory. Never let `fit` write the default `legacy\v2\outputs\recommender\model.pkl`, because that is the user's model.
 
 ## Driving conventions
 

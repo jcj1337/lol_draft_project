@@ -28,7 +28,7 @@ REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO))
 PY = REPO / ".venv" / "Scripts" / "python.exe"
 REAL_DB = REPO / "data" / "collector" / "drafts.sqlite"
-DEFAULT_CSV = REPO / "data" / "processed" / "draft_dataset_multiregion_diamondplus_110000.csv"
+DEFAULT_CSV = REPO / "legacy" / "v1" / "data" / "processed" / "draft_dataset_multiregion_diamondplus_110000.csv"
 WORK_ROOT = Path(tempfile.gettempdir()) / "verify-lol-draft"
 EVIDENCE_ROOT = REPO / "outputs" / "verify"
 MIN_EXPORT_DURATION_SECONDS = 15 * 60
@@ -83,7 +83,7 @@ def build_fixture(data_dir: Path, rows: int) -> dict:
     """A small collector database with the collector's own schema and rows sampled read-only from the real one."""
     if not REAL_DB.exists():
         raise SystemExit(f"fixture needs the real collector database at {REAL_DB}")
-    from scripts.collect_drafts import connect, init_db
+    from legacy.collector.collect_drafts import connect, init_db
 
     data_dir.mkdir(parents=True, exist_ok=True)
     out = data_dir / "drafts.sqlite"
@@ -128,7 +128,7 @@ def parse_rank_table(stdout: str) -> list[str]:
 
 def journey_recommend(j: Journey) -> None:
     model = j.work / "model.pkl"
-    p = j.sh([str(PY), "-m", "scripts.recommend", "fit", "--csv", str(DEFAULT_CSV), "--model", str(model)], cwd=j.work)
+    p = j.sh([str(PY), "-m", "legacy.v2.recommend", "fit", "--csv", str(DEFAULT_CSV), "--model", str(model)], cwd=j.work)
     j.check(p.returncode == 0, "fit exits 0", p.stderr[-500:])
     j.check("Trained on 109490 games (patches 16.1-16.6" in p.stdout, "fit trains on the committed 110k dataset", p.stdout.strip())
     if not j.check(model.exists(), "fit writes the model file"):
@@ -137,7 +137,7 @@ def journey_recommend(j: Journey) -> None:
     (j.evidence / "model_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     j.check(meta["groups"] == ["champ_role", "matchup", "synergy"], "model has strength, matchup and synergy groups", meta["groups"])
 
-    p = j.sh([str(PY), "-m", "scripts.recommend", "rank", "--model", str(model), *RED_MID_DRAFT], cwd=j.work)
+    p = j.sh([str(PY), "-m", "legacy.v2.recommend", "rank", "--model", str(model), *RED_MID_DRAFT], cwd=j.work)
     champs = parse_rank_table(p.stdout)
     j.check(p.returncode == 0, "rank exits 0", p.stderr[-500:])
     j.check(len(champs) >= 10, "rank prints a table of candidates", len(champs))
@@ -146,14 +146,14 @@ def journey_recommend(j: Journey) -> None:
     top = probs[:10]
     j.check(top == sorted(top, reverse=True), "top options are sorted by win probability", top)
 
-    p = j.sh([str(PY), "-m", "scripts.recommend", "rank", "--model", str(model), "--side", "blue", "--role", "top", "--red", "top=Garren"], cwd=j.work)
+    p = j.sh([str(PY), "-m", "legacy.v2.recommend", "rank", "--model", str(model), "--side", "blue", "--role", "top", "--red", "top=Garren"], cwd=j.work)
     j.check(p.returncode == 1 and "Did you mean: Garen" in p.stderr + p.stdout, "a misspelled champion exits 1 with a suggestion", (p.stdout + p.stderr).strip())
 
 
 def journey_collector_status(j: Journey) -> None:
     manifest = build_fixture(j.work / "data" / "collector", rows=3000)
     (j.evidence / "fixture.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
-    p = j.sh([str(PY), "-m", "scripts.collect_drafts", "status"], cwd=j.work)
+    p = j.sh([str(PY), "-m", "legacy.collector.collect_drafts", "status"], cwd=j.work)
     j.check(p.returncode == 0, "status exits 0", p.stderr[-500:])
     j.check(f"Database: {(j.work / 'data' / 'collector' / 'drafts.sqlite').resolve()}" in p.stdout, "status reads the scratch database, not the real one",
             next((l for l in p.stdout.splitlines() if l.startswith("Database:")), ""))
@@ -171,7 +171,7 @@ def journey_export_to_recommend(j: Journey) -> None:
     manifest = build_fixture(j.work / "data" / "collector", rows=3000)
     (j.evidence / "fixture.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     csv = j.work / "export.csv"
-    p = j.sh([str(PY), "-m", "scripts.collect_drafts", "export", "--out", str(csv)], cwd=j.work)
+    p = j.sh([str(PY), "-m", "legacy.collector.collect_drafts", "export", "--out", str(csv)], cwd=j.work)
     j.check(p.returncode == 0, "export exits 0", p.stderr[-500:])
     j.check(f"Exported {manifest['export_eligible']} matches" in p.stdout, "export keeps exactly the games of 15 min or more", p.stdout.strip())
     if not j.check(csv.exists(), "export writes the CSV"):
@@ -183,9 +183,9 @@ def journey_export_to_recommend(j: Journey) -> None:
     j.check({"match_id", "patch", "blue_top", "red_sup", "blue_win"} <= set(header), "CSV has the columns the models read", header)
 
     model = j.work / "model.pkl"
-    p = j.sh([str(PY), "-m", "scripts.recommend", "fit", "--csv", str(csv), "--model", str(model), "--gamma", "0.7"], cwd=j.work)
+    p = j.sh([str(PY), "-m", "legacy.v2.recommend", "fit", "--csv", str(csv), "--model", str(model), "--gamma", "0.7"], cwd=j.work)
     j.check(p.returncode == 0 and f"Trained on {n} games" in p.stdout, "recommend fit trains on the export", p.stdout.strip() + p.stderr[-300:])
-    p = j.sh([str(PY), "-m", "scripts.recommend", "rank", "--model", str(model), "--side", "blue", "--role", "adc", "--top", "5"], cwd=j.work)
+    p = j.sh([str(PY), "-m", "legacy.v2.recommend", "rank", "--model", str(model), "--side", "blue", "--role", "adc", "--top", "5"], cwd=j.work)
     j.check(p.returncode == 0 and len(parse_rank_table(p.stdout)) >= 3, "rank works on a model fitted from the export", p.stdout[-400:] + p.stderr[-300:])
 
 
@@ -194,16 +194,16 @@ def journey_pack_merge(j: Journey) -> None:
     manifest = build_fixture(sender / "data" / "collector", rows=1000)
     (j.evidence / "fixture.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     pack = j.work / "pack.sqlite"
-    p = j.sh([str(PY), "-m", "scripts.collect_drafts", "pack", "--all", "--out", str(pack)], cwd=sender)
+    p = j.sh([str(PY), "-m", "legacy.collector.collect_drafts", "pack", "--all", "--out", str(pack)], cwd=sender)
     j.check(p.returncode == 0 and f"Packed {manifest['matches']} games" in p.stdout, "pack --all packs every fixture game", p.stdout.strip() + p.stderr[-300:])
-    p = j.sh([str(PY), "-m", "scripts.collect_drafts", "pack", "--out", str(j.work / "pack2.sqlite")], cwd=sender)
+    p = j.sh([str(PY), "-m", "legacy.collector.collect_drafts", "pack", "--out", str(j.work / "pack2.sqlite")], cwd=sender)
     j.check("No new games since the last pack." in p.stdout, "a second pack finds nothing new", p.stdout.strip())
 
     receiver.mkdir()
-    p = j.sh([str(PY), "-m", "scripts.collect_drafts", "merge", str(pack)], cwd=receiver)
+    p = j.sh([str(PY), "-m", "legacy.collector.collect_drafts", "merge", str(pack)], cwd=receiver)
     n = manifest["matches"]
     j.check(p.returncode == 0 and f"Added {n} of {n} games" in p.stdout, "merge adds every packed game to an empty database", p.stdout.strip() + p.stderr[-300:])
-    p = j.sh([str(PY), "-m", "scripts.collect_drafts", "merge", str(pack)], cwd=receiver)
+    p = j.sh([str(PY), "-m", "legacy.collector.collect_drafts", "merge", str(pack)], cwd=receiver)
     j.check(f"Added 0 of {n} games" in p.stdout, "merging the same pack again adds nothing", p.stdout.strip())
     rdb = sqlite3.connect(f"file:{(receiver / 'data' / 'collector' / 'drafts.sqlite').as_posix()}?mode=ro", uri=True)
     got = rdb.execute("SELECT COUNT(*) FROM matches").fetchone()[0]
@@ -230,7 +230,7 @@ def journey_feasibility_extract(j: Journey) -> None:
 
 
 def journey_collect_no_key(j: Journey) -> None:
-    p = j.sh([str(PY), "-m", "scripts.collect_drafts", "collect", "--regions", "EUROPE", "--max-minutes", "0.2"], cwd=j.work, timeout=120)
+    p = j.sh([str(PY), "-m", "legacy.collector.collect_drafts", "collect", "--regions", "EUROPE", "--max-minutes", "0.2"], cwd=j.work, timeout=120)
     j.check(p.returncode == 1, "collect without a key exits 1", p.returncode)
     j.check(f"No RIOT_API_KEY found in {(j.work / '.env').resolve()}" in p.stderr, "collect looks for .env in its own working directory and reports it missing", p.stderr[-300:])
     db = j.work / "data" / "collector" / "drafts.sqlite"

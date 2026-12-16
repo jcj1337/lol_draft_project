@@ -1,6 +1,6 @@
 """
 Draft-only match collector for ranked solo/duo, crawling Diamond+ players (default) or
-Emerald players (scripts.collect_emerald, run on a second machine with its own key).
+Emerald players (legacy.collector.collect_emerald, run on a second machine with its own key).
 
 How it works:
   1. Roster threads (one per platform, e.g. NA1) download the full Diamond+ ladder once a
@@ -16,10 +16,10 @@ Everything is resumable: stop with Ctrl+C at any time and start again later. Eac
 has its own database, so the Emerald collector never touches the Diamond+ one.
 
 Run from the project root:
-    python -m scripts.collect_drafts collect [--since YYYY-MM-DD]
-    python -m scripts.collect_drafts status
-    python -m scripts.collect_drafts export [--out path.csv]   # every game; optional --min-diamond / --min-emerald-plus
-    python -m scripts.collect_drafts merge path/to/pack.sqlite   # add games from the Emerald collector
+    python -m legacy.collector.collect_drafts collect [--since YYYY-MM-DD]
+    python -m legacy.collector.collect_drafts status
+    python -m legacy.collector.collect_drafts export [--out path.csv]   # every game; optional --min-diamond / --min-emerald-plus
+    python -m legacy.collector.collect_drafts merge path/to/pack.sqlite   # add games from the Emerald collector
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from typing import Any
 import pandas as pd
 import requests
 
-from src.riot_client import ApiKeyManager, CollectionStopped, RiotClient
+from legacy.collector.riot_client import ApiKeyManager, CollectionStopped, RiotClient
 
 log = logging.getLogger("collector")
 
@@ -700,7 +700,7 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("status", help="summarize what has been collected")
     p.set_defaults(func=cmd_status)
 
-    p = sub.add_parser("export", help="write a CSV for scripts.train_draft_baseline")
+    p = sub.add_parser("export", help="write a CSV for legacy.v2.train_draft_baseline")
     p.add_argument("--min-diamond", type=int, default=0, help="keep matches with at least this many Diamond+ players (0-10); default keeps every game")
     p.add_argument("--min-emerald-plus", type=int, default=0,
                    help="keep matches with at least this many Emerald-or-higher players (0-10); games crawled from "

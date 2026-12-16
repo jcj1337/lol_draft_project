@@ -1,11 +1,11 @@
 ---
 name: verify-lol-draft
-description: Drive the lol_draft_project command-line tools for real and capture proof. Covers the pick recommender (scripts.recommend fit and rank), the draft collector's offline commands (scripts.collect_drafts status, export, pack, merge) and the feasibility-audit extractor, all run against isolated scratch data. Use it to confirm that a change to the recommender, the collector, the data pipeline or src/ still works end to end, before reporting a stage as done.
+description: Drive the lol_draft_project command-line tools for real and capture proof. Covers the archived v2 pick recommender (legacy.v2.recommend fit and rank), the retired collector's offline commands (legacy.collector.collect_drafts status, export, pack, merge) and the feasibility-audit extractor, all run against isolated scratch data. Use it to confirm that a change to the recommender, the collector, the data pipeline or src/ still works end to end, before reporting a stage as done.
 ---
 
 # Verify lol_draft_project
 
-The project has no server or UI. A user touches it through Python command-line tools run from the repo root with `.venv\Scripts\python -m scripts.<tool>`. This skill runs those tools the way a user does, but from scratch directories with scratch data. It never writes to the real collector database or the repo working tree.
+The project has no server or UI. A user touches it through Python command-line tools run from the repo root: `.venv\Scripts\python -m legacy.v2.recommend`, `-m legacy.collector.collect_drafts` and `scripts\feasibility_audit\extract.py`. This skill runs those tools the way a user does, but from scratch directories with scratch data. It never writes to the real collector database or the repo working tree.
 
 All commands below run from the repo root (`lol_draft_project`). They are written for PowerShell. In Git Bash, write `.venv/Scripts/python` and forward slashes.
 
@@ -13,7 +13,7 @@ All commands below run from the repo root (`lol_draft_project`). They are writte
 
 There is no long-running process to launch and no build step. The tools are short-lived CLIs, and `.venv` already holds their dependencies (`requirements.txt`). Each journey creates its own work directory under `%TEMP%\verify-lol-draft\<run-id>\<journey>\`, runs the tools there, and deletes the work directory when it finishes.
 
-Isolation works because the collector resolves `data/collector/drafts.sqlite`, `.env` and `data/collector/exports/` relative to the current directory (`DATA_DIR` in `scripts/collect_drafts.py`). A journey runs the collector with the work directory as its current directory and `PYTHONPATH` set to the repo, so the collector sees only the scratch database. The recommender gets absolute `--csv` and `--model` paths for the same reason.
+Isolation works because the collector resolves `data/collector/drafts.sqlite`, `.env` and `data/collector/exports/` relative to the current directory (`DATA_DIR` in `legacy/collector/collect_drafts.py`). A journey runs the collector with the work directory as its current directory and `PYTHONPATH` set to the repo, so the collector sees only the scratch database. The recommender gets absolute `--csv` and `--model` paths for the same reason. CLAUDE.md allows the retired collector to run only this way, through these journeys against scratch fixtures (roadmap D-022).
 
 Scratch collector data comes from a fixture: a small database built with the collector's own `init_db` and filled with rows sampled read-only from `data/collector/drafts.sqlite`. The rows are evenly spaced by rowid, so they cover every patch and both crawl sources. To build one by hand:
 
@@ -36,7 +36,7 @@ Run this first, and again whenever anything looks wrong. It only reads.
 It exits 0 when the instance is worth driving. It checks:
 
 - `.venv\Scripts\python.exe` exists, and numpy, pandas, scikit-learn, scipy and torch import. It also prints the torch version and whether CUDA is available.
-- The committed dataset `data\processed\draft_dataset_multiregion_diamondplus_110000.csv` exists.
+- The committed dataset `legacy\v1\data\processed\draft_dataset_multiregion_diamondplus_110000.csv` exists.
 - The real `data\collector\drafts.sqlite` exists. Only the fixture builder needs it.
 - At least 1.5 GB of RAM is free. The machine has 16 GB and is usually near full.
 
@@ -79,7 +79,7 @@ The run also writes `outputs\verify\<run-id>\summary.json` with every journey's 
 
 Proof standards:
 
-- Drive the real CLI entry points (`python -m scripts.recommend`, `python -m scripts.collect_drafts`, `scripts\feasibility_audit\extract.py`). Do not call internal functions or edit a pickle to make a check pass.
+- Drive the real CLI entry points (`python -m legacy.v2.recommend`, `python -m legacy.collector.collect_drafts`, `scripts\feasibility_audit\extract.py`). Do not call internal functions or edit a pickle to make a check pass.
 - Check the side effect as well as the printed message. Examples are the model file and its metadata, the CSV row count against the fixture, and the receiving database's row count after `merge`, read back read-only.
 - Check counts against an independent source. The fixture manifest is computed in SQL, apart from the tool under test.
 - A fixture is a sample of real collected games. Do not use invented drafts.
@@ -98,6 +98,6 @@ Cleanup only removes `%TEMP%\verify-lol-draft\`. It never touches `outputs\verif
 
 ## Helpers
 
-`scripts/verify.py` is the only helper. Its subcommands are `doctor`, `run <journey|all> [--run-id ID] [--keep]`, `fixture <dir> [--rows N]` and `cleanup [--run-id ID | --all]`. Run it with the project's `.venv` Python, because it imports `scripts.collect_drafts` and unpickles models that reference `src`.
+`scripts/verify.py` is the only helper. Its subcommands are `doctor`, `run <journey|all> [--run-id ID] [--keep]`, `fixture <dir> [--rows N]` and `cleanup [--run-id ID | --all]`. Run it with the project's `.venv` Python, because it imports `legacy.collector.collect_drafts` and unpickles models that reference `src`.
 
 To add a journey, write a `journey_<name>(j)` function that runs the CLI through `j.sh(...)` and asserts with `j.check(...)`. Register it in `JOURNEYS`. Then add a feature file and a row to the table above.

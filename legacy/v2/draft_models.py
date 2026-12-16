@@ -22,8 +22,8 @@ from scipy import sparse
 from sklearn.linear_model import LogisticRegression
 from torch import nn
 
-from src.draft_eval import compute_metrics
-from src.draft_features import BLUE_COLS, LABEL_COL, RED_COLS, ROLES, DraftFeaturizer
+from legacy.v2.draft_eval import compute_metrics
+from legacy.v2.draft_features import BLUE_COLS, LABEL_COL, RED_COLS, ROLES, DraftFeaturizer
 
 SEED = 42
 

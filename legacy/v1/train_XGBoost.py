@@ -12,13 +12,13 @@ from sklearn.metrics import accuracy_score, log_loss, brier_score_loss
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 from xgboost import XGBClassifier
-from src.embedding_ids import load_cleaned_csv, build_champion_ids, DraftDataset, LABEL_COL, SCALING_TO_ID, SUBCLASS_TO_ID, TEAM_A_SCALING_COLS, TEAM_A_SUBCLASS_COLS, TEAM_B_SCALING_COLS, TEAM_B_SUBCLASS_COLS, NUMERIC_FEATURE_COLS
+from legacy.v1.embedding_ids import load_cleaned_csv, build_champion_ids, DraftDataset, LABEL_COL, SCALING_TO_ID, SUBCLASS_TO_ID, TEAM_A_SCALING_COLS, TEAM_A_SUBCLASS_COLS, TEAM_B_SCALING_COLS, TEAM_B_SUBCLASS_COLS, NUMERIC_FEATURE_COLS
 
 # -----------------------------
 # Config
 # -----------------------------
-DATA_DIR = Path("data/cleaned")
-OUTPUT_DIR = Path("outputs/xgboost")
+DATA_DIR = Path("legacy/v1/data/cleaned")
+OUTPUT_DIR = Path("legacy/v1/outputs/xgboost")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42

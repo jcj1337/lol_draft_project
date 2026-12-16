@@ -50,7 +50,7 @@ ALLOWED_PATCHES = {"16.5", "16.6"}
 #----------------------------------------------------
 
 # output dir
-OUT_DIR = Path("data/processed")
+OUT_DIR = Path("legacy/v1/data/processed")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 MISSING_WR_VALUE = 0.5  # if wr missing set to 50%

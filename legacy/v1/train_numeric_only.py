@@ -14,8 +14,8 @@ from torch.utils.data import Dataset, DataLoader
 # -----------------------------
 # Config
 # -----------------------------
-DATA_DIR = Path("data/cleaned")
-OUTPUT_DIR = Path("outputs")
+DATA_DIR = Path("legacy/v1/data/cleaned")
+OUTPUT_DIR = Path("legacy/v1/outputs")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42

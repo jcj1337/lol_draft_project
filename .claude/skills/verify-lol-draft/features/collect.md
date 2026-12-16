@@ -12,8 +12,8 @@ The collector downloads the ranked ladders once a day per platform, then crawls 
 
 ## How to get to it (user POV)
 
-- Run `.venv\Scripts\python -m scripts.collect_drafts collect [--since YYYY-MM-DD] [--regions EUROPE ...] [--max-minutes N]`.
-- Run `.venv\Scripts\python -m scripts.collect_emerald` for the Emerald ladder.
+- Run `.venv\Scripts\python -m legacy.collector.collect_drafts collect [--since YYYY-MM-DD] [--regions EUROPE ...] [--max-minutes N]`.
+- Run `.venv\Scripts\python -m legacy.collector.collect_emerald` for the Emerald ladder.
 
 ## Driving it with verify.py
 

@@ -9,7 +9,7 @@ plus two experiments:
      older patches down-weighted by gamma per patch. Does recent data matter more?
 
 Run from the project root:
-    python -m scripts.compare_models [--csv path] [--out dir] [--no-transformer]
+    python -m legacy.v2.compare_models [--csv path] [--out dir] [--no-transformer]
 """
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src.draft_eval import compute_metrics, paired_bootstrap_ci, per_row_log_loss
-from src.draft_features import LABEL_COL, load_raw_drafts, within_patch_split
-from src.draft_models import (
+from legacy.v2.draft_eval import compute_metrics, paired_bootstrap_ci, per_row_log_loss
+from legacy.v2.draft_features import LABEL_COL, load_raw_drafts, within_patch_split
+from legacy.v2.draft_models import (
     FM_CONFIGS,
     ConstantModel,
     LogRegModel,
@@ -33,8 +33,8 @@ from src.draft_models import (
     default_models,
 )
 
-DEFAULT_CSV = Path("data/processed/draft_dataset_multiregion_diamondplus_110000.csv")
-DEFAULT_OUT = Path("outputs/model_comparison")
+DEFAULT_CSV = Path("legacy/v1/data/processed/draft_dataset_multiregion_diamondplus_110000.csv")
+DEFAULT_OUT = Path("legacy/v2/outputs/model_comparison")
 SEED = 42
 
 CURVE_FRACTIONS = (0.125, 0.25, 0.5, 1.0)

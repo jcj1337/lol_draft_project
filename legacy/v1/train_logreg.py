@@ -17,8 +17,8 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 # -----------------------------
 # Config
 # -----------------------------
-DATA_DIR = Path("data/cleaned")
-OUTPUT_DIR = Path("outputs/logreg")
+DATA_DIR = Path("legacy/v1/data/cleaned")
+OUTPUT_DIR = Path("legacy/v1/outputs/logreg")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42

@@ -2,11 +2,11 @@
 Pick recommendations from a draft-only logistic regression.
 
 1. Train and save a model (all games in the CSV; older patches down-weighted by --gamma):
-    python -m scripts.recommend fit --csv data/collector/exports/<export>.csv
+    python -m legacy.v2.recommend fit --csv data/collector/exports/<export>.csv
 
 2. Rank the champions you could pick. Give the picks made so far as role=Champion; roles are
    top, jg, mid, adc, sup. Picks not made yet can be left out (treated as an average champion).
-    python -m scripts.recommend rank --side red --role mid ^
+    python -m legacy.v2.recommend rank --side red --role mid ^
         --blue top=Gnar jg=Fizz mid=Ahri adc=Samira sup=Karma ^
         --red top=Urgot jg=Naafiri adc=Ezreal sup=Bard --bans Zed Yasuo
 
@@ -23,11 +23,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.draft_features import LABEL_COL, ROLES, load_raw_drafts
-from src.draft_models import LogRegModel
+from legacy.v2.draft_features import LABEL_COL, ROLES, load_raw_drafts
+from legacy.v2.draft_models import LogRegModel
 
-DEFAULT_CSV = Path("data/processed/draft_dataset_multiregion_diamondplus_110000.csv")
-DEFAULT_MODEL = Path("outputs/recommender/model.pkl")
+DEFAULT_CSV = Path("legacy/v1/data/processed/draft_dataset_multiregion_diamondplus_110000.csv")
+DEFAULT_MODEL = Path("legacy/v2/outputs/recommender/model.pkl")
 MIN_CANDIDATE_PICK_RATE = 0.01  # same filter as train_draft_baseline.py
 # display names that differ from Riot's internal champion names
 ALIASES = {"wukong": "monkeyking", "nunu&willump": "nunu", "nunuwillump": "nunu", "renataglasc": "renata"}
