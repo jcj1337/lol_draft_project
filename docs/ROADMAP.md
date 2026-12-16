@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Current stage | None. P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
-| Proposed next stage | 1.1, problem formulation. It needs a stage brief and approval first. |
+| Current stage | 1.1, problem formulation. Brief proposed in [`docs/research/Q1.1.md`](research/Q1.1.md), awaiting approval. P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
+| Proposed next stage | 1.2, data preparation and representation, once 1.1 is approved and recorded. |
 | Repository | Restructured on 2026-12-16 (D-022). Archived models and the retired collector are in [`legacy/`](../legacy/README.md). |
 | Last updated | 2026-12-16 |
 
@@ -330,6 +330,8 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 ### 1.1 Problem formulation
 
+*Brief proposed 2026-12-16 in [`research/Q1.1.md`](research/Q1.1.md). It proposes changes to the hypothesis table above, which take effect only after approval.*
+
 **Objective.** Turn "how much does draft matter" into quantities we can measure and defend, and write the hypotheses down before seeing any new result.
 
 **Questions to settle.**
@@ -592,7 +594,7 @@ A deployed engine adds four concerns that research code does not have.
 | Stage | Status | Started | Finished | Record |
 |---|---|---|---|---|
 | P0 Fixed-dataset preparation and infrastructure | Done | 2026-12-15 | 2026-12-15 | [`research/P0.md`](research/P0.md) |
-| 1.1 Problem formulation | Not started | | | |
+| 1.1 Problem formulation | Brief proposed | 2026-12-16 | | [`research/Q1.1.md`](research/Q1.1.md) |
 | 1.2 Data preparation and representation | Not started | | | |
 | 1.3 Experimental design, validation and leakage prevention | Not started | | | |
 | 1.4 Model architecture and mathematical justification | Not started | | | |
