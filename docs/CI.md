@@ -12,9 +12,12 @@ From the project root:
 .venv\Scripts\python -m unittest discover -s tests -t .
 ```
 
-This is the command CI runs. It takes about 15 seconds on the project machine. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
+This is the command CI runs. It takes about 17 seconds on the project machine. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
 
-Two tests in `tests/test_real_data.py` also run locally when `data/arrays/` and `data/collector/drafts.sqlite` exist. CI has neither, so they report as skipped there.
+Five tests run only locally. CI has no data, so it reports them as skipped:
+
+- the two tests in `tests/test_real_data.py`, which need `data/arrays/` and `data/collector/drafts.sqlite`;
+- the three tests of `test_selection.RealSelection`, which need `data/arrays/` and the committed `outputs/q1_2/selection.json`.
 
 ## What happens on every push
 
@@ -61,7 +64,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 ```
-One job named `test` on GitHub's current Ubuntu image. If a run hangs, it is stopped after 10 minutes. The tests themselves took 6 seconds in a Linux `python:3.13` container on the project machine. Machine setup and the numpy install add the rest.
+One job named `test` on GitHub's current Ubuntu image. If a run hangs, it is stopped after 10 minutes. The tests themselves took 7 seconds in a Linux `python:3.13-slim` container on the project machine. Machine setup and the numpy install add the rest.
 
 ```yaml
       - uses: actions/checkout@v7
@@ -93,10 +96,15 @@ Every test of the data layer uses synthetic data from [`tests/synthetic.py`](../
 | `test_build.Registry` | A file exists without a registry entry, or with the wrong dtype. Bookkeeping fields load without the explicit flag (D-012). |
 | `test_audit` | The audit misses a planted condition, or miscounts it. Each planted case has a known exact answer, such as the 900 s game that counts as 15 minutes and the 899 s game that doesn't. |
 | `test_layout` | Code in `src/`, `scripts/` or `tests/` imports from `legacy/` (D-022). A planted snippet checks that the detector finds such imports. |
+| `test_selection.Rule` | The 15-minute rule is off by one: the 899 s game must be dropped and the 900 s game kept. The record holds the wrong games, the wrong order, the wrong dtypes, or memory maps instead of arrays. |
+| `test_selection.Fields` | A new P0 field is left without a Q1 use. A model input is added or removed without a decision-log entry. An input's value became known after the draft. |
+| `test_selection.TeamSwap` | Swapping the teams in the raw game and encoding it differs from encoding the game and swapping the record. Swapping twice changes the record. A pick changes role, or the context changes. The signed strength incidences fail to change sign. A pair of slots changes class (lane, cross-role enemy or ally). |
+| `test_selection.RareRole` | The rare-role boundary is off: a role with exactly 1% of a champion's picks is not rare, and 0.5% is. Shares ignore one side. Counting in blocks changes the counts. |
+| `test_selection.Manifest` | The selection manifest miscounts per patch or per server, fails to reconcile with the P0 audit, or mis-scores the baselines when a group always or never wins. A changed P0 array passes the hash check. |
 
 ## What CI cannot verify
 
-- **The real data.** CI has no database. After any change to the build, run the build, `python -m scripts.p0.audit` and the local test command. `tests/test_real_data.py` checks one real game from every partition and boundary, and the audit checks all 11.6M.
+- **The real data.** CI has no database. After any change to the build, run the build, `python -m scripts.p0.audit` and the local test command. `tests/test_real_data.py` checks one real game from every partition and boundary, and the audit checks all 11.6M. After any change to the selection, run `python -m scripts.q1_2.select` and the local test command. `test_selection.RealSelection` checks the real selection against the committed manifest.
 - **Windows-specific behaviour.** CI runs Linux. Two behaviours are tested only on the project machine: Windows refusing to delete a file that a memory map still holds open, which the build works around, and the Windows memory probe.
 - **Scale.** Memory use and running time on 11.6M games show up only in a local full build. Each manifest records them.
 - **Whether results are right.** Tests prove the code does what it was designed to do. They cannot show that the design answers the research question. That is what the stage briefs and reports are for.

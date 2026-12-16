@@ -1,0 +1,810 @@
+{
+ "p0": {
+  "built_at": "2026-12-15T14:06:36+00:00",
+  "limit": null,
+  "n_games": 11615690,
+  "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+  "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+  "arrays": {
+   "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+   "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+   "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+   "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+   "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+   "region": "324643f1373d0568b3286ff48960ddb0943b8b4c1186ca1fda3135e86b623702",
+   "crawled_from": "107c8298892b9d80c784c751a73438ceae4c0724e49059f6ddb111754686e780",
+   "game_creation": "dcc9d03a65d8e5c1b85078d498bc71eee6f4958c96e769bfcbd9f6fbbf69469c",
+   "version": "73229a7d2fa8c93fae146b542bf55adde9f40a2426fdd3c0c7565555099458b1"
+  }
+ },
+ "rule": {
+  "field": "duration",
+  "min_seconds": 900,
+  "text": "keep a game if duration >= 900 s"
+ },
+ "inputs": [
+  "champ",
+  "platform",
+  "patch"
+ ],
+ "target": "blue_win",
+ "field_use": {
+  "champ": "input",
+  "platform": "input",
+  "patch": "input",
+  "blue_win": "target",
+  "duration": "rule",
+  "player": "metadata",
+  "game_creation": "metadata",
+  "rowid": "metadata",
+  "version": "metadata",
+  "n_diamond_plus": "metadata",
+  "n_emerald": "metadata",
+  "crawled_from": "metadata",
+  "roster_hash": "metadata",
+  "roster_player": "metadata",
+  "roster_platform": "metadata",
+  "roster_tier": "metadata",
+  "roster_division": "metadata",
+  "roster_lp": "metadata",
+  "roster_games": "metadata",
+  "roster_seen_at": "metadata",
+  "progress_hash": "metadata",
+  "progress_player": "metadata",
+  "progress_platform": "metadata",
+  "progress_crawled_until": "metadata",
+  "progress_last_attempt": "metadata",
+  "progress_found": "metadata",
+  "region": "unused",
+  "bans": "unused",
+  "collected_at": "unused",
+  "player_hash": "unused"
+ },
+ "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+ "mask_definition": "SHA-256 of one byte per P0 row in rowid order: 1 if the game is selected, else 0",
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selected games",
+   "value": 11450376,
+   "expected": 11450376,
+   "ok": true
+  },
+  {
+   "check": "games per patch",
+   "value": {
+    "16.19": 3304169,
+    "16.20": 3356418,
+    "16.21": 2751418,
+    "16.22": 1900161,
+    "16.23": 303524
+   },
+   "expected": {
+    "16.19": 3304169,
+    "16.20": 3356418,
+    "16.21": 2751418,
+    "16.22": 1900161,
+    "16.23": 303524
+   },
+   "ok": true
+  },
+  {
+   "check": "selected games per platform",
+   "value": {
+    "BR1": 493734,
+    "EUN1": 870623,
+    "EUW1": 2268656,
+    "JP1": 305678,
+    "KR": 2768012,
+    "LA1": 347533,
+    "LA2": 266359,
+    "ME1": 150,
+    "NA1": 1359050,
+    "OC1": 210667,
+    "RU": 35,
+    "SG2": 309988,
+    "TR1": 448309,
+    "TW2": 250439,
+    "VN2": 1551143
+   },
+   "expected": {
+    "BR1": 493734,
+    "EUN1": 870623,
+    "EUW1": 2268656,
+    "JP1": 305678,
+    "KR": 2768012,
+    "LA1": 347533,
+    "LA2": 266359,
+    "ME1": 150,
+    "NA1": 1359050,
+    "OC1": 210667,
+    "RU": 35,
+    "SG2": 309988,
+    "TR1": 448309,
+    "TW2": 250439,
+    "VN2": 1551143
+   },
+   "ok": true
+  }
+ ],
+ "counts": {
+  "total": {
+   "all": 11615690,
+   "selected": 11450376,
+   "removed": 165314,
+   "share_removed": 0.014232
+  },
+  "per_patch": [
+   {
+    "patch": "16.19",
+    "all": 3304169,
+    "selected": 3258310,
+    "removed": 45859,
+    "share_removed": 0.013879
+   },
+   {
+    "patch": "16.20",
+    "all": 3356418,
+    "selected": 3308532,
+    "removed": 47886,
+    "share_removed": 0.014267
+   },
+   {
+    "patch": "16.21",
+    "all": 2751418,
+    "selected": 2712889,
+    "removed": 38529,
+    "share_removed": 0.014003
+   },
+   {
+    "patch": "16.22",
+    "all": 1900161,
+    "selected": 1871225,
+    "removed": 28936,
+    "share_removed": 0.015228
+   },
+   {
+    "patch": "16.23",
+    "all": 303524,
+    "selected": 299420,
+    "removed": 4104,
+    "share_removed": 0.013521
+   }
+  ],
+  "per_platform": [
+   {
+    "platform": "BR1",
+    "all": 504568,
+    "selected": 493734,
+    "removed": 10834,
+    "share_removed": 0.021472
+   },
+   {
+    "platform": "EUN1",
+    "all": 881852,
+    "selected": 870623,
+    "removed": 11229,
+    "share_removed": 0.012733
+   },
+   {
+    "platform": "EUW1",
+    "all": 2299055,
+    "selected": 2268656,
+    "removed": 30399,
+    "share_removed": 0.013222
+   },
+   {
+    "platform": "JP1",
+    "all": 309426,
+    "selected": 305678,
+    "removed": 3748,
+    "share_removed": 0.012113
+   },
+   {
+    "platform": "KR",
+    "all": 2800481,
+    "selected": 2768012,
+    "removed": 32469,
+    "share_removed": 0.011594
+   },
+   {
+    "platform": "LA1",
+    "all": 354211,
+    "selected": 347533,
+    "removed": 6678,
+    "share_removed": 0.018853
+   },
+   {
+    "platform": "LA2",
+    "all": 270860,
+    "selected": 266359,
+    "removed": 4501,
+    "share_removed": 0.016617
+   },
+   {
+    "platform": "ME1",
+    "all": 151,
+    "selected": 150,
+    "removed": 1,
+    "share_removed": 0.006623
+   },
+   {
+    "platform": "NA1",
+    "all": 1378306,
+    "selected": 1359050,
+    "removed": 19256,
+    "share_removed": 0.013971
+   },
+   {
+    "platform": "OC1",
+    "all": 213687,
+    "selected": 210667,
+    "removed": 3020,
+    "share_removed": 0.014133
+   },
+   {
+    "platform": "RU",
+    "all": 35,
+    "selected": 35,
+    "removed": 0,
+    "share_removed": 0.0
+   },
+   {
+    "platform": "SG2",
+    "all": 314916,
+    "selected": 309988,
+    "removed": 4928,
+    "share_removed": 0.015649
+   },
+   {
+    "platform": "TR1",
+    "all": 456791,
+    "selected": 448309,
+    "removed": 8482,
+    "share_removed": 0.018569
+   },
+   {
+    "platform": "TW2",
+    "all": 253299,
+    "selected": 250439,
+    "removed": 2860,
+    "share_removed": 0.011291
+   },
+   {
+    "platform": "VN2",
+    "all": 1578052,
+    "selected": 1551143,
+    "removed": 26909,
+    "share_removed": 0.017052
+   }
+  ],
+  "per_region": {
+   "AMERICAS": 2466676,
+   "ASIA": 3073690,
+   "EUROPE": 3587773,
+   "SEA": 2322237
+  },
+  "per_crawl_source": [
+   {
+    "crawled_from": "diamond_plus",
+    "all": 7814793,
+    "selected": 7710884
+   },
+   {
+    "crawled_from": "emerald",
+    "all": 3800897,
+    "selected": 3739492
+   }
+  ],
+  "selected_created_before_since": 3971,
+  "since": 1790252033
+ },
+ "durations": [
+  {
+   "minute": "0",
+   "games": 108,
+   "blue_wins": 46,
+   "blue_win_rate": 0.425926
+  },
+  {
+   "minute": "1",
+   "games": 294,
+   "blue_wins": 141,
+   "blue_win_rate": 0.479592
+  },
+  {
+   "minute": "2",
+   "games": 151,
+   "blue_wins": 74,
+   "blue_win_rate": 0.490066
+  },
+  {
+   "minute": "3",
+   "games": 7034,
+   "blue_wins": 3676,
+   "blue_win_rate": 0.522604
+  },
+  {
+   "minute": "4",
+   "games": 15890,
+   "blue_wins": 8173,
+   "blue_win_rate": 0.514349
+  },
+  {
+   "minute": "5",
+   "games": 15501,
+   "blue_wins": 8019,
+   "blue_win_rate": 0.517321
+  },
+  {
+   "minute": "6",
+   "games": 14692,
+   "blue_wins": 7714,
+   "blue_win_rate": 0.525048
+  },
+  {
+   "minute": "7",
+   "games": 15069,
+   "blue_wins": 7799,
+   "blue_win_rate": 0.517553
+  },
+  {
+   "minute": "8",
+   "games": 14701,
+   "blue_wins": 7683,
+   "blue_win_rate": 0.522618
+  },
+  {
+   "minute": "9",
+   "games": 14280,
+   "blue_wins": 7451,
+   "blue_win_rate": 0.521779
+  },
+  {
+   "minute": "10",
+   "games": 14208,
+   "blue_wins": 7459,
+   "blue_win_rate": 0.524986
+  },
+  {
+   "minute": "11",
+   "games": 13658,
+   "blue_wins": 7137,
+   "blue_win_rate": 0.522551
+  },
+  {
+   "minute": "12",
+   "games": 13638,
+   "blue_wins": 7074,
+   "blue_win_rate": 0.518698
+  },
+  {
+   "minute": "13",
+   "games": 13256,
+   "blue_wins": 6794,
+   "blue_win_rate": 0.512523
+  },
+  {
+   "minute": "14",
+   "games": 12834,
+   "blue_wins": 6669,
+   "blue_win_rate": 0.519635
+  },
+  {
+   "minute": "15",
+   "games": 473182,
+   "blue_wins": 253311,
+   "blue_win_rate": 0.535335
+  },
+  {
+   "minute": "16",
+   "games": 108392,
+   "blue_wins": 56243,
+   "blue_win_rate": 0.518885
+  },
+  {
+   "minute": "17",
+   "games": 63357,
+   "blue_wins": 33456,
+   "blue_win_rate": 0.528055
+  },
+  {
+   "minute": "18",
+   "games": 159167,
+   "blue_wins": 84939,
+   "blue_win_rate": 0.533647
+  },
+  {
+   "minute": "19",
+   "games": 198410,
+   "blue_wins": 105347,
+   "blue_win_rate": 0.530956
+  },
+  {
+   "minute": "20+",
+   "games": 10447868,
+   "blue_wins": 5224246,
+   "blue_win_rate": 0.50003
+  }
+ ],
+ "side": {
+  "selected_blue_win_rate": 0.502826,
+  "removed_blue_win_rate": 0.519672
+ },
+ "baselines": {
+  "n": 11450376,
+  "rows": [
+   {
+    "grouping": "none",
+    "k": 1,
+    "log_loss": 0.693131213,
+    "bias_e3": 0.0
+   },
+   {
+    "grouping": "platform",
+    "k": 15,
+    "log_loss": 0.693029556,
+    "bias_e3": 0.00061
+   },
+   {
+    "grouping": "patch",
+    "k": 5,
+    "log_loss": 0.693130497,
+    "bias_e3": 0.00017
+   },
+   {
+    "grouping": "platform x patch",
+    "k": 72,
+    "log_loss": 0.69302421,
+    "bias_e3": 0.0031
+   }
+  ],
+  "gains_e3": [
+   {
+    "grouping": "platform",
+    "over": "none",
+    "gain": 0.10166,
+    "bias_difference": 0.00061
+   },
+   {
+    "grouping": "patch",
+    "over": "none",
+    "gain": 0.00072,
+    "bias_difference": 0.00017
+   },
+   {
+    "grouping": "platform x patch",
+    "over": "platform",
+    "gain": 0.00535,
+    "bias_difference": 0.00249
+   }
+  ],
+  "blue_win_by_patch": {
+   "16.19": 0.502787,
+   "16.20": 0.503384,
+   "16.21": 0.503029,
+   "16.22": 0.501983,
+   "16.23": 0.500498
+  }
+ },
+ "builds": {
+  "16.19": [
+   [
+    "16.19.823.722",
+    2062523,
+    0.633004
+   ],
+   [
+    "16.19.821.7343",
+    1195765,
+    0.366989
+   ],
+   [
+    "16.19.820.7193",
+    22,
+    7e-06
+   ]
+  ],
+  "16.20": [
+   [
+    "16.20.824.8524",
+    3308532,
+    1.0
+   ]
+  ],
+  "16.21": [
+   [
+    "16.21.829.8620",
+    1931431,
+    0.711946
+   ],
+   [
+    "16.21.834.2754",
+    748990,
+    0.276086
+   ],
+   [
+    "16.21.834.1395",
+    17791,
+    0.006558
+   ],
+   [
+    "16.21.832.8265",
+    14677,
+    0.00541
+   ]
+  ],
+  "16.22": [
+   [
+    "16.22.834.8910",
+    1871225,
+    1.0
+   ]
+  ],
+  "16.23": [
+   [
+    "16.23.840.6595",
+    140522,
+    0.469314
+   ],
+   [
+    "16.23.839.9929",
+    73669,
+    0.246039
+   ],
+   [
+    "16.23.839.6405",
+    69413,
+    0.231825
+   ],
+   [
+    "16.23.840.5218",
+    12629,
+    0.042178
+   ],
+   [
+    "16.23.839.2999",
+    3187,
+    0.010644
+   ]
+  ]
+ },
+ "champions": {
+  "picked": 173,
+  "picked_on_every_patch": 173,
+  "cells": 865,
+  "possible_cells": 865,
+  "cells_with_at_least_100": 853,
+  "cells_with_at_least_1000": 699,
+  "cells_with_at_least_10000": 455,
+  "share_of_picks_in_cells_under_1000": 0.00056,
+  "patch_cells": 4315,
+  "share_of_picks_in_patch_cells_under_1000": 0.004192
+ },
+ "flex": {
+  "min_share": 0.15,
+  "champions": 60
+ },
+ "rare_role": {
+  "thresholds": [
+   {
+    "threshold": 0.1,
+    "share_of_picks": 0.052732,
+    "share_of_games": 0.406739,
+    "games_with_exactly_one_rare_team": 4002667,
+    "rare_team_win_rate": 0.476724
+   },
+   {
+    "threshold": 0.05,
+    "share_of_picks": 0.026733,
+    "share_of_games": 0.231967,
+    "games_with_exactly_one_rare_team": 2464961,
+    "rare_team_win_rate": 0.464194
+   },
+   {
+    "threshold": 0.02,
+    "share_of_picks": 0.01364,
+    "share_of_games": 0.125791,
+    "games_with_exactly_one_rare_team": 1386536,
+    "rare_team_win_rate": 0.455324
+   },
+   {
+    "threshold": 0.01,
+    "share_of_picks": 0.006322,
+    "share_of_games": 0.060448,
+    "games_with_exactly_one_rare_team": 679604,
+    "rare_team_win_rate": 0.440178
+   }
+  ],
+  "removed_games": {
+   "threshold": 0.01,
+   "games": 165314,
+   "share_of_picks": 0.007253,
+   "share_of_games": 0.06856
+  }
+ },
+ "walkthrough": {
+  "row": 9481,
+  "match": "EUW1_8005117548",
+  "selected": true,
+  "selected_position": 9372,
+  "champ": [
+   118,
+   100,
+   155,
+   130,
+   137,
+   80,
+   150,
+   115,
+   47,
+   36
+  ],
+  "platform": "EUW1",
+  "patch": "16.19",
+  "blue_win": 0,
+  "slots": [
+   {
+    "side": "blue",
+    "role": "top",
+    "code": 118,
+    "champion": "Camille",
+    "cell_games": 452978,
+    "cell_games_on_patch": 120138,
+    "role_share": 0.701369,
+    "other_roles_above_1pct": {
+     "support": 0.267549,
+     "jungle": 0.016886,
+     "mid": 0.012734
+    }
+   },
+   {
+    "side": "blue",
+    "role": "jungle",
+    "code": 100,
+    "champion": "Khazix",
+    "cell_games": 776569,
+    "cell_games_on_patch": 240080,
+    "role_share": 0.99405,
+    "other_roles_above_1pct": {}
+   },
+   {
+    "side": "blue",
+    "role": "mid",
+    "code": 155,
+    "champion": "Vex",
+    "cell_games": 368186,
+    "cell_games_on_patch": 109926,
+    "role_share": 0.943946,
+    "other_roles_above_1pct": {
+     "support": 0.025599,
+     "top": 0.02011,
+     "adc": 0.010081
+    }
+   },
+   {
+    "side": "blue",
+    "role": "adc",
+    "code": 130,
+    "champion": "Lucian",
+    "cell_games": 950715,
+    "cell_games_on_patch": 240648,
+    "role_share": 0.916886,
+    "other_roles_above_1pct": {
+     "mid": 0.061067,
+     "top": 0.020525
+    }
+   },
+   {
+    "side": "blue",
+    "role": "support",
+    "code": 137,
+    "champion": "Nami",
+    "cell_games": 871750,
+    "cell_games_on_patch": 253064,
+    "role_share": 0.999063,
+    "other_roles_above_1pct": {}
+   },
+   {
+    "side": "red",
+    "role": "top",
+    "code": 80,
+    "champion": "Riven",
+    "cell_games": 250689,
+    "cell_games_on_patch": 72608,
+    "role_share": 0.786256,
+    "other_roles_above_1pct": {
+     "mid": 0.152986,
+     "jungle": 0.043207,
+     "adc": 0.011617
+    }
+   },
+   {
+    "side": "red",
+    "role": "jungle",
+    "code": 150,
+    "champion": "Sylas",
+    "cell_games": 782221,
+    "cell_games_on_patch": 243874,
+    "role_share": 0.410172,
+    "other_roles_above_1pct": {
+     "mid": 0.428139,
+     "support": 0.084715,
+     "top": 0.073098
+    }
+   },
+   {
+    "side": "red",
+    "role": "mid",
+    "code": 115,
+    "champion": "Yasuo",
+    "cell_games": 1030584,
+    "cell_games_on_patch": 308938,
+    "role_share": 0.606682,
+    "other_roles_above_1pct": {
+     "top": 0.241298,
+     "adc": 0.144178
+    }
+   },
+   {
+    "side": "red",
+    "role": "adc",
+    "code": 47,
+    "champion": "Caitlyn",
+    "cell_games": 1716585,
+    "cell_games_on_patch": 540769,
+    "role_share": 0.981141,
+    "other_roles_above_1pct": {}
+   },
+   {
+    "side": "red",
+    "role": "support",
+    "code": 36,
+    "champion": "Sona",
+    "cell_games": 273343,
+    "cell_games_on_patch": 76598,
+    "role_share": 0.99405,
+    "other_roles_above_1pct": {}
+   }
+  ]
+ },
+ "footprint": {
+  "record_bytes": 148854888,
+  "record_mib": 142.0,
+  "seconds": 0.2,
+  "memory_before": {
+   "peak_working_set_mb": 30,
+   "peak_private_mb": 372
+  },
+  "memory": {
+   "peak_working_set_mb": 348,
+   "peak_private_mb": 581
+  },
+  "gpu": "The GPU budget is the record size against the 12 GB card, measured when stage 1.4 installs CUDA (D-014)."
+ },
+ "run": {
+  "seconds": 5.8,
+  "memory": {
+   "peak_working_set_mb": 721,
+   "peak_private_mb": 877
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "acf84ceaed653269c5baba7c6223593009d5e892",
+   "git_dirty": true,
+   "files": {
+    "src/selection.py": "be9b8c45ac18898804a160541c8abd30aa43cb916ce0c7bb504b6fff534fece1",
+    "scripts/q1_2/select.py": "9a7e28812d3ccd3b22f890151d72705d611ab8b6e62aa2a44e9cb989d2b14c00",
+    "src/dataset.py": "e7e7ec6474cd903c86c3c99110d80ad42f1d7c62cf40f8d2195fc8ff6a7dc98d"
+   }
+  }
+ }
+}

@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Current stage | 1.2, data preparation and representation. Brief proposed in [`docs/research/Q1.2.md`](research/Q1.2.md), awaiting approval. 1.1 is done: [`docs/research/Q1.1.md`](research/Q1.1.md) is the accepted problem statement (D-024 to D-029). P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
-| Proposed next stage | 1.3, experimental design, validation and leakage prevention, once 1.2 is approved, implemented and recorded. |
+| Current stage | 1.2, data preparation and representation, is done. Brief and report are in [`docs/research/Q1.2.md`](research/Q1.2.md), and the selection manifest is in [`outputs/q1_2/selection.md`](../outputs/q1_2/selection.md) (D-030 to D-037). The code is on branch `q1-2-selection`, not yet committed. 1.1 is done: [`docs/research/Q1.1.md`](research/Q1.1.md) is the accepted problem statement (D-024 to D-029). P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
+| Proposed next stage | 1.3, experimental design, validation and leakage prevention. It starts with a brief, after your review of the 1.2 report. |
 | Repository | Restructured on 2026-12-16 (D-022). Archived models and the retired collector are in [`legacy/`](../legacy/README.md). |
 | Last updated | 2026-12-16 |
 
@@ -312,7 +312,7 @@ The identity is standard information theory (established). It gives Q1 a precise
 
 The feasibility numbers fit this frame. A strength model that stops improving with more data has run out of approximation capacity. A pair model that keeps improving is still paying estimation error. With a fixed dataset, the data axis ends at the dataset's size, and only the model axis can keep tightening the bound.
 
-D-024 makes `Δ` the primary measure of "how much draft matters". It is measured against the side-and-server baseline instead of the constant model. The two baselines differ by 0.10 × 10⁻³ in sample, measured while preparing the Q1.2 brief ([`research/Q1.1.md`](research/Q1.1.md), changes made at approval). The Q1.2 selection script will reproduce the number from a committed command.
+D-024 makes `Δ` the primary measure of "how much draft matters". It is measured against the side-and-server baseline instead of the constant model. The two baselines differ by 0.10 × 10⁻³ in sample, measured while preparing the Q1.2 brief ([`research/Q1.1.md`](research/Q1.1.md), changes made at approval). `python -m scripts.q1_2.select` reproduces the number ([`outputs/q1_2/selection.md`](../outputs/q1_2/selection.md), Baselines).
 
 ### The decomposition, with a League example
 
@@ -354,17 +354,17 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 ### 1.2 Data preparation and representation
 
-*Brief proposed 2026-12-16 in [`research/Q1.2.md`](research/Q1.2.md). It proposes moving the champion-identity and patch-strength questions below to stage 1.4, because both choose how model parameters are shared. That takes effect only after approval.*
+*Done 2026-12-16. Approved with clarifications (D-030 to D-037). [`research/Q1.2.md`](research/Q1.2.md) holds the brief and the report. [`src/selection.py`](../src/selection.py) defines the selection and the record, and [`outputs/q1_2/selection.md`](../outputs/q1_2/selection.md) is the selection manifest.*
 
 **Objective.** A documented analysis selection of the fixed dataset, and one draft representation that every Q1 model shares.
 
-**Questions to settle.**
+**Questions to settle.** Each answer is in the decision log.
 
-- Inclusion rules: minimum duration, rare and off-role picks, incidental platforms such as ME1 and RU.
-- Roles: how far to trust Riot's `teamPosition`, and how to treat the 60 flex champions (feasibility §3.3).
-- Champion identity: one parameter per (role, champion) cell, or a champion vector plus a role vector. Patches: per-patch strength, or pooled strength with per-patch offsets.
-- Context: side advantage by region. Blue wins 49.5% on EUW1 and 51.8% on JP1 (established, feasibility §3.1). Rank mix is not a model term (D-018).
-- Whether to include a duo indicator, and how to define it without using future games.
+- Inclusion rules: minimum duration, rare and off-role picks, incidental platforms such as ME1 and RU. Answered by D-031 and D-032.
+- Roles: how far to trust Riot's `teamPosition`, and how to treat the 60 flex champions (feasibility §3.3). Answered by D-032.
+- Champion identity. The record stores exact codes (D-033). Whether models give each (role, champion) cell its own parameter, and whether strength is per patch or pooled, moved to stage 1.4 (D-033).
+- Context: side advantage by region. Blue wins 49.5% on EUW1 and 51.8% on JP1 (established, feasibility §3.1). Rank mix is not a model term (D-018). Answered by D-034: the context is server and patch.
+- Whether to include a duo indicator, and how to define it without using future games. Answered by D-035: the record has no duo field.
 
 **Completion criteria.**
 
@@ -382,9 +382,12 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - **Splits.** Within-patch random reflects a model trained on the current patch (archived overview §5, `legacy/README.md`). Cross-patch forward measures how a model trained on earlier patches does on a later one, which is the closest the dataset comes to a patch the model has not seen. Player-disjoint measures whether the gain depends on seeing the same people. A game has ten players, so a split where all ten test players are unseen discards most games. The brief must design a player-disjoint split that keeps enough data and still answers the leakage question. Under D-025 it first measures how many games each player-disjoint design keeps, and only then proposes a split.
 - **Test-set discipline.** The dataset will never grow, so the test set cannot be refreshed once it is spent. Tune on validation only. Evaluate each final configuration on test once, and log every test evaluation.
 - **Uncertainty.** Games share players, so they are not independent, and a plain bootstrap over games understates the standard error. Options are a cluster bootstrap over player groups, or repeated splits with several seeds.
-- **Leakage tests every model must pass.** Permuted labels give `Δ` near zero. Predictions are antisymmetric under a team swap. No feature uses the game itself or later games. Each model reports its player-disjoint gap.
+- **Leakage tests every model must pass.** Permuted labels give `Δ` near zero. Predictions are antisymmetric under a team swap. No feature uses the game itself or later games. Each model reports its player-disjoint gap. No procedure adds swapped copies of games (D-030).
 - **Metrics.** `Δ` with confidence intervals, calibration including the tails, and the spread of predictions. AUC is secondary.
 - **Multiple comparisons.** The 35 role-pair groups need a correction or a hierarchical model before any per-group claim.
+- **Sensitivity to the 15-minute rule (D-031).** The selection removes the 165,314 games that ended before 15 minutes. Design an analysis that measures how much `Δ` would change if they were included, and compare it with the bound of 0.12 × 10⁻³ in [`research/Q1.2.md`](research/Q1.2.md) §3.1. Scoring final models on the removed games is one candidate.
+- **Conventional drafts (D-032).** Report `Δ` on conventional drafts, the games with no rare-role pick, as a secondary evaluation. The gap between it and `Δ` on the whole selection measures how much predictive signal comes from recognising unusually poor off-role picks. Hypothesis from Q1.2 §4.2: the gap is positive. A `Δ` on conventional drafts that is not lower would refute it. `selection.rare_role` gives the definition, from pick counts over the whole selection.
+- **Tiny servers.** ME1 and RU hold 185 selected games between them, so their baseline rates must be pooled or shrunk.
 
 **Completion criteria.**
 
@@ -392,6 +395,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - The user accepts a written evaluation protocol.
 - The feasibility counting models are reproduced on the Q1 selection under every split. That gives the first answer to H1.1. It comes first on purpose: it tests the premise that pair signal is real before any more models are built.
 - The permutation test of that baseline gives a `Δ` consistent with zero.
+- The protocol specifies the 15-minute sensitivity analysis (D-031) and the conventional-draft evaluation (D-032).
 
 ### 1.4 Model architecture and mathematical justification
 
@@ -408,6 +412,13 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 | M4 | Ally pairs | Ten teammate role pairs |
 | M5 | Low-rank pairs | A factorization machine of rank `k`, an alternative way to write M2 to M4 |
 | M6 | Higher-order effects | A set model or transformer over the ten picks, fitted on top of M5 |
+
+**Questions to settle.** The first two moved here from stage 1.2 (D-033).
+
+- Champion identity: one parameter per (role, champion) cell, or a champion vector combined with a role vector.
+- Patches: per-patch strength, or pooled strength with per-patch offsets.
+- How each model represents champion codes. Codes are categories, never quantities (D-033).
+- How the side terms of ME1 and RU, with 185 games between them, are pooled or shrunk.
 
 **Topics the brief must explain from first principles.**
 
@@ -440,7 +451,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - **Capacity scaling.** FM rank `k`, and M6 width and depth, at fixed training size.
 - **Ablations.** Remove each effect class from the full model. Decompose the interaction gain by role pair.
 - **Spread and calibration.** For every model, including the tails.
-- **Subgroups.** Region. Rank mix appears only as a diagnostic (D-018). Per-player rank at game time does not exist, and the lobby counts were recorded after the game (OD-8).
+- **Subgroups.** Region. Rank mix appears only as a diagnostic (D-018). Per-player rank at game time does not exist, and the lobby counts were recorded after the game, so they are never model inputs (D-035).
 
 **Completion criteria.**
 
@@ -601,7 +612,7 @@ A deployed engine adds four concerns that research code does not have.
 |---|---|---|---|---|
 | P0 Fixed-dataset preparation and infrastructure | Done | 2026-12-15 | 2026-12-15 | [`research/P0.md`](research/P0.md) |
 | 1.1 Problem formulation | Done | 2026-12-16 | 2026-12-16 | [`research/Q1.1.md`](research/Q1.1.md) |
-| 1.2 Data preparation and representation | Brief proposed | 2026-12-16 | | [`research/Q1.2.md`](research/Q1.2.md) |
+| 1.2 Data preparation and representation | Done | 2026-12-16 | 2026-12-16 | [`research/Q1.2.md`](research/Q1.2.md) |
 | 1.3 Experimental design, validation and leakage prevention | Not started | | | |
 | 1.4 Model architecture and mathematical justification | Not started | | | |
 | 1.5 Evaluation, ablations and scaling experiments | Not started | | | |
@@ -650,16 +661,23 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-027 | 2026-12-16 | Decompose `Δ` in levels of fixed order: context, strength, pairs, then higher-order effects. Within the pair level, split the gain among lane, cross-role enemy and ally classes by Shapley values. Give each of the 25 role-pair groups its unique contribution. | The order of the levels follows the marginality principle, so a pair effect is what remains after both champions' strengths. Within the pair level no order is natural, and duos and deliberate counterpicks correlate the classes, so a fixed order would credit shared signal to whichever class came first. The alternative was one fixed order for everything, which is simpler but makes each share depend on the order chosen. | Decided |
 | D-028 | 2026-12-16 | The effect classes start from team-swap symmetry: champion effects do not depend on side, and only the context term does. The assumption must stay testable, so the data and the models keep each team's side. | Symmetry halves what has to be learned. Red picks last and the map is not exactly symmetric, so side dependence is plausible, and a later stage can test it. The alternative defines every class separately for each side. | Decided |
 | D-029 | 2026-12-16 | Accept hypotheses H1.1, H1.2a, H1.2b, H1.3, H1.4, H1.5 and H1.6 with the thresholds in [`research/Q1.1.md`](research/Q1.1.md) §9 and the smallest effect of interest `ε = 0.2 × 10⁻³` nats. Two amendments: H1.1 claims generalization across players, not causal identification, and H1.5 is supported only if the lower bound of `S` is at least `ε`. Supersedes the placeholder table of 2026-12-15 (§7). | The dataset never grows, so hypotheses must be fixed before any new result is seen, or they can never be tested on fresh games. "Refuted if the interval includes zero" is too weak with millions of games. `ε` is about a quarter of what one doubling of data bought the pair model and about twice the resolution of the feasibility test set. In the proposed H1.5, an interval between 0 and `ε` met both its support and its refutation criterion. The alternative was the placeholder rule. | Decided |
+| D-030 | 2026-12-16 | One Q1 observation is one game, stored once with blue first. Its record is the context `x` (server and patch), the draft `d` (ten champion codes ordered by side and role, blue top to support, then red) and the outcome `y` (1 if blue won). No dataset and no training procedure stores swapped copies of games. | `Δ` averages over games, and the outcome exists once per game. Storing blue first keeps side testable (D-028). Swapped copies would force every fitted side term to zero and shrink naive standard errors by about √2 with no new evidence ([`research/Q1.2.md`](research/Q1.2.md) §6). The alternative, one row per team, doubles the rows with dependent copies. | Decided |
+| D-031 | 2026-12-16 | The analysis selection keeps every game that lasted at least 15 minutes (`duration ≥ 900` seconds), 11,450,376 games, and has no other inclusion rule. It keeps rare and off-role picks, thin cells, ME1 and RU, patch 16.23, both crawl sources and the games created before the crawl's start time. Q1's claims are about games of at least 15 minutes. Stage 1.3 must include a sensitivity analysis of this exclusion. | Game lengths jump at minute 15, when the surrender vote opens (speculative), so games that ended earlier are likely abnormal. The rule conditions on a result, so it changes which population `Δ` describes. Under Q1.2 §3.1's assumption it moves `Δ` by at most 0.12 × 10⁻³, 61% of `ε`. That bound rests on an untested assumption about short games, which is why the user asked for the sensitivity analysis. Every other candidate rule would select on the draft or on the collection. The alternative, keeping every game, mixes games that ended before a normal surrender into "the draft". | Decided |
+| D-032 | 2026-12-16 | Trust role labels as recorded and keep every champion-role combination, including unconventional picks. A pick is rare-role if its (role, champion) cell holds under 1% of that champion's selected games, counted from picks only. Rare-role picks are a diagnostic stratum, not an exclusion. A conventional draft is a game with no rare-role pick. Stage 1.3 must report model performance on conventional drafts separately, as a secondary evaluation. | A team with a rare-role pick, against a team without one, wins 44.0% (Q1.2 §4.2). Removing those games would remove the most lopsided 6% and select on the draft. Scoring conventional drafts separately measures how much of the predictive signal comes from recognising unusually poor off-role picks, which the user wants to know. The alternative, remapping flex picks to a main role, destroys real information. | Decided |
+| D-033 | 2026-12-16 | The record stores the exact champion code in each slot, with no bucket for rare cells and no minimum cell size. Codes are categories, never quantities. The data representation stays architecture-independent until stage 1.4. Two questions move from stage 1.2 to stage 1.4: one parameter per (role, champion) cell or a champion vector combined with a role vector, and per-patch strength or pooled strength with per-patch offsets. | A bucket for rare cells is a modelling choice that no later stage could undo, and shrinkage in a model does the same job adaptively. Both moved questions choose how parameters are shared, not what the record holds. All 865 (role, champion) cells occur, and all 173 champions appear on every patch (Q1.2 §4.3). The alternative, settling parametrization in 1.2, would commit the record to one model family. | Decided |
+| D-034 | 2026-12-16 | The context is `x = (server, patch)`, with the patch read from the game version, not the date. The build version and `game_creation` are metadata, never inputs. The baseline stays side-and-server (D-024). | Adding the patch to the baseline adds about 0.003 × 10⁻³ nats beyond the server (Q1.2 §5.1). Patch date ranges overlap across servers. A time input would partly learn the crawl schedule, because volume and crawl source change over the window. The alternative, patch and build as context, splits patches into regimes the data cannot explain. | Decided |
+| D-035 | 2026-12-16 | No field the collector computed at collection time is a Q1 model input. That covers `n_diamond_plus`, `n_emerald`, `crawled_from` and `collected_at`. They stay available as metadata for diagnostics. The record has no duo field. Resolves OD-8 for Q1. | The collector counted these against the ladder days after each game, so a win that promoted a player can change them. D-018 already makes rank mix a diagnostic. Excluding them settles OD-8 without the measurement planned for stage 1.3, which may still run as a diagnostic. A duo indicator is player information, not draft (D-026). The alternative kept OD-8 open until stage 1.3 measured it. | Decided |
+| D-036 | 2026-12-16 | Store no new data file. The analysis selection is the rule applied to the P0 arrays. [`src/selection.py`](../src/selection.py) is the single definition of the rule, the input fields, the target, the slot layout and the team swap. The selection manifest, [`outputs/q1_2/selection.json`](../outputs/q1_2/selection.json), pins the selection with the hashes of the P0 arrays it reads and the SHA-256 of the selection mask. | The input and target arrays of the selected games take 142 MiB. Loading them from the P0 arrays takes 0.2 s and adds about 210 MB of private memory at its peak ([`outputs/q1_2/selection.md`](../outputs/q1_2/selection.md)), so a file would save nothing. A stored index or mask would repeat what the rule already determines, and a copied dataset could drift from the P0 manifest. The alternative stored a 44 MiB row index. | Decided |
+| D-037 | 2026-12-16 | Claude may run lightweight read-only passes over the existing P0 arrays without asking first, during a stage and while preparing briefs. Expensive experiments, training runs and other substantive changes still need the user's approval. The 1.5 GB process limit still applies. Amends the memory constraint in `CLAUDE.md`. | Preparing the Q1.2 brief ran three such passes before asking. The largest peaked at 1,154 MB of private memory in 7 s. The user approved them for this stage and for future briefs. The alternative was the earlier rule in `CLAUDE.md`, which left every full-scale run to the user. | Decided |
 
 ---
 
 ## 13. Open decisions
 
-These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, D-013 resolved OD-1, and D-023 resolved OD-2.
+These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, D-013 resolved OD-1, D-023 resolved OD-2, and D-035 resolved OD-8.
 
 | ID | Question | Claude's recommendation | Needed by |
 |---|---|---|---|
 | OD-4 | Build E0 before Q3? | Decide after Q2. Lean towards yes, because Q3 is the riskiest study and E0 shows which engine parts need personalization. | End of Q2 |
 | OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Q4 design |
-| OD-8 | May predictive models use fields in `matches` computed at collection time (`n_diamond_plus`, `n_emerald`, `crawled_from`)? They were counted against the ladder days after each game, so a win that promoted a player can raise the count. Q1's context term M0 plans to use rank mix. | Decide in Q1.3, with a measurement. These are totals for the whole game, not per team, so they can predict the winning side only through side-specific terms such as the side advantage. Compare `Δ` with and without them under the player-disjoint split. P0 only labels them as recorded after the game. | Q1.3. D-018 makes rank mix a diagnostic, so these fields stay out of models unless a stage argues for them. The Q1.2 brief proposes resolving it for Q1 by excluding all three from model inputs. |
 | OD-9 | What form does the deployed engine take (a local app, a web service, an in-client overlay), and where are model artifacts stored? | Decide in the Q4 design, or in E0 if it is built. The form decides the artifact store and the release workflow (§10, deployment and MLOps). | E0 or Q4 design |
