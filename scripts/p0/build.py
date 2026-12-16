@@ -32,6 +32,7 @@ CHUNK = 50_000
 UNION_EVERY = 20
 DIGEST = np.dtype([("hash", "<u8"), ("check", "<u4")])
 CODE_FILES = ("scripts/p0/build.py", "src/dataset.py")
+REPO = Path(__file__).resolve().parents[2]
 
 COLUMNS = (
     "rowid, platform, region, game_creation, game_version, patch, game_duration, blue_win, "
@@ -99,11 +100,15 @@ def peak_memory_mb() -> dict:
 
 def code_version() -> dict:
     def git(*args: str) -> str | None:
-        r = subprocess.run(["git", *args], capture_output=True, text=True)
+        # None when git is missing or this is not a repository; the file hashes still identify the code.
+        try:
+            r = subprocess.run(["git", *args], capture_output=True, text=True)
+        except OSError:
+            return None
         return r.stdout.strip() if r.returncode == 0 else None
 
     return {"git_head": git("rev-parse", "HEAD"), "git_dirty": bool(git("status", "--porcelain")),
-            "files": {f: sha256(Path(f)) for f in CODE_FILES}}
+            "files": {f: sha256(REPO / f) for f in CODE_FILES}}
 
 
 def connect(db: Path) -> sqlite3.Connection:
@@ -156,6 +161,7 @@ def build(db: Path, out: Path, limit: int | None = None) -> dict:
 
 def build_from(conn: sqlite3.Connection, db: Path, out: Path, limit: int | None) -> dict:
     t0 = time.time()
+    code = code_version()  # before any work, so later edits to the code cannot change what is recorded
     n_rows = conn.execute("SELECT COUNT(*) FROM matches").fetchone()[0]
     n = min(n_rows, limit) if limit else n_rows
 
@@ -342,7 +348,7 @@ def build_from(conn: sqlite3.Connection, db: Path, out: Path, limit: int | None)
         "codes": tables,
         "checks": checks,
         "arrays": arrays,
-        "code": code_version(),
+        "code": code,
         "environment": {"python": sys.version.split()[0], "numpy": np.__version__, "sqlite": sqlite3.sqlite_version},
     }
     m["run"] = {"seconds": round(time.time() - t0), "memory": peak_memory_mb()}

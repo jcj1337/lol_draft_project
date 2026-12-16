@@ -1,6 +1,6 @@
 # LoL Draft Win Probability: Project Overview
 
-*Last updated: 2026-10-27. Branch: `data-collector`.*
+*Last updated: 2026-12-15, stage P0. Branch: `p0-dataset`.*
 
 This document explains the whole project from scratch: what it is for, where the data comes from, how each model works, what we have learned so far, and what is still missing. You do not need to know League of Legends or machine learning to follow it; the technical details are there for those who want them.
 
@@ -59,10 +59,13 @@ Because the tool **ranks options**, what matters most is the *difference* betwee
 4. **The tool depends on that small signal.** When ranking which champion *you* should pick, everything about the players stays the same between candidates, so only the draft part of the model can tell candidates apart.
 5. **New data pipeline.** The old dataset is 110k games from patches 16.1-16.6 (early 2026), which is too few games to learn matchups and too old for today's balance. A new collector (§4.2) downloads draft data continuously.
 6. **New test split.** Tests now hold out random games inside every patch instead of the whole newest patch, because the live tool is retrained on games from the current patch (§5). The results in §7 still come from the old split.
+7. **A fixed dataset.** On 2026-12-15 collection ended for good. The project now uses only the 11,615,690 games already collected (roadmap D-006). Stage P0 froze them and turned them into fast arrays (§4.4).
 
 ---
 
 ## 4. Data
+
+Since 2026-12-15 the project uses one fixed dataset, described in §4.4. §4.2 and §4.3 record how it was collected. The collector is retired.
 
 ### 4.1 The original dataset (`data/processed/`)
 
@@ -71,7 +74,9 @@ Because the tool **ranks options**, what matters most is the *difference* betwee
 - Each row: the 10 champions by side and role, which side won, and (leaky) player win-rate columns.
 - `scripts/clean_draft_dataset.py` produced the "cleaned" version used by the old models, with hand-made champion labels (tank, mage, ...) from `src/champion_labels.py`.
 
-### 4.2 The new collector (`scripts/collect_drafts.py`)
+### 4.2 The collector (`scripts/collect_drafts.py`), retired
+
+*Retired on 2026-12-15 (roadmap D-006). This section records how the data was collected. Do not run the collector. `drafts.sqlite` is now read-only, and the collector's commands, `export` and `status` included, open it expecting to write.*
 
 **What it collects:** every ranked solo/duo game played by Diamond+ players since a start date, from 13 servers.
 
@@ -111,7 +116,9 @@ Because the tool **ranks options**, what matters most is the *difference* betwee
 
 The export keeps every collected game, including the mixed lobbies that some Diamond players' games are in (`--min-diamond N` can still restrict it to games with at least N Diamond+ players). Games shorter than 15 minutes are always left out: they ended early because of a leaver or an early surrender and say little about the draft. They stay in the database.
 
-### 4.3 Second collector: Emerald games (`scripts/collect_emerald.py`)
+### 4.3 Second collector: Emerald games (`scripts/collect_emerald.py`), retired
+
+*Retired with the main collector. Its games were merged into `drafts.sqlite` on 2026-11-25. They are exactly the rows after rowid 7,814,793.*
 
 A second person with their own API key can collect Emerald games on their own computer, which roughly doubles how many games come in per day. It is the same collector with one setting changed:
 
@@ -127,6 +134,28 @@ A second person with their own API key can collect Emerald games on their own co
 ```
 
 Games found through the Diamond+ collector have no Emerald count (`n_emerald` is empty), so for them `--min-emerald-plus` counts only Diamond+ players. Because each game keeps its rank mix, a model trained on Emerald games can be compared with one trained on Diamond+ games to check how much rank matters.
+
+### 4.4 The fixed research dataset and its arrays (stage P0)
+
+The dataset is the 11,615,690 games in `data/collector/drafts.sqlite`, played from 2026-09-24 to 2026-11-23 on patches 16.19 to 16.23. The file is marked read-only. Roadmap §2 lists what it contains and what it never will.
+
+Stage P0 turned it into one NumPy array per field, in `data/arrays/`, which is git-ignored:
+
+- `python -m scripts.p0.build` reads the database once, read-only, and writes the arrays and `data/arrays/manifest.json`. The manifest records:
+  - the SHA-256 of the database and of every array;
+  - the code tables (champion, patch, platform, and so on);
+  - the integrity counts;
+  - the code version, as a git commit and a hash of each code file.
+- `python -m scripts.p0.build --verify` recomputes every hash and reports any difference.
+- `python -m scripts.p0.audit` checks the arrays against the feasibility counts and writes [`outputs/p0/audit.md`](../outputs/p0/audit.md). That report covers integrity, reproductions, a profile and the coverage of players' histories.
+- [`src/dataset.py`](../src/dataset.py) opens any field as a read-only memory map, as `load("champ")`. Its `FIELDS` table documents every field and when its value became known. The five classes are:
+  - `draft`, known when champion select ends;
+  - `identity`, which players took part;
+  - `result`, known only after the game;
+  - `collected`, recorded by the collector days later;
+  - `audit`, collector bookkeeping that is never a model input and loads only with `audit=True`.
+
+Per-game arrays have one row per game in SQLite rowid order, which is collection order, not time order. `champ` and `player` are (N, 10) arrays with columns blue top, jungle, mid, ADC and support, then red in the same order. Players are dense integer ids. Id *k* is position *k* in `player_hash`, the sorted 64-bit BLAKE2b hashes of the PUUIDs. [`docs/research/P0.md`](research/P0.md) walks one game from its SQLite row to the arrays.
 
 ---
 
@@ -343,9 +372,10 @@ py -3.13 -m venv .venv
 
 | Task | Command |
 |---|---|
-| Collect data | `.venv\Scripts\python -m scripts.collect_drafts collect` |
-| See collection progress | `.venv\Scripts\python -m scripts.collect_drafts status` |
-| Export a CSV | `.venv\Scripts\python -m scripts.collect_drafts export` |
+| Build the arrays from the fixed dataset (about 10 minutes) | `.venv\Scripts\python -m scripts.p0.build` (`--force` to replace a build) |
+| Check that the database and arrays are unchanged | `.venv\Scripts\python -m scripts.p0.build --verify` |
+| Audit the arrays | `.venv\Scripts\python -m scripts.p0.audit` |
+| Run the tests, as CI does ([`docs/CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Logistic regression baseline + example rankings | `.venv\Scripts\python -m scripts.train_draft_baseline --csv <csv> --out <dir>` |
 | Compare all models, learning curves, recency | `.venv\Scripts\python -m scripts.compare_models --csv <csv> --out <dir>` (add `--no-transformer` to save time) |
 | Train / use the recommender | `.venv\Scripts\python -m scripts.recommend fit ...` / `rank ...` |
@@ -356,8 +386,14 @@ Without `--csv`, scripts use the original 110k-game dataset.
 
 | Path | What it is |
 |---|---|
-| `scripts/collect_drafts.py` | New data collector (roster, crawling, SQLite, export, status, pack/merge). |
-| `scripts/collect_emerald.py` | Runs the collector on Emerald players, for a second computer and key (§4.3). |
+| `src/dataset.py` | The field registry and the loader for the P0 arrays (§4.4). |
+| `scripts/p0/build.py`, `scripts/p0/audit.py` | Build, verify and audit the P0 arrays (§4.4). |
+| `tests/` | Unit and integration tests on synthetic data, plus local-only checks against the real data ([`docs/CI.md`](CI.md)). |
+| `.github/workflows/ci.yml`, `requirements-ci.txt` | Continuous integration and the packages it installs. |
+| `docs/ROADMAP.md`, `docs/research/` | The plan and decision log, and one brief and report per stage. |
+| `data/arrays/`, `outputs/p0/` | The P0 arrays (git-ignored) and the audit report. |
+| `scripts/collect_drafts.py` | The retired collector (roster, crawling, SQLite, export, status, pack/merge). |
+| `scripts/collect_emerald.py` | The retired Emerald collector (§4.3). |
 | `src/riot_client.py` | Riot API client: rate limiting per region and per endpoint, key-expiry pause. |
 | `src/draft_features.py` | Loading raw drafts, the within-patch train/validation/test split, symmetric features for linear models. |
 | `src/draft_models.py` | All current models (§6). |
@@ -400,7 +436,7 @@ This section lists what the current model does **not** do or does poorly, groupe
 ### Engineering
 
 14. **Not a real-time tool yet.** `recommend.py` is a command-line prototype: champion names must be typed, and there is no connection to the game client.
-15. **Manual key renewal.** The development key must be renewed by hand every 24 hours (a personal API key would remove this).
+15. **Manual key renewal.** No longer applies, because collection ended (roadmap D-006).
 16. **Legacy code and data in git.** The original scripts (§6.7) still use the leaky features. The old datasets and model weights (~170 MB) are committed to git; the new collector's data is deliberately not (it will grow to gigabytes).
 
 ---

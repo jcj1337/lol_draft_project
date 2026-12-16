@@ -1,0 +1,391 @@
+{
+ "manifest": {
+  "built_at": "2026-12-15T14:06:36+00:00",
+  "limit": null,
+  "n_games": 11615690,
+  "n_players": 7417774,
+  "source": {
+   "path": "data/collector/drafts.sqlite",
+   "bytes": 16822112256,
+   "modified": "2026-11-25T21:17:26+00:00",
+   "sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+   "wal_bytes": 0
+  },
+  "code": {
+   "git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+   "git_dirty": true,
+   "files": {
+    "scripts/p0/build.py": "d5a6cf7804708af80fb603988bd85ef22d50aebedc8b65d05bea501dcf20befa",
+    "src/dataset.py": "e7e7ec6474cd903c86c3c99110d80ad42f1d7c62cf40f8d2195fc8ff6a7dc98d"
+   }
+  }
+ },
+ "hard": [
+  {
+   "check": "games",
+   "value": 11615690,
+   "expected": 11615690,
+   "ok": true
+  },
+  {
+   "check": "games of at least 15 minutes",
+   "value": 11450376,
+   "expected": 11450376,
+   "ok": true
+  },
+  {
+   "check": "games per patch",
+   "value": {
+    "16.19": 3304169,
+    "16.20": 3356418,
+    "16.21": 2751418,
+    "16.22": 1900161,
+    "16.23": 303524
+   },
+   "expected": {
+    "16.19": 3304169,
+    "16.20": 3356418,
+    "16.21": 2751418,
+    "16.22": 1900161,
+    "16.23": 303524
+   },
+   "ok": true
+  },
+  {
+   "check": "dup_player_in_game",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "dup_champion_in_game",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "banned_and_picked",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "ban_list_not_5",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "rows breaking the merge boundary",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  }
+ ],
+ "soft": {
+  "patch_not_version_prefix": 0,
+  "champion_name_conflicts": 0,
+  "puuid_not_78_chars": 0,
+  "hash64_collisions": 0,
+  "platforms_with_two_regions": 0,
+  "created_before_since": 3992,
+  "earliest_minutes_before_since": 47.2,
+  "ended_after_stored": 0,
+  "rank_count_out_of_range": 0,
+  "crawled_players_not_in_roster": 0,
+  "roster_players_on_two_platforms": 2795
+ },
+ "reproductions": {
+  "players": {
+   "value": 7384496,
+   "all_games": 7417774,
+   "predicted_32bit_count": 7378148,
+   "feasibility_32bit": 7378095,
+   "z": -0.66
+  },
+  "crawled_players_with_games": {
+   "value": 440158,
+   "predicted_32bit_count": 440256,
+   "feasibility_32bit": 440237
+  },
+  "blue_win_rate": {
+   "value": 0.50283,
+   "ci95": 0.00029,
+   "feasibility": 0.5028
+  }
+ },
+ "profile": {
+  "games_per_week": [
+   [
+    "2026-09-21",
+    634757,
+    313771
+   ],
+   [
+    "2026-09-28",
+    1156128,
+    681625
+   ],
+   [
+    "2026-10-05",
+    1108678,
+    670295
+   ],
+   [
+    "2026-10-12",
+    1058972,
+    594902
+   ],
+   [
+    "2026-10-19",
+    998394,
+    487038
+   ],
+   [
+    "2026-10-26",
+    925686,
+    418851
+   ],
+   [
+    "2026-11-02",
+    802706,
+    323308
+   ],
+   [
+    "2026-11-09",
+    675180,
+    254425
+   ],
+   [
+    "2026-11-16",
+    453993,
+    56682
+   ],
+   [
+    "2026-11-23",
+    299,
+    0
+   ]
+  ],
+  "games_per_region": [
+   [
+    "AMERICAS",
+    1187407,
+    1320538
+   ],
+   [
+    "ASIA",
+    2359103,
+    750804
+   ],
+   [
+    "EUROPE",
+    2706660,
+    931224
+   ],
+   [
+    "SEA",
+    1561623,
+    798331
+   ]
+  ],
+  "rank_mix_diagnostic": [
+   [
+    "0",
+    884,
+    3302081
+   ],
+   [
+    "1",
+    1973251,
+    177511
+   ],
+   [
+    "2",
+    776144,
+    70103
+   ],
+   [
+    "3-5",
+    1232231,
+    108963
+   ],
+   [
+    "6-7",
+    761471,
+    65013
+   ],
+   [
+    "8-10",
+    3070812,
+    77226
+   ]
+  ],
+  "players": {
+   "total": 7417774,
+   "crawled_with_games": 440351,
+   "crawled_share_of_appearances": 0.3149,
+   "games_per_crawled_player_p50_p90_p99": [
+    49,
+    209,
+    439
+   ],
+   "games_per_other_player_p50_p90_p99": [
+    4,
+    29,
+    113
+   ],
+   "only_in_emerald_crawled_games": 4044347
+  },
+  "skipped_reasons": {
+   "remake": 268659,
+   "roles": 13557,
+   "queue": 61,
+   "http_401": 31,
+   "http_404": 6,
+   "parse_JSONDecodeError": 4
+  },
+  "blue_win_by_platform": [
+   [
+    "BR1",
+    493734,
+    0.4988,
+    0.0014
+   ],
+   [
+    "EUN1",
+    870623,
+    0.4959,
+    0.0011
+   ],
+   [
+    "EUW1",
+    2268656,
+    0.4954,
+    0.0007
+   ],
+   [
+    "JP1",
+    305678,
+    0.5177,
+    0.0018
+   ],
+   [
+    "KR",
+    2768012,
+    0.5086,
+    0.0006
+   ],
+   [
+    "LA1",
+    347533,
+    0.5,
+    0.0017
+   ],
+   [
+    "LA2",
+    266359,
+    0.4983,
+    0.0019
+   ],
+   [
+    "ME1",
+    150,
+    0.4667,
+    0.0798
+   ],
+   [
+    "NA1",
+    1359050,
+    0.4973,
+    0.0008
+   ],
+   [
+    "OC1",
+    210667,
+    0.5027,
+    0.0021
+   ],
+   [
+    "RU",
+    35,
+    0.5143,
+    0.1656
+   ],
+   [
+    "SG2",
+    309988,
+    0.4991,
+    0.0018
+   ],
+   [
+    "TR1",
+    448309,
+    0.5017,
+    0.0015
+   ],
+   [
+    "TW2",
+    250439,
+    0.4979,
+    0.002
+   ],
+   [
+    "VN2",
+    1551143,
+    0.5138,
+    0.0008
+   ]
+  ]
+ },
+ "coverage": {
+  "crawled_players": 497099,
+  "crawled_players_without_window": 1,
+  "window_end_per_week": [
+   [
+    "2026-10-05",
+    5847
+   ],
+   [
+    "2026-10-12",
+    53613
+   ],
+   [
+    "2026-10-19",
+    86231
+   ],
+   [
+    "2026-10-26",
+    108376
+   ],
+   [
+    "2026-11-02",
+    50549
+   ],
+   [
+    "2026-11-09",
+    36450
+   ],
+   [
+    "2026-11-16",
+    147148
+   ],
+   [
+    "2026-11-23",
+    8884
+   ]
+  ],
+  "last_crawl_over_2_days_before_final_refresh": 382124,
+  "last_crawl_over_7_days_before_final_refresh": 337757,
+  "off_ladder_at_final_refresh": 114768,
+  "crawled_appearances_inside_window": 29640173,
+  "crawled_appearances_after_window": 6932373
+ },
+ "run": {
+  "seconds": 9,
+  "memory": {
+   "peak_working_set_mb": 1898,
+   "peak_private_mb": 1384
+  }
+ }
+}

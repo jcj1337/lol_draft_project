@@ -1,0 +1,122 @@
+# Continuous integration
+
+*Added in P0 (D-020). The workflow is [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).*
+
+Continuous integration (CI) reruns the test suite on a fresh GitHub-hosted Linux machine for every push and every pull request. It answers one question: does the code, as committed, pass its tests on a machine that has none of our data, keys, GPU or local setup? It does not answer whether the dataset is right or whether a result is good. Those checks need the real data and stay on the local machine.
+
+## Run the same tests locally
+
+From the project root:
+
+```
+.venv\Scripts\python -m unittest discover -s tests -t .
+```
+
+This is the command CI runs. It takes about 15 seconds on the project machine. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
+
+Two tests in `tests/test_real_data.py` also run locally when `data/arrays/` and `data/collector/drafts.sqlite` exist. CI has neither, so they report as skipped there.
+
+## What happens on every push
+
+| Step | What it does | Why |
+|---|---|---|
+| Check out | Copies the commit into a new Ubuntu machine. | A clean machine has nothing we did not commit. |
+| Set up Python 3.13 | Installs the same minor version as `.venv`. It caches downloaded packages between runs, keyed on `requirements-ci.txt`. | Different Python versions can behave differently. The cache avoids downloading numpy on every run. |
+| Install test dependencies | `pip install -r requirements-ci.txt`, which is numpy only, pinned to the version in `.venv`. | The tests need nothing else. Installing the full `requirements.txt` (torch, xgboost, jupyter) would take minutes for no benefit. |
+| Compile every Python file | `python -m compileall -q src scripts tests` | Catches syntax errors in files no test imports, such as the legacy scripts. |
+| Run the tests | The command above, with `-v` so the log names each test. | The actual check |
+
+A run fails if any step fails. GitHub then marks the commit with a red cross, and a pull request shows the failure before it can be merged.
+
+## The workflow file, line by line
+
+```yaml
+name: CI
+```
+The name shown in the GitHub **Actions** tab and next to each commit.
+
+```yaml
+on:
+  push:
+  pull_request:
+```
+The triggers. `push` runs on a push to any branch. `pull_request` runs on the merge result of a pull request, which can fail even when both branches pass alone.
+
+```yaml
+permissions:
+  contents: read
+```
+The token the workflow receives can read the repository and nothing else. A future deployment job would ask for more, for itself only.
+
+```yaml
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+```
+Runs for the same branch or pull request share a group. A new push cancels the older run still in progress, because only the newest commit's result matters.
+
+```yaml
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+```
+One job named `test` on GitHub's current Ubuntu image. If a run hangs, it is stopped after 10 minutes. The tests themselves took 6 seconds in a Linux `python:3.13` container on the project machine. Machine setup and the numpy install add the rest.
+
+```yaml
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+```
+`uses:` runs a published action, here GitHub's own checkout and Python setup, pinned to their major version 7. `with:` passes the action its inputs.
+
+```yaml
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-ci.txt
+```
+`run:` executes a shell command. The other two `run:` steps compile and test, as described in the table.
+
+## What CI verifies
+
+Every test uses synthetic data from [`tests/synthetic.py`](../tests/synthetic.py). That is a five-game database in which each game stands for one class of real data: different ban patterns, crawl sources, regions, patches, and durations on either side of 15 minutes.
+
+| Tests | Failure they catch |
+|---|---|
+| `test_build.RoundTrip` | A field is decoded wrongly for some class of game, or the bookkeeping tables map to the wrong players. |
+| `test_build.Codes` | Code tables sort as text (16.19 before 16.9), or depend on the order rows were inserted. |
+| `test_build.Boundaries` | Processing in chunks and blocks changes the result. Every chunk size from 1 game upwards must give identical arrays. A limited build holds a different set of games than the start of a full build. A length check is off by one, tested at 4, 5 and 6 bans and at 77, 78 and 79 characters. |
+| `test_build.Integrity` | A bad game goes unnoticed, for example a duplicate champion, a duplicate player, a champion both banned and picked, a 64-bit hash collision or conflicting champion names. The build reads a database with unmerged writes. A failed build leaves output that looks complete. `--verify` misses a changed array or a changed source file. |
+| `test_build.Reproducibility` | A rebuild is not byte-identical. The player hash function changes, which would silently renumber every player. Player ids are not dense, or not shared across games. The build needs git. |
+| `test_build.Registry` | A file exists without a registry entry, or with the wrong dtype. Bookkeeping fields load without the explicit flag (D-012). |
+| `test_audit` | The audit misses a planted condition, or miscounts it. Each planted case has a known exact answer, such as the 900 s game that counts as 15 minutes and the 899 s game that doesn't. |
+
+## What CI cannot verify
+
+- **The real data.** CI has no database. After any change to the build, run the build, `python -m scripts.p0.audit` and the local test command. `tests/test_real_data.py` checks one real game from every partition and boundary, and the audit checks all 11.6M.
+- **Windows-specific behaviour.** CI runs Linux. Two behaviours are tested only on the project machine: Windows refusing to delete a file that a memory map still holds open, which the build works around, and the Windows memory probe.
+- **Scale.** Memory use and running time on 11.6M games show up only in a local full build. Each manifest records them.
+- **Whether results are right.** Tests prove the code does what it was designed to do. They cannot show that the design answers the research question. That is what the stage briefs and reports are for.
+- **Untested code.** The legacy scripts are only compiled, never run.
+- **Dependency drift.** If a package changes in `.venv` but not in `requirements-ci.txt`, CI tests a different environment from the one that produced the results.
+- **Anything before a push.** CI runs only on GitHub. Until a push, the local command is the only check.
+
+## How future stages extend CI
+
+- **Add a test file.** Name it `tests/test_<topic>.py`, and discovery runs it automatically. The workflow does not change.
+- **Test with synthetic data that has known answers.** Q1.4 already plans synthetic drafts with planted effects, which a correct model must recover. Those are ideal CI tests: fast, deterministic, and they check behaviour, not implementation details.
+- **Guard tests that need real data or a GPU** with `unittest.skipUnless`, as `tests/test_real_data.py` does. CI must never depend on them.
+- **When a test needs a new package,** add it to `requirements-ci.txt` at the exact version installed in `.venv`. For PyTorch in Q1.4, install the CPU-only wheel in CI with `--index-url https://download.pytorch.org/whl/cpu`, because CI has no GPU.
+- **Keep a run to a few minutes.** If a stage needs slower checks, add a second job or a scheduled workflow, so ordinary pushes stay fast.
+- **Make tests deterministic.** Seed every random generator. Assert exact values where the computation is exact, and stated tolerances where it is floating point.
+- **Never compare raw codes from two builds.** Codes are numbered per build. Compare decoded values, or check that the manifests match first.
+
+## How this prepares for deployment
+
+Nothing is deployed today. Roadmap §10, "Deployment and MLOps", describes what comes later. Three things in P0 are designed for it:
+
+- Every built artifact carries a manifest that hashes its inputs and its code. A future model can carry the same kind of manifest, and that is what makes a version identifiable and a rollback exact.
+- The same command runs locally and in CI. A future release workflow can require this workflow to pass before it builds anything.
+- The workflow's token is read-only. Deployment would be a separate workflow, triggered by a release rather than by every push, with its own permissions.

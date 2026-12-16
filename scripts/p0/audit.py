@@ -105,6 +105,8 @@ def audit(root: Path) -> dict:
 
     # Per-player counts, block by block: games, and whether the player is in any Diamond+-crawled game.
     games = np.zeros(n_players, dtype=np.int64)
+    games_15min = np.zeros(n_players, dtype=np.int64)  # the feasibility study counted players in these games only
+    long_game = np.asarray(f["duration"]) >= 900
     in_diamond_game = np.zeros(n_players, dtype=bool)
     progress_player = np.asarray(audit_f["progress_player"])
     crawled_until = np.asarray(audit_f["progress_crawled_until"])
@@ -115,6 +117,7 @@ def audit(root: Path) -> dict:
     for start in range(0, n, BLOCK):
         pl = np.asarray(f["player"][start:start + BLOCK])
         games += np.bincount(pl.ravel(), minlength=n_players)
+        games_15min += np.bincount(pl[long_game[start:start + BLOCK]].ravel(), minlength=n_players)
         in_diamond_game[pl[diamond[start:start + BLOCK]].ravel()] = True
         end = window_end[pl]
         t = creation[start:start + BLOCK, None]
@@ -123,21 +126,23 @@ def audit(root: Path) -> dict:
     crawled = np.zeros(n_players, dtype=bool)
     crawled[progress_player[progress_player >= 0]] = True
 
-    # Reproductions, each with the difference that 32-bit hashing predicts.
-    p = n_players
+    # Reproductions. The feasibility study counted players in games of at least 15 minutes, with
+    # 32-bit hashes: collisions merge players, and a crawled player with no such game is counted
+    # whenever their hash equals any player's.
+    p = int((games_15min > 0).sum())
     expected_32bit = p - p * (p - 1) / 2 / 2**32
     sd_32bit = math.sqrt(p * (p - 1) / 2 / 2**32)
-    n_crawled_with_games = int(crawled.sum())
+    n_crawled_with_games = int((crawled & (games_15min > 0)).sum())
     n_crawled_without = int(len(np.unique(progress_hash))) - n_crawled_with_games
     false_matches = n_crawled_without * p / 2**32
     wins = np.asarray(f["blue_win"]).astype(np.float64)
-    blue = wins.mean()
+    blue = wins[long_game].mean()  # like the feasibility study, over games of at least 15 minutes
     r["reproductions"] = None if not full else {
-        "players": {"value": p, "predicted_32bit_count": round(expected_32bit), "feasibility_32bit": FEASIBILITY["players_32bit"],
+        "players": {"value": p, "all_games": n_players, "predicted_32bit_count": round(expected_32bit), "feasibility_32bit": FEASIBILITY["players_32bit"],
                     "z": round((FEASIBILITY["players_32bit"] - expected_32bit) / sd_32bit, 2)},
         "crawled_players_with_games": {"value": n_crawled_with_games, "predicted_32bit_count": round(n_crawled_with_games + false_matches),
                                        "feasibility_32bit": FEASIBILITY["crawled_with_games_32bit"]},
-        "blue_win_rate": {"value": round(blue, 5), "ci95": round(1.96 * math.sqrt(blue * (1 - blue) / n), 5),
+        "blue_win_rate": {"value": round(blue, 5), "ci95": round(1.96 * math.sqrt(blue * (1 - blue) / long_game.sum()), 5),
                           "feasibility": FEASIBILITY["blue_win"]},
     }
 
@@ -159,8 +164,8 @@ def audit(root: Path) -> dict:
         "games_per_region": [[codes["region"][i], int(a), int(b)] for i, (a, b) in enumerate(region_counts)],
         "rank_mix_diagnostic": rank_rows,
         "players": {
-            "total": p,
-            "crawled_with_games": n_crawled_with_games,
+            "total": n_players,
+            "crawled_with_games": int(crawled.sum()),
             "crawled_share_of_appearances": round(float(games[crawled].sum() / appearances), 4),
             "games_per_crawled_player_p50_p90_p99": q(games[crawled]),
             "games_per_other_player_p50_p90_p99": q(games[other]),
@@ -170,7 +175,7 @@ def audit(root: Path) -> dict:
         "blue_win_by_platform": [],
     }
     for k, name in enumerate(codes["platform"]):
-        mask = platform == k
+        mask = (platform == k) & long_game
         g = int(mask.sum())
         if g:
             rate = float(wins[mask].mean())
@@ -208,13 +213,14 @@ def reproductions(rep: dict) -> list[str]:
     players, crawled, blue = rep["players"], rep["crawled_players_with_games"], rep["blue_win_rate"]
     return [
         table(["Quantity", "This build", "Prediction for 32-bit ids", "Feasibility"], [
-            ["unique players", players["value"], players["predicted_32bit_count"], players["feasibility_32bit"]],
-            ["crawled players with games", crawled["value"], crawled["predicted_32bit_count"], crawled["feasibility_32bit"]],
-            ["blue-side win rate", f"{blue['value']:.2%} ± {blue['ci95']:.2%}", "", f"{blue['feasibility']:.2%}"],
+            ["players in games of 15+ minutes", players["value"], players["predicted_32bit_count"], players["feasibility_32bit"]],
+            ["crawled players with a 15+ minute game", crawled["value"], crawled["predicted_32bit_count"], crawled["feasibility_32bit"]],
+            ["blue-side win rate, 15+ minute games", f"{blue['value']:.2%} ± {blue['ci95']:.2%}", "", f"{blue['feasibility']:.2%}"],
         ]),
         "",
-        f"The feasibility player count is {players['z']} standard deviations from the count that 32-bit "
-        "hashing of this build's players predicts.",
+        f"The feasibility study counted players in games of at least 15 minutes, with 32-bit hashes. Its count is "
+        f"{players['z']} standard deviations from what 32-bit hashing of this build's players predicts. "
+        f"Counting every game gives {players['all_games']:,} players.",
         "",
     ]
 
@@ -263,7 +269,7 @@ def render(r: dict) -> str:
         "",
         table(["Reason", "Count"], [[k, v] for k, v in prof["skipped_reasons"].items()]),
         "",
-        "Blue-side win rate by platform:",
+        "Blue-side win rate by platform, in games of at least 15 minutes:",
         "",
         table(["Platform", "Games", "Blue win rate", "95% interval"],
               [[name, g, f"{rate:.2%}", f"± {ci:.2%}"] for name, g, rate, ci in prof["blue_win_by_platform"]]),

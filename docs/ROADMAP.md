@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Current stage | P0, preparation and validation of the fixed dataset. The brief is proposed and waits for approval: [`docs/research/P0.md`](research/P0.md). |
-| Proposed next stage | None until P0 is done. |
+| Current stage | None. P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
+| Proposed next stage | 1.1, problem formulation. It needs a stage brief and approval first. |
 | Last updated | 2026-12-15 |
 
 The per-stage progress table is in [§11](#11-progress). Decisions are in [§12](#12-decision-log), and decisions waiting for review are in [§13](#13-open-decisions).
@@ -130,6 +130,8 @@ These items were in the earlier plan or in feasibility §6 and §7. The fixed sc
 | [`docs/PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) | What the code and data do today. | Update it when a stage changes what it describes. |
 | [`docs/FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) | A dated snapshot of what the data supported on 2026-12-15. | Do not edit. Its measurements are the baseline this roadmap cites as established. This roadmap replaces its §7 plan. Its §6 collection plan and its advice to keep collecting do not apply (D-006). |
 | [`CLAUDE.md`](../CLAUDE.md) | The working agreement for every session. | Change it only by agreement. |
+| `docs/research/<stage>.md` | One file per stage: its brief, then its report (D-013). | Write the brief before any code. Append the report when the stage ends. |
+| [`docs/CI.md`](CI.md) | How continuous integration works, what it verifies, and how stages extend it. | Update it when the workflow or the test layout changes. |
 
 Each stage has one file under `docs/research/` that holds its brief and, later, its report (D-013).
 
@@ -227,7 +229,8 @@ The order follows from dependencies.
 | 2. A validation audit that reproduces the feasibility counts and checks field consistency (patch against game version, ten distinct players and champions per game, ban and pick overlap, role completeness). | Trust in the data before any modelling |
 | 3. A memory-mapped data layer that generalizes `extract.py` to every game and every stored field, with stable player ids | Every analysis |
 | 4. A dataset profile report: games per day by region and crawl source, rank-mix distribution, history coverage of crawled and incidental players | The limitations in §2, measured rather than assumed |
-| 5. A verification of the claim that crawled players have complete histories within the window (D-015) | Q3, the player-disjoint split in Q1.3 |
+| 5. Descriptive coverage statistics for crawled players' histories (D-015, narrowed by D-019) | Q3, the player-disjoint split in Q1.3 |
+| 6. Continuous integration: GitHub Actions runs the unit and integration tests on synthetic data for every push and pull request (D-020) | Every later stage |
 
 P0 excludes CUDA PyTorch, which waits until a stage needs GPU training (D-014). It also excludes inclusion rules, the split registry, the evaluation protocol and all model work. Those belong to Q1.2, Q1.3 and later. See D-004. It also excludes the chronological player-history index, which Q3 builds when it needs it.
 
@@ -246,7 +249,8 @@ P0 excludes CUDA PyTorch, which waits until a stage needs GPU training (D-014). 
 - A round-trip test passes. A decoded sample of games from the data layer matches the SQLite rows exactly.
 - The data layer's peak memory while reading is measured and under 1.5 GB.
 - One command produces the dataset profile report.
-- The completeness of crawled players' histories is measured, and the result is stated as established, qualified or refuted, with numbers.
+- The audit reports descriptive coverage of crawled players' histories (D-019).
+- The test suite runs with one local command, and the CI workflow runs the same suite on a clean Linux machine (D-020).
 - `docs/PROJECT_OVERVIEW.md` §4 describes the fixed dataset and marks the collector as retired.
 
 ---
@@ -331,7 +335,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - The primary estimand. The candidates are `Δ` (information), the spread of predicted probabilities (how often drafts are lopsided) and decision value (the gap between the best and a typical pick for one slot).
 - What counts as "draft": picks only, or picks and bans. Side, region and rank mix are context to control for, not draft.
 - The decomposition rule: a fixed order of effect classes, or Shapley averages over orders.
-- The population that results apply to: which games, patches, regions and ranks of the fixed dataset.
+- The population that results apply to. By D-018 it is the whole fixed dataset as one population. Rank information stays available for diagnostics.
 - Which claims Q1 will not make, causal claims and claims about later patches first.
 
 **Completion criteria.**
@@ -349,7 +353,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - Inclusion rules: minimum duration, rare and off-role picks, incidental platforms such as ME1 and RU.
 - Roles: how far to trust Riot's `teamPosition`, and how to treat the 60 flex champions (feasibility §3.3).
 - Champion identity: one parameter per (role, champion) cell, or a champion vector plus a role vector. Patches: per-patch strength, or pooled strength with per-patch offsets.
-- Context: side advantage by region and rank mix. Blue wins 49.5% on EUW1 and 51.8% on JP1 (established, feasibility §3.1).
+- Context: side advantage by region. Blue wins 49.5% on EUW1 and 51.8% on JP1 (established, feasibility §3.1). Rank mix is not a model term (D-018).
 - Whether to include a duo indicator, and how to define it without using future games.
 
 **Completion criteria.**
@@ -387,7 +391,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 | Step | Adds | Form |
 |---|---|---|
-| M0 | Side advantage by region and rank mix | One parameter per context cell |
+| M0 | Side advantage by region | One parameter per region. Rank mix is a diagnostic, not a model term (D-018). |
 | M1 | Strength | One parameter per (role, champion, patch) cell, shrunk |
 | M2 | Lane matchups | Five same-role pair terms |
 | M3 | Cross-role enemy pairs | The other twenty enemy role pairs |
@@ -426,7 +430,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - **Capacity scaling.** FM rank `k`, and M6 width and depth, at fixed training size.
 - **Ablations.** Remove each effect class from the full model. Decompose the interaction gain by role pair.
 - **Spread and calibration.** For every model, including the tails.
-- **Subgroups.** Lobby rank mix and region, with the confounds named in feasibility §3.5. Per-player rank at game time does not exist, so rank subgroups use `n_diamond_plus`, `n_emerald` and crawl source as proxies.
+- **Subgroups.** Region. Rank mix appears only as a diagnostic (D-018). Per-player rank at game time does not exist, and the lobby counts were recorded after the game (OD-8).
 
 **Completion criteria.**
 
@@ -534,7 +538,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 **Speculative.** Effects of lifetime mastery. Per-champion curves beyond about 50 games. A causal answer to "comfort pick or counterpick?" for an individual player. Generalization to players outside the crawled population.
 
-**The first Q3 stage establishes what the histories can identify** before any effect is estimated. It measures history completeness and the size of each bias above, and it decides which questions survive.
+**The first Q3 stage establishes what the histories can identify** before any effect is estimated. It measures history completeness and the size of each bias above, and it decides which questions survive. The statistical completeness test designed in [`research/P0.md`](research/P0.md) §3.5, which treats the Emerald collector as an independent second net, runs here (D-019). P0's audit supplies the descriptive coverage it starts from.
 
 **Likely methods.** Within-player fixed effects, hierarchical experience curves shrunk toward a pooled curve, event studies around pickups, and explicit selection or censoring models. A monotone curve in log prior games is a candidate modelling assumption, not a given. Q3 compares it with unrestricted alternatives, such as a curve with one free parameter per experience bin, and keeps it only if the data support it (D-016).
 
@@ -560,13 +564,32 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 **The key risk is search exploiting errors in `V`** (§1 of this roadmap). Uncertainty estimates and depth limits are the first defenses.
 
+### Deployment and MLOps, once the engine is deployable
+
+*Not scheduled. Nothing is deployed until E0 or Q4 produces something a person uses. Building deployment infrastructure earlier would be infrastructure without a stage that needs it (D-021).*
+
+A deployed engine adds four concerns that research code does not have.
+
+- **Model versioning.** A model version is identified by what produced it: the dataset manifest's SHA-256, the selection manifest, the code version, the configuration, and the evaluation metrics. The P0 manifest already records the first and the third for the data layer. A model manifest extends the same idea. A human-readable tag such as `v1-q1` points at one manifest.
+- **Artifact management.** Model weights and data arrays do not belong in git. They are large, and git keeps every version forever. The candidates are GitHub Release assets, a cloud bucket, DVC or an MLflow model registry. Each stores an artifact under its content hash with its manifest beside it. The choice depends on how the engine is deployed (OD-9).
+- **Automated deployment.** A release workflow, separate from CI, would run on a version tag. It would require CI to pass, build the model artifact, and check it against the deployed model on fixed evaluation gates: held-out log loss, calibration, and the off-policy estimate from Q4. Then it would publish the artifact. The CI workflow is read-only today. Deployment would get write permissions in its own workflow only.
+- **Rollback.** Published versions are never overwritten. "Deployed" is a pointer to one version, so a rollback moves the pointer back. That works only if each version's manifest pins everything it needs.
+
+**A limit that deployment cannot fix.** The dataset is fixed at patches 16.19 to 16.23 (D-006). A deployed engine will drift out of date as Riot releases patches, and monitoring could detect that but not fix it. Retraining on newer games would mean revisiting D-006.
+
+**What P0 already does for this.**
+- Builds are deterministic, and their outputs are content-hashed.
+- Manifests record their inputs and their code.
+- The test suite runs headless on a clean machine.
+- The CI environment is pinned.
+
 ---
 
 ## 11. Progress
 
 | Stage | Status | Started | Finished | Record |
 |---|---|---|---|---|
-| P0 Fixed-dataset preparation and infrastructure | Brief proposed | 2026-12-15 | | [`research/P0.md`](research/P0.md) |
+| P0 Fixed-dataset preparation and infrastructure | Done | 2026-12-15 | 2026-12-15 | [`research/P0.md`](research/P0.md) |
 | 1.1 Problem formulation | Not started | | | |
 | 1.2 Data preparation and representation | Not started | | | |
 | 1.3 Experimental design, validation and leakage prevention | Not started | | | |
@@ -604,6 +627,11 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-014 | 2026-12-15 | Defer CUDA PyTorch until a stage needs GPU training, expected in Q1.4. Amends D-007. | P0 trains nothing. Installing CUDA early adds a large dependency with no use yet. | Decided |
 | D-015 | 2026-12-15 | P0 verifies, rather than assumes, that crawled players have complete histories within the window. | Q3 and the player-disjoint split rest on that claim. Feasibility §3.6 states it from the collector's design, not from a measurement. | Decided |
 | D-016 | 2026-12-15 | Q3 treats a monotone learning curve as a candidate modelling assumption and compares it with unrestricted alternatives. | Monotonicity is plausible for skill but not guaranteed. Selection and stopping rules can bend an observed curve, and feasibility §3.6 shows a raw curve that falls after 50 games. Imposing the shape would hide that. | Decided |
+| D-017 | 2026-12-15 | Approve the P0 design in [`research/P0.md`](research/P0.md) with these choices: set the read-only attribute on `drafts.sqlite`; do not use the Emerald pack file; test with `unittest`; Claude runs the full build after a successful small build; store arrays in `data/arrays/`, git-ignored; leave PRs #2 and #3 untouched for now, so OD-2 stays open. | The user's review of the brief. Keep the infrastructure simple and avoid premature abstractions. | Decided |
+| D-018 | 2026-12-15 | Treat the whole fixed dataset as one aggregated population. Keep rank information for diagnostics, and do not prioritize rank-specific analysis. | The user is not interested in differences between ranks. Lobby rank counts were recorded after the game and are confounded with region and crawl source (feasibility §3.5), so rank-specific claims would be weak anyway. The alternative, rank subgroups in Q1.5, is dropped. | Decided |
+| D-019 | 2026-12-15 | P0 reports descriptive coverage of crawled players' histories only. The statistical completeness test, capture-recapture with the Emerald collector as a second net, moves to Q3. Narrows D-015. | Q3 is the first stage whose conclusions depend on complete histories. P0 still measures the basic coverage facts that motivated D-015. | Decided |
+| D-020 | 2026-12-15 | Add continuous integration to P0. A GitHub Actions workflow runs the unit and integration tests on synthetic data for every push and pull request, on Ubuntu with Python 3.13 and only the packages in `requirements-ci.txt`. Tests are designed around failure modes, equivalence partitions, boundaries, reproducibility and data integrity. Full-scale validation and training stay local. | The user approved it within P0. A clean Linux machine catches dependencies on local setup: the first Linux run found that the build crashed without git. The alternatives were a Windows runner, which matches the project machine but adds nothing the local run does not already show, a Windows and Linux matrix, which doubles the cost for now, and the full `requirements.txt`, which takes minutes and is unused by any test. | Decided |
+| D-021 | 2026-12-15 | Defer continuous deployment and MLOps (model versioning, artifact storage, automated deployment, rollback) until the engine is deployable. §10 records the considerations. | Nothing is deployable before E0 or Q4. P0's manifests, deterministic builds and CI already provide what deployment would build on. | Decided |
 
 ---
 
@@ -613,7 +641,8 @@ These need the user's review. Each is listed here until it becomes a decision-lo
 
 | ID | Question | Claude's recommendation | Needed by |
 |---|---|---|---|
-| OD-2 | What happens to open PRs #2 (`scale-pipeline`) and #3 (`rank-mix`)? | Review them in the P0 brief. The P0 data layer may replace their CSV-based featurizer and export work. The `rank_mix` question may fold into Q1.5's rank subgroup analysis. | P0 brief |
+| OD-2 | What happens to open PRs #2 (`scale-pipeline`) and #3 (`rank-mix`)? | Left untouched for now (D-017). The P0 data layer replaces their CSV export for research, and D-018 drops rank analysis, so closing both without merging is still my recommendation. | No stage depends on it |
 | OD-4 | Build E0 before Q3? | Decide after Q2. Lean towards yes, because Q3 is the riskiest study and E0 shows which engine parts need personalization. | End of Q2 |
 | OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Q4 design |
-| OD-8 | May predictive models use fields in `matches` computed at collection time (`n_diamond_plus`, `n_emerald`, `crawled_from`)? They were counted against the ladder days after each game, so a win that promoted a player can raise the count. Q1's context term M0 plans to use rank mix. | Decide in Q1.3, with a measurement. These are totals for the whole game, not per team, so they can predict the winning side only through side-specific terms such as the side advantage. Compare `Δ` with and without them under the player-disjoint split. P0 only labels them as recorded after the game. | Q1.3 |
+| OD-8 | May predictive models use fields in `matches` computed at collection time (`n_diamond_plus`, `n_emerald`, `crawled_from`)? They were counted against the ladder days after each game, so a win that promoted a player can raise the count. Q1's context term M0 plans to use rank mix. | Decide in Q1.3, with a measurement. These are totals for the whole game, not per team, so they can predict the winning side only through side-specific terms such as the side advantage. Compare `Δ` with and without them under the player-disjoint split. P0 only labels them as recorded after the game. | Q1.3. D-018 makes rank mix a diagnostic, so these fields stay out of models unless a stage argues for them. |
+| OD-9 | What form does the deployed engine take (a local app, a web service, an in-client overlay), and where are model artifacts stored? | Decide in the Q4 design, or in E0 if it is built. The form decides the artifact store and the release workflow (§10, deployment and MLOps). | E0 or Q4 design |

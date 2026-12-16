@@ -186,6 +186,13 @@ class Reproducibility(Case):
         self.assertEqual({k: v["sha256"] for k, v in first["arrays"].items()},
                          {k: v["sha256"] for k, v in second["arrays"].items()})
 
+    def test_builds_without_git(self):
+        # CI containers and copies of the code may have no git; the file hashes still identify the code.
+        with mock.patch.object(build_module.subprocess, "run", side_effect=FileNotFoundError):
+            _, _, m = self.built(name="nogit")
+        self.assertEqual((m["code"]["git_head"], m["code"]["git_dirty"]), (None, False))
+        self.assertEqual(set(m["code"]["files"]), set(build_module.CODE_FILES))
+
     def test_the_player_hash_function_is_pinned(self):
         # Changing the hash would silently renumber every player in every saved result.
         self.assertEqual(puuid_hash(puuid(0)), PINNED_HASH)
