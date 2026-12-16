@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Current stage | 1.1, problem formulation. Brief proposed in [`docs/research/Q1.1.md`](research/Q1.1.md), awaiting approval. P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
-| Proposed next stage | 1.2, data preparation and representation, once 1.1 is approved and recorded. |
+| Current stage | 1.2, data preparation and representation. Brief proposed in [`docs/research/Q1.2.md`](research/Q1.2.md), awaiting approval. 1.1 is done: [`docs/research/Q1.1.md`](research/Q1.1.md) is the accepted problem statement (D-024 to D-029). P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
+| Proposed next stage | 1.3, experimental design, validation and leakage prevention, once 1.2 is approved, implemented and recorded. |
 | Repository | Restructured on 2026-12-16 (D-022). Archived models and the retired collector are in [`legacy/`](../legacy/README.md). |
 | Last updated | 2026-12-16 |
 
@@ -279,19 +279,23 @@ Not yet established:
 - Whether anything beyond pairs carries signal.
 - How gradient-trained low-rank models compare with counting tables at this scale.
 
-### Hypotheses to sharpen in 1.1
+### Hypotheses, accepted in 1.1 (D-029)
 
-| ID | Hypothesis | Refuted if |
-|---|---|---|
-| H1.1 | The pair gain stays clearly positive under a player-disjoint split. | Its confidence interval includes zero. |
-| H1.2 | Lane matchups carry the largest share of interaction signal, top and mid most of all. | Another effect class or role pair carries more. |
-| H1.3 | Low-rank pair models match per-cell tables at large n and beat them at small n. | Tables win at every n. |
-| H1.4 | Effects beyond pairs add less than pairs add beyond strength. | The higher-order gain is comparable to the pair gain. |
-| H1.5 | The interaction gain is not saturated at the largest available n. | The scaling curve flattens within its confidence band. |
+These replace the placeholder table adopted on 2026-12-15. [`research/Q1.1.md`](research/Q1.1.md) §9 gives each measurement in full, with its forecast. `ε = 0.2 × 10⁻³` nats is the smallest effect worth caring about. `G_pair` is the pair gain, `n_max` the largest training size the target allows, and every bound is a 95% interval from the stage 1.3 protocol. A hypothesis that meets neither criterion is unresolved.
 
-The thresholds in "refuted if" are placeholders. Stage 1.1 replaces them with numbers. The largest available n is fixed at about 11.4M games, so H1.5 can be refuted but not followed past that point.
+| ID | Hypothesis | Supported if | Refuted if |
+|---|---|---|---|
+| H1.1 | Most interaction signal is about champions, not particular players, so it generalizes to unseen players. Support does not identify causal effects. | The lower bound of `R = G_pair(Δ_new) / G_pair(Δ_seen)` is at least 0.5. | The upper bound of `R` is below 0.5. |
+| H1.2a | Top-lane matchups are the single most informative of the 25 role-pair groups. | Top lane exceeds every other group, with corrected intervals of the differences above zero. | Another group exceeds top lane, with the corrected interval of the difference above zero. |
+| H1.2b | Lane matchups have the largest Shapley share of the three pair classes. | `φ_L` exceeds `φ_X` and `φ_A`, with intervals of the differences above zero. | `φ_X` or `φ_A` exceeds `φ_L`, with the interval of the difference above zero. |
+| H1.3 | Pair structure is low-rank enough to learn better through shared champion coordinates than cell by cell. | At 500k games the low-rank form leads by at least `ε`, with its interval above zero. At `n_max` the interval is above `−ε`. | At 500k the whole interval is below `ε`, or at `n_max` it is below `−ε`. |
+| H1.4 | Effects beyond pairs add much less than pairs add beyond strength. | The upper bound of `φ_HO / G_pair` is below 0.25. | The lower bound is at least 0.5. |
+| H1.5 | The interaction gain has not saturated at `n_max`. | The lower bound of `S`, the gain at `n_max` minus the gain at `n_max / 2`, is at least `ε`. | The upper bound of `S` is below `ε`. |
+| H1.6 | Crawl selection inflates `Δ` by less than `ε`. | The upper bound of the inflation `B` is below `ε`. | The lower bound of `B` is above `ε`. |
 
-### The mathematical frame (proposed)
+The largest available n is fixed at about 11.4M games, so H1.5 can be refuted but not followed past that point.
+
+### The mathematical frame (decided, D-024)
 
 A model `q` predicts `P(blue wins | draft)`. Its expected test log loss splits into two parts:
 
@@ -308,7 +312,7 @@ The identity is standard information theory (established). It gives Q1 a precise
 
 The feasibility numbers fit this frame. A strength model that stops improving with more data has run out of approximation capacity. A pair model that keeps improving is still paying estimation error. With a fixed dataset, the data axis ends at the dataset's size, and only the model axis can keep tightening the bound.
 
-Using `Δ` as the primary measure of "how much draft matters" is a proposed decision for stage 1.1.
+D-024 makes `Δ` the primary measure of "how much draft matters". It is measured against the side-and-server baseline instead of the constant model. The two baselines differ by 0.10 × 10⁻³ in sample, measured while preparing the Q1.2 brief ([`research/Q1.1.md`](research/Q1.1.md), changes made at approval). The Q1.2 selection script will reproduce the number from a committed command.
 
 ### The decomposition, with a League example
 
@@ -326,11 +330,11 @@ Each effect class adds terms to `h`. Take blue Malphite top and Orianna mid agai
 | Ally synergy | Teammate pairs | Malphite's ultimate followed by Orianna's |
 | Higher-order | Anything not a sum of the above | Red's damage is almost all physical. Armor against a team with no magic damage is worth more than the sum of its value against each physical champion, because blue can build only armor. That depends on the whole team, not on any pair. |
 
-One subtlety matters for 1.1. The increments in a nested sequence of models depend on the order in which effect classes are added, because the classes are correlated through who picks what. Decide the order up front, or average over orders, which is the Shapley approach.
+One subtlety matters for 1.1. The increments in a nested sequence of models depend on the order in which effect classes are added, because the classes are correlated through who picks what. Decide the order up front, or average over orders, which is the Shapley approach. D-027 does both. It fixes the order of the levels (context, strength, pairs, higher-order) and averages over orders within the pair level.
 
 ### 1.1 Problem formulation
 
-*Brief proposed 2026-12-16 in [`research/Q1.1.md`](research/Q1.1.md). It proposes changes to the hypothesis table above, which take effect only after approval.*
+*Done 2026-12-16. Approved with clarifications (D-024 to D-029). [`research/Q1.1.md`](research/Q1.1.md) is the accepted problem statement.*
 
 **Objective.** Turn "how much does draft matter" into quantities we can measure and defend, and write the hypotheses down before seeing any new result.
 
@@ -349,6 +353,8 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - The decision log records the primary estimand and the decomposition rule.
 
 ### 1.2 Data preparation and representation
+
+*Brief proposed 2026-12-16 in [`research/Q1.2.md`](research/Q1.2.md). It proposes moving the champion-identity and patch-strength questions below to stage 1.4, because both choose how model parameters are shared. That takes effect only after approval.*
 
 **Objective.** A documented analysis selection of the fixed dataset, and one draft representation that every Q1 model shares.
 
@@ -373,7 +379,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 **Questions to settle.**
 
-- **Splits.** Within-patch random reflects a model trained on the current patch (archived overview §5, `legacy/README.md`). Cross-patch forward measures how a model trained on earlier patches does on a later one, which is the closest the dataset comes to a patch the model has not seen. Player-disjoint measures whether the gain depends on seeing the same people. A game has ten players, so a split where all ten test players are unseen discards most games. The brief must design a player-disjoint split that keeps enough data and still answers the leakage question.
+- **Splits.** Within-patch random reflects a model trained on the current patch (archived overview §5, `legacy/README.md`). Cross-patch forward measures how a model trained on earlier patches does on a later one, which is the closest the dataset comes to a patch the model has not seen. Player-disjoint measures whether the gain depends on seeing the same people. A game has ten players, so a split where all ten test players are unseen discards most games. The brief must design a player-disjoint split that keeps enough data and still answers the leakage question. Under D-025 it first measures how many games each player-disjoint design keeps, and only then proposes a split.
 - **Test-set discipline.** The dataset will never grow, so the test set cannot be refreshed once it is spent. Tune on validation only. Evaluate each final configuration on test once, and log every test evaluation.
 - **Uncertainty.** Games share players, so they are not independent, and a plain bootstrap over games understates the standard error. Options are a cluster bootstrap over player groups, or repeated splits with several seeds.
 - **Leakage tests every model must pass.** Permuted labels give `Δ` near zero. Predictions are antisymmetric under a team swap. No feature uses the game itself or later games. Each model reports its player-disjoint gap.
@@ -594,8 +600,8 @@ A deployed engine adds four concerns that research code does not have.
 | Stage | Status | Started | Finished | Record |
 |---|---|---|---|---|
 | P0 Fixed-dataset preparation and infrastructure | Done | 2026-12-15 | 2026-12-15 | [`research/P0.md`](research/P0.md) |
-| 1.1 Problem formulation | Brief proposed | 2026-12-16 | | [`research/Q1.1.md`](research/Q1.1.md) |
-| 1.2 Data preparation and representation | Not started | | | |
+| 1.1 Problem formulation | Done | 2026-12-16 | 2026-12-16 | [`research/Q1.1.md`](research/Q1.1.md) |
+| 1.2 Data preparation and representation | Brief proposed | 2026-12-16 | | [`research/Q1.2.md`](research/Q1.2.md) |
 | 1.3 Experimental design, validation and leakage prevention | Not started | | | |
 | 1.4 Model architecture and mathematical justification | Not started | | | |
 | 1.5 Evaluation, ablations and scaling experiments | Not started | | | |
@@ -638,6 +644,12 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-021 | 2026-12-15 | Defer continuous deployment and MLOps (model versioning, artifact storage, automated deployment, rollback) until the engine is deployable. §10 records the considerations. | Nothing is deployable before E0 or Q4. P0's manifests, deterministic builds and CI already provide what deployment would build on. | Decided |
 | D-022 | 2026-12-16 | Restructure the repository before Q1. Move the v1 player-feature models to `legacy/v1/`, the v2 draft-only models and recommender to `legacy/v2/`, and the retired collector with its Riot API client to `legacy/collector/`. Archived code stays runnable as `python -m legacy.<part>.<module>`, with its imports and default paths rewritten. Code in `src/`, `scripts/` and `tests/` never imports `legacy/`, and `tests/test_layout.py` enforces it. Remove three datasets from the tree and keep them in git history: the cleaned 110k CSV, which regenerates byte-identical, the 57,061-game CSV, which no code reads, and the player rank caches, which only the Riot API builder reads. Tag `v1-final` and `v2-final`. Archive the old overview as `legacy/README.md` and rewrite `docs/PROJECT_OVERVIEW.md` to cover only current code. CLAUDE.md allows the collector to run only through the verify skill's offline journeys on scratch fixtures. | Q1 is a fresh modelling effort. Earlier implementations may inform it but should not constrain it, so `src/` and `scripts/` should hold only current code. P0's paths stay, because its manifest records `data/collector/drafts.sqlite`, `scripts/p0/build.py` and `src/dataset.py`. The feasibility audit and `src/champion_labels.py` stay, because the frozen feasibility study names them. History is not rewritten, because that would orphan the commit the P0 manifest records. The alternatives were a frozen archive with unchanged imports, which would have retired five of the six verify journeys, and a top-level `collector/`, which would read as active code. | Decided |
 | D-023 | 2026-12-16 | Close PRs #2 (`scale-pipeline`) and #3 (`rank-mix`) without merging, and keep their branches. Resolves OD-2. | The P0 data layer replaces their CSV export for research, D-018 drops rank analysis, and D-022 moves the files they edit, so they can no longer merge cleanly. The alternative, merging them for the recommender's speed-ups, would put work into archived code. | Decided |
+| D-024 | 2026-12-16 | Q1's primary estimand is `Δ`, the mean log-loss improvement of a draft-based forecast over the side-and-server baseline (blue's win rate on the game's server), on games not used to build either. The constant baseline is reported too. The spread measures `σ_q`, `A_q` and `F_t` are secondary measures for interpretation. Q1 defines causal effects but does not estimate them, and decision value is deferred to E0 and Q4. | `Δ` is a lower bound on the information the draft carries, calibrated or not (Gibbs' inequality). For the feasibility pair model the spread measures follow from `Δ` except in the tails ([`research/Q1.1.md`](research/Q1.1.md) §4.4). The side-and-server baseline keeps side advantage out of "the draft". In sample it beats the constant by 0.10 × 10⁻³, and adding patch to it would add only 0.003 × 10⁻³ (measured while preparing the Q1.2 brief, to be reproduced by its selection script). The alternatives were lopsidedness as the primary measure, which needs calibration and is not a bound, and decision value, which is causal and off-support. | Decided |
+| D-025 | 2026-12-16 | The primary generalization target is `Δ_new`, games none of whose ten players helped build the forecast, subject to empirical feasibility. `Δ_seen` and the ratio `R` are reported beside it, and `Δ_patch` is a robustness check. Stage 1.3 measures how many games each player-disjoint design keeps before it commits to a split. | The engine serves players who are not in the dataset. Player overlap lets a forecast credit the draft with what it knows about particular people. A game has ten players, so fully disjoint test games may be scarce, which is why feasibility comes first. The alternative, `Δ_seen` as primary, uses all the data but can overstate what the draft tells you about anyone else. | Decided |
+| D-026 | 2026-12-16 | In Q1 the draft is the ten champions and their roles. Bans are not part of it. Side, server and patch are context. | Given the picks, bans mostly reveal the players, for example whose main was feared. Q4 values bans through the opponent policy. The alternative, picks and bans, would mix player information into the draft. | Decided |
+| D-027 | 2026-12-16 | Decompose `Δ` in levels of fixed order: context, strength, pairs, then higher-order effects. Within the pair level, split the gain among lane, cross-role enemy and ally classes by Shapley values. Give each of the 25 role-pair groups its unique contribution. | The order of the levels follows the marginality principle, so a pair effect is what remains after both champions' strengths. Within the pair level no order is natural, and duos and deliberate counterpicks correlate the classes, so a fixed order would credit shared signal to whichever class came first. The alternative was one fixed order for everything, which is simpler but makes each share depend on the order chosen. | Decided |
+| D-028 | 2026-12-16 | The effect classes start from team-swap symmetry: champion effects do not depend on side, and only the context term does. The assumption must stay testable, so the data and the models keep each team's side. | Symmetry halves what has to be learned. Red picks last and the map is not exactly symmetric, so side dependence is plausible, and a later stage can test it. The alternative defines every class separately for each side. | Decided |
+| D-029 | 2026-12-16 | Accept hypotheses H1.1, H1.2a, H1.2b, H1.3, H1.4, H1.5 and H1.6 with the thresholds in [`research/Q1.1.md`](research/Q1.1.md) §9 and the smallest effect of interest `ε = 0.2 × 10⁻³` nats. Two amendments: H1.1 claims generalization across players, not causal identification, and H1.5 is supported only if the lower bound of `S` is at least `ε`. Supersedes the placeholder table of 2026-12-15 (§7). | The dataset never grows, so hypotheses must be fixed before any new result is seen, or they can never be tested on fresh games. "Refuted if the interval includes zero" is too weak with millions of games. `ε` is about a quarter of what one doubling of data bought the pair model and about twice the resolution of the feasibility test set. In the proposed H1.5, an interval between 0 and `ε` met both its support and its refutation criterion. The alternative was the placeholder rule. | Decided |
 
 ---
 
@@ -649,5 +661,5 @@ These need the user's review. Each is listed here until it becomes a decision-lo
 |---|---|---|---|
 | OD-4 | Build E0 before Q3? | Decide after Q2. Lean towards yes, because Q3 is the riskiest study and E0 shows which engine parts need personalization. | End of Q2 |
 | OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Q4 design |
-| OD-8 | May predictive models use fields in `matches` computed at collection time (`n_diamond_plus`, `n_emerald`, `crawled_from`)? They were counted against the ladder days after each game, so a win that promoted a player can raise the count. Q1's context term M0 plans to use rank mix. | Decide in Q1.3, with a measurement. These are totals for the whole game, not per team, so they can predict the winning side only through side-specific terms such as the side advantage. Compare `Δ` with and without them under the player-disjoint split. P0 only labels them as recorded after the game. | Q1.3. D-018 makes rank mix a diagnostic, so these fields stay out of models unless a stage argues for them. |
+| OD-8 | May predictive models use fields in `matches` computed at collection time (`n_diamond_plus`, `n_emerald`, `crawled_from`)? They were counted against the ladder days after each game, so a win that promoted a player can raise the count. Q1's context term M0 plans to use rank mix. | Decide in Q1.3, with a measurement. These are totals for the whole game, not per team, so they can predict the winning side only through side-specific terms such as the side advantage. Compare `Δ` with and without them under the player-disjoint split. P0 only labels them as recorded after the game. | Q1.3. D-018 makes rank mix a diagnostic, so these fields stay out of models unless a stage argues for them. The Q1.2 brief proposes resolving it for Q1 by excluding all three from model inputs. |
 | OD-9 | What form does the deployed engine take (a local app, a web service, an in-client overlay), and where are model artifacts stored? | Decide in the Q4 design, or in E0 if it is built. The form decides the artifact store and the release workflow (§10, deployment and MLOps). | E0 or Q4 design |
