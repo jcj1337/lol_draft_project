@@ -7,7 +7,7 @@ This project is building an AI drafting engine for League of Legends, analogous 
 The project uses only the 11,615,690 matches in `data/collector/drafts.sqlite`. Roadmap §2 and decision D-006 define the scope and list what the dataset cannot contain.
 
 - Do not query the Riot API, collect matches, fetch external datasets or take champion-mastery snapshots.
-- Do not run or modify `scripts/collect_drafts.py` or `scripts/collect_emerald.py`. The collector is retired.
+- Do not run or modify the retired collector in `legacy/collector/`. The one exception (D-022) is the verify skill, which runs its offline commands against scratch fixture databases in `%TEMP%`, never from the repo root and never with an API key.
 - If a question needs data the dataset lacks, say so. Then propose what the dataset can answer instead. Do not suggest collecting more data.
 - Results describe patches 16.19 to 16.23 and the sampled players. Label any wider claim as speculative.
 
@@ -15,6 +15,7 @@ The project uses only the 11,615,690 matches in `data/collector/drafts.sqlite`. 
 
 - `docs/ROADMAP.md` is the plan, the progress table, the decision log and the open decisions. Read its Status section at the start of every session.
 - `docs/PROJECT_OVERVIEW.md` describes the current code, data and models.
+- `legacy/README.md` describes the archived v1 and v2 models and the retired collector, and maps old paths to new ones.
 - `docs/FEASIBILITY_STUDY.md` is a historical snapshot from 2026-12-15. Cite it. Do not edit it.
 
 ## Development workflow
@@ -97,6 +98,6 @@ Then stop.
 - **Memory.** The machine has 16 GB of RAM, usually with under 3 GB free. Keep processes under about 1.5 GB. Leave full-scale runs to the user, who closes other apps first. Do not load the 11M-game data through CSV or pandas. Use memory-mapped arrays, as `scripts/feasibility_audit/extract.py` does.
 - **Feasibility scripts.** Run them with `PYTHONHASHSEED=0` so player hashes match across processes.
 - **Python.** Use `.venv\Scripts\python`. As of 2026-12-15, `.venv` has a CPU-only torch build.
-- **Legacy code.** `src/model.py`, `scripts/train.py` and the other scripts listed in overview §6.7 use leaked player win rates. Do not build new work on them.
+- **Legacy code.** `legacy/` holds the archived v1 models, which use leaked player win rates, the v2 draft-only models and the retired collector. They may inform new work but do not constrain it. Code in `src/`, `scripts/` and `tests/` never imports from `legacy/`, and `tests/test_layout.py` enforces that.
 - **Data and secrets.** `data/collector/` and `.env` are git-ignored. Never commit data, keys or `.env`.
 - **Git.** Commit only when the user asks. Branch before you commit if you are on `main`.

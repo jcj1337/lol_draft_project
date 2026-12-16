@@ -7,3 +7,5 @@ Example question to answer: When is it worth picking a counter over your one tri
 The goal is to build something like a chess engine for League drafts that can suggest picks and bans and explain why they make sense.
 
 [Project Roadmap](docs/ROADMAP.md)
+
+Earlier models and the retired data collector are archived in [legacy/](legacy/README.md).

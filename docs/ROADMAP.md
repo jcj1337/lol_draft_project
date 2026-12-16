@@ -8,7 +8,8 @@
 |---|---|
 | Current stage | None. P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
 | Proposed next stage | 1.1, problem formulation. It needs a stage brief and approval first. |
-| Last updated | 2026-12-15 |
+| Repository | Restructured on 2026-12-16 (D-022). Archived models and the retired collector are in [`legacy/`](../legacy/README.md). |
+| Last updated | 2026-12-16 |
 
 The per-stage progress table is in [§11](#11-progress). Decisions are in [§12](#12-decision-log), and decisions waiting for review are in [§13](#13-open-decisions).
 
@@ -128,6 +129,7 @@ These items were in the earlier plan or in feasibility §6 and §7. The fixed sc
 |---|---|---|
 | `docs/ROADMAP.md` (this file) | The plan, progress and decision log. | Update it at the end of every stage. |
 | [`docs/PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) | What the code and data do today. | Update it when a stage changes what it describes. |
+| [`legacy/README.md`](../legacy/README.md) | The archived v1 and v2 models and the retired collector. It holds the overview as of 2026-12-15, a map from old paths to new ones, and how to run archived code. | Do not extend it. Update its path map only if archived files move. |
 | [`docs/FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) | A dated snapshot of what the data supported on 2026-12-15. | Do not edit. Its measurements are the baseline this roadmap cites as established. This roadmap replaces its §7 plan. Its §6 collection plan and its advice to keep collecting do not apply (D-006). |
 | [`CLAUDE.md`](../CLAUDE.md) | The working agreement for every session. | Change it only by agreement. |
 | `docs/research/<stage>.md` | One file per stage: its brief, then its report (D-013). | Write the brief before any code. Append the report when the stage ends. |
@@ -240,7 +242,7 @@ P0 excludes CUDA PyTorch, which waits until a stage needs GPU training (D-014). 
 - **The bookkeeping tables.** They belong to the fixed dataset for auditing only (D-012). How does the data layer keep them out of predictive features?
 - **Player ids.** Replace the 32-bit `hash()` ids with a stable keyed hash or a dense integer index, so results stop depending on `PYTHONHASHSEED`. Ten 64-bit ids per game for 11.6M games cost about 930 MB on disk.
 - **Array layout.** One file per field, or one structured array per game? What fits the 1.5 GB process budget for reading?
-- **Open pull requests.** PR #2 (`scale-pipeline`) and PR #3 (`rank-mix`) are open and stacked on `data-collector`. Their CSV export and featurizer may be replaced by the data layer. See [OD-2](#13-open-decisions).
+- **Open pull requests.** PR #2 (`scale-pipeline`) and PR #3 (`rank-mix`) are open and stacked on `data-collector`. Their CSV export and featurizer may be replaced by the data layer. D-023 closed both without merging.
 
 ### Completion criteria
 
@@ -251,7 +253,7 @@ P0 excludes CUDA PyTorch, which waits until a stage needs GPU training (D-014). 
 - One command produces the dataset profile report.
 - The audit reports descriptive coverage of crawled players' histories (D-019).
 - The test suite runs with one local command, and the CI workflow runs the same suite on a clean Linux machine (D-020).
-- `docs/PROJECT_OVERVIEW.md` §4 describes the fixed dataset and marks the collector as retired.
+- `docs/PROJECT_OVERVIEW.md` §4 describes the fixed dataset and marks the collector as retired. Since D-022 that overview is archived as `legacy/README.md`.
 
 ---
 
@@ -310,7 +312,7 @@ Using `Δ` as the primary measure of "how much draft matters" is a proposed deci
 
 ### The decomposition, with a League example
 
-Every Q1 model keeps the symmetric form from overview §6.0:
+Every Q1 model keeps the symmetric form from the archived overview's §6.0 (`legacy/README.md`):
 
 $$\text{score} = s_{\text{context}} + h(\text{blue}, \text{red}) - h(\text{red}, \text{blue}), \qquad P(\text{blue wins}) = \sigma(\text{score})$$
 
@@ -369,7 +371,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 **Questions to settle.**
 
-- **Splits.** Within-patch random reflects a model trained on the current patch (overview §5). Cross-patch forward measures how a model trained on earlier patches does on a later one, which is the closest the dataset comes to a patch the model has not seen. Player-disjoint measures whether the gain depends on seeing the same people. A game has ten players, so a split where all ten test players are unseen discards most games. The brief must design a player-disjoint split that keeps enough data and still answers the leakage question.
+- **Splits.** Within-patch random reflects a model trained on the current patch (archived overview §5, `legacy/README.md`). Cross-patch forward measures how a model trained on earlier patches does on a later one, which is the closest the dataset comes to a patch the model has not seen. Player-disjoint measures whether the gain depends on seeing the same people. A game has ten players, so a split where all ten test players are unseen discards most games. The brief must design a player-disjoint split that keeps enough data and still answers the leakage question.
 - **Test-set discipline.** The dataset will never grow, so the test set cannot be refreshed once it is spent. Tune on validation only. Evaluate each final configuration on test once, and log every test evaluation.
 - **Uncertainty.** Games share players, so they are not independent, and a plain bootstrap over games understates the standard error. Options are a cluster bootstrap over player groups, or repeated splits with several seeds.
 - **Leakage tests every model must pass.** Permuted labels give `Δ` near zero. Predictions are antisymmetric under a team swap. No feature uses the game itself or later games. Each model reports its player-disjoint gap.
@@ -407,7 +409,7 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - Low-rank factorization, and how it lets a rare pair borrow strength from similar champions.
 - What each model cannot express.
 - Identifiability. Embeddings are only defined up to a rotation.
-- Warm starts, and why the FM needed one (overview §6.4).
+- Warm starts, and why the FM needed one (archived overview §6.4, `legacy/README.md`).
 - Permutation invariance within a team.
 
 **Completion criteria.**
@@ -632,16 +634,17 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-019 | 2026-12-15 | P0 reports descriptive coverage of crawled players' histories only. The statistical completeness test, capture-recapture with the Emerald collector as a second net, moves to Q3. Narrows D-015. | Q3 is the first stage whose conclusions depend on complete histories. P0 still measures the basic coverage facts that motivated D-015. | Decided |
 | D-020 | 2026-12-15 | Add continuous integration to P0. A GitHub Actions workflow runs the unit and integration tests on synthetic data for every push and pull request, on Ubuntu with Python 3.13 and only the packages in `requirements-ci.txt`. Tests are designed around failure modes, equivalence partitions, boundaries, reproducibility and data integrity. Full-scale validation and training stay local. | The user approved it within P0. A clean Linux machine catches dependencies on local setup: the first Linux run found that the build crashed without git. The alternatives were a Windows runner, which matches the project machine but adds nothing the local run does not already show, a Windows and Linux matrix, which doubles the cost for now, and the full `requirements.txt`, which takes minutes and is unused by any test. | Decided |
 | D-021 | 2026-12-15 | Defer continuous deployment and MLOps (model versioning, artifact storage, automated deployment, rollback) until the engine is deployable. §10 records the considerations. | Nothing is deployable before E0 or Q4. P0's manifests, deterministic builds and CI already provide what deployment would build on. | Decided |
+| D-022 | 2026-12-16 | Restructure the repository before Q1. Move the v1 player-feature models to `legacy/v1/`, the v2 draft-only models and recommender to `legacy/v2/`, and the retired collector with its Riot API client to `legacy/collector/`. Archived code stays runnable as `python -m legacy.<part>.<module>`, with its imports and default paths rewritten. Code in `src/`, `scripts/` and `tests/` never imports `legacy/`, and `tests/test_layout.py` enforces it. Remove three datasets from the tree and keep them in git history: the cleaned 110k CSV, which regenerates byte-identical, the 57,061-game CSV, which no code reads, and the player rank caches, which only the Riot API builder reads. Tag `v1-final` and `v2-final`. Archive the old overview as `legacy/README.md` and rewrite `docs/PROJECT_OVERVIEW.md` to cover only current code. CLAUDE.md allows the collector to run only through the verify skill's offline journeys on scratch fixtures. | Q1 is a fresh modelling effort. Earlier implementations may inform it but should not constrain it, so `src/` and `scripts/` should hold only current code. P0's paths stay, because its manifest records `data/collector/drafts.sqlite`, `scripts/p0/build.py` and `src/dataset.py`. The feasibility audit and `src/champion_labels.py` stay, because the frozen feasibility study names them. History is not rewritten, because that would orphan the commit the P0 manifest records. The alternatives were a frozen archive with unchanged imports, which would have retired five of the six verify journeys, and a top-level `collector/`, which would read as active code. | Decided |
+| D-023 | 2026-12-16 | Close PRs #2 (`scale-pipeline`) and #3 (`rank-mix`) without merging, and keep their branches. Resolves OD-2. | The P0 data layer replaces their CSV export for research, D-018 drops rank analysis, and D-022 moves the files they edit, so they can no longer merge cleanly. The alternative, merging them for the recommender's speed-ups, would put work into archived code. | Decided |
 
 ---
 
 ## 13. Open decisions
 
-These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, and D-013 resolved OD-1.
+These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, D-013 resolved OD-1, and D-023 resolved OD-2.
 
 | ID | Question | Claude's recommendation | Needed by |
 |---|---|---|---|
-| OD-2 | What happens to open PRs #2 (`scale-pipeline`) and #3 (`rank-mix`)? | Left untouched for now (D-017). The P0 data layer replaces their CSV export for research, and D-018 drops rank analysis, so closing both without merging is still my recommendation. | No stage depends on it |
 | OD-4 | Build E0 before Q3? | Decide after Q2. Lean towards yes, because Q3 is the riskiest study and E0 shows which engine parts need personalization. | End of Q2 |
 | OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Q4 design |
 | OD-8 | May predictive models use fields in `matches` computed at collection time (`n_diamond_plus`, `n_emerald`, `crawled_from`)? They were counted against the ladder days after each game, so a win that promoted a player can raise the count. Q1's context term M0 plans to use rank mix. | Decide in Q1.3, with a measurement. These are totals for the whole game, not per team, so they can predict the winning side only through side-specific terms such as the side advantage. Compare `Δ` with and without them under the player-disjoint split. P0 only labels them as recorded after the game. | Q1.3. D-018 makes rank mix a diagnostic, so these fields stay out of models unless a stage argues for them. |

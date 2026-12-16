@@ -23,7 +23,7 @@ Two tests in `tests/test_real_data.py` also run locally when `data/arrays/` and 
 | Check out | Copies the commit into a new Ubuntu machine. | A clean machine has nothing we did not commit. |
 | Set up Python 3.13 | Installs the same minor version as `.venv`. It caches downloaded packages between runs, keyed on `requirements-ci.txt`. | Different Python versions can behave differently. The cache avoids downloading numpy on every run. |
 | Install test dependencies | `pip install -r requirements-ci.txt`, which is numpy only, pinned to the version in `.venv`. | The tests need nothing else. Installing the full `requirements.txt` (torch, xgboost, jupyter) would take minutes for no benefit. |
-| Compile every Python file | `python -m compileall -q src scripts tests` | Catches syntax errors in files no test imports, such as the legacy scripts. |
+| Compile every Python file | `python -m compileall -q src scripts tests legacy` | Catches syntax errors in files no test imports, such as the archived code in `legacy/`. |
 | Run the tests | The command above, with `-v` so the log names each test. | The actual check |
 
 A run fails if any step fails. GitHub then marks the commit with a red cross, and a pull request shows the failure before it can be merged.
@@ -81,7 +81,7 @@ One job named `test` on GitHub's current Ubuntu image. If a run hangs, it is sto
 
 ## What CI verifies
 
-Every test uses synthetic data from [`tests/synthetic.py`](../tests/synthetic.py). That is a five-game database in which each game stands for one class of real data: different ban patterns, crawl sources, regions, patches, and durations on either side of 15 minutes.
+Every test of the data layer uses synthetic data from [`tests/synthetic.py`](../tests/synthetic.py). That is a five-game database in which each game stands for one class of real data: different ban patterns, crawl sources, regions, patches, and durations on either side of 15 minutes.
 
 | Tests | Failure they catch |
 |---|---|
@@ -92,6 +92,7 @@ Every test uses synthetic data from [`tests/synthetic.py`](../tests/synthetic.py
 | `test_build.Reproducibility` | A rebuild is not byte-identical. The player hash function changes, which would silently renumber every player. Player ids are not dense, or not shared across games. The build needs git. |
 | `test_build.Registry` | A file exists without a registry entry, or with the wrong dtype. Bookkeeping fields load without the explicit flag (D-012). |
 | `test_audit` | The audit misses a planted condition, or miscounts it. Each planted case has a known exact answer, such as the 900 s game that counts as 15 minutes and the 899 s game that doesn't. |
+| `test_layout` | Code in `src/`, `scripts/` or `tests/` imports from `legacy/` (D-022). A planted snippet checks that the detector finds such imports. |
 
 ## What CI cannot verify
 
@@ -99,7 +100,7 @@ Every test uses synthetic data from [`tests/synthetic.py`](../tests/synthetic.py
 - **Windows-specific behaviour.** CI runs Linux. Two behaviours are tested only on the project machine: Windows refusing to delete a file that a memory map still holds open, which the build works around, and the Windows memory probe.
 - **Scale.** Memory use and running time on 11.6M games show up only in a local full build. Each manifest records them.
 - **Whether results are right.** Tests prove the code does what it was designed to do. They cannot show that the design answers the research question. That is what the stage briefs and reports are for.
-- **Untested code.** The legacy scripts are only compiled, never run.
+- **Archived code.** CI only compiles `legacy/`. The verify skill runs the v2 recommender and the collector's offline commands locally, against scratch data.
 - **Dependency drift.** If a package changes in `.venv` but not in `requirements-ci.txt`, CI tests a different environment from the one that produced the results.
 - **Anything before a push.** CI runs only on GitHub. Until a push, the local command is the only check.
 
