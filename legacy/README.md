@@ -1,6 +1,53 @@
-# LoL Draft Win Probability: Project Overview
+# Legacy: archived models and the retired collector
 
-*Last updated: 2026-12-15, stage P0. Branch: `p0-dataset`.*
+*Archived on 2026-12-16 by the repository restructure (roadmap D-022). After the path map below comes the project overview as it stood on 2026-12-15, at the end of stage P0. Only its paths have changed. Its section numbers have not, so "overview §N" in `docs/FEASIBILITY_STUDY.md` and in roadmap entries before D-022 refers to the sections of this file.*
+
+## What is here
+
+| Folder | What it is | Period |
+|---|---|---|
+| `v1/` | The original player-feature models: a transformer, an MLP, logistic regression and XGBoost on champions plus player win rates. The win rates leak the result (§3). `v1/reports/` holds the three reports written about them. | March to April 2026 |
+| `v2/` | The draft-only models (§6.1 to §6.6), their comparison (§7) and the pick recommender (§8). | October to December 2026 |
+| `collector/` | The two collectors that built `data/collector/drafts.sqlite` (§4.2, §4.3), and their Riot API client. | September to November 2026 |
+
+Active code in `src/`, `scripts/` and `tests/` never imports from here, and `tests/test_layout.py` checks that. Code here may import from `src/`. For example, `v1/clean_draft_dataset.py` imports `src/champion_labels.py`.
+
+## Running archived code
+
+Run archived code from the repository root, as modules:
+
+```
+.venv\Scripts\python -m legacy.v2.recommend fit --model <scratch>\model.pkl
+.venv\Scripts\python -m legacy.v2.compare_models --no-transformer
+.venv\Scripts\python -m legacy.v1.clean_draft_dataset
+```
+
+- Default inputs and outputs are inside `legacy/`. The `v2` scripts read `v1/data/processed/draft_dataset_multiregion_diamondplus_110000.csv` and write to `v2/outputs/`. The `v1` scripts write to `v1/outputs/`.
+- `v1` training reads `v1/data/cleaned/`, which is git-ignored. `python -m legacy.v1.clean_draft_dataset` regenerates it from the raw 110k CSV. The result should have SHA-256 `86f633133f94a44e5e8957d2fbdd7a5fecc48daa5dfad9fee65358e679d1e1ed`, as it did on 2026-12-16. A different hash means `src/champion_labels.py` has changed since then.
+- `v1/build_draft_dataset.py` and the collectors call the Riot API, which the fixed-dataset scope rules out (D-006). CLAUDE.md lets the collector run only through the verify skill's offline journeys, against scratch fixture databases.
+- A recommender model saved before 2026-12-16 references `src.draft_features` and no longer loads. Refit it.
+- Git keeps everything D-022 removed. Tag `v1-final` (commit `ede4d19`, 2026-04-20) is the v1 project as it last ran. Tag `v2-final` (commit `116c650`) is the repository just before the restructure. To restore a removed file, run, for example, `git checkout v1-final -- data/processed/player_rank_cache_kr.json`.
+
+## Where things moved
+
+| Old path | New path |
+|---|---|
+| `scripts/collect_drafts.py`, `scripts/collect_emerald.py`, `src/riot_client.py` | `legacy/collector/` |
+| `scripts/build_draft_dataset.py`, `scripts/clean_draft_dataset.py`, `scripts/train.py`, `scripts/train_numeric_only.py`, `scripts/train_logreg.py`, `scripts/train_XGBoost.py`, `scripts/grid_search_transformer.py`, `src/model.py`, `src/embedding_ids.py` | `legacy/v1/` |
+| `src/draft_features.py`, `src/draft_models.py`, `src/draft_eval.py`, `scripts/train_draft_baseline.py`, `scripts/compare_models.py`, `scripts/recommend.py` | `legacy/v2/` |
+| `data/processed/draft_dataset_multiregion_diamondplus_110000.csv` | `legacy/v1/data/processed/` |
+| `data/cleaned/draft_dataset_multiregion_diamondplus_110000_cleaned.csv` | Removed. `legacy/v1/data/cleaned/` after regenerating it. |
+| `data/processed/draft_dataset_multiregion_diamondplus_57061.csv`, `data/processed/player_rank_cache*.json` | Removed. In history and under `v1-final`. |
+| `outputs/best_draft_transformer.pt`, `outputs/best_numeric_only.pt`, `outputs/loss_curve.png`, `outputs/test_calibration_*`, `outputs/grid_search/`, `outputs/logreg/`, `outputs/xgboost/` | `legacy/v1/outputs/` |
+| `outputs/draft_baseline/`, `outputs/model_comparison/` | `legacy/v2/outputs/` |
+| `outputs/recommender/` (git-ignored) | `legacy/v2/outputs/recommender/` |
+| `reports/*.pdf` | `legacy/v1/reports/` |
+| `docs/PROJECT_OVERVIEW.md`, up to 2026-12-15 | This file. `docs/PROJECT_OVERVIEW.md` now describes only current code. |
+| Modules `src.<name>` and `scripts.<name>` for the files above | `legacy.collector.<name>`, `legacy.v1.<name>` or `legacy.v2.<name>` |
+
+---
+
+*Project overview, last updated 2026-12-15 at the end of stage P0.*
 
 This document explains the whole project from scratch: what it is for, where the data comes from, how each model works, what we have learned so far, and what is still missing. You do not need to know League of Legends or machine learning to follow it; the technical details are there for those who want them.
 
@@ -67,14 +114,14 @@ Because the tool **ranks options**, what matters most is the *difference* betwee
 
 Since 2026-12-15 the project uses one fixed dataset, described in §4.4. §4.2 and §4.3 record how it was collected. The collector is retired.
 
-### 4.1 The original dataset (`data/processed/`)
+### 4.1 The original dataset (`legacy/v1/data/processed/`)
 
-- 110,000 ranked solo/duo games from NA, EUW, KR and OCE, collected with `scripts/build_draft_dataset.py`.
+- 110,000 ranked solo/duo games from NA, EUW, KR and OCE, collected with `legacy/v1/build_draft_dataset.py`.
 - Patches 16.1-16.6 (plus ~330 older games that we drop).
 - Each row: the 10 champions by side and role, which side won, and (leaky) player win-rate columns.
-- `scripts/clean_draft_dataset.py` produced the "cleaned" version used by the old models, with hand-made champion labels (tank, mage, ...) from `src/champion_labels.py`.
+- `legacy/v1/clean_draft_dataset.py` produced the "cleaned" version used by the old models, with hand-made champion labels (tank, mage, ...) from `src/champion_labels.py`.
 
-### 4.2 The collector (`scripts/collect_drafts.py`), retired
+### 4.2 The collector (`legacy/collector/collect_drafts.py`), retired
 
 *Retired on 2026-12-15 (roadmap D-006). This section records how the data was collected. Do not run the collector. `drafts.sqlite` is now read-only, and the collector's commands, `export` and `status` included, open it expecting to write.*
 
@@ -109,14 +156,14 @@ Since 2026-12-15 the project uses one fixed dataset, described in §4.4. §4.2 a
 **Commands** (from the project root, using the virtual environment's Python):
 
 ```
-.venv\Scripts\python -m scripts.collect_drafts collect            # run until Ctrl+C
-.venv\Scripts\python -m scripts.collect_drafts status             # what has been collected
-.venv\Scripts\python -m scripts.collect_drafts export          # CSV for the models
+.venv\Scripts\python -m legacy.collector.collect_drafts collect            # run until Ctrl+C
+.venv\Scripts\python -m legacy.collector.collect_drafts status             # what has been collected
+.venv\Scripts\python -m legacy.collector.collect_drafts export          # CSV for the models
 ```
 
 The export keeps every collected game, including the mixed lobbies that some Diamond players' games are in (`--min-diamond N` can still restrict it to games with at least N Diamond+ players). Games shorter than 15 minutes are always left out: they ended early because of a leaver or an early surrender and say little about the draft. They stay in the database.
 
-### 4.3 Second collector: Emerald games (`scripts/collect_emerald.py`), retired
+### 4.3 Second collector: Emerald games (`legacy/collector/collect_emerald.py`), retired
 
 *Retired with the main collector. Its games were merged into `drafts.sqlite` on 2026-11-25. They are exactly the rows after rowid 7,814,793.*
 
@@ -127,10 +174,10 @@ A second person with their own API key can collect Emerald games on their own co
 - Every day or two the Emerald collector runs `pack`, which writes the games collected since the last pack to a small file, and sends it over. The main collector adds them with `merge`; games that both collectors found are kept once, and `merge` reports how many there were.
 
 ```
-.venv\Scripts\python -m scripts.collect_emerald                  # (second computer) collect until Ctrl+C
-.venv\Scripts\python -m scripts.collect_emerald pack             # (second computer) file of new games
-.venv\Scripts\python -m scripts.collect_drafts merge <pack file> # (main computer) add them
-.venv\Scripts\python -m scripts.collect_drafts export --min-emerald-plus 8   # games with 8+ Emerald-or-higher players
+.venv\Scripts\python -m legacy.collector.collect_emerald                  # (second computer) collect until Ctrl+C
+.venv\Scripts\python -m legacy.collector.collect_emerald pack             # (second computer) file of new games
+.venv\Scripts\python -m legacy.collector.collect_drafts merge <pack file> # (main computer) add them
+.venv\Scripts\python -m legacy.collector.collect_drafts export --min-emerald-plus 8   # games with 8+ Emerald-or-higher players
 ```
 
 Games found through the Diamond+ collector have no Emerald count (`n_emerald` is empty), so for them `--min-emerald-plus` counts only Diamond+ players. Because each game keeps its rank mix, a model trained on Emerald games can be compared with one trained on Diamond+ games to check how much rank matters.
@@ -155,13 +202,13 @@ Stage P0 turned it into one NumPy array per field, in `data/arrays/`, which is g
   - `collected`, recorded by the collector days later;
   - `audit`, collector bookkeeping that is never a model input and loads only with `audit=True`.
 
-Per-game arrays have one row per game in SQLite rowid order, which is collection order, not time order. `champ` and `player` are (N, 10) arrays with columns blue top, jungle, mid, ADC and support, then red in the same order. Players are dense integer ids. Id *k* is position *k* in `player_hash`, the sorted 64-bit BLAKE2b hashes of the PUUIDs. [`docs/research/P0.md`](research/P0.md) walks one game from its SQLite row to the arrays.
+Per-game arrays have one row per game in SQLite rowid order, which is collection order, not time order. `champ` and `player` are (N, 10) arrays with columns blue top, jungle, mid, ADC and support, then red in the same order. Players are dense integer ids. Id *k* is position *k* in `player_hash`, the sorted 64-bit BLAKE2b hashes of the PUUIDs. [`docs/research/P0.md`](../docs/research/P0.md) walks one game from its SQLite row to the arrays.
 
 ---
 
 ## 5. How models are tested
 
-- **Random split inside each patch** (`within_patch_split` in `src/draft_features.py`). Each patch gives a random 15% of its games to **test** and another 15% to **validation**, which is used to pick settings. The remaining 70% is **training**. Settings are chosen on validation. The model is then retrained on training + validation and scored once on test.
+- **Random split inside each patch** (`within_patch_split` in `legacy/v2/draft_features.py`). Each patch gives a random 15% of its games to **test** and another 15% to **validation**, which is used to pick settings. The remaining 70% is **training**. Settings are chosen on validation. The model is then retrained on training + validation and scored once on test.
 - **Main number:** test log-loss improvement over the constant model, with a bootstrap 95% confidence interval.
 - **Symmetry.** Every model satisfies: *swapping the two teams turns P(blue wins) into 1 − P(blue wins)*, except for one learned number for the blue-side advantage. Each game therefore teaches the model about both teams' compositions equally.
 
@@ -184,7 +231,7 @@ The split does not measure how the tool does on the first day of a new patch, be
 
 ## 6. The models
 
-All current models are in `src/draft_models.py`; the features for the linear models are in `src/draft_features.py`.
+All current models are in `legacy/v2/draft_models.py`; the features for the linear models are in `legacy/v2/draft_features.py`.
 
 ### 6.0 The shared shape
 
@@ -256,15 +303,15 @@ Always predicts the blue side's average win rate (about 49%). Anything useful mu
 ### 6.7 Older models (still in the repository, not used now)
 
 These use the leaky player win-rate features (§3) and a different split, so their numbers are not comparable:
-- `src/model.py` / `scripts/train.py`: the original **DraftTransformer**. Champion + team + role + hand-labelled subclass + scaling embeddings (width 64), 3 encoder layers, `[CLS]` pooling, then the `[CLS]` vector is concatenated with 34 numeric features (player win-rate differences, games played, team composition counts) and passed through a small MLP. Reported ~63% accuracy, almost all of it from the leak.
-- `scripts/train_numeric_only.py`: an MLP on the numeric features only.
-- `scripts/train_logreg.py`, `scripts/train_XGBoost.py`: logistic regression and XGBoost on champions + numeric features.
+- `legacy/v1/model.py` / `legacy/v1/train.py`: the original **DraftTransformer**. Champion + team + role + hand-labelled subclass + scaling embeddings (width 64), 3 encoder layers, `[CLS]` pooling, then the `[CLS]` vector is concatenated with 34 numeric features (player win-rate differences, games played, team composition counts) and passed through a small MLP. Reported ~63% accuracy, almost all of it from the leak.
+- `legacy/v1/train_numeric_only.py`: an MLP on the numeric features only.
+- `legacy/v1/train_logreg.py`, `legacy/v1/train_XGBoost.py`: logistic regression and XGBoost on champions + numeric features.
 
 ---
 
 ## 7. Results
 
-All numbers below come from the original 110k-game dataset: train on patches 16.1-16.5, test on **patch 16.6 (15,092 games)**. Full outputs are in `outputs/model_comparison/` and `outputs/draft_baseline/`. The freshly collected data (§4.2) is still too small to evaluate on; see §7.5.
+All numbers below come from the original 110k-game dataset: train on patches 16.1-16.5, test on **patch 16.6 (15,092 games)**. Full outputs are in `legacy/v2/outputs/model_comparison/` and `legacy/v2/outputs/draft_baseline/`. The freshly collected data (§4.2) is still too small to evaluate on; see §7.5.
 
 These runs used the previous split, where the test set was the whole newest patch (§5). Their numbers are not directly comparable with runs that use the current split. The re-run on the collected data (§11) will replace them.
 
@@ -287,7 +334,7 @@ What this means:
 - **Nothing beats the per-role tier list yet.** The models that can learn matchups and synergies (pairs, factorization machine, transformer) are within noise of the strength-only model. The transformer and factorization machine stop training almost immediately because their extra flexibility starts overfitting.
 - **XGBoost is significantly worse.** Trees are an inefficient way to represent ~800 small additive champion effects.
 - **Calibration is good** for every model: predicted probabilities match observed win rates within about 1 percentage point. But predictions are narrow: about two-thirds fall between 45% and 55%, and 95% between 40% and 60%.
-- **Current choice:** LogReg pairs. It has the best point estimate, is fast and best-calibrated, and its numbers can be read directly (each champion's strength, each pair's effect). `scripts/recommend.py` uses it.
+- **Current choice:** LogReg pairs. It has the best point estimate, is fast and best-calibrated, and its numbers can be read directly (each champion's strength, each pair's effect). `legacy/v2/recommend.py` uses it.
 
 ### 7.2 Learning curves: is more data worth it?
 
@@ -300,7 +347,7 @@ Each model is trained on a random 1/8, 1/4, 1/2 and all of the training games (n
 | 36,631 | 2.48 | 2.74 | 2.63 | 1.82 |
 | 73,262 | 4.04 | 4.22 | 3.89 | 3.30 |
 
-![Learning curves](../outputs/model_comparison/learning_curves.png)
+![Learning curves](v2/outputs/model_comparison/learning_curves.png)
 
 - **No curve has levelled off.** Each doubling of data still improves every model, even the simplest one. More data is the most promising next step, and that is what the collector is for.
 - The interaction models do not pull ahead of the strength model yet. Whether they start to at 200k-1M games is the key question for the new data.
@@ -320,7 +367,7 @@ We predicted each of patches 16.4, 16.5 and 16.6 from all earlier patches, givin
 
 ### 7.4 What the model says about picks
 
-From `outputs/draft_baseline/example_rankings.txt` (LogReg pairs, one hidden red pick in 300 test drafts per role, among champions with ≥ 1% pick rate in the role):
+From `legacy/v2/outputs/draft_baseline/example_rankings.txt` (LogReg pairs, one hidden red pick in 300 test drafts per role, among champions with ≥ 1% pick rate in the role):
 
 | Role | Candidates | Best vs. worst option (median) | Best option vs. what was actually picked (median) |
 |---|---|---|---|
@@ -340,7 +387,7 @@ At the time of writing, the collector had stored ~5,300 games from patches 16.19
 
 ## 8. From a model to pick recommendations
 
-`scripts/recommend.py` turns a trained model into the tool's core:
+`legacy/v2/recommend.py` turns a trained model into the tool's core:
 
 1. `fit` trains the pairs logistic regression (§6.3) on a dataset and saves it.
 2. `rank` takes the picks so far, your side and your role. For every eligible champion it fills your slot with that champion, computes your team's win probability, and sorts the list.
@@ -353,8 +400,8 @@ Rules:
 Example:
 
 ```
-.venv\Scripts\python -m scripts.recommend fit --csv data/collector/exports/<export>.csv
-.venv\Scripts\python -m scripts.recommend rank --side red --role mid ^
+.venv\Scripts\python -m legacy.v2.recommend fit --csv data/collector/exports/<export>.csv
+.venv\Scripts\python -m legacy.v2.recommend rank --side red --role mid ^
     --blue top=Irelia jg=Nocturne mid=Syndra adc=Caitlyn sup=Nami ^
     --red top=Malphite jg=Kha'Zix adc=Jhin --bans Ahri Zed
 ```
@@ -375,10 +422,10 @@ py -3.13 -m venv .venv
 | Build the arrays from the fixed dataset (about 10 minutes) | `.venv\Scripts\python -m scripts.p0.build` (`--force` to replace a build) |
 | Check that the database and arrays are unchanged | `.venv\Scripts\python -m scripts.p0.build --verify` |
 | Audit the arrays | `.venv\Scripts\python -m scripts.p0.audit` |
-| Run the tests, as CI does ([`docs/CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
-| Logistic regression baseline + example rankings | `.venv\Scripts\python -m scripts.train_draft_baseline --csv <csv> --out <dir>` |
-| Compare all models, learning curves, recency | `.venv\Scripts\python -m scripts.compare_models --csv <csv> --out <dir>` (add `--no-transformer` to save time) |
-| Train / use the recommender | `.venv\Scripts\python -m scripts.recommend fit ...` / `rank ...` |
+| Run the tests, as CI does ([`docs/CI.md`](../docs/CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
+| Logistic regression baseline + example rankings | `.venv\Scripts\python -m legacy.v2.train_draft_baseline --csv <csv> --out <dir>` |
+| Compare all models, learning curves, recency | `.venv\Scripts\python -m legacy.v2.compare_models --csv <csv> --out <dir>` (add `--no-transformer` to save time) |
+| Train / use the recommender | `.venv\Scripts\python -m legacy.v2.recommend fit ...` / `rank ...` |
 
 Without `--csv`, scripts use the original 110k-game dataset.
 
@@ -388,22 +435,22 @@ Without `--csv`, scripts use the original 110k-game dataset.
 |---|---|
 | `src/dataset.py` | The field registry and the loader for the P0 arrays (§4.4). |
 | `scripts/p0/build.py`, `scripts/p0/audit.py` | Build, verify and audit the P0 arrays (§4.4). |
-| `tests/` | Unit and integration tests on synthetic data, plus local-only checks against the real data ([`docs/CI.md`](CI.md)). |
+| `tests/` | Unit and integration tests on synthetic data, plus local-only checks against the real data ([`docs/CI.md`](../docs/CI.md)). |
 | `.github/workflows/ci.yml`, `requirements-ci.txt` | Continuous integration and the packages it installs. |
 | `docs/ROADMAP.md`, `docs/research/` | The plan and decision log, and one brief and report per stage. |
 | `data/arrays/`, `outputs/p0/` | The P0 arrays (git-ignored) and the audit report. |
-| `scripts/collect_drafts.py` | The retired collector (roster, crawling, SQLite, export, status, pack/merge). |
-| `scripts/collect_emerald.py` | The retired Emerald collector (§4.3). |
-| `src/riot_client.py` | Riot API client: rate limiting per region and per endpoint, key-expiry pause. |
-| `src/draft_features.py` | Loading raw drafts, the within-patch train/validation/test split, symmetric features for linear models. |
-| `src/draft_models.py` | All current models (§6). |
-| `src/draft_eval.py` | Metrics and bootstrap. |
-| `scripts/train_draft_baseline.py` | Logistic-regression variants, leakage check, example rankings. |
-| `scripts/compare_models.py` | Every model on one split + learning curves + recency weighting. |
-| `scripts/recommend.py` | Train and query the pick recommender. |
-| `outputs/draft_baseline/`, `outputs/model_comparison/` | Results, plots and configs from the runs described here. |
+| `legacy/collector/collect_drafts.py` | The retired collector (roster, crawling, SQLite, export, status, pack/merge). |
+| `legacy/collector/collect_emerald.py` | The retired Emerald collector (§4.3). |
+| `legacy/collector/riot_client.py` | Riot API client: rate limiting per region and per endpoint, key-expiry pause. |
+| `legacy/v2/draft_features.py` | Loading raw drafts, the within-patch train/validation/test split, symmetric features for linear models. |
+| `legacy/v2/draft_models.py` | All current models (§6). |
+| `legacy/v2/draft_eval.py` | Metrics and bootstrap. |
+| `legacy/v2/train_draft_baseline.py` | Logistic-regression variants, leakage check, example rankings. |
+| `legacy/v2/compare_models.py` | Every model on one split + learning curves + recency weighting. |
+| `legacy/v2/recommend.py` | Train and query the pick recommender. |
+| `legacy/v2/outputs/draft_baseline/`, `legacy/v2/outputs/model_comparison/` | Results, plots and configs from the runs described here. |
 | `data/collector/` | Collector database, log and exports (git-ignored; can grow to gigabytes). |
-| `scripts/build_draft_dataset.py`, `clean_draft_dataset.py`, `train*.py`, `src/model.py`, `src/embedding_ids.py`, `src/champion_labels.py` | Original pipeline (§6.7). |
+| `legacy/v1/` (`build_draft_dataset.py`, `clean_draft_dataset.py`, `train*.py`, `model.py`, `embedding_ids.py`) and `src/champion_labels.py` | Original pipeline (§6.7). |
 
 ---
 
