@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Current stage | 1.2, data preparation and representation, is done. Brief and report are in [`docs/research/Q1.2.md`](research/Q1.2.md), and the selection manifest is in [`outputs/q1_2/selection.md`](../outputs/q1_2/selection.md) (D-030 to D-037). The code is on branch `q1-2-selection`, not yet committed. 1.1 is done: [`docs/research/Q1.1.md`](research/Q1.1.md) is the accepted problem statement (D-024 to D-029). P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
-| Proposed next stage | 1.3, experimental design, validation and leakage prevention. It starts with a brief, after your review of the 1.2 report. |
+| Current stage | 1.3, experimental design, validation and leakage prevention. The brief is proposed in [`docs/research/Q1.3.md`](research/Q1.3.md) and waits for your review (OD-10). D-038 removed cross-patch evaluation from Q1's scope. Preparing the brief found that the Diamond+ and Emerald crawls share no player id (Q1.3 §3.5). 1.2 is done and committed on `main` as `e08c7a9`: brief and report in [`docs/research/Q1.2.md`](research/Q1.2.md), selection manifest in [`outputs/q1_2/selection.md`](../outputs/q1_2/selection.md) (D-030 to D-037). 1.1 is done: [`docs/research/Q1.1.md`](research/Q1.1.md) is the accepted problem statement (D-024 to D-029). P0 is done: brief and report in [`docs/research/P0.md`](research/P0.md), audit in [`outputs/p0/audit.md`](../outputs/p0/audit.md). |
+| Proposed next stage | 1.3 implementation, once you approve the brief or approve it with changes. Its eight decisions are under "Decisions for you" in the brief. |
 | Repository | Restructured on 2026-12-16 (D-022). Archived models and the retired collector are in [`legacy/`](../legacy/README.md). |
 | Last updated | 2026-12-16 |
 
@@ -375,11 +375,13 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 ### 1.3 Experimental design, validation and leakage prevention
 
+*Brief proposed 2026-12-16 in [`research/Q1.3.md`](research/Q1.3.md), waiting for review (OD-10). D-038 removed the cross-patch split from this stage.*
+
 **Objective.** Fix how every Q1 claim will be tested before any new model result is seen.
 
 **Questions to settle.**
 
-- **Splits.** Within-patch random reflects a model trained on the current patch (archived overview §5, `legacy/README.md`). Cross-patch forward measures how a model trained on earlier patches does on a later one, which is the closest the dataset comes to a patch the model has not seen. Player-disjoint measures whether the gain depends on seeing the same people. A game has ten players, so a split where all ten test players are unseen discards most games. The brief must design a player-disjoint split that keeps enough data and still answers the leakage question. Under D-025 it first measures how many games each player-disjoint design keeps, and only then proposes a split.
+- **Splits.** Within-patch random reflects a model trained on the current patch (archived overview §5, `legacy/README.md`). D-038 removed cross-patch forward evaluation, which measured how a model trained on earlier patches does on a later one. Player-disjoint measures whether the gain depends on seeing the same people. A game has ten players, so a split where all ten test players are unseen discards most games. The brief must design a player-disjoint split that keeps enough data and still answers the leakage question. Under D-025 it first measures how many games each player-disjoint design keeps, and only then proposes a split.
 - **Test-set discipline.** The dataset will never grow, so the test set cannot be refreshed once it is spent. Tune on validation only. Evaluate each final configuration on test once, and log every test evaluation.
 - **Uncertainty.** Games share players, so they are not independent, and a plain bootstrap over games understates the standard error. Options are a cluster bootstrap over player groups, or repeated splits with several seeds.
 - **Leakage tests every model must pass.** Permuted labels give `Δ` near zero. Predictions are antisymmetric under a team swap. No feature uses the game itself or later games. Each model reports its player-disjoint gap. No procedure adds swapped copies of games (D-030).
@@ -613,7 +615,7 @@ A deployed engine adds four concerns that research code does not have.
 | P0 Fixed-dataset preparation and infrastructure | Done | 2026-12-15 | 2026-12-15 | [`research/P0.md`](research/P0.md) |
 | 1.1 Problem formulation | Done | 2026-12-16 | 2026-12-16 | [`research/Q1.1.md`](research/Q1.1.md) |
 | 1.2 Data preparation and representation | Done | 2026-12-16 | 2026-12-16 | [`research/Q1.2.md`](research/Q1.2.md) |
-| 1.3 Experimental design, validation and leakage prevention | Not started | | | |
+| 1.3 Experimental design, validation and leakage prevention | Brief proposed | 2026-12-16 | | [`research/Q1.3.md`](research/Q1.3.md) |
 | 1.4 Model architecture and mathematical justification | Not started | | | |
 | 1.5 Evaluation, ablations and scaling experiments | Not started | | | |
 | 1.6 Interpretation and conclusions | Not started | | | |
@@ -669,6 +671,7 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-035 | 2026-12-16 | No field the collector computed at collection time is a Q1 model input. That covers `n_diamond_plus`, `n_emerald`, `crawled_from` and `collected_at`. They stay available as metadata for diagnostics. The record has no duo field. Resolves OD-8 for Q1. | The collector counted these against the ladder days after each game, so a win that promoted a player can change them. D-018 already makes rank mix a diagnostic. Excluding them settles OD-8 without the measurement planned for stage 1.3, which may still run as a diagnostic. A duo indicator is player information, not draft (D-026). The alternative kept OD-8 open until stage 1.3 measured it. | Decided |
 | D-036 | 2026-12-16 | Store no new data file. The analysis selection is the rule applied to the P0 arrays. [`src/selection.py`](../src/selection.py) is the single definition of the rule, the input fields, the target, the slot layout and the team swap. The selection manifest, [`outputs/q1_2/selection.json`](../outputs/q1_2/selection.json), pins the selection with the hashes of the P0 arrays it reads and the SHA-256 of the selection mask. | The input and target arrays of the selected games take 142 MiB. Loading them from the P0 arrays takes 0.2 s and adds about 210 MB of private memory at its peak ([`outputs/q1_2/selection.md`](../outputs/q1_2/selection.md)), so a file would save nothing. A stored index or mask would repeat what the rule already determines, and a copied dataset could drift from the P0 manifest. The alternative stored a 44 MiB row index. | Decided |
 | D-037 | 2026-12-16 | Claude may run lightweight read-only passes over the existing P0 arrays without asking first, during a stage and while preparing briefs. Expensive experiments, training runs and other substantive changes still need the user's approval. The 1.5 GB process limit still applies. Amends the memory constraint in `CLAUDE.md`. | Preparing the Q1.2 brief ran three such passes before asking. The largest peaked at 1,154 MB of private memory in 7 s. The user approved them for this stage and for future briefs. The alternative was the earlier rule in `CLAUDE.md`, which left every full-scale run to the user. | Decided |
+| D-038 | 2026-12-16 | Remove chronological and cross-patch evaluation from Q1's active scope. The patch stays an input (D-034), and the protocol keeps the patch mix equal across folds and reports `Δ` per patch as a diagnostic ([`research/Q1.3.md`](research/Q1.3.md) §6). Amends D-025, which listed `Δ_patch` as a robustness check. | The user's instruction when commissioning the Q1.3 brief. As a result Q1 says nothing about forward generalization inside the window, and claims about patches after 16.23 stay speculative (§2). The alternative was D-025's `Δ_patch` check, a single forward step from 16.19 to 16.21 into 16.22 and 16.23. | Decided |
 
 ---
 
@@ -681,3 +684,4 @@ These need the user's review. Each is listed here until it becomes a decision-lo
 | OD-4 | Build E0 before Q3? | Decide after Q2. Lean towards yes, because Q3 is the riskiest study and E0 shows which engine parts need personalization. | End of Q2 |
 | OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Q4 design |
 | OD-9 | What form does the deployed engine take (a local app, a web service, an in-client overlay), and where are model artifacts stored? | Decide in the Q4 design, or in E0 if it is built. The form decides the artifact store and the release workflow (§10, deployment and MLOps). | E0 or Q4 design |
+| OD-10 | The eight stage 1.3 protocol decisions: the primary benchmark, which would supersede D-025; the allocation; the leave-players-out design for H1.1; the regional holdout; graph partitioning; the uncertainty method; the secondary evaluations with a new H1.7; and a §2 note that the two crawls share no player id. | As recommended under "Decisions for you" in [`research/Q1.3.md`](research/Q1.3.md). | Start of 1.3 implementation |
