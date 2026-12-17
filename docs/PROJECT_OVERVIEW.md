@@ -1,6 +1,6 @@
 # Project overview
 
-*Last updated 2026-12-16, after stage 1.2 (roadmap D-030 to D-037). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
+*Last updated 2026-12-16, after stage 1.3 (roadmap D-039 to D-045). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
 
 ## 1. What we are building
 
@@ -45,7 +45,30 @@ Stage 1.2 defined which games Q1 analyses and what its models read. It stores no
 
 `python -m scripts.q1_2.select` writes the selection manifest, [`outputs/q1_2/selection.md`](../outputs/q1_2/selection.md) and `selection.json`. It pins the selection with the SHA-256 of the P0 arrays it reads and of the selection mask. It reconciles the counts with the feasibility study and the P0 audit, and recomputes every number in the Q1.2 brief. [`research/Q1.2.md`](research/Q1.2.md) explains each choice and walks one game from the arrays to its record.
 
-## 4. How to run everything
+## 4. Q1's splits and evaluation protocol
+
+Stage 1.3 defined how every Q1 claim is tested. It fits no model. [`research/Q1.3.md`](research/Q1.3.md) holds the brief and the report.
+
+- [`src/splits.py`](../src/splits.py) assigns games and players by keyed hashes. A keyed hash depends only on the value and a fixed key, so the split is the same on every machine and in every run. Like the selection, it stores no file.
+  - `folds()` puts each selected game in train (70%), validation (10%) or test (20%) by its `rowid`: 8,013,207, 1,146,704 and 2,290,465 games.
+  - `reserved_ids()` reserves 2% of player ids by their `player_hash`. `reserved_count()` gives each game's number of reserved ids, `k`.
+  - `subsample()` gives nested training subsamples for the scaling ladder, one sequence per key.
+  - `load()` returns a `Split` record aligned with `selection.load()`. `designs()` returns every fit the protocol defines, each as the games it trains on, tunes on and is scored on. Each exclusion is written there once: the primary fit, the leave-players-out fit, leave one server out with a matched-size control for KR, EUW1, VN2 and NA1, and the single-source fits inside the Diamond+-crawled games.
+- [`src/evaluation.py`](../src/evaluation.py) turns per-game forecasts into estimates with intervals.
+  - Per-game log loss, Brier score and term contributions. `gain()` gives `Δ` or a paired difference between two models.
+  - A `Stat` holds an estimate and each game's influence on it. `mean`, `subset_mean`, `ratio`, `combine` and `slope` build every Q1 estimate from them. `estimate()` gives the player-clustered standard error, which counts every pair of games once per player id they share.
+  - Calibration slope and intercept, reliability bins, the spread measures `σ_q`, `A_q` and `F_t`, accuracy, AUC and Bonferroni's `z`.
+  - `leak_bracket()` extrapolates the leave-players-out slopes to ten unseen players. Its output is labelled exploratory.
+  - Leakage checks: `relabelled()` for the test-label invariance check, `permuted()` for the permutation test, and `swap_violation()`.
+  - The append-only test log. `log_test_evaluation()` records every evaluation on the test fold against the test plan, [`outputs/q1_3/test_plan.json`](../outputs/q1_3/test_plan.json). `read_test_log()` checks its hash chain, and `head()` gives the anchor a result row stores.
+- `selection.load(removed=True)` returns the 165,314 games the 15-minute rule removes. Models are scored on them, never fitted.
+- `scripts/q1_3/` writes the protocol's reports to `outputs/q1_3/`:
+  - `splits.py` writes the split manifest, `splits.md` and `splits.json`, with the hashes that pin the split and the size of every design;
+  - `coverage.py` recomputes how much the random split exposes the test players, the regional overlap, the two crawls' id namespaces and the variance inflation;
+  - `variance_check.py` checks the clustered intervals' coverage on synthetic worlds;
+  - `synthetic.py` validates the leave-players-out readout and the leakage checks on synthetic worlds whose leak is known.
+
+## 5. How to run everything
 
 One-time setup, on Windows, from the project root:
 
@@ -61,23 +84,30 @@ py -3.13 -m venv .venv
 | Audit the arrays | `.venv\Scripts\python -m scripts.p0.audit` |
 | Print one game from the database and from the arrays | `.venv\Scripts\python -m scripts.p0.show_game` |
 | Apply Q1's selection and write its manifest (about 6 seconds) | `.venv\Scripts\python -m scripts.q1_2.select` |
+| Write the split manifest (about 1 minute, 0.9 GB) | `.venv\Scripts\python -m scripts.q1_3.splits` |
+| Recompute the split's coverage statistics (about 2 minutes, 1.0 GB) | `.venv\Scripts\python -m scripts.q1_3.coverage` |
+| Check the clustered intervals on synthetic worlds (about 3 minutes; `--fast` for seconds) | `.venv\Scripts\python -m scripts.q1_3.variance_check` |
+| Validate the leave-players-out readout on synthetic worlds (about 6 minutes; `--fast` for seconds) | `.venv\Scripts\python -m scripts.q1_3.synthetic` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
 
-## 5. Repository map
+## 6. Repository map
 
 | Path | What it is |
 |---|---|
 | `src/` | Reusable library code. |
 | `src/dataset.py` | The field registry and the loader for the P0 arrays (§2). The P0 manifest records its hash. |
 | `src/selection.py` | Q1's selection rule, field uses, record, team swap and rare-role definition (§3). |
+| `src/splits.py` | Q1's folds, reserved ids, nested subsamples and fitting designs (§4). |
+| `src/evaluation.py` | Q1's losses, estimates, clustered intervals, metrics, leakage checks and test log (§4). |
 | `src/champion_labels.py` | Hand-made champion labels: class, damage type, range and scaling. Q2 uses them only as a held-out probe (roadmap §8). |
 | `scripts/` | Entry points, one folder per stage, run as `python -m scripts.<stage>.<name>`. |
 | `scripts/p0/` | Build, verify and audit the P0 arrays, and print one game. The P0 manifest records the hash of `build.py`. |
 | `scripts/q1_2/` | Write the Q1 selection manifest. |
+| `scripts/q1_3/` | Write the split manifest and coverage report, and run the synthetic validations (§4). |
 | `scripts/feasibility_audit/` | The read-only extraction and the analyses behind the feasibility study. |
 | `tests/` | Unit and integration tests on synthetic data, local-only checks against the real data, and the check that active code never imports `legacy/` ([`CI.md`](CI.md)). |
-| `outputs/p0/`, `outputs/q1_2/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. |
+| `outputs/p0/`, `outputs/q1_2/`, `outputs/q1_3/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. `outputs/q1_3/test_plan.json` is the test plan, written by hand. |
 | `data/collector/` | The fixed dataset `drafts.sqlite` (read-only), the collector log and old CSV exports. Git-ignored. |
 | `data/arrays/` | The P0 arrays and their manifest. Git-ignored. |
 | `docs/` | The roadmap, this overview, the frozen feasibility study, the CI guide, and `research/`, which holds one brief and report per stage. |

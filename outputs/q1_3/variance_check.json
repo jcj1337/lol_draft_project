@@ -1,0 +1,398 @@
+{
+ "config": {
+  "games": 20000,
+  "players": 20000,
+  "replicates": 4000,
+  "truth_games": 20000000,
+  "other_worlds": 5,
+  "seed": 20261216
+ },
+ "parameters": {
+  "beta": 0.6,
+  "marker_share": 0.25,
+  "tau": 0.4,
+  "activity_sigma": 1.2,
+  "duo_team_share": 0.3,
+  "duo_pairs_per_id": 0.1,
+  "nominal": 0.95
+ },
+ "worlds": {
+  "solo": {
+   "games": 20000,
+   "ids": 20000,
+   "max_games_per_id": 422,
+   "ids_with_100_games": 132,
+   "effective_ids": 333.7,
+   "duo_pairs": 0,
+   "game_pairs_sharing_a_duo": 0
+  },
+  "duo": {
+   "games": 20000,
+   "ids": 24000,
+   "max_games_per_id": 288,
+   "ids_with_100_games": 95,
+   "effective_ids": 491.0,
+   "duo_pairs": 2000,
+   "game_pairs_sharing_a_duo": 165650
+  }
+ },
+ "scenarios": [
+  {
+   "name": "a",
+   "title": "no player effects",
+   "statistic": "mean",
+   "tau": 0.0,
+   "markers": "per appearance",
+   "duos": false,
+   "replicates": 4000,
+   "truth": 0.49061422373559643,
+   "truth_mc_se": 0.00018675222635518082,
+   "truth_mc_se_in_sd": 0.0204,
+   "mean_estimate": 0.490798325,
+   "bias_in_sd": 0.02,
+   "empirical_variance": 8.385481964928731e-05,
+   "design_effect": 1.026,
+   "mean_inflation": 0.982,
+   "clustered": {
+    "coverage": 0.9513,
+    "coverage_se": 0.0034,
+    "mean_variance": 8.739150866152053e-05,
+    "variance_ratio": 1.042
+   },
+   "independent": {
+    "coverage": 0.9445,
+    "coverage_se": 0.0036,
+    "mean_variance": 8.170604976606251e-05,
+    "variance_ratio": 0.974
+   }
+  },
+  {
+   "name": "b",
+   "title": "player effects",
+   "statistic": "mean",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": false,
+   "replicates": 4000,
+   "truth": 0.3969423425097957,
+   "truth_mc_se": 0.00016901426490065698,
+   "truth_mc_se_in_sd": 0.0127,
+   "mean_estimate": 0.39704843749999996,
+   "bias_in_sd": 0.008,
+   "empirical_variance": 0.00017583360408461487,
+   "design_effect": 2.048,
+   "mean_inflation": 2.014,
+   "clustered": {
+    "coverage": 0.9477,
+    "coverage_se": 0.0035,
+    "mean_variance": 0.00017297624905400963,
+    "variance_ratio": 0.984
+   },
+   "independent": {
+    "coverage": 0.8243,
+    "coverage_se": 0.006,
+    "mean_variance": 8.586345430665626e-05,
+    "variance_ratio": 0.488
+   }
+  },
+  {
+   "name": "c",
+   "title": "player effects and duos",
+   "statistic": "mean",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": true,
+   "replicates": 4000,
+   "truth": 0.3969423425097957,
+   "truth_mc_se": 0.00016901426490065698,
+   "truth_mc_se_in_sd": 0.0127,
+   "mean_estimate": 0.3970328125,
+   "bias_in_sd": 0.007,
+   "empirical_variance": 0.00017616219701409728,
+   "design_effect": 2.052,
+   "mean_inflation": 2.162,
+   "clustered": {
+    "coverage": 0.9545,
+    "coverage_se": 0.0033,
+    "mean_variance": 0.00018570785696944353,
+    "variance_ratio": 1.054
+   },
+   "independent": {
+    "coverage": 0.8267,
+    "coverage_se": 0.006,
+    "mean_variance": 8.585791075709375e-05,
+    "variance_ratio": 0.487
+   }
+  },
+  {
+   "name": "d",
+   "title": "ratio",
+   "statistic": "ratio",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": false,
+   "replicates": 4000,
+   "truth": 0.21170230040215718,
+   "truth_mc_se": 5.522643708287871e-05,
+   "truth_mc_se_in_sd": 0.0092,
+   "mean_estimate": 0.21159009805595028,
+   "bias_in_sd": -0.019,
+   "empirical_variance": 3.592664123594987e-05,
+   "design_effect": 1.738,
+   "mean_inflation": 1.726,
+   "clustered": {
+    "coverage": 0.9465,
+    "coverage_se": 0.0036,
+    "mean_variance": 3.5684092191910294e-05,
+    "variance_ratio": 0.993
+   },
+   "independent": {
+    "coverage": 0.8618,
+    "coverage_se": 0.0055,
+    "mean_variance": 2.0676735795480622e-05,
+    "variance_ratio": 0.576
+   }
+  },
+  {
+   "name": "e",
+   "title": "regression slope",
+   "statistic": "slope",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": false,
+   "replicates": 4000,
+   "truth": 0.0996920420350375,
+   "truth_mc_se": 0.00012061317154104776,
+   "truth_mc_se_in_sd": 0.0169,
+   "mean_estimate": 0.09975620186026911,
+   "bias_in_sd": 0.009,
+   "empirical_variance": 5.0646987806435474e-05,
+   "design_effect": 1.198,
+   "mean_inflation": 1.198,
+   "clustered": {
+    "coverage": 0.95,
+    "coverage_se": 0.0034,
+    "mean_variance": 5.159445970505581e-05,
+    "variance_ratio": 1.019
+   },
+   "independent": {
+    "coverage": 0.9285,
+    "coverage_se": 0.0041,
+    "mean_variance": 4.229219199040933e-05,
+    "variance_ratio": 0.835
+   }
+  }
+ ],
+ "other_worlds": [
+  {
+   "world": {
+    "games": 20000,
+    "ids": 20000,
+    "max_games_per_id": 521,
+    "ids_with_100_games": 125,
+    "effective_ids": 293.4,
+    "duo_pairs": 0,
+    "game_pairs_sharing_a_duo": 0
+   },
+   "name": "b",
+   "title": "player effects",
+   "statistic": "mean",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": false,
+   "replicates": 2000,
+   "truth": 0.3969423425097957,
+   "truth_mc_se": 0.00016901426490065698,
+   "truth_mc_se_in_sd": 0.0127,
+   "mean_estimate": 0.396946075,
+   "bias_in_sd": 0.0,
+   "empirical_variance": 0.00017629152910892946,
+   "design_effect": 2.054,
+   "mean_inflation": 2.079,
+   "clustered": {
+    "coverage": 0.9495,
+    "coverage_se": 0.0049,
+    "mean_variance": 0.00017851573413178322,
+    "variance_ratio": 1.013
+   },
+   "independent": {
+    "coverage": 0.829,
+    "coverage_se": 0.0084,
+    "mean_variance": 8.582743175793751e-05,
+    "variance_ratio": 0.487
+   }
+  },
+  {
+   "world": {
+    "games": 20000,
+    "ids": 20000,
+    "max_games_per_id": 506,
+    "ids_with_100_games": 109,
+    "effective_ids": 254.7,
+    "duo_pairs": 0,
+    "game_pairs_sharing_a_duo": 0
+   },
+   "name": "b",
+   "title": "player effects",
+   "statistic": "mean",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": false,
+   "replicates": 2000,
+   "truth": 0.3969423425097957,
+   "truth_mc_se": 0.00016901426490065698,
+   "truth_mc_se_in_sd": 0.0126,
+   "mean_estimate": 0.39708029999999994,
+   "bias_in_sd": 0.01,
+   "empirical_variance": 0.00018083296089044522,
+   "design_effect": 2.106,
+   "mean_inflation": 2.091,
+   "clustered": {
+    "coverage": 0.947,
+    "coverage_se": 0.005,
+    "mean_variance": 0.00017956106737689902,
+    "variance_ratio": 0.993
+   },
+   "independent": {
+    "coverage": 0.834,
+    "coverage_se": 0.0083,
+    "mean_variance": 8.586403214037501e-05,
+    "variance_ratio": 0.475
+   }
+  },
+  {
+   "world": {
+    "games": 20000,
+    "ids": 20000,
+    "max_games_per_id": 774,
+    "ids_with_100_games": 120,
+    "effective_ids": 117.2,
+    "duo_pairs": 0,
+    "game_pairs_sharing_a_duo": 0
+   },
+   "name": "b",
+   "title": "player effects",
+   "statistic": "mean",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": false,
+   "replicates": 2000,
+   "truth": 0.3969423425097957,
+   "truth_mc_se": 0.00016901426490065698,
+   "truth_mc_se_in_sd": 0.0125,
+   "mean_estimate": 0.3973912,
+   "bias_in_sd": 0.033,
+   "empirical_variance": 0.00018400048530265134,
+   "design_effect": 2.144,
+   "mean_inflation": 2.122,
+   "clustered": {
+    "coverage": 0.9455,
+    "coverage_se": 0.0051,
+    "mean_variance": 0.00018222555940077906,
+    "variance_ratio": 0.99
+   },
+   "independent": {
+    "coverage": 0.8185,
+    "coverage_se": 0.0086,
+    "mean_variance": 8.5840341283875e-05,
+    "variance_ratio": 0.467
+   }
+  },
+  {
+   "world": {
+    "games": 20000,
+    "ids": 20000,
+    "max_games_per_id": 922,
+    "ids_with_100_games": 133,
+    "effective_ids": 85.5,
+    "duo_pairs": 0,
+    "game_pairs_sharing_a_duo": 0
+   },
+   "name": "b",
+   "title": "player effects",
+   "statistic": "mean",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": false,
+   "replicates": 2000,
+   "truth": 0.3969423425097957,
+   "truth_mc_se": 0.00016901426490065698,
+   "truth_mc_se_in_sd": 0.0124,
+   "mean_estimate": 0.39722165000000004,
+   "bias_in_sd": 0.02,
+   "empirical_variance": 0.00018611728241870937,
+   "design_effect": 2.167,
+   "mean_inflation": 2.209,
+   "clustered": {
+    "coverage": 0.9495,
+    "coverage_se": 0.0049,
+    "mean_variance": 0.0001897654359436507,
+    "variance_ratio": 1.02
+   },
+   "independent": {
+    "coverage": 0.8145,
+    "coverage_se": 0.0087,
+    "mean_variance": 8.5879454327375e-05,
+    "variance_ratio": 0.461
+   }
+  },
+  {
+   "world": {
+    "games": 20000,
+    "ids": 20000,
+    "max_games_per_id": 714,
+    "ids_with_100_games": 124,
+    "effective_ids": 155.9,
+    "duo_pairs": 0,
+    "game_pairs_sharing_a_duo": 0
+   },
+   "name": "b",
+   "title": "player effects",
+   "statistic": "mean",
+   "tau": 0.4,
+   "markers": "per id",
+   "duos": false,
+   "replicates": 2000,
+   "truth": 0.3969423425097957,
+   "truth_mc_se": 0.00016901426490065698,
+   "truth_mc_se_in_sd": 0.0124,
+   "mean_estimate": 0.39748985,
+   "bias_in_sd": 0.04,
+   "empirical_variance": 0.00018564498196848423,
+   "design_effect": 2.163,
+   "mean_inflation": 2.163,
+   "clustered": {
+    "coverage": 0.9485,
+    "coverage_se": 0.0049,
+    "mean_variance": 0.00018563498795992853,
+    "variance_ratio": 1.0
+   },
+   "independent": {
+    "coverage": 0.8205,
+    "coverage_se": 0.0086,
+    "mean_variance": 8.583003334937502e-05,
+    "variance_ratio": 0.462
+   }
+  }
+ ],
+ "fast": false,
+ "run": {
+  "seconds": 150.5,
+  "memory": {
+   "peak_working_set_mb": 68,
+   "peak_private_mb": 89
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "5031e84ef17927cc89585e6a127acd5207192691",
+   "git_dirty": true,
+   "files": {
+    "src/evaluation.py": "0db60c2f8058ace81fdb753741daaa57719b67a2915e2860aea1f4f20cadbc1f",
+    "scripts/q1_3/variance_check.py": "37406fa2fc9b465caad9ee362ca4c76fb9f5541f67193888a7e881a87051b214"
+   }
+  }
+ }
+}

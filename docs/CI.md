@@ -12,12 +12,13 @@ From the project root:
 .venv\Scripts\python -m unittest discover -s tests -t .
 ```
 
-This is the command CI runs. It takes about 17 seconds on the project machine. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
+This is the command CI runs. Since stage 1.3 it runs 149 tests in about 36 seconds on the project machine, and about 32 seconds without the real data. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
 
-Five tests run only locally. CI has no data, so it reports them as skipped:
+Eight tests run only locally. CI has no data, so it reports them as skipped:
 
 - the two tests in `tests/test_real_data.py`, which need `data/arrays/` and `data/collector/drafts.sqlite`;
-- the three tests of `test_selection.RealSelection`, which need `data/arrays/` and the committed `outputs/q1_2/selection.json`.
+- the three tests of `test_selection.RealSelection`, which need `data/arrays/` and the committed `outputs/q1_2/selection.json`;
+- the three tests of `test_q1_3_reports.RealSplits`, which need `data/arrays/` and the committed `outputs/q1_3/splits.json`.
 
 ## What happens on every push
 
@@ -101,10 +102,14 @@ Every test of the data layer uses synthetic data from [`tests/synthetic.py`](../
 | `test_selection.TeamSwap` | Swapping the teams in the raw game and encoding it differs from encoding the game and swapping the record. Swapping twice changes the record. A pick changes role, or the context changes. The signed strength incidences fail to change sign. A pair of slots changes class (lane, cross-role enemy or ally). |
 | `test_selection.RareRole` | The rare-role boundary is off: a role with exactly 1% of a champion's picks is not rare, and 0.5% is. Shares ignore one side. Counting in blocks changes the counts. |
 | `test_selection.Manifest` | The selection manifest miscounts per patch or per server, fails to reconcile with the P0 audit, or mis-scores the baselines when a group always or never wins. A changed P0 array passes the hash check. |
+| `test_splits` | The keyed hash differs from SplitMix64's published outputs or from an independent pure-Python version, or depends on array order. Fold or reservation shares leave binomial tolerance. A subsample is not nested or not inside its pool. Any design lets a test game, a validation game, a game with a reserved id or a held-out server's game into a set it must not enter (Q1.3 §7). `splits.load` misaligns with the selection. `selection.load(removed=True)` is not the exact complement. |
+| `test_evaluation` | A loss, gain or metric departs from its hand-computed value. The clustered variance fails to reduce to the independent formula without shared ids, miscounts games that share one or two ids, or loses its floor. An influence value disagrees with the jackknife, the HC0 sandwich or finite differences. The leak bracket misses a corner of the ρ square. Relabelling or permuting outcomes is not deterministic or not confined to its mask or group. The test log misses an edited, removed or reordered line, or an anchored last line. The clustered intervals cover off nominal on synthetic worlds (`scripts/q1_3/variance_check.py`, fast run). |
+| `test_synthetic` | On synthetic worlds with a known leak (`scripts/q1_3/synthetic.py`, fast run), the leave-players-out slope finds a leak where none exists, misses a strong one, or its widened bracket misses the truth. A refit after relabelling the test outcomes changes any prediction, or a planted leak through all games' outcomes goes unnoticed. The permutation test fails, or misses a planted evaluation bug that scores training games. |
+| `test_q1_3_reports` | The split manifest or coverage report fails on a synthetic build, or miscounts a fixture whose answers were derived by hand. Its brief-reproduction checks pass on data that cannot reproduce the brief. |
 
 ## What CI cannot verify
 
-- **The real data.** CI has no database. After any change to the build, run the build, `python -m scripts.p0.audit` and the local test command. `tests/test_real_data.py` checks one real game from every partition and boundary, and the audit checks all 11.6M. After any change to the selection, run `python -m scripts.q1_2.select` and the local test command. `test_selection.RealSelection` checks the real selection against the committed manifest.
+- **The real data.** CI has no database. After any change to the build, run the build, `python -m scripts.p0.audit` and the local test command. `tests/test_real_data.py` checks one real game from every partition and boundary, and the audit checks all 11.6M. After any change to the selection, run `python -m scripts.q1_2.select` and the local test command. `test_selection.RealSelection` checks the real selection against the committed manifest. After any change to `src/splits.py`, run `python -m scripts.q1_3.splits` and the local test command. `test_q1_3_reports.RealSplits` checks the real fold assignment and reservation against the committed split manifest.
 - **Windows-specific behaviour.** CI runs Linux. Two behaviours are tested only on the project machine: Windows refusing to delete a file that a memory map still holds open, which the build works around, and the Windows memory probe.
 - **Scale.** Memory use and running time on 11.6M games show up only in a local full build. Each manifest records them.
 - **Whether results are right.** Tests prove the code does what it was designed to do. They cannot show that the design answers the research question. That is what the stage briefs and reports are for.

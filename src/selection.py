@@ -61,9 +61,10 @@ def mask(root: Path = dataset.ROOT) -> np.ndarray:
     return np.asarray(dataset.load("duration", root)) >= MIN_DURATION
 
 
-def load(root: Path = dataset.ROOT) -> Games:
-    """The selected games' inputs and target, read into memory."""
-    keep = mask(root)
+def load(root: Path = dataset.ROOT, removed: bool = False) -> Games:
+    """The selected games' inputs and target, read into memory. With removed=True, the games the
+    rule removes instead: models are scored on them, never fitted (docs/research/Q1.3.md §11)."""
+    keep = mask(root) != removed
     return Games(**{name: dataset.load(name, root)[keep] for name in INPUTS + (TARGET,)})
 
 

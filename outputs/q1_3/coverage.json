@@ -1,0 +1,752 @@
+{
+ "p0": {
+  "built_at": "2026-12-15T14:06:36+00:00",
+  "limit": null,
+  "n_games": 11615690,
+  "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+  "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+  "arrays": {
+   "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+   "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+   "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071",
+   "player_hash": "faf10446ec4458dbbf2f96a5df852efae891b26aa2e8d5d5a750e2285570e0a5",
+   "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+   "crawled_from": "107c8298892b9d80c784c751a73438ceae4c0724e49059f6ddb111754686e780",
+   "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+   "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+   "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+   "progress_player": "dc92c3276fd1f7227301fda2ad2bde7142b8122b61b25aa15faac2bdfdbb94ab"
+  }
+ },
+ "selection": {
+  "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+  "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+  "selected": 11450376
+ },
+ "degree": {
+  "ids": 7384496,
+  "crawled_ids": 440158,
+  "bands": [
+   {
+    "games": "1",
+    "ids": 1916743,
+    "crawled_ids": 11577,
+    "appearance_share": 0.016739563836156997
+   },
+   {
+    "games": "2-4",
+    "ids": 1982939,
+    "crawled_ids": 28444,
+    "appearance_share": 0.0475389716459966
+   },
+   {
+    "games": "5-19",
+    "ids": 2135336,
+    "crawled_ids": 94338,
+    "appearance_share": 0.18162890022126785
+   },
+   {
+    "games": "20-99",
+    "ids": 1129143,
+    "crawled_ids": 175282,
+    "appearance_share": 0.4102315330081737
+   },
+   {
+    "games": "100+",
+    "ids": 220335,
+    "crawled_ids": 130517,
+    "appearance_share": 0.34386103128840484
+   }
+  ]
+ },
+ "namespaces": {
+  "ids_per_source": {
+   "diamond_plus": 3359662,
+   "emerald": 4024834
+  },
+  "ids_in_more_than_one_source": 0,
+  "games_without_crawled_id": 3739538,
+  "games_without_crawled_id_per_source": {
+   "diamond_plus": 46,
+   "emerald": 3739492
+  },
+  "high_degree": 100,
+  "high_degree_ids": 220335,
+  "high_degree_ids_not_crawled": 89818
+ },
+ "regional": {
+  "multi_server_ids": 3939,
+  "random_halves_pick_distance": 0.0013268856909175776,
+  "random_halves": "u(rowid, FOLD_KEY) < 0.5 against the rest",
+  "servers": [
+   {
+    "platform": "BR1",
+    "games": 493734,
+    "multi_server_appearance_share": 2.673504356596872e-05,
+    "games_with_multi_server_id": 0.0002673504356596872,
+    "pick_distance_from_rest": 0.13652093476442292,
+    "source_shares": {
+     "diamond_plus": 0.06921135672244569,
+     "emerald": 0.9307886432775543
+    },
+    "blue_win_rate": 0.4987584407798531,
+    "patch_shares": {
+     "16.19": 0.38436283504883195,
+     "16.20": 0.3311195907107876,
+     "16.21": 0.1927353595255745,
+     "16.22": 0.09020849283217279,
+     "16.23": 0.0015737218826331588
+    }
+   },
+   {
+    "platform": "EUN1",
+    "games": 870623,
+    "multi_server_appearance_share": 0.005119092879466772,
+    "games_with_multi_server_id": 0.048551439601297,
+    "pick_distance_from_rest": 0.11604795465415345,
+    "source_shares": {
+     "diamond_plus": 0.7426762215103437,
+     "emerald": 0.25732377848965626
+    },
+    "blue_win_rate": 0.4959000623691311,
+    "patch_shares": {
+     "16.19": 0.2958088633082287,
+     "16.20": 0.3060429140971465,
+     "16.21": 0.24540128161098432,
+     "16.22": 0.1424669460834368,
+     "16.23": 0.010279994900203647
+    }
+   },
+   {
+    "platform": "EUW1",
+    "games": 2268656,
+    "multi_server_appearance_share": 0.0030362470114464247,
+    "games_with_multi_server_id": 0.028952824932471033,
+    "pick_distance_from_rest": 0.10211397761712174,
+    "source_shares": {
+     "diamond_plus": 0.7431708465276358,
+     "emerald": 0.25682915347236424
+    },
+    "blue_win_rate": 0.49540873539223224,
+    "patch_shares": {
+     "16.19": 0.29749772552559756,
+     "16.20": 0.3039636683569479,
+     "16.21": 0.2467690121375828,
+     "16.22": 0.14071855759533397,
+     "16.23": 0.011051036384537806
+    }
+   },
+   {
+    "platform": "JP1",
+    "games": 305678,
+    "multi_server_appearance_share": 0.0014960186863300598,
+    "games_with_multi_server_id": 0.01428627509994177,
+    "pick_distance_from_rest": 0.124811361487768,
+    "source_shares": {
+     "diamond_plus": 0.7072605813961096,
+     "emerald": 0.29273941860389036
+    },
+    "blue_win_rate": 0.5177016337453137,
+    "patch_shares": {
+     "16.19": 0.2518532573492368,
+     "16.20": 0.2865498989132355,
+     "16.21": 0.24794718625481715,
+     "16.22": 0.18043823893116287,
+     "16.23": 0.03321141855154771
+    }
+   },
+   {
+    "platform": "KR",
+    "games": 2768012,
+    "multi_server_appearance_share": 0.0,
+    "games_with_multi_server_id": 0.0,
+    "pick_distance_from_rest": 0.16880515320695622,
+    "source_shares": {
+     "diamond_plus": 0.7645725524311311,
+     "emerald": 0.2354274475688689
+    },
+    "blue_win_rate": 0.5085570438278447,
+    "patch_shares": {
+     "16.19": 0.26502739149974786,
+     "16.20": 0.2720772164282525,
+     "16.21": 0.23647332453761039,
+     "16.22": 0.19005986968264588,
+     "16.23": 0.03636219785174342
+    }
+   },
+   {
+    "platform": "LA1",
+    "games": 347533,
+    "multi_server_appearance_share": 0.0020041262268619096,
+    "games_with_multi_server_id": 0.019195299439189947,
+    "pick_distance_from_rest": 0.13924886042386378,
+    "source_shares": {
+     "diamond_plus": 0.0763668486158149,
+     "emerald": 0.9236331513841851
+    },
+    "blue_win_rate": 0.5000129484106546,
+    "patch_shares": {
+     "16.19": 0.379681929485833,
+     "16.20": 0.3312721381854385,
+     "16.21": 0.1953771296538746,
+     "16.22": 0.09176107017175347,
+     "16.23": 0.001907732503100425
+    }
+   },
+   {
+    "platform": "LA2",
+    "games": 266359,
+    "multi_server_appearance_share": 0.0005436272098934145,
+    "games_with_multi_server_id": 0.005417500441133958,
+    "pick_distance_from_rest": 0.11189390035627739,
+    "source_shares": {
+     "diamond_plus": 0.058638904636224044,
+     "emerald": 0.941361095363776
+    },
+    "blue_win_rate": 0.4983462169478035,
+    "patch_shares": {
+     "16.19": 0.38855454480607,
+     "16.20": 0.3318603839179453,
+     "16.21": 0.1926009633614783,
+     "16.22": 0.08554619892701204,
+     "16.23": 0.0014379089874943217
+    }
+   },
+   {
+    "platform": "ME1",
+    "games": 150,
+    "multi_server_appearance_share": 0.058666666666666666,
+    "games_with_multi_server_id": 0.5066666666666667,
+    "pick_distance_from_rest": 0.24926140182735257,
+    "source_shares": {
+     "diamond_plus": 0.9733333333333334,
+     "emerald": 0.02666666666666667
+    },
+    "blue_win_rate": 0.4666666666666667,
+    "patch_shares": {
+     "16.19": 0.22666666666666666,
+     "16.20": 0.22,
+     "16.21": 0.14666666666666667,
+     "16.22": 0.3333333333333333,
+     "16.23": 0.07333333333333333
+    }
+   },
+   {
+    "platform": "NA1",
+    "games": 1359050,
+    "multi_server_appearance_share": 0.0011475663147051248,
+    "games_with_multi_server_id": 0.01118428313895736,
+    "pick_distance_from_rest": 0.09099263119044117,
+    "source_shares": {
+     "diamond_plus": 0.8054427725249255,
+     "emerald": 0.1945572274750745
+    },
+    "blue_win_rate": 0.4972936978036128,
+    "patch_shares": {
+     "16.19": 0.2656716088444134,
+     "16.20": 0.2715485081490747,
+     "16.21": 0.23377947831205623,
+     "16.22": 0.1848129207902579,
+     "16.23": 0.044187483904197786
+    }
+   },
+   {
+    "platform": "OC1",
+    "games": 210667,
+    "multi_server_appearance_share": 0.0009669288497961237,
+    "games_with_multi_server_id": 0.009488909036536335,
+    "pick_distance_from_rest": 0.07210823612844783,
+    "source_shares": {
+     "diamond_plus": 0.67991664570151,
+     "emerald": 0.32008335429849005
+    },
+    "blue_win_rate": 0.502674837539814,
+    "patch_shares": {
+     "16.19": 0.25927648848656887,
+     "16.20": 0.27561981705725147,
+     "16.21": 0.24287145115276718,
+     "16.22": 0.18154243426830022,
+     "16.23": 0.04068980903511229
+    }
+   },
+   {
+    "platform": "RU",
+    "games": 35,
+    "multi_server_appearance_share": 0.0,
+    "games_with_multi_server_id": 0.0,
+    "pick_distance_from_rest": 0.45105763749743344,
+    "source_shares": {
+     "diamond_plus": 0.0,
+     "emerald": 1.0
+    },
+    "blue_win_rate": 0.5142857142857142,
+    "patch_shares": {
+     "16.19": 0.22857142857142856,
+     "16.20": 0.7714285714285715,
+     "16.21": 0.0,
+     "16.22": 0.0,
+     "16.23": 0.0
+    }
+   },
+   {
+    "platform": "SG2",
+    "games": 309988,
+    "multi_server_appearance_share": 0.0011242370672413125,
+    "games_with_multi_server_id": 0.011055266655483438,
+    "pick_distance_from_rest": 0.08710137786876918,
+    "source_shares": {
+     "diamond_plus": 0.6584351652322026,
+     "emerald": 0.3415648347677975
+    },
+    "blue_win_rate": 0.49910641702259445,
+    "patch_shares": {
+     "16.19": 0.2550227750751642,
+     "16.20": 0.27393641044169453,
+     "16.21": 0.24051576190046067,
+     "16.22": 0.19034930384401977,
+     "16.23": 0.04017574873866085
+    }
+   },
+   {
+    "platform": "TR1",
+    "games": 448309,
+    "multi_server_appearance_share": 0.0074238973565108,
+    "games_with_multi_server_id": 0.068796298981283,
+    "pick_distance_from_rest": 0.1321038526407549,
+    "source_shares": {
+     "diamond_plus": 0.7521397072108746,
+     "emerald": 0.24786029278912536
+    },
+    "blue_win_rate": 0.5016896827857571,
+    "patch_shares": {
+     "16.19": 0.30578462622878416,
+     "16.20": 0.3096636471719283,
+     "16.21": 0.24128224059744507,
+     "16.22": 0.13265850116772138,
+     "16.23": 0.010610984834121108
+    }
+   },
+   {
+    "platform": "TW2",
+    "games": 250439,
+    "multi_server_appearance_share": 0.0004795578963340374,
+    "games_with_multi_server_id": 0.004779607010090282,
+    "pick_distance_from_rest": 0.10045422940519153,
+    "source_shares": {
+     "diamond_plus": 0.6844620845794784,
+     "emerald": 0.31553791542052156
+    },
+    "blue_win_rate": 0.49791366360670664,
+    "patch_shares": {
+     "16.19": 0.25800693981368716,
+     "16.20": 0.2712157451515139,
+     "16.21": 0.2456925638578656,
+     "16.22": 0.18620502397789482,
+     "16.23": 0.03887972719903849
+    }
+   },
+   {
+    "platform": "VN2",
+    "games": 1551143,
+    "multi_server_appearance_share": 0.0001944372633599868,
+    "games_with_multi_server_id": 0.0019366364029622027,
+    "pick_distance_from_rest": 0.18735115856310242,
+    "source_shares": {
+     "diamond_plus": 0.6567350656902684,
+     "emerald": 0.3432649343097316
+    },
+    "blue_win_rate": 0.5138301239795429,
+    "patch_shares": {
+     "16.19": 0.2537277349670533,
+     "16.20": 0.27460137459924716,
+     "16.21": 0.2459650722080427,
+     "16.22": 0.18883687706420363,
+     "16.23": 0.0368689411614532
+    }
+   }
+  ]
+ },
+ "exposure": {
+  "by_id": {
+   "0": 0.02365550226700692,
+   "1-4": 0.08482862650160557,
+   "5-19": 0.22060874101983657,
+   "20-99": 0.4298306239126116,
+   "100+": 0.24107650629893929
+  },
+  "unseen_per_test_game": {
+   "mean": 0.23655502267006917,
+   "games": 2290465,
+   "games_with_none": 1955281,
+   "share_with_none": 0.8536611561407836,
+   "distribution": [
+    1955281,
+    223932,
+    64821,
+    23184,
+    10604,
+    5650,
+    3266,
+    1945,
+    1221,
+    560,
+    1
+   ]
+  }
+ },
+ "inflation": {
+  "outcome_centred_by_server": {
+   "test": {
+    "games": 2290465,
+    "mean": 0.00010784271399224943,
+    "se": 0.00034687192704331934,
+    "se_independent": 0.00033034200239330925,
+    "inflation": 1.1025815276634583
+   },
+   "all": {
+    "games": 11450376,
+    "mean": -2.4781923925743016e-17,
+    "se": 0.00017179846444808145,
+    "se_independent": 0.0001477437254099646,
+    "inflation": 1.3521362747023558
+   }
+  },
+  "rare_role": {
+   "test": {
+    "games": 2290465,
+    "mean": 0.007195482140089458,
+    "se": 0.0001646179091624613,
+    "se_independent": 0.00016070071123869715,
+    "inflation": 1.0493456461036235
+   },
+   "all": {
+    "games": 11450376,
+    "mean": 0.007101076855467453,
+    "se": 7.966253247427197e-05,
+    "se_independent": 7.196538439043095e-05,
+    "inflation": 1.2253521529387144
+   }
+  }
+ },
+ "cells": {
+  "per_patch": {
+   "strength": {
+    "appearances": 22904650,
+    "leverage": {
+     "mean": 0.00018459919265232047,
+     "p50": 9.361922564417829e-06,
+     "p90": 0.0002294242658423493,
+     "p99": 0.0024940929377789446,
+     "p99.9": 0.019011406844106463,
+     "max": 1.0,
+     "share_above_0.01": 0.002166677945308049,
+     "share_above_0.1": 9.037466191362889e-05
+    },
+    "own_games": {
+     "0": 0.4109277373808375,
+     "1-4": 0.326136919795762,
+     "5-19": 0.19454224360555608,
+     "20-99": 0.06750611775338196,
+     "100+": 0.0008869814644624564,
+     "share_nonzero": 0.5890722626191625
+    },
+    "cell_games": {
+     "p10": 17484.0,
+     "p50": 100203.0,
+     "p90": 256715.0,
+     "max": 433582,
+     "share_under_100": 0.0004069915934100718,
+     "share_under_1000": 0.0060851835762607154
+    }
+   },
+   "lane": {
+    "appearances": 22904650,
+    "leverage": {
+     "mean": 0.00022605266464200424,
+     "p50": 0.0,
+     "p90": 0.00011748120300751879,
+     "p99": 0.003105590062111801,
+     "p99.9": 0.029850746268656716,
+     "max": 1.0,
+     "share_above_0.01": 0.003219171652917639,
+     "share_above_0.1": 0.00020956443342290756
+    },
+    "own_games": {
+     "0": 0.8789628743508414,
+     "1-4": 0.11691477494744516,
+     "5-19": 0.004102398421281268,
+     "20-99": 1.9952280432139324e-05,
+     "100+": 0.0,
+     "share_nonzero": 0.12103712564915858
+    },
+    "cell_games": {
+     "p10": 198.0,
+     "p50": 2263.0,
+     "p90": 10738.0,
+     "max": 52388,
+     "share_under_100": 0.061086897202096514,
+     "share_under_1000": 0.29044538990990915
+    }
+   },
+   "ally_adc_support": {
+    "appearances": 9161860,
+    "leverage": {
+     "mean": 0.0006576112706129207,
+     "p50": 0.0,
+     "p90": 0.00015878056525881233,
+     "p99": 0.005060728744939271,
+     "p99.9": 0.13333333333333333,
+     "max": 1.0,
+     "share_above_0.01": 0.0061952485630647055,
+     "share_above_0.1": 0.001222350046824553
+    },
+    "own_games": {
+     "0": 0.8271970975325971,
+     "1-4": 0.15486222229983868,
+     "5-19": 0.016882707223205767,
+     "20-99": 0.00105797294435846,
+     "100+": 0.0,
+     "share_nonzero": 0.1728029024674029
+    },
+    "cell_games": {
+     "p10": 347.0,
+     "p50": 4529.0,
+     "p90": 23205.0,
+     "max": 76150,
+     "share_under_100": 0.04408755427391381,
+     "share_under_1000": 0.19908795812204072
+    }
+   }
+  },
+  "pooled": {
+   "strength": {
+    "appearances": 22904650,
+    "leverage": {
+     "mean": 0.00010433609482441271,
+     "p50": 6.417482934843296e-06,
+     "p90": 0.0001373571485654919,
+     "p99": 0.0013673655423883319,
+     "p99.9": 0.010118632240055827,
+     "max": 0.4461942257217848,
+     "share_above_0.01": 0.0010130693985719056,
+     "share_above_0.1": 3.479642779959528e-05
+    },
+    "own_games": {
+     "0": 0.2905156376543628,
+     "1-4": 0.296328038193118,
+     "5-19": 0.23542031858159806,
+     "20-99": 0.15275566315136882,
+     "100+": 0.02498034241955236,
+     "share_nonzero": 0.7094843623456373
+    },
+    "cell_games": {
+     "p10": 87391.0,
+     "p50": 422229.0,
+     "p90": 1071677.0,
+     "max": 1633760,
+     "share_under_100": 2.5715302351269283e-05,
+     "share_under_1000": 0.0009257072253887311
+    }
+   },
+   "lane": {
+    "appearances": 22904650,
+    "leverage": {
+     "mean": 0.00012902549424731718,
+     "p50": 0.0,
+     "p90": 0.00013528138528138528,
+     "p99": 0.001782001782001782,
+     "p99.9": 0.01485148514851485,
+     "max": 1.0,
+     "share_above_0.01": 0.0015820804945720628,
+     "share_above_0.1": 7.286729987142349e-05
+    },
+    "own_games": {
+     "0": 0.7881741480441744,
+     "1-4": 0.1878295891882216,
+     "5-19": 0.02313761616091056,
+     "20-99": 0.0008586466066934007,
+     "100+": 0.0,
+     "share_nonzero": 0.21182585195582557
+    },
+    "cell_games": {
+     "p10": 915.0,
+     "p50": 9356.0,
+     "p90": 42531.0,
+     "max": 190218,
+     "share_under_100": 0.01709906067108644,
+     "share_under_1000": 0.10647418755580199
+    }
+   },
+   "ally_adc_support": {
+    "appearances": 9161860,
+    "leverage": {
+     "mean": 0.00037241202126641135,
+     "p50": 0.0,
+     "p90": 0.0001151670586776164,
+     "p99": 0.0026595744680851063,
+     "p99.9": 0.0641025641025641,
+     "max": 1.0,
+     "share_above_0.01": 0.0037944260226635204,
+     "share_above_0.1": 0.0006981115188400608
+    },
+    "own_games": {
+     "0": 0.7274113553361435,
+     "1-4": 0.2207534277974123,
+     "5-19": 0.04563123645198682,
+     "20-99": 0.0061088032342777555,
+     "100+": 9.517718017957052e-05,
+     "share_nonzero": 0.27258864466385646
+    },
+    "cell_games": {
+     "p10": 1607.0,
+     "p50": 18579.0,
+     "p90": 93601.0,
+     "max": 225759,
+     "share_under_100": 0.015248650383219127,
+     "share_under_1000": 0.07436153794098578
+    }
+   }
+  }
+ },
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "brief Appendix A: ids in the selection",
+   "value": 7384496,
+   "expected": 7384496,
+   "ok": true
+  },
+  {
+   "check": "brief Appendix A: ids with 1 game and with 20 or more",
+   "value": {
+    "1": 1916743,
+    "20+": 1349478
+   },
+   "expected": {
+    "1": 1916743,
+    "20+": 1349478
+   },
+   "ok": true
+  },
+  {
+   "check": "brief \u00a73.5: ids in each crawl's games and in both",
+   "value": {
+    "diamond_plus": 3359662,
+    "emerald": 4024834,
+    "in_both": 0
+   },
+   "expected": {
+    "diamond_plus": 3359662,
+    "emerald": 4024834,
+    "in_both": 0
+   },
+   "ok": true
+  },
+  {
+   "check": "brief Appendix A: games with no crawled id, and those Emerald-crawled",
+   "value": {
+    "games": 3739538,
+    "emerald": 3739492
+   },
+   "expected": {
+    "games": 3739538,
+    "emerald": 3739492
+   },
+   "ok": true
+  },
+  {
+   "check": "brief \u00a73.5: ids with 100 or more games, and those not crawled",
+   "value": {
+    "ids": 220335,
+    "not_crawled": 89818
+   },
+   "expected": {
+    "ids": 220335,
+    "not_crawled": 89818
+   },
+   "ok": true
+  },
+  {
+   "check": "brief \u00a73.4: ids on more than one server",
+   "value": 3939,
+   "expected": 3939,
+   "ok": true
+  },
+  {
+   "check": "brief \u00a72.3: test games with ten unseen ids",
+   "value": 1,
+   "expected": 1,
+   "ok": true
+  },
+  {
+   "check": "brief \u00a72.3: median training games of a test appearance's pooled lane cell",
+   "value": 9356.0,
+   "expected": 9356,
+   "ok": true
+  },
+  {
+   "check": "brief \u00a79.1: variance inflation, rounded",
+   "value": {
+    "outcome_centred_by_server": {
+     "test": 1.1,
+     "all": 1.35
+    },
+    "rare_role": {
+     "test": 1.05,
+     "all": 1.23
+    }
+   },
+   "expected": {
+    "outcome_centred_by_server": {
+     "test": 1.1,
+     "all": 1.35
+    },
+    "rare_role": {
+     "test": 1.05,
+     "all": 1.23
+    }
+   },
+   "ok": true
+  },
+  {
+   "check": "peak private memory under 1,500 MB",
+   "value": 978,
+   "expected": "under 1,500",
+   "ok": true
+  }
+ ],
+ "run": {
+  "seconds": 85.2,
+  "memory": {
+   "peak_working_set_mb": 1543,
+   "peak_private_mb": 978
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "5031e84ef17927cc89585e6a127acd5207192691",
+   "git_dirty": true,
+   "files": {
+    "src/splits.py": "7b03239e18d457a21c569cc4cb9ca9581d7d2cb6c575a49ae68167d8c1088243",
+    "src/selection.py": "d1b0cd024f143a04c85f0a8f931a227b35411e864870807f7eab021f83496e89",
+    "src/dataset.py": "e7e7ec6474cd903c86c3c99110d80ad42f1d7c62cf40f8d2195fc8ff6a7dc98d",
+    "src/evaluation.py": "0db60c2f8058ace81fdb753741daaa57719b67a2915e2860aea1f4f20cadbc1f",
+    "scripts/q1_3/splits.py": "d00eb15bb739486bb18bd778c7019b451b71743378bebd4cc517c4b91fe87ede",
+    "scripts/q1_3/coverage.py": "aef8bccbfa2c00ab5a9bfb98a34989ab671efa308ef322281f8b969e0cb079f6"
+   }
+  }
+ }
+}
