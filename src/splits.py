@@ -9,7 +9,8 @@ with hashes (D-039, D-040, D-041 and D-044).
 - Folds. A selected game goes to train if u(rowid, FOLD_KEY) < 0.70, to validation if it is below
   0.80, and to test otherwise.
 - Reserved ids. A player id is reserved if u(player_hash, RESERVE_KEY) < RESERVE_SHARE. The
-  leave-players-out fit never reads a game that holds one. Reservation holds per id, not per
+  leave-players-out fit never reads a game that holds one. Counting models repeat the readout under
+  each of RESERVE_KEYS and average the slopes (OD-14). Reservation holds per id, not per
   person: the Diamond+ and Emerald crawls share no player id, so one person can hold one id in
   each crawl (Q1.3 §3.5).
 - Nested subsamples. subsample() keeps the n games of a pool with the smallest u(rowid, key). For
@@ -32,6 +33,7 @@ TRAIN, VALIDATION, TEST = range(len(FOLDS))
 FOLD_BOUNDS = (0.70, 0.80)
 FOLD_KEY = 0x513A
 RESERVE_KEY = 0x91A7E
+RESERVE_KEYS = (RESERVE_KEY, 0x91A7F, 0x91A80)
 RESERVE_SHARE = 0.02
 SUBSAMPLE_KEYS = (0x5EED1, 0x5EED2, 0x5EED3)
 HELD_OUT_SERVERS = ("KR", "EUW1", "VN2", "NA1")

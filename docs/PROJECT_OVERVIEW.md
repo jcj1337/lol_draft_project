@@ -1,6 +1,6 @@
 # Project overview
 
-*Last updated 2026-12-16, after stage 1.3 (roadmap D-039 to D-045). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
+*Last updated 2026-12-18, after stage 1.3's benchmark run (roadmap D-039 to D-052). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
 
 ## 1. What we are building
 
@@ -66,7 +66,11 @@ Stage 1.3 defined how every Q1 claim is tested. It fits no model. [`research/Q1.
   - `splits.py` writes the split manifest, `splits.md` and `splits.json`, with the hashes that pin the split and the size of every design;
   - `coverage.py` recomputes how much the random split exposes the test players, the regional overlap, the two crawls' id namespaces and the variance inflation;
   - `variance_check.py` checks the clustered intervals' coverage on synthetic worlds;
-  - `synthetic.py` validates the leave-players-out readout and the leakage checks on synthetic worlds whose leak is known.
+  - `synthetic.py` validates the leave-players-out readout and the leakage checks on synthetic worlds whose leak is known;
+  - `counting.py` holds the feasibility study's counting models on the protocol: per-patch strength cells and 25 role-pair residual groups, scored as `σ(α_server + s h)` (D-050). It also holds their exact leave-ten-players-out evaluation, which recounts each test game's 55 cells without the training games of its ten players (D-051);
+  - `benchmark.py` is the benchmark run of D-046 to D-052. `--dry-run` rehearses it at full scale with coin flips in place of test outcomes. `--freeze` tunes on validation and writes the frozen plan, `outputs/q1_3/benchmark_plan.json`. A plain run checks its gates, reads the test fold once, logs every evaluation in `outputs/q1_3/test_log.jsonl` and writes `benchmark.json`. `--report` writes `benchmark.md` from it through `benchmark_report.py` without reading data.
+
+The benchmark's results are in [`research/Q1.3.md`](research/Q1.3.md) (benchmark report) and [`outputs/q1_3/benchmark.md`](../outputs/q1_3/benchmark.md). The counting pair model improves on the side-and-server baseline by 8.69 × 10⁻³ nats, and exact leave-ten-players-out removal keeps 99.7% of its pair gain.
 
 ## 5. How to run everything
 
@@ -88,6 +92,10 @@ py -3.13 -m venv .venv
 | Recompute the split's coverage statistics (about 2 minutes, 1.0 GB) | `.venv\Scripts\python -m scripts.q1_3.coverage` |
 | Check the clustered intervals on synthetic worlds (about 3 minutes; `--fast` for seconds) | `.venv\Scripts\python -m scripts.q1_3.variance_check` |
 | Validate the leave-players-out readout on synthetic worlds (about 6 minutes; `--fast` for seconds) | `.venv\Scripts\python -m scripts.q1_3.synthetic` |
+| Rehearse the benchmark run at full scale with coin flips for test outcomes (about 31 minutes, 1.4 GB) | `.venv\Scripts\python -m scripts.q1_3.benchmark --dry-run --out <scratch dir>` |
+| Freeze the benchmark plan (about 4 minutes, 1.0 GB). Already done; rerunning changes the plan's hash | `.venv\Scripts\python -m scripts.q1_3.benchmark --freeze` |
+| The benchmark scoring run (about 28 minutes, 1.4 GB). Done once on 2026-12-18; it refuses to run again | `.venv\Scripts\python -m scripts.q1_3.benchmark` |
+| Rewrite `benchmark.md` from `benchmark.json` (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_3.benchmark --report` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
 
@@ -104,10 +112,10 @@ py -3.13 -m venv .venv
 | `scripts/` | Entry points, one folder per stage, run as `python -m scripts.<stage>.<name>`. |
 | `scripts/p0/` | Build, verify and audit the P0 arrays, and print one game. The P0 manifest records the hash of `build.py`. |
 | `scripts/q1_2/` | Write the Q1 selection manifest. |
-| `scripts/q1_3/` | Write the split manifest and coverage report, and run the synthetic validations (§4). |
+| `scripts/q1_3/` | Write the split manifest and coverage report, run the synthetic validations, and the counting benchmark with its exact leave-ten-players-out evaluation (§4). |
 | `scripts/feasibility_audit/` | The read-only extraction and the analyses behind the feasibility study. |
 | `tests/` | Unit and integration tests on synthetic data, local-only checks against the real data, and the check that active code never imports `legacy/` ([`CI.md`](CI.md)). |
-| `outputs/p0/`, `outputs/q1_2/`, `outputs/q1_3/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. `outputs/q1_3/test_plan.json` is the test plan, written by hand. |
+| `outputs/p0/`, `outputs/q1_2/`, `outputs/q1_3/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. `outputs/q1_3/test_plan.json` is the test plan, written by hand, with the benchmark's frozen evaluations added by `scripts/q1_3/benchmark.py --freeze`. `outputs/q1_3/test_log.jsonl` is the append-only log of every test-fold evaluation. |
 | `data/collector/` | The fixed dataset `drafts.sqlite` (read-only), the collector log and old CSV exports. Git-ignored. |
 | `data/arrays/` | The P0 arrays and their manifest. Git-ignored. |
 | `docs/` | The roadmap, this overview, the frozen feasibility study, the CI guide, and `research/`, which holds one brief and report per stage. |

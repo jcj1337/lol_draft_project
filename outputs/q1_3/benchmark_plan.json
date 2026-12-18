@@ -1,0 +1,477 @@
+{
+ "status": "frozen",
+ "frozen_at": "2026-12-18T16:15:14Z",
+ "rule": "Every evaluation below reads test-fold outcomes once, in the scoring run, and is logged. Nothing measured on the test fold changes a configuration, a prior or a criterion here. The freeze replaced every test-fold outcome with a coin flip before fitting.",
+ "families": {
+  "count_strength": {
+   "config": {
+    "family": "count_strength",
+    "version": 1,
+    "code": "scripts/q1_3/counting.py",
+    "strength": "one cell per (patch, role, champion), both sides pooled; S = logit((w + m/2) / (n + m))",
+    "priors": [
+     50.0,
+     200.0,
+     1000.0
+    ],
+    "tuning": "the prior with the lowest log loss on the design's validation games; designs other than primary, single_source_primary, the permutation and the relabelled refit reuse the primary prior",
+    "context": "alpha = logit of blue's win rate per server on the design's training games; servers with fewer than 1,000 training games use the pooled rate (the side-and-server baseline q_0, D-024)",
+    "calibration": "q = sigmoid(alpha[server] + s h); s maximizes the likelihood on the design's validation games"
+   },
+   "config_sha256": "49597d0f4c30b3f5ed2d5bb9a55f57d8df7d17150709bc94332e2bd57419fef3",
+   "prior": 50.0,
+   "slope": 0.9753679251653437,
+   "tau2": null,
+   "counts_sha256": "043a5b7eb5fc72e86601281b55604c2c877086475cb1edf8b777b3075b6f616b",
+   "validation": {
+    "50.0": {
+     "validation_log_loss": 0.6881655193292583,
+     "slope": 0.9753679251653437
+    },
+    "200.0": {
+     "validation_log_loss": 0.6882384438131447,
+     "slope": 1.0012973439520212
+    },
+    "1000.0": {
+     "validation_log_loss": 0.6884672403574384,
+     "slope": 1.0463375947966842
+    }
+   }
+  },
+  "count_pairs": {
+   "config": {
+    "family": "count_pairs",
+    "version": 1,
+    "code": "scripts/q1_3/counting.py",
+    "strength": "one cell per (patch, role, champion), both sides pooled; S = logit((w + m/2) / (n + m))",
+    "priors": [
+     50.0,
+     200.0,
+     1000.0
+    ],
+    "tuning": "the prior with the lowest log loss on the design's validation games; designs other than primary, single_source_primary, the permutation and the relabelled refit reuse the primary prior",
+    "context": "alpha = logit of blue's win rate per server on the design's training games; servers with fewer than 1,000 training games use the pooled rate (the side-and-server baseline q_0, D-024)",
+    "calibration": "q = sigmoid(alpha[server] + s h); s maximizes the likelihood on the design's validation games",
+    "pairs": "25 role-pair groups per patch (5 lanes, 10 cross-role enemy pairs, 10 ally pairs); residual shrink (w - n e) / n / (e (1 - e)) with e = sigmoid(S_i -/+ S_j)",
+    "tau2": "per group, method of moments over cells with at least 50 training games, floor 1e-06",
+    "shrinkage": "n / (n + 0.25 / tau2)"
+   },
+   "config_sha256": "f030eacdbabd00267855f0b327c711d1b69a36dd8233a01c39e1a25a7898d3a5",
+   "prior": 50.0,
+   "slope": 1.007045053697655,
+   "tau2": [
+    0.00044975338672487185,
+    0.0001673900324391392,
+    0.00036019023043476863,
+    0.0001333799591312206,
+    0.00017552523038982392,
+    7.531564088152598e-05,
+    5.232536296682434e-05,
+    4.1602358632117804e-05,
+    2.7870519536242107e-05,
+    0.00010184102202152306,
+    6.748529473675819e-05,
+    9.580259683578215e-05,
+    5.1448229525580846e-05,
+    5.680347585821538e-05,
+    0.0001501233528994135,
+    3.812074387149313e-05,
+    3.030956461796234e-05,
+    1.0124587271738326e-05,
+    1.0121953437921442e-05,
+    7.262569651443759e-05,
+    3.826478714177875e-05,
+    3.607019734163778e-05,
+    4.043561418325057e-05,
+    2.125082897358724e-05,
+    0.0001656314951111593
+   ],
+   "counts_sha256": "043a5b7eb5fc72e86601281b55604c2c877086475cb1edf8b777b3075b6f616b",
+   "validation": {
+    "50.0": {
+     "validation_log_loss": 0.6844308880760006,
+     "slope": 1.007045053697655
+    },
+    "200.0": {
+     "validation_log_loss": 0.6844960241650208,
+     "slope": 1.0180844010148802
+    },
+    "1000.0": {
+     "validation_log_loss": 0.6846889743527745,
+     "slope": 1.0153362285190575
+    }
+   }
+  }
+ },
+ "primary_fit": {
+  "train_games": 8013207,
+  "validation_games": 1146704,
+  "train_blue_rate": 0.5028323865837985
+ },
+ "reservation": {
+  "share": 0.02,
+  "keys": [
+   "0x91a7e",
+   "0x91a7f",
+   "0x91a80"
+  ]
+ },
+ "keys": {
+  "relabel": "0x7e57",
+  "permute": "0x9e4a",
+  "freeze": "0xf2ee",
+  "sample": "0x1a7",
+  "spot": "0x5b07"
+ },
+ "exact_removal": "Exact leave-ten-players-out: each test game's 10 strength and 45 pair cells are recounted without every training game that holds any of its ten ids, each such game once, all of its slots. The prior, tau2, alpha and the slope keep the full model's values.",
+ "h1_1_rule": "Supported if the lower 95% bound of R_low (the widened leave-players-out bracket, slopes averaged over three keys) is at least 0.5 and the lower 95% bound of R_exact is at least 0.5. Refuted if the upper 95% bound of R_high is below 0.5 and the upper 95% bound of R_exact is below 0.5. Otherwise unresolved. R is a ratio of pair gains, so either verdict also needs the lower 95% bound of G_pair above zero. L, R and Delta_new from the bracket stay exploratory (OD-13 as approved 2026-12-18).",
+ "evaluations": [
+  {
+   "id": "benchmark_swap_antisymmetry",
+   "design": "primary",
+   "scored_on": "10,000 test games, outcomes not read",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "swap_violation; a gate",
+   "criterion": "below 1e-09"
+  },
+  {
+   "id": "benchmark_label_invariance",
+   "design": "primary, leave_players_out (first key), exact removal",
+   "scored_on": "none; predictions on the test fold and exact shifts on 100,000 test games are compared",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "largest change in any prediction or shift; a gate",
+   "criterion": "exactly zero"
+  },
+  {
+   "id": "benchmark_primary",
+   "design": "primary",
+   "scored_on": "test fold",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "Delta against the side-and-server baseline and the constant, G_pair, calibration, reliability, spread, accuracy, Brier, AUC; Delta and G_pair per patch, server and duration band"
+  },
+  {
+   "id": "benchmark_conventional_drafts",
+   "design": "primary",
+   "scored_on": "test games with no rare-role pick",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "Delta_conv, Delta - Delta_conv, the rare-role games' share of the total gain, G_pair on conventional drafts; H1.7's criterion read as a benchmark, not a verdict"
+  },
+  {
+   "id": "benchmark_short_games",
+   "design": "primary",
+   "scored_on": "the games the 15-minute rule removes",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "Delta_short, G_pair_short and the sensitivity s (Delta_short - Delta_kept)"
+  },
+  {
+   "id": "benchmark_leave_players_out",
+   "design": "leave_players_out under each of RESERVE_KEYS",
+   "scored_on": "test fold, paired with primary; also its Diamond+-crawled games",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "directly measured: slope and intercept of d on k, mean d by k, term-level contrasts per pair class, per key and averaged; exploratory: L, R, Delta_new from the widened rho bracket"
+  },
+  {
+   "id": "benchmark_exact_ltpo",
+   "design": "primary",
+   "scored_on": "test fold, and its Diamond+-crawled games",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "Exact leave-ten-players-out: each test game's 10 strength and 45 pair cells are recounted without every training game that holds any of its ten ids, each such game once, all of its slots. The prior, tau2, alpha and the slope keep the full model's values. L_exact, R_exact, Delta_new; the multiset and per-id variants; the leak per class; shared training games by relation; the comparison with the regression; H1.1's verdict",
+   "criterion": "Supported if the lower 95% bound of R_low (the widened leave-players-out bracket, slopes averaged over three keys) is at least 0.5 and the lower 95% bound of R_exact is at least 0.5. Refuted if the upper 95% bound of R_high is below 0.5 and the upper 95% bound of R_exact is below 0.5. Otherwise unresolved. R is a ratio of pair gains, so either verdict also needs the lower 95% bound of G_pair above zero. L, R and Delta_new from the bracket stay exploratory (OD-13 as approved 2026-12-18)."
+  },
+  {
+   "id": "benchmark_single_source",
+   "design": "single_source_primary (tuned) and single_source_leave_players_out under each key",
+   "scored_on": "Diamond+-crawled test games",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "G_pair, the leave-players-out readout and exact removal inside one id namespace, beside the all-source readouts on the same games"
+  },
+  {
+   "id": "benchmark_leave_one_server_out",
+   "design": "without_S and matched_S for S in KR, EUW1, VN2, NA1",
+   "scored_on": "the test games of S",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "Delta and G_pair under both fits, R_S = G_pair(without) / G_pair(matched), pooled by test games; transfer to a new population, no verdict"
+  },
+  {
+   "id": "benchmark_permutation",
+   "design": "primary with outcomes permuted within each server across the selection, tuned",
+   "scored_on": "test fold",
+   "families": [
+    "count_strength",
+    "count_pairs"
+   ],
+   "measures": "Delta",
+   "criterion": "95% upper bound below EPSILON / 10 = 2e-05"
+  }
+ ],
+ "pre_test_checks": {
+  "exact_removal_against_refits": {
+   "games": [
+    {
+     "game": 55042,
+     "removed_games": 767,
+     "families": {
+      "count_strength": {
+       "exact_shift": 0.0003697188718948688,
+       "recount_minus_fast": 1.1926223897340549e-17,
+       "tau2_effect": 0.0,
+       "alpha_effect": 8.918525140200195e-05,
+       "slope_effect": -3.3279277951991926e-06,
+       "full_refit_minus_fast": 8.585732360681469e-05
+      },
+      "count_pairs": {
+       "exact_shift": -0.0008822971236242558,
+       "recount_minus_fast": 1.951563910473908e-18,
+       "tau2_effect": -6.0615019902787726e-05,
+       "alpha_effect": 8.918525140200195e-05,
+       "slope_effect": 6.732959819871764e-06,
+       "full_refit_minus_fast": 3.530319131908794e-05
+      }
+     }
+    },
+    {
+     "game": 956965,
+     "removed_games": 320,
+     "families": {
+      "count_strength": {
+       "exact_shift": 0.0012505765351693036,
+       "recount_minus_fast": -2.6020852139652106e-18,
+       "tau2_effect": 0.0,
+       "alpha_effect": -4.311218291397356e-05,
+       "slope_effect": 4.745203909028994e-06,
+       "full_refit_minus_fast": -3.836697900494717e-05
+      },
+      "count_pairs": {
+       "exact_shift": 0.0003175164692888104,
+       "recount_minus_fast": 3.729655473350135e-17,
+       "tau2_effect": 2.2023476868138214e-05,
+       "alpha_effect": -4.311218291397356e-05,
+       "slope_effect": 4.155586347809326e-06,
+       "full_refit_minus_fast": -1.6933119697988726e-05
+      }
+     }
+    },
+    {
+     "game": 1569303,
+     "removed_games": 115,
+     "families": {
+      "count_strength": {
+       "exact_shift": -0.00027645536308234587,
+       "recount_minus_fast": -4.87890977618477e-18,
+       "tau2_effect": 0.0,
+       "alpha_effect": -1.8504547116826586e-05,
+       "slope_effect": 1.9107191728512385e-05,
+       "full_refit_minus_fast": 6.026446116809197e-07
+      },
+      "count_pairs": {
+       "exact_shift": 0.0007587195314210755,
+       "recount_minus_fast": -1.0625181290357943e-17,
+       "tau2_effect": 2.702730547893273e-06,
+       "alpha_effect": -1.8504547116826586e-05,
+       "slope_effect": -7.712577661994624e-06,
+       "full_refit_minus_fast": -2.3514394230938563e-05
+      }
+     }
+    },
+    {
+     "game": 2363421,
+     "removed_games": 332,
+     "families": {
+      "count_strength": {
+       "exact_shift": 0.00011850279915839868,
+       "recount_minus_fast": 0.0,
+       "tau2_effect": 0.0,
+       "alpha_effect": 0.00010394094541765764,
+       "slope_effect": -2.397646045593227e-07,
+       "full_refit_minus_fast": 0.00010370118081309831
+      },
+      "count_pairs": {
+       "exact_shift": -0.0009174511845956691,
+       "recount_minus_fast": 1.1167282376600696e-17,
+       "tau2_effect": 6.771640157977876e-05,
+       "alpha_effect": 0.00010394094541765764,
+       "slope_effect": -5.956613339658245e-07,
+       "full_refit_minus_fast": 0.00017106168566348174
+      }
+     }
+    },
+    {
+     "game": 3289152,
+     "removed_games": 268,
+     "families": {
+      "count_strength": {
+       "exact_shift": -6.159131914545857e-05,
+       "recount_minus_fast": -1.2197274440461925e-18,
+       "tau2_effect": 0.0,
+       "alpha_effect": 3.830305341856466e-05,
+       "slope_effect": -4.413693960153564e-05,
+       "full_refit_minus_fast": -5.833886182972202e-06
+      },
+      "count_pairs": {
+       "exact_shift": 0.003589105371080867,
+       "recount_minus_fast": -5.2909066017292616e-17,
+       "tau2_effect": 6.501997917740532e-06,
+       "alpha_effect": 3.830305341856466e-05,
+       "slope_effect": -4.2614508689919894e-05,
+       "full_refit_minus_fast": 2.190542646332387e-06
+      }
+     }
+    },
+    {
+     "game": 3498210,
+     "removed_games": 665,
+     "families": {
+      "count_strength": {
+       "exact_shift": 0.00041774615758259604,
+       "recount_minus_fast": 1.4203048459560108e-17,
+       "tau2_effect": 0.0,
+       "alpha_effect": 7.556002035724596e-05,
+       "slope_effect": 1.237563000522357e-06,
+       "full_refit_minus_fast": 7.679758335778252e-05
+      },
+      "count_pairs": {
+       "exact_shift": 0.0033806751428417073,
+       "recount_minus_fast": 3.0357660829594124e-18,
+       "tau2_effect": -0.00018551482744444403,
+       "alpha_effect": 7.556002035724596e-05,
+       "slope_effect": -3.753519908186731e-05,
+       "full_refit_minus_fast": -0.00014749000616906234
+      }
+     }
+    },
+    {
+     "game": 5608701,
+     "removed_games": 273,
+     "families": {
+      "count_strength": {
+       "exact_shift": -0.0007245592464292555,
+       "recount_minus_fast": 3.903127820947816e-18,
+       "tau2_effect": 0.0,
+       "alpha_effect": -4.483138736410819e-05,
+       "slope_effect": 6.404166529166977e-06,
+       "full_refit_minus_fast": -3.842722083493731e-05
+      },
+      "count_pairs": {
+       "exact_shift": 0.0010467760481665137,
+       "recount_minus_fast": -1.951563910473908e-18,
+       "tau2_effect": 1.1715034028331184e-05,
+       "alpha_effect": -4.483138736410819e-05,
+       "slope_effect": 1.4209350511634744e-06,
+       "full_refit_minus_fast": -3.169541828461548e-05
+      }
+     }
+    },
+    {
+     "game": 6109569,
+     "removed_games": 195,
+     "families": {
+      "count_strength": {
+       "exact_shift": -0.0006963268624587633,
+       "recount_minus_fast": 2.2876665839444144e-17,
+       "tau2_effect": 0.0,
+       "alpha_effect": -1.8031905801629833e-05,
+       "slope_effect": 1.2270302175931835e-05,
+       "full_refit_minus_fast": -5.761603625675121e-06
+      },
+      "count_pairs": {
+       "exact_shift": -0.0005001783427722057,
+       "recount_minus_fast": 2.2768245622195593e-18,
+       "tau2_effect": 1.8199714352323815e-05,
+       "alpha_effect": -1.8031905801629833e-05,
+       "slope_effect": 5.657863961255893e-06,
+       "full_refit_minus_fast": 5.825672511952152e-06
+      }
+     }
+    },
+    {
+     "game": 6783657,
+     "removed_games": 308,
+     "families": {
+      "count_strength": {
+       "exact_shift": 0.0011343825434506846,
+       "recount_minus_fast": -1.0842021724855044e-18,
+       "tau2_effect": 0.0,
+       "alpha_effect": -2.250225426347896e-05,
+       "slope_effect": 2.3262924899632165e-06,
+       "full_refit_minus_fast": -2.0175961773516828e-05
+      },
+      "count_pairs": {
+       "exact_shift": -7.138190066203563e-05,
+       "recount_minus_fast": 2.2632720350634905e-18,
+       "tau2_effect": 7.335303712449615e-05,
+       "alpha_effect": -2.250225426347896e-05,
+       "slope_effect": 3.123237386978839e-07,
+       "full_refit_minus_fast": 5.116310659971733e-05
+      }
+     }
+    },
+    {
+     "game": 10477420,
+     "removed_games": 44,
+     "families": {
+      "count_strength": {
+       "exact_shift": -2.54804647440014e-05,
+       "recount_minus_fast": 1.3715157481941631e-17,
+       "tau2_effect": 0.0,
+       "alpha_effect": 1.524108048212014e-06,
+       "slope_effect": -9.69711775794524e-06,
+       "full_refit_minus_fast": -8.17300970971951e-06
+      },
+      "count_pairs": {
+       "exact_shift": -3.521807765018844e-05,
+       "recount_minus_fast": 6.959222694641332e-18,
+       "tau2_effect": 1.218078012911461e-05,
+       "alpha_effect": 1.524108048212014e-06,
+       "slope_effect": -1.1313920662003873e-06,
+       "full_refit_minus_fast": 1.2573496111133196e-05
+      }
+     }
+    }
+   ],
+   "tolerance": 1e-09,
+   "largest_recount_difference": 5.2909066017292616e-17,
+   "largest_full_refit_difference": 0.00017106168566348174,
+   "ok": true
+  }
+ },
+ "code_sha256": {
+  "scripts/q1_3/counting.py": "57a6d5145ba06c7379cfd6daca048620e71c2607704630f38d705c66a08d78cd",
+  "scripts/q1_3/benchmark.py": "959f9eea1feb4de40a39d4ed3ee98590e1456ff1894f729316a44e6f2e56189c",
+  "src/splits.py": "8ceb63917c3767ec39fa8debd339cd0e20f71da3fd4dc4304a7607ce6721e836",
+  "src/evaluation.py": "0db60c2f8058ace81fdb753741daaa57719b67a2915e2860aea1f4f20cadbc1f",
+  "src/selection.py": "d1b0cd024f143a04c85f0a8f931a227b35411e864870807f7eab021f83496e89",
+  "src/dataset.py": "e7e7ec6474cd903c86c3c99110d80ad42f1d7c62cf40f8d2195fc8ff6a7dc98d"
+ },
+ "seconds": 193.2,
+ "memory": {
+  "peak_working_set_mb": 1428,
+  "peak_private_mb": 988
+ }
+}

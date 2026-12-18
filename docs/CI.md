@@ -12,7 +12,7 @@ From the project root:
 .venv\Scripts\python -m unittest discover -s tests -t .
 ```
 
-This is the command CI runs. Since stage 1.3 it runs 149 tests in about 36 seconds on the project machine, and about 32 seconds without the real data. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
+This is the command CI runs. Since the stage 1.3 benchmark run it runs 167 tests in about 49 seconds on the project machine. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
 
 Eight tests run only locally. CI has no data, so it reports them as skipped:
 
@@ -106,6 +106,8 @@ Every test of the data layer uses synthetic data from [`tests/synthetic.py`](../
 | `test_evaluation` | A loss, gain or metric departs from its hand-computed value. The clustered variance fails to reduce to the independent formula without shared ids, miscounts games that share one or two ids, or loses its floor. An influence value disagrees with the jackknife, the HC0 sandwich or finite differences. The leak bracket misses a corner of the ρ square. Relabelling or permuting outcomes is not deterministic or not confined to its mask or group. The test log misses an edited, removed or reordered line, or an anchored last line. The clustered intervals cover off nominal on synthetic worlds (`scripts/q1_3/variance_check.py`, fast run). |
 | `test_synthetic` | On synthetic worlds with a known leak (`scripts/q1_3/synthetic.py`, fast run), the leave-players-out slope finds a leak where none exists, misses a strong one, or its widened bracket misses the truth. A refit after relabelling the test outcomes changes any prediction, or a planted leak through all games' outcomes goes unnoticed. The permutation test fails, or misses a planted evaluation bug that scores training games. |
 | `test_q1_3_reports` | The split manifest or coverage report fails on a synthetic build, or miscounts a fixture whose answers were derived by hand. Its brief-reproduction checks pass on data that cannot reproduce the brief. |
+| `test_counting` | The counting models' tables, `τ²` or scores depart from a copy of the feasibility study's code. The side terms differ from the side-and-server baseline. A team swap fails to negate the draft part. Exact leave-ten-players-out removal, its per-id variant or its multiset variant differs from refitting from scratch without the removed games, on worlds with duos and shared cells. The count of removed games or the relations of shared games differ from a plain loop. A game whose players have no training game gets a nonzero shift. The calibration slope misses a planted slope. |
+| `test_benchmark` | The benchmark run's patch-by-patch removal differs from `counting.exact_pass`, or its per-game losses from the shifts. The exact readout's leaks, `R_exact`, `Δ_new` or per-id leaks depart from direct computation. The term-level readout's estimate or influence values depart from `src.evaluation`'s subset means. H1.1's verdict rule misreads a case, including a non-positive pair gain. |
 
 ## What CI cannot verify
 
