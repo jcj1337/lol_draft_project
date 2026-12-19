@@ -240,7 +240,7 @@ def render_tuning(r: dict) -> str:
               f"decision whose candidates differ by less than the margin {r['final_margin']:.1e} (10 × checkpoint B's early-stop "
               f"validation error {r['rule_error_checkpoint_b']:.1e}, floor {r['margin_floor']:g}) is taken on tight fits. Each "
               "selected model is then run to the tight stop and restart-checked.", ""]
-    errs = r["errors"][1:]
+    errs = list(r["errors"].values())
     lines += [f"Early-stop validation errors observed when early fits were run on to the tight stop: {len(errs)}, largest "
               f"{sci(max(errs)) if errs else 'n/a'}, median {sci(float(sorted(errs)[len(errs) // 2])) if errs else 'n/a'}.", ""]
     if r["flags"]:

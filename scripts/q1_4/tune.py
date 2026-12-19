@@ -166,14 +166,14 @@ class Store:
         return np.load(self.root / f"{k}.npy")
 
     def put(self, r: dict, theta: np.ndarray) -> None:
-        t = self.root / f"{r['key']}.npy"
-        with open(t.with_suffix(".tmp"), "wb") as f:
+        t, j = self.root / f"{r['key']}.npy", self.root / f"{r['key']}.json"
+        t_tmp, j_tmp = self.root / f"{r['key']}.npy.tmp", self.root / f"{r['key']}.json.tmp"
+        with open(t_tmp, "wb") as f:
             np.save(f, theta)
-        os.replace(t.with_suffix(".tmp"), t)
+        os.replace(t_tmp, t)
         r["theta_sha256"] = sha256(t)
-        j = self.root / f"{r['key']}.json"
-        j.with_suffix(".tmp").write_text(json.dumps(r, default=_plain), encoding="utf-8")
-        os.replace(j.with_suffix(".tmp"), j)
+        j_tmp.write_text(json.dumps(r, default=_plain), encoding="utf-8")
+        os.replace(j_tmp, j)
 
 
 def _plain(o):
@@ -299,13 +299,13 @@ class Tuner:
 
     def __init__(self, s: Setup, store: Store, log: Log, rule: float | None, error: float, compute: bool = True):
         self.s, self.store, self.log, self.rule, self.compute = s, store, log, rule, compute
-        self.errors = [error]
+        self.error = error
         self.done: dict[str, list[dict]] = {}
         self.steps: list[dict] = []
         self.flags: list[str] = []
 
     def margin(self) -> float:
-        return max(MARGIN_FLOOR, 10 * self.errors[0])
+        return max(MARGIN_FLOOR, 10 * self.error)
 
     def mode(self) -> str:
         return "tight" if self.rule is None else "early"
@@ -358,8 +358,8 @@ class Tuner:
         return r
 
     def tighten(self, model: str, exps: dict) -> dict:
-        """The configuration run on to the tight stop from its early fit. Records the early fit's
-        validation error, which widens margin() if it is large."""
+        """The configuration run on to the tight stop from its early fit, recording the early fit's
+        validation error there."""
         early = self.ensure(model, exps)
         r = self.store.record(key(model, exps, "tight"))
         if r is None:
@@ -368,11 +368,6 @@ class Tuner:
             self.store.put(r, theta)
             self.log(f"  {r['key']}: {r['passes']:.0f} more passes, {r['seconds']:.0f} s, val {r['validation']:.10f}, "
                      f"early error {r['early_error']:.2e}")
-        if "early_error" in r:
-            self.errors.append(r["early_error"])
-            if r["early_error"] > self.margin() / 10:
-                self.flags.append(f"{r['key']}: early-stop validation error {r['early_error']:.2e} exceeds a tenth of the "
-                                  f"decision margin {self.margin():.1e}")
         return r
 
     def decide(self, model: str, cands: list[dict], why: str) -> dict:
@@ -489,6 +484,8 @@ class Tuner:
                      "passes": r["passes"] + check_["passes"] + more["passes"],
                      "seconds": r["seconds"] + check_["seconds"] + more["seconds"]}
             r["restart"], r["restart_rounds"] = rounds[-1], rounds
+            if "early_validation" in r:
+                r["early_error"] = abs(r["early_validation"] - r["validation"])
             if not rounds[-1]["ok"]:
                 self.flags.append(f"{r['key']}: restart check failed after {RESTART_ROUNDS} rounds")
             self.store.put(r, theta)
@@ -523,6 +520,15 @@ def tune(s: Setup, store: Store, log: Log, full: dict, models=ORDER) -> dict:
         if big in val and small in val:
             hard.append(check(f"nested: {big} validation loss not above {small}'s", val[big] - val[small], "at most 0",
                               ok=val[big] <= val[small]))
+    errors = {}
+    for m, done in tu.done.items():
+        for e in done:
+            t = store.record(key(m, e, "tight"))
+            if t is not None and "early_validation" in t:
+                errors[t["key"]] = abs(t["early_validation"] - t["validation"])
+                if errors[t["key"]] > tu.margin() / 10:
+                    tu.flags.append(f"{t['key']}: early-stop validation error {errors[t['key']]:.2e} exceeds a tenth of the "
+                                    f"decision margin {tu.margin():.1e}")
     fits = {m: [{"exps": e, **{mode: {k: r.get(k) for k in SUMMARY} if r else None
                                    for mode, r in (("early", store.record(key(m, e, "early"))),
                                                    ("tight", store.record(key(m, e, "tight"))))}}
@@ -530,7 +536,7 @@ def tune(s: Setup, store: Store, log: Log, full: dict, models=ORDER) -> dict:
     records = [r for runs in fits.values() for f in runs for r in (f["early"], f["tight"]) if r]
     r = {"hard": hard, "sources": s.data.sources, "train_games": len(s.data.train.y),
          "validation_games": len(s.data.validation.y), "threads": s.threads, "penalties": s.pen, "rule": rule,
-         "rule_error_checkpoint_b": error, "errors": tu.errors, "margin_floor": MARGIN_FLOOR, "final_margin": tu.margin(),
+         "rule_error_checkpoint_b": error, "errors": errors, "margin_floor": MARGIN_FLOOR, "final_margin": tu.margin(),
          "refine_threshold": REFINE_THRESHOLD, "grids": GRIDS, "max_extensions": MAX_EXTENSIONS, "selected": selected,
          "finals": {m: {k: v for k, v in f.items() if k != "trace"} for m, f in finals.items()}, "fits": fits,
          "steps": tu.steps, "flags": tu.flags, "configurations": {m: len(v) for m, v in tu.done.items()},
