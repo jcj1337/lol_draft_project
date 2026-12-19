@@ -252,8 +252,10 @@ def _info(res) -> dict:
 
 
 def lbfgs(rec: Recorder, theta0: np.ndarray, scale: np.ndarray | None = None,
-          max_passes: int = TIGHT_PASSES) -> tuple[np.ndarray, dict]:
-    """L-BFGS-B with memory 10 in u = sqrt(scale) theta, or in theta itself without a scale."""
+          max_passes: int = TIGHT_PASSES, stop=None, options: dict | None = None) -> tuple[np.ndarray, dict]:
+    """L-BFGS-B with memory 10 in u = sqrt(scale) theta, or in theta itself without a scale. stop(rec)
+    is asked after every trace point and ends the run when it returns True. options replace the tight
+    stop's."""
     root = np.ones(len(theta0)) if scale is None else np.sqrt(scale)
 
     def fun(u):
@@ -262,10 +264,13 @@ def lbfgs(rec: Recorder, theta0: np.ndarray, scale: np.ndarray | None = None,
 
     def callback(intermediate_result):
         rec.point(intermediate_result.x / root)
+        if stop is not None and stop(rec):
+            raise StopIteration
 
     rec.point(theta0)
     res = optimize.minimize(fun, theta0 * root, jac=True, method="L-BFGS-B", callback=callback,
-                            options={"maxcor": 10, "ftol": 1e-15, "gtol": 1e-8, "maxfun": max_passes, "maxiter": max_passes})
+                            options=options or {"maxcor": 10, "ftol": 1e-15, "gtol": 1e-8, "maxfun": max_passes,
+                                                "maxiter": max_passes})
     return res.x / root, _info(res)
 
 

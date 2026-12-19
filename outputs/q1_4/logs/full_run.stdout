@@ -1,0 +1,27 @@
+2026-12-19T04:10:05 [peak 674 MB] loaded and set up in 12 s
+2026-12-19T04:10:05 [peak 674 MB] checkpoint B: LR3 kappa = 1 on 8,013,207 games, warm start in 0.2 s
+2026-12-19T04:11:06 [peak 954 MB]   iteration 24: 27 passes, 53 s, F/N 0.680082136078, val 0.6821053370
+2026-12-19T04:11:59 [peak 954 MB]   iteration 49: 52 passes, 103 s, F/N 0.680062822099, val 0.6820995496
+2026-12-19T04:13:08 [peak 954 MB]   iteration 74: 78 passes, 165 s, F/N 0.680044903972, val 0.6820908907
+2026-12-19T04:14:07 [peak 954 MB]   iteration 99: 104 passes, 219 s, F/N 0.680040529321, val 0.6820888267
+2026-12-19T04:15:16 [peak 954 MB]   iteration 124: 129 passes, 282 s, F/N 0.680039980684, val 0.6820879914
+2026-12-19T04:16:09 [peak 954 MB]   iteration 149: 154 passes, 331 s, F/N 0.680039593298, val 0.6820874273
+2026-12-19T04:17:05 [peak 954 MB]   iteration 174: 180 passes, 382 s, F/N 0.680039495844, val 0.6820874020
+2026-12-19T04:18:00 [peak 955 MB]   iteration 199: 205 passes, 433 s, F/N 0.680039481861, val 0.6820873347
+2026-12-19T04:19:14 [peak 955 MB]   iteration 224: 231 passes, 500 s, F/N 0.680039473896, val 0.6820873717
+2026-12-19T04:20:23 [peak 955 MB]   rule 1e-09 would stop at iteration 249, 257 passes, 564 s
+2026-12-19T04:20:23 [peak 955 MB]   iteration 249: 257 passes, 564 s, F/N 0.680039469493, val 0.6820872518
+2026-12-19T04:21:16 [peak 955 MB]   rule 1e-10 would stop at iteration 273, 282 passes, 613 s
+2026-12-19T04:21:19 [peak 955 MB]   iteration 274: 283 passes, 615 s, F/N 0.680039469057, val 0.6820872763
+2026-12-19T04:22:24 [peak 955 MB]   iteration 299: 308 passes, 675 s, F/N 0.680039468896, val 0.6820872727
+2026-12-19T04:23:24 [peak 956 MB]   iteration 324: 333 passes, 729 s, F/N 0.680039468807, val 0.6820872646
+2026-12-19T04:24:27 [peak 956 MB]   iteration 349: 359 passes, 787 s, F/N 0.680039468784, val 0.6820872645
+2026-12-19T04:25:32 [peak 956 MB]   iteration 374: 385 passes, 847 s, F/N 0.680039468776, val 0.6820872646
+2026-12-19T04:26:37 [peak 956 MB]   iteration 399: 410 passes, 906 s, F/N 0.680039468773, val 0.6820872634
+2026-12-19T04:27:49 [peak 956 MB]   iteration 424: 437 passes, 972 s, F/N 0.680039468772, val 0.6820872639
+2026-12-19T04:28:54 [peak 956 MB]   iteration 449: 462 passes, 1031 s, F/N 0.680039468771, val 0.6820872635
+2026-12-19T04:29:56 [peak 956 MB]   iteration 474: 487 passes, 1088 s, F/N 0.680039468771, val 0.6820872642
+2026-12-19T04:31:05 [peak 956 MB]   iteration 499: 513 passes, 1151 s, F/N 0.680039468771, val 0.6820872641
+2026-12-19T04:31:57 [peak 956 MB] tight stop: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH, 533 passes, 1199 s
+2026-12-19T04:32:54 [peak 1073 MB] restart check: validation moved 6.53e-12, F/N fell 8.14e-16, ok True
+2026-12-19T04:32:54 [peak 1073 MB] wrote outputs\q1_4\full_run.json; hard checks failed: none

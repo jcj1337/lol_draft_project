@@ -1,4 +1,6 @@
-"""controls.md and optimizers.md from the JSON that scripts/q1_4/logistic.py writes. Reads no data.
+"""The markdown reports of stage 1.4 from the JSON its scripts write: controls.md and optimizers.md
+(scripts/q1_4/logistic.py), full_run.md (scripts/q1_4/tune.py --full-run, with pass_bench.json),
+tuning.md (tune.py --tune), validation.md and coefficients.md (scripts/q1_4/evaluate.py). Reads no data.
 
     python -m scripts.q1_4.report [--out outputs/q1_4]
 
@@ -153,17 +155,225 @@ def render_optimizers(r: dict) -> str:
     return "\n".join(lines + run_lines(r))
 
 
-RENDER = {"controls": render_controls, "optimizers": render_optimizers}
+def pow2(e: int) -> str:
+    return f"{2 ** e:g}" if e >= 0 else f"1/{2 ** -e:g}"
+
+
+CLASS_NAMES = {"S": "κ_S", "L": "κ_L", "X": "κ_X", "A": "κ_A", "lam": "λ"}
+
+
+def config(exps: dict) -> str:
+    return ", ".join(f"{CLASS_NAMES[c]} = {pow2(e)}" for c, e in exps.items())
+
+
+def render_full_run(r: dict, bench: dict | None = None) -> str:
+    fit, rs, n = r["fit"], r["restart"], r["train_games"]
+    lines = provenance(r, "Q1.4 checkpoint B: one full-scale LR3 fit", "python -m scripts.q1_4.tune --full-run") + [
+        "## Problem", "",
+        f"LR3 at the empirical-Bayes penalties (κ = 1 for every group) on the {n:,} train-fold games, {r['columns']:,} columns, "
+        f"{r['threads']} threads, scored on the {r['validation_games']:,} validation games. Preconditioned L-BFGS (memory 10, "
+        f"D = n_j/4 + λ_j) from the counting solution, which took {r['warm_start_seconds']:.1f} s and starts at F/N "
+        f"{r['warm_f_per_game']:.10f} and validation loss {r['warm_validation']:.8f}. Tight stop as at checkpoint A "
+        "(scipy ftol 1e-15, gtol 1e-8). Validation loss is scored at every iteration with the clock stopped.", "",
+        "## The fit", "",
+        table(["Quantity", "Value"], [
+            ["Stopped", fit["message"]], ["Iterations", f"{fit['iterations']:,}"], ["Passes", f"{fit['passes']:,.0f}"],
+            ["Seconds (optimizer only)", f"{fit['seconds']:,.0f}"], ["Seconds per pass", f"{fit['seconds_per_pass']:.3f}"],
+            ["F / N at the tight stop", f"{fit['f_per_game']:.12f}"], ["Gradient norm", sci(fit["grad_norm"])],
+            ["Validation loss at the tight stop", f"{fit['validation']:.10f}"],
+            ["F* / N (lowest F seen, restart included)", f"{r['f_star'] / n:.12f}"]]), "",
+        "## Restart check (§5.2)", "",
+        f"L-BFGS restarted from the tight solution with an empty memory, for at most 50 iterations: {rs['iterations']} iterations, "
+        f"{rs['passes']:.0f} passes, stopped by \"{rs['message']}\". F/N fell by {sci(rs['f_change_per_game'])}; validation loss "
+        f"moved by {sci(rs['validation_change'])} (limit 1e-09); the largest coefficient moved by {sci(rs['max_theta_change'])}. "
+        f"**{'Passed' if rs['ok'] else 'FAILED'}.**", "",
+        "## The early-stop rules (OD-18), instrumented without stopping", "",
+        f"A rule stops when F has fallen by less than its threshold, in nats per game, over the last 10 iterations. Adoption "
+        f"test, fixed before the run: at the trigger (F − F*)/N ≤ {r['target']['gap']:g} and |val − val*| ≤ "
+        f"{r['target']['validation_gap']:g}, with val* the validation loss after the restart.", "",
+        table(["Threshold", "Iteration", "Passes", "Seconds", "(F − F*)/N", "|val − val*|", "Pass saving", "Time saving", "Meets test"],
+              [[k, "never"] + [""] * 7 if v is None else
+               [k, v["iteration"], f"{v['passes']:,.0f}", f"{v['seconds']:,.0f}", sci(v["gap"]), sci(v["validation_gap"]),
+                f"{v['pass_saving']:.0%}", f"{v['time_saving']:.0%}", "yes" if v["meets_target"] else "**no**"]
+               for k, v in r["rules"].items()]), "",
+        f"**Adopted for tuning: {('the ' + format(r['adopted_rule'], 'g') + ' rule') if r['adopted_rule'] is not None else 'neither; every tuning fit runs to the tight stop'}.** "
+        + (f"First point inside the §5.1 target: iteration {r['to_target']['iteration']}, {r['to_target']['passes']:,.0f} passes, "
+           f"{r['to_target']['seconds']:,.0f} s." if r["to_target"] else "No trace point met the §5.1 target."), "",
+        "## Predicted against observed", "",
+        f"Checkpoint A's conditioning hypothesis: a full-scale fit at κ behaves like the 1M-game fit at κ/{r['predicted']['data_ratio']:g}, "
+        f"so passes to the tight stop ≈ {r['predicted']['passes_1m_eb']:g} · (κ/8)^{r['predicted']['exponent']:g} = "
+        f"{r['predicted']['passes_tight']:.0f} at κ = 1 (realistic ETA: {r['predicted']['realistic_passes']} passes). Observed: "
+        f"{fit['passes']:,.0f} passes.", "",
+        "## Trace", "",
+        "Every 25th iteration and the last. Gaps are to F* and to the validation loss after the restart.", "",
+        table(["Iteration", "Passes", "Seconds", "(F − F*)/N", "Validation gap", "Gradient norm"],
+              [[i, f"{t[0]:,.0f}", f"{t[1]:,.0f}", sci(t[2] / n - r["f_star"] / n), sci(abs(v - r["validation_star"])), sci(t[3])]
+               for i, (t, v) in enumerate(zip(r["trace"], r["trace_validation"])) if i % 25 == 0 or i == len(r["trace"]) - 1]), ""]
+    if bench:
+        lines += ["## The blocked pass (OD-19)", "",
+                  f"loss_grad on the whole train fold ({bench['games']:,} games) at the counting warm start, blocked (this checkpoint) "
+                  f"against unblocked (commit {bench['unblocked_commit']}), alternating, median and range. Both return the same bits "
+                  "for every model (hard checks in `pass_bench.json`).", "",
+                  table(["Model", "Threads", "Unblocked s", "Blocked s", "Speedup", "Runs"],
+                        [[m, t, f"{v['unblocked']['median']:.2f} ({v['unblocked']['min']:.2f} to {v['unblocked']['max']:.2f})",
+                          f"{v['blocked']['median']:.2f} ({v['blocked']['min']:.2f} to {v['blocked']['max']:.2f})",
+                          f"{v['speedup']:.2f}", len(v["blocked"]["seconds"])]
+                         for m, x in bench["models"].items() for t, v in x.items()]), ""]
+    lines += ["## Empirical-Bayes penalties (κ = 1)", "", *penalty_lines(r["penalties"])]
+    return "\n".join(lines + run_lines(r))
+
+
+def render_tuning(r: dict) -> str:
+    lines = provenance(r, "Q1.4 tuning of the LR models", "python -m scripts.q1_4.tune --tune")
+    rule = r["rule"]
+    lines += ["## Protocol", "",
+              f"§5.3 on the {r['train_games']:,} train-fold games, selected on the {r['validation_games']:,} validation games. "
+              f"Penalties are κ × the empirical-Bayes table (κ_S strengths, κ_L lane, κ_X cross-role, κ_A ally), or one λ for every "
+              f"column in LR3shared. Grids: LR1 κ_S ∈ {{{', '.join(pow2(e) for e in r['grids']['LR1'])}}}; LR2, LR2E and LR3 "
+              f"κ_I ∈ {{{', '.join(pow2(e) for e in r['grids']['interaction'])}}} at LR1's κ_S, then one factor-2 step toward the "
+              f"better neighbour, then κ_S × {{1/4, 4}}; LR3 κ_L, κ_X, κ_A each × {{1/2, 2}}, adopted only if validation loss falls "
+              f"by at least {r['refine_threshold']:g}; LR3shared λ ∈ {{{', '.join(pow2(e) for e in r['grids']['LR3shared'])}}}. "
+              f"A winning grid edge is extended one step at a time, at most {r['max_extensions']} times. Each sweep runs from strong "
+              "to weak penalty and starts each fit from its nearest fitted neighbour; each model's first fit starts from the "
+              "counting solution.", "",
+              f"Tuning fits stop by {'the ' + format(rule, 'g') + ' early-stop rule' if rule is not None else 'the tight stop'}. Any "
+              f"decision whose candidates differ by less than the margin {r['final_margin']:.1e} (10 × checkpoint B's early-stop "
+              f"validation error {r['rule_error_checkpoint_b']:.1e}, floor {r['margin_floor']:g}) is taken on tight fits. Each "
+              "selected model is then run to the tight stop and restart-checked.", ""]
+    errs = r["errors"][1:]
+    lines += [f"Early-stop validation errors observed when early fits were run on to the tight stop: {len(errs)}, largest "
+              f"{sci(max(errs)) if errs else 'n/a'}, median {sci(float(sorted(errs)[len(errs) // 2])) if errs else 'n/a'}.", ""]
+    if r["flags"]:
+        lines += ["**Flags.**", "", *[f"- {f}" for f in r["flags"]], ""]
+    lines += ["## Selected models", "",
+              table(["Model", "Configuration", "Configurations tried", "Validation loss (tight)", "Passes to tighten", "Seconds to tighten", "Restart: val moved"],
+                    [[m, config(f["exps"]), r["configurations"].get(m, ""), f"{f['validation']:.8f}", f"{f['passes']:,.0f}",
+                      f"{f['seconds']:,.0f}", sci(f["restart"]["validation_change"])] for m, f in r["finals"].items()]), ""]
+    for m, runs in r["fits"].items():
+        rows = []
+        for x in runs:
+            e, t = x["early"], x["tight"]
+            rows.append([config(x["exps"]), f"{e['validation']:.8f}" if e else "", f"{t['validation']:.8f}" if t else "",
+                         f"{(e or t)['passes']:,.0f}" + (f" + {t['passes']:,.0f}" if e and t else ""),
+                         f"{(e or {}).get('seconds', 0) + (t or {}).get('seconds', 0):,.0f}", (e or t)["start"]])
+        lines += [f"## {m}: every configuration", "", table(["Configuration", "Validation, early", "Validation, tight", "Passes",
+                                                             "Seconds", "Started from"], rows), ""]
+    steps = []
+    for st in r["steps"]:
+        if "chosen" in st:
+            steps.append([st["model"], st["step"], config(st["chosen"]),
+                          "; ".join(f"{config(c)}: {v:.8f}{' (tight)' if t else ''}" for c, v, t in zip(st["candidates"], st["validation"], st["tight"]))])
+        else:
+            steps.append([st["model"], st["step"], f"{'adopted' if st['adopted'] else 'kept'} {config(st['candidate'])}",
+                          f"gain {st['gain'] * 1e3:.4f} × 10⁻³ against threshold {st['threshold'] * 1e3:g} × 10⁻³"])
+    c = r["compute"]
+    lines += ["## Decisions, in order", "", "Validation losses as saved at the end of the run (tight where a tight fit exists).", "",
+              table(["Model", "Step", "Result", "Candidates"], steps), "",
+              "## Compute", "", f"{c['fits']} fits, {c['passes']:,.0f} passes, {c['seconds'] / 3600:.2f} h of optimizer time.", ""]
+    return "\n".join(lines + run_lines(r))
+
+
+LABELS = {"count_strength": "count_strength", "count_pairs": "count_pairs", "pooled": "pooled control",
+          "LR1": "LR1", "LR2": "LR2", "LR2E": "LR2E", "LR3": "LR3", "LR3shared": "LR3, shared λ", "LR3_eb": "LR3 at κ = 1",
+          "LR1_eb": "LR1 at κ_S = 1", "LR3_unrefined": "LR3 before per-class refinement"}
+
+
+def render_validation(r: dict) -> str:
+    m = r["models"]
+    lines = provenance(r, "Q1.4 validation-fold evaluation of the LR models", "python -m scripts.q1_4.evaluate")
+    lines += ["## Models", "",
+              f"{r['validation_games']:,} validation games; the side-and-server baseline's log loss is {r['baseline_log_loss']:.6f}. "
+              "Δ is the mean log-loss gain over that baseline in nats × 10⁻³ with a player-clustered 95% interval. Every model was "
+              "selected on these same games, so each Δ is optimistic by its selection (Q1.4 §4.5).", "",
+              table(["Model", "Configuration", "Configs tried", "Validation log loss", "Δ (× 10⁻³)", "Calibration slope", "Intercept",
+                     "Favourite ≥ 60%", "AUC", "Accuracy", "Brier"],
+                    [[LABELS.get(k, k), config(r["configs"][k]["exps"]) if k in r["configs"] else
+                      (f"m = {r['counting'][k]['prior']:g}, slope {r['counting'][k]['slope']:.3f}" if k in r["counting"]
+                       else f"fitted slope {v.get('slope_fitted', float('nan')):.3f}"),
+                      r["configurations_tried"].get(k, ""), f"{v['validation_log_loss']:.6f}", est(v["delta"]),
+                      est(v["calibration"]["slope"], 1, 3), est(v["calibration"]["intercept"], 1, 4), f"{v['favourite_at_least_60']:.2%}",
+                      f"{v['auc']:.4f}", f"{v['accuracy']:.4f}", f"{v['brier']:.5f}"] for k, v in m.items()]), "",
+              "## Paired differences", "", "Game by game on the same validation games; positive means the first model forecasts better.", "",
+              table(["Difference", "Estimate (× 10⁻³)", "Variance inflation"],
+                    [[k, est(e), f"{e['inflation']:.2f}"] for k, e in r["paired"].items()]), "",
+              "## Allies against enemies (Shapley)", "",
+              "φ_A = ½[(LR2 − LR1) + (LR3 − LR2E)] and φ_E = ½[(LR2E − LR1) + (LR3 − LR2)], per game; they add up to LR3 − LR1 "
+              f"(largest per-game discrepancy {sci(r['shapley']['sum_minus_LR3_gain_over_LR1'])}).", "",
+              table(["Share", "Estimate (× 10⁻³)"], [["Allies, φ_A", est(r["shapley"]["ally"])], ["Enemies, φ_E", est(r["shapley"]["enemy"])]]), "",
+              "## Δ by patch", "", "A diagnostic, not a test.", "",
+              table(["Model"] + [f"patch {i}" for i in range(len(next(iter(m.values()))["delta_by_patch"]))],
+                    [[LABELS.get(k, k)] + [est(e, digits=2) for e in v["delta_by_patch"]] for k, v in m.items()]), "",
+              "## Swap antisymmetry", "", table(["Model", "Largest violation"], [[LABELS.get(k, k), sci(v)] for k, v in r["swap_violation"].items()]), ""]
+    return "\n".join(lines + run_lines(r))
+
+
+def render_coefficients(r: dict) -> str:
+    lines = provenance(r, "Q1.4 coefficients of the LR models after the gauge fix", "python -m scripts.q1_4.evaluate")
+    lines += ["## The gauge fix", "",
+              "Each table's pick-weighted row and column means move into the strengths of every patch, then strengths are centred by "
+              "pick weight in each (patch, role) (Q1.4 §4.1). Predictions do not change. 'Strength moved' is the pick-weighted RMS "
+              "change of the centred strengths relative to the fixed strengths: the share of a champion's strength the raw fit kept "
+              "in its pair tables.", "",
+              table(["Model", "Largest logit change", "Strength moved", "Table sum of squares, raw", "fixed"],
+                    [[LABELS.get(k, k), sci(v["max_logit_change"]), f"{v['strength_moved_by_gauge_fix']:.1%}",
+                      f"{v['table_sum_of_squares_raw']:.4g}", f"{v['table_sum_of_squares_fixed']:.4g}"] for k, v in r["models"].items()]), "",
+              "Connected components of seen cells per table (a fixed table is unique up to one constant per component): "
+              + ", ".join(f"{k} {v}" for k, v in r["components"].items() if v != 1) + (" (every other table: 1)." if any(v == 1 for v in r["components"].values()) else "."), ""]
+    for role, t in r["strengths"].items():
+        row = lambda x: [x["champion"], f"{x['games']:,}", f"{x['LR3']:+.3f}", f"{x['LR1']:+.3f}", f"{x['count_strength']:+.3f}", f"{x['LR3_raw']:+.3f}"]
+        lines += [f"## Strengths: {role}", "",
+                  f"Patch-averaged (pick-weighted) log-odds, champions with at least {r['min_games']['strength']:,} games in the role "
+                  f"({t['cells']} of them). Weighted correlation of fixed LR3 with LR1 {t['corr_LR3_LR1']:.3f}, with count_strength "
+                  f"{t['corr_LR3_count_strength']:.3f}; raw LR3 with LR1 {t['corr_LR3raw_LR1']:.3f}.", "",
+                  table(["Strongest", "Games", "LR3", "LR1", "count_strength", "LR3 raw"], [row(x) for x in t["top"]]), "",
+                  table(["Weakest", "Games", "LR3", "LR1", "count_strength", "LR3 raw"], [row(x) for x in t["bottom"]]), ""]
+    lines += ["## Pair tables", "",
+              "λ is the final LR3 penalty. Correlations are weighted by games over cells with at least 100 games: fixed LR3 against "
+              "count_pairs' residuals averaged over patches, against the pooled control, and against raw LR3.", "",
+              table(["Group", "λ", "Cells seen", "≥ 100 games", "Weighted SD", "corr count_pairs", "corr pooled", "corr raw"],
+                    [[g, f"{v['lambda']:,.0f}", f"{v['cells_seen']:,}", f"{v['cells_100']:,}", "" if v["sd_LR3_weighted"] is None else f"{v['sd_LR3_weighted']:.4f}",
+                      *("" if v[k] is None else f"{v[k]:.3f}" for k in ("corr_count_pairs", "corr_pooled", "corr_raw_LR3"))]
+                     for g, v in r["groups"].items()]), "",
+              "## Shrinkage by cell size", "",
+              "Median |fixed LR3| against the median |raw one-step residual| (W − E)/D of the pooled cell, and the median theoretical "
+              "shrink factor D/(D + λ) of a lone cell.", "",
+              table(["Group", "Games", "Cells", "Median |LR3|", "Median |raw|", "Theory shrink"],
+                    [[g, f"{b['from']:,}+" if b["to"] is None else f"{b['from']:,} to {b['to'] - 1:,}", f"{b['cells']:,}",
+                      f"{b['median_abs_LR3']:.4f}", f"{b['median_abs_raw_residual']:.4f}", f"{b['median_theory_shrink']:.3f}"]
+                     for g, v in r["groups"].items() for b in v["shrinkage"]]), ""]
+    cell = lambda x: [x["group"], x["a"], x["b"], f"{x['games']:,}", f"{x['LR3']:+.4f}", f"{x['pooled']:+.4f}", f"{x['count_pairs']:+.4f}", f"{x['raw_residual']:+.4f}"]
+    head = ["Group", "Champion (role a)", "Partner or opponent (role b)", "Games", "LR3 fixed", "Pooled control", "count_pairs", "Raw residual"]
+    lines += ["## Largest effects", "",
+              f"Cells with at least {r['min_games']['pair']:,} games. Associational: how games with the pair went beyond the two "
+              "strengths and every other term, among the players who chose it. A lane cell reads as the first champion against the "
+              "second; a cross-role cell as the role-a champion against the enemy role-b champion.", "",
+              "### Top lane, ten largest |effects|", "", table(head, [cell(x) for x in r["top_lane_largest"]]), ""]
+    for block, name in (("ally", "Allied synergies"), ("lane", "Lane matchups"), ("cross_role", "Cross-role matchups")):
+        lines += [f"### {name}, most positive", "", table(head, [cell(x) for x in r["largest"][block]["positive"]]), "",
+                  f"### {name}, most negative", "", table(head, [cell(x) for x in r["largest"][block]["negative"]]), ""]
+    lines += ["### Five largest |effects| per group", "", table(head, [cell(x) for v in r["by_group_largest"].values() for x in v]), "",
+              "## Rare cells with extreme raw residuals", "", "Cells under 50 games: the penalty pulls them to near zero.", "",
+              table(["Group", "a", "b", "Games", "Raw residual", "LR3 fixed", "Pooled control"],
+                    [[x["group"], x["a"], x["b"], x["games"], f"{x['raw_residual']:+.3f}", f"{x['LR3']:+.4f}", f"{x['pooled']:+.4f}"]
+                     for x in r["rare_extremes"]]), ""]
+    return "\n".join(lines + run_lines(r))
+
+
+RENDER = {"controls": render_controls, "optimizers": render_optimizers, "full_run": render_full_run, "tuning": render_tuning,
+          "validation": render_validation, "coefficients": render_coefficients}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=Path("outputs/q1_4"))
     args = ap.parse_args()
+    bench = args.out / "pass_bench.json"
     for name, render in RENDER.items():
         path = args.out / f"{name}.json"
         if path.exists():
-            (args.out / f"{name}.md").write_text(render(json.loads(path.read_text(encoding="utf-8"))), encoding="utf-8")
+            r = json.loads(path.read_text(encoding="utf-8"))
+            md = render(r, json.loads(bench.read_text(encoding="utf-8")) if bench.exists() else None) if name == "full_run" else render(r)
+            (args.out / f"{name}.md").write_text(md, encoding="utf-8")
             print(f"wrote {args.out / f'{name}.md'}")
 
 

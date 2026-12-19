@@ -2,23 +2,25 @@
 
 A game's log-odds is eta = offset + sum over the model's active terms of sign * theta[column]. A
 game reads 55 terms: the strength term of each of its ten slots, then the 45 pair terms of the
-count_pairs tables, in scripts/q1_3/counting.TERMS order. Every term's column is
-
-    base + patch_stride * patch + row_stride * champion of slot i + col_stride * champion of slot j
-
-with the four numbers set by its block (Layout.strides), so encode has one formula for all 55. A
-strength term (slot s, role r) lands at (5 p + r) K + c with sign + for blue and - for red. A pair
-term lands in its table's cell [c_i, c_j] with the sign of slot i's team. A lane term is stored under
-(lower code, higher code), one column per unordered matchup, with sign + when blue holds the lower
-code and - when red does (0 for equal codes, which no real draft has). The stored lane table is then
-the upper triangle of an antisymmetric matrix A with A[blue, red] the term's value. Swapping the
-teams negates every sign, so logit - offset is antisymmetric for every theta (§2.2).
+count_pairs tables, in scripts/q1_3/counting.TERMS order. A strength term (slot s, role r) lands
+at column (5 p + r) K + c with sign + for blue and - for red. A pair term lands in its table's cell
+[c_i, c_j], column strength_size + g K^2 + K c_i + c_j, with the sign of slot i's team. A lane term
+is stored under (lower code, higher code), one column per unordered matchup, with sign + when blue
+holds the lower code and - when red does (0 for equal codes, which no real draft has). The stored
+lane table is then the upper triangle of an antisymmetric matrix A with A[blue, red] the term's
+value. Swapping the teams negates every sign, so logit - offset is antisymmetric for every theta
+(§2.2).
 
 The objective is the sum form of §2.3, F = summed log loss + 0.5 sum_j lambda_j theta_j^2. Passes
 never store a feature matrix: each chunk of CHUNK games is encoded from the champion codes,
 term-major. A game's terms are summed in term order, so a model whose extra blocks are zero gives
 its predecessor's logits bit for bit. Chunk results are added in chunk order, so every pass is
 bit-identical for any thread count.
+
+Passes are blocked by table (Q1.4 checkpoint B). Encoding builds one term's row at a time, each
+small enough for a core's cache, and keeps a pair term's cell within its table. Gathers read and
+scatters write one table's slice at a time. Every sum adds the same numbers in the same order as
+the unblocked pass of checkpoint A, so the results are the same bits.
 
 gauge_fix (§4.1). These moves change no logit of any draft, seen in training or not:
     ally (a, b)        T[x, y] -= u_x + v_y,           S[:, a, x] += u_x,  S[:, b, y] += v_y
@@ -94,12 +96,6 @@ class Layout(NamedTuple):
         start = self.strength_size + g * self.cells
         return slice(start, start + self.cells)
 
-    def strides(self) -> np.ndarray:
-        """(4, 55) int64: each term's base, patch stride, row stride and column stride."""
-        K, pair = self.champions, TERM_GROUP >= 0
-        return np.array([np.where(pair, self.strength_size + TERM_GROUP * self.cells, TERM_I % ROLES * K),
-                         np.where(pair, 0, ROLES * K), np.where(pair, K, 1), pair], dtype=np.int64)
-
 
 class Problem(NamedTuple):
     """One training set and one penalty: everything F needs."""
@@ -119,44 +115,91 @@ def _active(blocks) -> np.ndarray:
     return np.flatnonzero(np.isin(TERM_BLOCK, list(blocks)))
 
 
-def _encode(layout: Layout, champ, patch, blocks) -> tuple[np.ndarray, np.ndarray]:
-    """Term-major cols int64 (m, n) and signs float64 (m, n)."""
+def _segments(layout: Layout, blocks) -> list[tuple[int, int, int, int]]:
+    """(first row, end row, first column, columns) of each run of active terms that share one slice of
+    theta: the strength cells, or one pair table. Each table's terms are adjacent in term order."""
+    group = TERM_GROUP[_active(blocks)]
+    bounds = [0, *(np.flatnonzero(np.diff(group)) + 1), len(group)]
+    return [(r0, r1, 0, layout.strength_size) if group[r0] < 0
+            else (r0, r1, layout.group_slice(group[r0]).start, layout.cells)
+            for r0, r1 in zip(bounds[:-1], bounds[1:])]
+
+
+def _encode(layout: Layout, champ, patch, blocks) -> tuple[np.ndarray, list]:
+    """Term-major cols intp (m, n) and each term's sign: TERM_SIGN, a float, or for a lane term an (n,)
+    array. A strength term's col is its column. A pair term's col is its cell within its table,
+    K c_i + c_j with the lane's lower code first, so passes can work on one table's slice. Rows are
+    built one at a time because a row fits a core's cache and whole (m, n) temporaries do not."""
     t = _active(blocks)
-    base, patch_stride, row_stride, col_stride = layout.strides()[:, t, None]
-    c = np.ascontiguousarray(np.asarray(champ).T, dtype=np.int64)
-    cols, cj = c[TERM_I[t]], c[TERM_J[t]]
-    signs = np.empty(cols.shape)
-    signs[:] = TERM_SIGN[t][:, None]
-    lane = np.flatnonzero(TERM_LANE[t])
-    blue, red = cols[lane], cj[lane]
-    signs[lane] *= np.sign(red - blue)
-    cols[lane], cj[lane] = np.minimum(blue, red), np.maximum(blue, red)
-    # In place: page faults on fresh chunk-sized temporaries cost more than the arithmetic.
-    cols *= row_stride
-    cj *= col_stride
-    cols += cj
-    cols += np.multiply(patch_stride, np.asarray(patch, dtype=np.int64), out=cj)
-    cols += base
+    K = layout.champions
+    c = np.ascontiguousarray(np.asarray(champ).T, dtype=np.intp)
+    ck = c * K
+    pk = np.asarray(patch, dtype=np.intp) * (ROLES * K)
+    cols = np.empty((len(t), c.shape[1]), np.intp)
+    signs = []
+    for row, term in zip(cols, t):
+        i, j = TERM_I[term], TERM_J[term]
+        if TERM_GROUP[term] < 0:
+            np.add(c[i], pk, out=row)
+            row += i % ROLES * K
+            signs.append(TERM_SIGN[term])
+        elif TERM_LANE[term]:
+            np.multiply(np.minimum(c[i], c[j]), K, out=row)
+            row += np.maximum(c[i], c[j])
+            signs.append(np.sign(c[j] - c[i]).astype(np.float64))
+        else:
+            np.add(ck[i], c[j], out=row)
+            signs.append(TERM_SIGN[term])
     return cols, signs
+
+
+def _sign_matrix(signs: list, n: int) -> np.ndarray:
+    return np.stack([np.broadcast_to(s, (n,)) for s in signs]).astype(np.float64)
 
 
 def encode(layout: Layout, champ, patch, blocks) -> tuple[np.ndarray, np.ndarray]:
     """cols int64 (n, m) and signs float64 (n, m) of the active terms, strength terms first then
     pair terms in TERMS order."""
     cols, signs = _encode(layout, champ, patch, blocks)
-    return cols.T, signs.T
+    for r0, r1, start, _ in _segments(layout, blocks):
+        cols[r0:r1] += start
+    return cols.T, _sign_matrix(signs, cols.shape[1]).T
 
 
-def _dot(x: np.ndarray, cols: np.ndarray, signs: np.ndarray) -> np.ndarray:
-    """Each game's sum of sign * x[col]. The axis-0 reduction adds term by term, in term order."""
-    v = x[cols]
-    v *= signs
-    return v.sum(axis=0)
+def _dot(x: np.ndarray, cols: np.ndarray, signs: list, segments) -> np.ndarray:
+    """Each game's sum of sign * x[col], added term by term in term order. Subtracting a term gives
+    the same bits as adding it times -1."""
+    acc = None
+    for r0, r1, start, size in segments:
+        gathered = x[start:start + size][cols[r0:r1]]
+        for row, s in zip(gathered, signs[r0:r1]):
+            if isinstance(s, np.ndarray):
+                row *= s
+                s = 1.0
+            if acc is None:
+                acc = row.copy() if s > 0 else -row
+            elif s > 0:
+                acc += row
+            else:
+                acc -= row
+    return acc
 
 
-def _scatter(layout: Layout, cols: np.ndarray, signs: np.ndarray, r: np.ndarray) -> np.ndarray:
-    """Z^T r over one chunk."""
-    return np.bincount(cols.ravel(), weights=(signs * r).ravel(), minlength=layout.size)
+def _scatter(cols: np.ndarray, signs: list, r: np.ndarray, segments) -> list[np.ndarray]:
+    """Z^T r over one chunk, one array per segment. One bincount over a table's rows adds every cell's
+    entries in the same order as one bincount over all columns, so the sums are the same bits."""
+    out = []
+    for r0, r1, _, size in segments:
+        w = np.empty((r1 - r0, len(r)))
+        for row, s in zip(w, signs[r0:r1]):
+            np.multiply(r, s, out=row)
+        out.append(np.bincount(cols[r0:r1].ravel(), weights=w.ravel(), minlength=size))
+    return out
+
+
+def _add(out: np.ndarray, segments, parts: list[np.ndarray]) -> None:
+    for (_, _, start, size), part in zip(segments, parts):
+        out[start:start + size] += part
 
 
 def _sigmoid(z: np.ndarray) -> np.ndarray:
@@ -184,9 +227,11 @@ def _map(fn, n: int, threads: int):
 
 def logits(layout: Layout, blocks, theta: np.ndarray, champ, patch, offset, threads: int = 1) -> np.ndarray:
     """eta = offset + sum of sign * theta[col] over the active terms, per game."""
+    segments = _segments(layout, blocks)
+
     def chunk(part):
         cols, signs = _encode(layout, champ[part], patch[part], blocks)
-        return offset[part] + _dot(theta, cols, signs)
+        return offset[part] + _dot(theta, cols, signs, segments)
 
     out = np.empty(len(patch))
     for part, eta in _map(chunk, len(patch), threads):
@@ -197,18 +242,19 @@ def logits(layout: Layout, blocks, theta: np.ndarray, champ, patch, offset, thre
 def loss_grad(problem: Problem, theta: np.ndarray, threads: int = 1) -> tuple[float, np.ndarray]:
     """F(theta) and its gradient Z^T (sigmoid(eta) - y) + lambda theta."""
     pr = problem
+    segments = _segments(pr.layout, pr.blocks)
 
     def chunk(part):
         cols, signs = _encode(pr.layout, pr.champ[part], pr.patch[part], pr.blocks)
-        eta = pr.offset[part] + _dot(theta, cols, signs)
+        eta = pr.offset[part] + _dot(theta, cols, signs, segments)
         y = pr.y[part]
         loss = np.logaddexp(0.0, np.where(y == 1, -eta, eta)).sum()
-        return loss, _scatter(pr.layout, cols, signs, _sigmoid(eta) - y)
+        return loss, _scatter(cols, signs, _sigmoid(eta) - y, segments)
 
     loss, grad = 0.0, np.zeros(pr.layout.size)
     for _, (part_loss, part_grad) in _map(chunk, len(pr.y), threads):
         loss += part_loss
-        grad += part_grad
+        _add(grad, segments, part_grad)
     return float(loss + 0.5 * np.sum(pr.penalty * theta * theta)), grad + pr.penalty * theta
 
 
@@ -222,27 +268,31 @@ def curvature(problem: Problem, theta: np.ndarray, threads: int = 1) -> np.ndarr
 def hess_vec(problem: Problem, w: np.ndarray, v: np.ndarray, threads: int = 1) -> np.ndarray:
     """H v = Z^T (w * (Z v)) + lambda v, with w from curvature."""
     pr = problem
+    segments = _segments(pr.layout, pr.blocks)
 
     def chunk(part):
         cols, signs = _encode(pr.layout, pr.champ[part], pr.patch[part], pr.blocks)
-        return _scatter(pr.layout, cols, signs, w[part] * _dot(v, cols, signs))
+        return _scatter(cols, signs, w[part] * _dot(v, cols, signs, segments), segments)
 
     out = np.zeros(pr.layout.size)
     for _, part_hv in _map(chunk, len(pr.y), threads):
-        out += part_hv
+        _add(out, segments, part_hv)
     return out + pr.penalty * v
 
 
 def column_counts(layout: Layout, champ, patch, threads: int = 1) -> np.ndarray:
     """Nonzero entries per column over all four blocks, float64 (size,). That is the number of games
     with a nonzero entry when each game's ten champions are distinct, as in every real draft (P0)."""
+    segments = _segments(layout, BLOCKS)
+
     def chunk(part):
         cols, signs = _encode(layout, champ[part], patch[part], BLOCKS)
-        return np.bincount(cols[signs != 0], minlength=layout.size)
+        nonzero = _sign_matrix(signs, cols.shape[1]) != 0
+        return [np.bincount(cols[r0:r1][nonzero[r0:r1]], minlength=size) for r0, r1, _, size in segments]
 
     out = np.zeros(layout.size)
     for _, part_counts in _map(chunk, len(patch), threads):
-        out += part_counts
+        _add(out, segments, part_counts)
     return out
 
 

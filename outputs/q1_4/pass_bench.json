@@ -1,0 +1,315 @@
+{
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "tau2 at m = 50 against the Q1.3 benchmark's, largest relative difference",
+   "value": 0.0,
+   "expected": "below 1e-12",
+   "ok": true
+  },
+  {
+   "check": "LR1: blocked and unblocked loss_grad give the same bits on the train fold",
+   "value": true,
+   "expected": true,
+   "ok": true
+  },
+  {
+   "check": "LR2: blocked and unblocked loss_grad give the same bits on the train fold",
+   "value": true,
+   "expected": true,
+   "ok": true
+  },
+  {
+   "check": "LR2E: blocked and unblocked loss_grad give the same bits on the train fold",
+   "value": true,
+   "expected": true,
+   "ok": true
+  },
+  {
+   "check": "LR3: blocked and unblocked loss_grad give the same bits on the train fold",
+   "value": true,
+   "expected": true,
+   "ok": true
+  },
+  {
+   "check": "peak private memory under 1,500 MB",
+   "value": 849,
+   "expected": "under 1,500",
+   "ok": true
+  }
+ ],
+ "sources": {
+  "p0": {
+   "built_at": "2026-12-15T14:06:36+00:00",
+   "limit": null,
+   "n_games": 11615690,
+   "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+   "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+   "arrays": {
+    "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+    "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+    "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+    "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+    "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+    "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+    "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+   }
+  },
+  "selection": {
+   "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "selected": 11450376
+  },
+  "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+ },
+ "games": 8013207,
+ "reps": 5,
+ "unblocked_commit": "6ba9747",
+ "models": {
+  "LR1": {
+   "6": {
+    "unblocked": {
+     "median": 0.9732618999987608,
+     "min": 0.9681935999979032,
+     "max": 1.0175136999896495,
+     "seconds": [
+      0.9935652999993181,
+      0.96913849998964,
+      1.0175136999896495,
+      0.9681935999979032,
+      0.9732618999987608
+     ]
+    },
+    "blocked": {
+     "median": 0.5337566999951378,
+     "min": 0.5321854000067106,
+     "max": 0.5466692000045441,
+     "seconds": [
+      0.5321854000067106,
+      0.532661300007021,
+      0.5347927000111667,
+      0.5337566999951378,
+      0.5466692000045441
+     ]
+    },
+    "speedup": 1.8234186100289265
+   },
+   "1": {
+    "unblocked": {
+     "median": 1.751887699996587,
+     "min": 1.7160694000049261,
+     "max": 1.8381718000018736,
+     "seconds": [
+      1.751887699996587,
+      1.7160694000049261,
+      1.8381718000018736
+     ]
+    },
+    "blocked": {
+     "median": 1.149059399991529,
+     "min": 1.1265830000047572,
+     "max": 1.1512456000054954,
+     "seconds": [
+      1.1265830000047572,
+      1.1512456000054954,
+      1.149059399991529
+     ]
+    },
+    "speedup": 1.5246276215220047
+   }
+  },
+  "LR2": {
+   "6": {
+    "unblocked": {
+     "median": 2.433443600006285,
+     "min": 2.401661600000807,
+     "max": 2.495292099993094,
+     "seconds": [
+      2.495292099993094,
+      2.458482299989555,
+      2.433443600006285,
+      2.432803400006378,
+      2.401661600000807
+     ]
+    },
+    "blocked": {
+     "median": 1.1110856000013882,
+     "min": 1.1055091000016546,
+     "max": 1.1878023999888683,
+     "seconds": [
+      1.1878023999888683,
+      1.1095830999984173,
+      1.1055091000016546,
+      1.1110856000013882,
+      1.1130499999999302
+     ]
+    },
+    "speedup": 2.1901495258360333
+   },
+   "1": {
+    "unblocked": {
+     "median": 3.976960499989218,
+     "min": 3.944994699995732,
+     "max": 4.007805699991877,
+     "seconds": [
+      3.944994699995732,
+      3.976960499989218,
+      4.007805699991877
+     ]
+    },
+    "blocked": {
+     "median": 2.044348800001899,
+     "min": 2.032179100002395,
+     "max": 2.0546326999901794,
+     "seconds": [
+      2.0546326999901794,
+      2.044348800001899,
+      2.032179100002395
+     ]
+    },
+    "speedup": 1.9453434267114909
+   }
+  },
+  "LR2E": {
+   "6": {
+    "unblocked": {
+     "median": 3.168067200007499,
+     "min": 3.14305990000139,
+     "max": 3.232182299994747,
+     "seconds": [
+      3.232182299994747,
+      3.14305990000139,
+      3.143976200008183,
+      3.195514099992579,
+      3.168067200007499
+     ]
+    },
+    "blocked": {
+     "median": 1.4301946999912616,
+     "min": 1.4050001999858068,
+     "max": 1.5218708000029437,
+     "seconds": [
+      1.4248586999892723,
+      1.4050001999858068,
+      1.4312821000057738,
+      1.5218708000029437,
+      1.4301946999912616
+     ]
+    },
+    "speedup": 2.215130009939805
+   },
+   "1": {
+    "unblocked": {
+     "median": 5.235768600003212,
+     "min": 5.156688899995061,
+     "max": 5.7784117000119295,
+     "seconds": [
+      5.156688899995061,
+      5.7784117000119295,
+      5.235768600003212
+     ]
+    },
+    "blocked": {
+     "median": 2.534476899993024,
+     "min": 2.51313079999818,
+     "max": 2.596876700001303,
+     "seconds": [
+      2.534476899993024,
+      2.596876700001303,
+      2.51313079999818
+     ]
+    },
+    "speedup": 2.065818236503802
+   }
+  },
+  "LR3": {
+   "6": {
+    "unblocked": {
+     "median": 4.575989600009052,
+     "min": 4.562486100010574,
+     "max": 4.608754800006864,
+     "seconds": [
+      4.572009899988188,
+      4.579574500006856,
+      4.562486100010574,
+      4.575989600009052,
+      4.608754800006864
+     ]
+    },
+    "blocked": {
+     "median": 1.9426305999950273,
+     "min": 1.8765072000096552,
+     "max": 1.960614199997508,
+     "seconds": [
+      1.9426305999950273,
+      1.9525818999973126,
+      1.960614199997508,
+      1.8765072000096552,
+      1.8918269999994664
+     ]
+    },
+    "speedup": 2.355563430340676
+   },
+   "1": {
+    "unblocked": {
+     "median": 7.552452599993558,
+     "min": 7.3787963000067975,
+     "max": 7.787058700007037,
+     "seconds": [
+      7.3787963000067975,
+      7.787058700007037,
+      7.552452599993558
+     ]
+    },
+    "blocked": {
+     "median": 3.364139900004375,
+     "min": 3.3117513000033796,
+     "max": 3.4024281000019982,
+     "seconds": [
+      3.3117513000033796,
+      3.364139900004375,
+      3.4024281000019982
+     ]
+    },
+    "speedup": 2.244987671286719
+   }
+  }
+ },
+ "run": {
+  "seconds": 189.3,
+  "memory": {
+   "peak_working_set_mb": 907,
+   "peak_private_mb": 849
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "6ba97473ff0286e797e9d6aa5ffa9b757fe0b277",
+   "git_dirty": true,
+   "files": {
+    "scripts/q1_4/pass_bench.py": "a00e357b0ab57d451683539ad71da41bf87e27a863c48e9299849b10a711beaf",
+    "src/logistic.py": "8d9f1731c43f3083cd9b1be78175184fdb5895a35c57e9942920affee0453a24"
+   }
+  },
+  "seconds_with_load": 191.8
+ }
+}

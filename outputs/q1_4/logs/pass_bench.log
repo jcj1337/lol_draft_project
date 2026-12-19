@@ -1,0 +1,9 @@
+LR1 6 threads: unblocked 0.97 s, blocked 0.53 s [17s]
+LR1 1 threads: unblocked 1.75 s, blocked 1.15 s [25s]
+LR2 6 threads: unblocked 2.43 s, blocked 1.11 s [47s]
+LR2 1 threads: unblocked 3.98 s, blocked 2.04 s [65s]
+LR2E 6 threads: unblocked 3.17 s, blocked 1.43 s [93s]
+LR2E 1 threads: unblocked 5.24 s, blocked 2.53 s [117s]
+LR3 6 threads: unblocked 4.58 s, blocked 1.94 s [156s]
+LR3 1 threads: unblocked 7.55 s, blocked 3.36 s [189s]
+wrote outputs\q1_4\pass_bench.json; hard checks failed: none

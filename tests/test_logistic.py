@@ -323,6 +323,34 @@ class Objective(unittest.TestCase):
         self.assertTrue(np.array_equal(logistic.column_counts(layout, champ, patch, threads=1),
                                        logistic.column_counts(layout, champ, patch, threads=4)), "count bits")
 
+    def test_blocked_passes_equal_one_unblocked_pass_bit_for_bit(self):
+        """The unblocked pass of checkpoint A, written here from encode: per chunk, a game's terms summed
+        in term order and one bincount over every column, chunks added in order."""
+        layout = Layout(5, 30)
+        champ, patch, offset, y = world(3 * CHUNK + 777, layout, seed=19, distinct=False)
+        rng = np.random.default_rng(20)
+        theta, v = rng.normal(0, 0.5, layout.size), rng.normal(0, 1, layout.size)
+        penalty = rng.uniform(1.0, 5.0, layout.size)
+        for name, blocks in MODELS.items():
+            pr = Problem(layout, blocks, champ, patch, offset, y, penalty)
+            w = logistic.curvature(pr, theta)
+            F, grad, eta, hv = 0.0, np.zeros(layout.size), [], np.zeros(layout.size)
+            for s in range(0, len(y), CHUNK):
+                cols, signs = (a.T for a in logistic.encode(layout, champ[s:s + CHUNK], patch[s:s + CHUNK], blocks))
+                e = offset[s:s + CHUNK] + (theta[cols] * signs).sum(axis=0)
+                F += np.logaddexp(0.0, np.where(y[s:s + CHUNK] == 1, -e, e)).sum()
+                r = np.exp(-np.logaddexp(0.0, -e)) - y[s:s + CHUNK]
+                grad += np.bincount(cols.ravel(), weights=(signs * r).ravel(), minlength=layout.size)
+                zv = w[s:s + CHUNK] * (v[cols] * signs).sum(axis=0)
+                hv += np.bincount(cols.ravel(), weights=(signs * zv).ravel(), minlength=layout.size)
+                eta.append(e)
+            eta = np.concatenate(eta)
+            np.testing.assert_array_equal(logistic.logits(layout, blocks, theta, champ, patch, offset), eta, name)
+            F_mod, g_mod = logistic.loss_grad(pr, theta)
+            self.assertEqual(F_mod, float(F + 0.5 * np.sum(penalty * theta * theta)), name)
+            np.testing.assert_array_equal(g_mod, grad + penalty * theta, name)
+            np.testing.assert_array_equal(logistic.hess_vec(pr, w, v), hv + penalty * v, name)
+
 
 class Gauge(unittest.TestCase):
     def test_each_move_changes_no_logit(self):
