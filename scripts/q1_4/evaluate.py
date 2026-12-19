@@ -53,12 +53,15 @@ PAIRED = {
     "LR3_eb - pooled": ("LR3_eb", q14.POOLED),
     "LR3 - LR3_eb": ("LR3", "LR3_eb"),
     "LR1 - LR1_eb": ("LR1", "LR1_eb"),
+    "LR2 - LR2_eb": ("LR2", "LR2_eb"),
+    "LR2E - LR2E_eb": ("LR2E", "LR2E_eb"),
     "LR3 - LR3_unrefined": ("LR3", "LR3_unrefined"),
     "LR3shared - pooled": ("LR3shared", q14.POOLED),
     "count_pairs - count_strength": (q14.SP, q14.S),
     "LR1 - baseline": ("LR1", q14.BASELINE),
 }
-MIN_GAMES = {"strength": 2_000, "pair": 1_000}
+MIN_GAMES = {"strength": 2_000, "pair": 1_000, "popular_strength": 50_000, "well_supported_pair": 10_000}
+EXAMPLE_ROW = 9_481
 TOP = 10
 BINS = (1, 10, 100, 1_000, 10_000, np.inf)
 
@@ -87,19 +90,22 @@ def metrics(z: np.ndarray, base: np.ndarray, y: np.ndarray, player: np.ndarray, 
             "delta_by_patch": [est(subset_mean(gain, patch == p), player) for p in range(patches)]}
 
 
-def saved_key(store: tune.Store, model: str, exps: dict) -> str:
-    """The tight fit of a configuration if saved, else its early fit."""
-    return next(k for k in (tune.key(model, exps, "tight"), tune.key(model, exps, "early")) if store.record(k))
+def saved_key(store: tune.Store, model: str, exps: dict) -> str | None:
+    """The tight fit of a configuration if saved, else its early fit, else None."""
+    return next((k for k in (tune.key(model, exps, "tight"), tune.key(model, exps, "early")) if store.record(k)), None)
 
 
 def selected_keys(store: tune.Store, tuning: dict, full: dict) -> dict:
-    """Store keys of every LR forecast the evaluation scores: the five final fits, LR3 and LR1 at the
-    empirical-Bayes penalties (kappa = 1), and LR3 before its per-class refinement."""
+    """Store keys of every LR forecast the evaluation scores: the five final fits, each model at the
+    empirical-Bayes penalties (kappa = 1) where that configuration was fitted, and LR3 before its
+    per-class refinement."""
     keys = {m: tuning["finals"][m]["key"] for m in LR}
     keys["LR3_eb"] = full["fit"]["key"]
     keys["LR1_eb"] = saved_key(store, "LR1", {"S": 0})
+    keys["LR2_eb"] = saved_key(store, "LR2", {"S": 0, "A": 0})
+    keys["LR2E_eb"] = saved_key(store, "LR2E", {"S": 0, "L": 0, "X": 0})
     keys["LR3_unrefined"] = saved_key(store, "LR3", tuning["selected"]["LR3_before_refinement"])
-    return keys
+    return {k: v for k, v in keys.items() if v is not None}
 
 
 def model_of(name: str) -> str:
@@ -134,7 +140,7 @@ def evaluate(s: tune.Setup, store: tune.Store, tuning: dict, full: dict, cz: dic
             out[f"{name}_slope"] = {**metrics(zs, base_loss, va.y, s.data.player, va.patch, patches), "slope_fitted": sl}
             loss[f"{name}_slope"] = nll(zs, va.y)
 
-    paired = {label: est(mean(loss[b] - loss[a]), s.data.player) for label, (a, b) in PAIRED.items()}
+    paired = {label: est(mean(loss[b] - loss[a]), s.data.player) for label, (a, b) in PAIRED.items() if a in loss and b in loss}
     phi_a = 0.5 * ((loss["LR1"] - loss["LR2"]) + (loss["LR2E"] - loss["LR3"]))
     phi_e = 0.5 * ((loss["LR1"] - loss["LR2E"]) + (loss["LR2"] - loss["LR3"]))
     shapley = {"ally": est(mean(phi_a), s.data.player), "enemy": est(mean(phi_e), s.data.player),
@@ -209,7 +215,57 @@ def group_name(g: int) -> str:
     return f"{ROLE_NAMES[a]} vs enemy {ROLE_NAMES[b]}" if enemy else f"{ROLE_NAMES[a]} with {ROLE_NAMES[b]}"
 
 
-def coefficients(s: tune.Setup, store: tune.Store, tuning: dict, full: dict, cmodels: dict, names: list[str]) -> dict:
+def worked_example(s: tune.Setup, root: Path, raw: np.ndarray, fixed: np.ndarray, names: list[str], row: int = EXAMPLE_ROW) -> dict:
+    """The brief's worked example (Q1.4 §3.4, P0 row 9,481) under the final LR3: each of its 55 terms'
+    contribution to blue's log-odds, raw and gauge-fixed. Reads the row's draft, patch and server, never
+    its outcome."""
+    champ = np.asarray(dataset.load("champ", root)[row:row + 1])
+    patch = np.asarray(dataset.load("patch", root)[row:row + 1])
+    platform = int(dataset.load("platform", root)[row])
+    cols, signs = logistic.encode(s.layout, champ, patch, logistic.BLOCKS)
+    terms = [("strength", t, -1) for t in range(10)] + [("pair", i, j) for i, j, _ in logistic.TERMS]
+    out = []
+    for k, (kind, i, j) in enumerate(terms):
+        g = logistic.TERM_GROUP[k]
+        side = "blue" if logistic.TERM_I[k] < ROLES else "red"
+        what = (f"{side} {ROLE_NAMES[i % ROLES]} {names[champ[0, i]]}" if kind == "strength" else
+                f"{group_name(g)}: {side} {names[champ[0, i]]} / {names[champ[0, j]]}")
+        out.append({"term": what, "block": "strength" if g < 0 else GROUP_BLOCK[g], "games": int(s.column_counts[cols[0, k]]),
+                    "raw": float(signs[0, k] * raw[cols[0, k]]), "fixed": float(signs[0, k] * fixed[cols[0, k]])})
+    alpha = float(s.counts.alpha[platform])
+    return {"row": row, "champions": [names[c] for c in champ[0]], "alpha": alpha, "terms": out,
+            "logit_raw": alpha + sum(t["raw"] for t in out), "logit_fixed": alpha + sum(t["fixed"] for t in out)}
+
+
+def optimality(s: tune.Setup, theta: np.ndarray, lam: np.ndarray) -> dict:
+    """§4.1's condition at the optimum, on raw coefficients: along the null direction that moves champion
+    c's strength in role a into its row of table k, the penalty's derivative is zero, so
+    lambda_S sum_p S[p, a, c] equals lambda_k times the row's unweighted sum (for a lane, row minus
+    column; for a cross-role table's column side, minus the column sum). Residuals are relative to the
+    largest |lambda_S sum_p S| over champions with at least MIN_GAMES['strength'] games in the role."""
+    P, K = s.layout
+    S = theta[:s.layout.strength_size].reshape(P, ROLES, K)
+    lam_s = float(lam[0])
+    n = s.column_counts[:s.layout.strength_size].reshape(P, ROLES, K).sum(0)
+    lhs = lam_s * S.sum(0)
+    out = {}
+    for g, (a, b, enemy) in enumerate(GROUPS):
+        T = theta[s.layout.group_slice(g)].reshape(K, K)
+        lam_k = float(lam[s.layout.group_slice(g)][0])
+        upper = np.triu(T, 1)
+        sides = [(a, lam_k * (upper.sum(1) - upper.sum(0)))] if a == b else \
+                [(a, lam_k * T.sum(1)), (b, (-1.0 if enemy else 1.0) * lam_k * T.sum(0))]
+        worst = 0.0
+        for role, rhs in sides:
+            ok = n[role] >= MIN_GAMES["strength"]
+            scale = np.abs(lhs[role, ok]).max()
+            worst = max(worst, float(np.abs(lhs[role, ok] - rhs[ok]).max() / scale))
+        out[group_name(g)] = worst
+    return {"lambda_strength": lam_s, "largest_relative_residual": max(out.values()), "by_group": out}
+
+
+def coefficients(s: tune.Setup, store: tune.Store, tuning: dict, full: dict, cmodels: dict, names: list[str],
+                 root: Path | None = None) -> dict:
     """Gauge-fixed coefficients (§4.1): checks, strengths, the largest pair effects, shrinkage by cell
     size and agreement with the counting tables."""
     t0 = time.time()
@@ -244,8 +300,11 @@ def coefficients(s: tune.Setup, store: tune.Store, tuning: dict, full: dict, cmo
     out["components"] = {group_name(g): components(n_tab[g], GROUP_BLOCK[g] == "lane") for g in range(len(GROUPS))}
 
     def strengths(th):
+        """Patch-averaged strengths, each (patch, role) first centred by pick weight, which removes the
+        constant that raw strengths carry along the first null direction of §4.1."""
         S = th[:s.layout.strength_size].reshape(P, ROLES, K)
         w = cc[:s.layout.strength_size].reshape(P, ROLES, K)
+        S = S - (w * S).sum(-1, keepdims=True) / np.maximum(w.sum(-1, keepdims=True), 1)
         return (w * S).sum(0) / np.maximum(w.sum(0), 1), w.sum(0)
 
     S3, n_s = strengths(fixed["LR3"])
@@ -261,8 +320,11 @@ def coefficients(s: tune.Setup, store: tune.Store, tuning: dict, full: dict, cmo
         order = ok[np.argsort(-S3[r, ok])]
         row = lambda c: {"champion": names[c], "games": int(n_s[r, c]), "LR3": float(S3[r, c]), "LR3_raw": float(S3raw[r, c]),
                          "LR1": float(S1[r, c]), "count_strength": float(Sc[r, c])}
+        popular = order[n_s[r, order] >= MIN_GAMES["popular_strength"]]
         role_tables[ROLE_NAMES[r]] = {"cells": int(len(ok)), "top": [row(c) for c in order[:TOP]],
-                                      "bottom": [row(c) for c in order[::-1][:TOP]],
+                                      "bottom": [row(c) for c in order[::-1][:TOP]], "popular_cells": int(len(popular)),
+                                      "popular_top": [row(c) for c in popular[:TOP]],
+                                      "popular_bottom": [row(c) for c in popular[::-1][:TOP]],
                                       "corr_LR3_LR1": weighted_corr(S3[r, ok], S1[r, ok], n_s[r, ok]),
                                       "corr_LR3_count_strength": weighted_corr(S3[r, ok], Sc[r, ok], n_s[r, ok]),
                                       "corr_LR3raw_LR1": weighted_corr(S3raw[r, ok], S1[r, ok], n_s[r, ok])}
@@ -309,6 +371,11 @@ def coefficients(s: tune.Setup, store: tune.Store, tuning: dict, full: dict, cmo
                               "negative": sorted(c, key=lambda d: d["LR3"])[:2 * TOP]} for block, c in cells.items()}
     top_lane = [c for c in cells["lane"] if c["group"] == "top lane"]
     out["top_lane_largest"] = sorted(top_lane, key=lambda d: -abs(d["LR3"]))[:TOP]
+    out["largest_well_supported"] = {block: {"positive": sorted([d for d in c if d["games"] >= MIN_GAMES["well_supported_pair"]],
+                                                                key=lambda d: -d["LR3"])[:TOP],
+                                             "negative": sorted([d for d in c if d["games"] >= MIN_GAMES["well_supported_pair"]],
+                                                                key=lambda d: d["LR3"])[:TOP]} for block, c in cells.items()}
+    out["optimality"] = optimality(s, raw["LR3"], lam)
     out["by_group_largest"] = {gname: sorted([c for blk in cells.values() for c in blk if c["group"] == gname],
                                              key=lambda d: -abs(d["LR3"]))[:5] for gname in groups}
     rare = []
@@ -322,6 +389,8 @@ def coefficients(s: tune.Setup, store: tune.Store, tuning: dict, full: dict, cmo
                              "games": int(n_tab[g][x, y]), "raw_residual": float(rawres[g][x, y]),
                              "LR3": float(fixed["LR3"][s.layout.group_slice(g)].reshape(K, K)[x, y]),
                              "pooled": float(PO[g][x, y])} for _, g, x, y in rare[:TOP]]
+    if root is not None:
+        out["worked_example"] = worked_example(s, root, raw["LR3"], fixed["LR3"], names)
     out["hard"] = hard
     out["sources"] = s.data.sources
     out["min_games"] = MIN_GAMES
@@ -350,7 +419,7 @@ def main() -> None:
     v = evaluate(s, store, tuning, full, cz, cmodels)
     v["run"]["seconds_with_load"] = round(time.time() - t0, 1)
     q14.write(v, args.out / "validation.json")
-    c = coefficients(s, store, tuning, full, cmodels, names)
+    c = coefficients(s, store, tuning, full, cmodels, names, args.root)
     q14.write(c, args.out / "coefficients.json")
     for r, name in ((v, "validation.json"), (c, "coefficients.json")):
         failed += [f"{name}: {h['check']}" for h in r["hard"] if not h["ok"]]

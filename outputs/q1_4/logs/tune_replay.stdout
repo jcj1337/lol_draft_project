@@ -1,0 +1,26 @@
+2026-12-19T07:33:56 [peak 674 MB] loaded and set up in 13 s
+2026-12-19T07:33:56 [peak 674 MB] tuning LR1, LR2, LR2E, LR3, LR3shared; early-stop rule 1e-09, observed error 1.26e-08, margin 1.0e-06
+2026-12-19T07:33:57 [peak 674 MB] decide LR1 kappa_S: grid: LR1_S+0 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR1 kappa_S: better neighbour: LR1_S-2 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR1 kappa_S: after the factor-2 step: LR1_S+0 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2 kappa_I: grid: LR2_S+0_A-2 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2 kappa_I: grid: LR2_S+0_A-2 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2 kappa_I: better neighbour: LR2_S+0_A+0 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2 kappa_I: after the factor-2 step: LR2_S+0_A-1 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2 kappa_S: grid: LR2_S+0_A-1 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2E kappa_I: grid: LR2E_S+0_L+0_X+0 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2E kappa_I: better neighbour: LR2E_S+0_L-2_X-2 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2E kappa_I: after the factor-2 step: LR2E_S+0_L-1_X-1 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR2E kappa_S: grid: LR2E_S+0_L-1_X-1 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR3 kappa_I: grid: LR3_S+0_L+0_X+0_A+0 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR3 kappa_I: better neighbour: LR3_S+0_L-2_X-2_A-2 (margin 1.0e-06)
+2026-12-19T07:33:57 [peak 674 MB] decide LR3 kappa_I: after the factor-2 step: LR3_S+0_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-19T07:33:58 [peak 674 MB] decide LR3 kappa_S: grid: LR3_S+0_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-19T07:33:58 [peak 674 MB] decide LR3 kappa_L: x2 or x1/2: LR3_S+0_L+0_X-1_A-1 (margin 1.0e-06)
+2026-12-19T07:33:58 [peak 674 MB] adopt LR3 kappa_L: LR3_S+0_L+0_X-1_A-1 gains -1.42e-05, adopted False
+2026-12-19T07:33:58 [peak 674 MB] decide LR3 kappa_X: x2 or x1/2: LR3_S+0_L-1_X+0_A-1 (margin 1.0e-06)
+2026-12-19T07:33:58 [peak 674 MB] adopt LR3 kappa_X: LR3_S+0_L-1_X+0_A-1 gains -3.01e-05, adopted False
+2026-12-19T07:33:58 [peak 674 MB] decide LR3 kappa_A: x2 or x1/2: LR3_S+0_L-1_X-1_A-2 (margin 1.0e-06)
+2026-12-19T07:33:58 [peak 674 MB] adopt LR3 kappa_A: LR3_S+0_L-1_X-1_A-2 gains -4.66e-05, adopted False
+2026-12-19T07:33:58 [peak 674 MB] decide LR3shared lambda: grid: LR3shared_lam+8 (margin 1.0e-06)
+2026-12-19T07:33:59 [peak 674 MB] wrote outputs\q1_4\tuning.json; hard checks failed: none

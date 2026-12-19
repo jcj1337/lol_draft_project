@@ -1,0 +1,2501 @@
+{
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "tau2 at m = 50 against the Q1.3 benchmark's, largest relative difference",
+   "value": 0.0,
+   "expected": "below 1e-12",
+   "ok": true
+  },
+  {
+   "check": "LR1: final fit not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "LR1: restart check moved validation loss less than 1e-09",
+   "value": 4.089029115306175e-11,
+   "expected": "below 1e-09",
+   "ok": true
+  },
+  {
+   "check": "LR2: final fit not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "LR2: restart check moved validation loss less than 1e-09",
+   "value": 2.3384738589982135e-11,
+   "expected": "below 1e-09",
+   "ok": true
+  },
+  {
+   "check": "LR2E: final fit not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "LR2E: restart check moved validation loss less than 1e-09",
+   "value": 2.7975066707597307e-11,
+   "expected": "below 1e-09",
+   "ok": true
+  },
+  {
+   "check": "LR3: final fit not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "LR3: restart check moved validation loss less than 1e-09",
+   "value": 4.410305454172203e-11,
+   "expected": "below 1e-09",
+   "ok": true
+  },
+  {
+   "check": "LR3shared: final fit not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "LR3shared: restart check moved validation loss less than 1e-09",
+   "value": 4.863764946350102e-11,
+   "expected": "below 1e-09",
+   "ok": true
+  },
+  {
+   "check": "nested: LR3 validation loss not above LR2's",
+   "value": -0.004620291587216663,
+   "expected": "at most 0",
+   "ok": true
+  },
+  {
+   "check": "nested: LR3 validation loss not above LR2E's",
+   "value": -0.0014337726148258012,
+   "expected": "at most 0",
+   "ok": true
+  },
+  {
+   "check": "nested: LR2 validation loss not above LR1's",
+   "value": -0.0014594668173878445,
+   "expected": "at most 0",
+   "ok": true
+  },
+  {
+   "check": "nested: LR2E validation loss not above LR1's",
+   "value": -0.004645985789778706,
+   "expected": "at most 0",
+   "ok": true
+  },
+  {
+   "check": "peak private memory under 1,500 MB",
+   "value": 674,
+   "expected": "under 1,500",
+   "ok": true
+  }
+ ],
+ "sources": {
+  "p0": {
+   "built_at": "2026-12-15T14:06:36+00:00",
+   "limit": null,
+   "n_games": 11615690,
+   "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+   "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+   "arrays": {
+    "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+    "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+    "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+    "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+    "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+    "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+    "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+   }
+  },
+  "selection": {
+   "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "selected": 11450376
+  },
+  "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+ },
+ "train_games": 8013207,
+ "validation_games": 1146704,
+ "threads": 6,
+ "penalties": {
+  "prior": 50.0,
+  "strength_lambda": 12.5,
+  "tau2": [
+   0.00044975338672487185,
+   0.0001673900324391392,
+   0.00036019023043476863,
+   0.0001333799591312206,
+   0.00017552523038982392,
+   7.531564088152598e-05,
+   5.232536296682434e-05,
+   4.1602358632117804e-05,
+   2.7870519536242107e-05,
+   0.00010184102202152306,
+   6.748529473675819e-05,
+   9.580259683578215e-05,
+   5.1448229525580846e-05,
+   5.680347585821538e-05,
+   0.0001501233528994135,
+   3.812074387149313e-05,
+   3.030956461796234e-05,
+   1.0124587271738326e-05,
+   1.0121953437921442e-05,
+   7.262569651443759e-05,
+   3.826478714177875e-05,
+   3.607019734163778e-05,
+   4.043561418325057e-05,
+   2.125082897358724e-05,
+   0.0001656314951111593
+  ],
+  "group_lambda": [
+   138.96504583351407,
+   373.37946046891517,
+   173.5194203478512,
+   468.58613848060816,
+   356.07416586888263,
+   829.8409104466705,
+   1194.4494305682438,
+   1502.318667859106,
+   2242.512914720754,
+   613.7016180649804,
+   926.1276881696306,
+   652.3831510239014,
+   1214.8134265519097,
+   1100.284781093387,
+   416.32430126894786,
+   1639.5272928222628,
+   2062.055354070004,
+   6173.091141647017,
+   6174.697441883754,
+   860.576944519566,
+   1633.3554860353697,
+   1732.7324108607763,
+   1545.6671368154718,
+   2941.0617382353207,
+   377.3436927442739
+  ]
+ },
+ "rule": 1e-09,
+ "rule_error_checkpoint_b": 1.2600809951024416e-08,
+ "errors": {
+  "LR1_S+0_tight": 6.283532694162375e-09,
+  "LR2_S+0_A-1_tight": 2.4075463844752676e-10,
+  "LR2E_S+0_L-1_X-1_tight": 5.2158005470204216e-08,
+  "LR3_S+0_L-1_X-1_A-1_tight": 3.95396259067482e-08,
+  "LR3shared_lam+8_tight": 1.750599487593263e-08
+ },
+ "margin_floor": 1e-06,
+ "final_margin": 1e-06,
+ "refine_threshold": 1e-05,
+ "grids": {
+  "LR1": [
+   4,
+   2,
+   0,
+   -2,
+   -4
+  ],
+  "interaction": [
+   4,
+   2,
+   0,
+   -2
+  ],
+  "LR3shared": [
+   12,
+   10,
+   8,
+   6,
+   4
+  ]
+ },
+ "max_extensions": 3,
+ "selected": {
+  "LR1": {
+   "S": 0
+  },
+  "LR2": {
+   "S": 0,
+   "A": -1
+  },
+  "LR2E": {
+   "S": 0,
+   "L": -1,
+   "X": -1
+  },
+  "LR3": {
+   "S": 0,
+   "L": -1,
+   "X": -1,
+   "A": -1
+  },
+  "LR3_before_refinement": {
+   "S": 0,
+   "L": -1,
+   "X": -1,
+   "A": -1
+  },
+  "LR3shared": {
+   "lam": 8
+  }
+ },
+ "finals": {
+  "LR1": {
+   "key": "LR1_S+0_tight",
+   "model": "LR1",
+   "exps": {
+    "S": 0
+   },
+   "mode": "tight",
+   "rule": null,
+   "start": "LR1_S+0_early",
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "status": 0,
+   "iterations": 78,
+   "evaluations": 84,
+   "passes": 84.0,
+   "seconds": 60.88885559995833,
+   "seconds_per_pass": 0.7248673285709325,
+   "f": 5509936.315941024,
+   "f_per_game": 0.6876068864739203,
+   "grad_norm": 0.012623218652633371,
+   "validation": 0.6880618374271713,
+   "finished_at": "2026-12-19T07:04:41",
+   "early_validation": 0.6880618311436386,
+   "early_error": 6.283532694162375e-09,
+   "theta_sha256": "eed25a1e252068f7fe8228ec1759eeef2f2e53869b27117978922ac82284acf8",
+   "restart": {
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "status": 0,
+    "iterations": 8,
+    "evaluations": 38,
+    "passes": 38.0,
+    "seconds": 24.94121190000442,
+    "f_before": 5509936.315941024,
+    "f_after": 5509936.315940994,
+    "f_change_per_game": 3.7191504459694245e-15,
+    "validation_before": 0.6880618374271713,
+    "validation_after": 0.6880618374680616,
+    "validation_change": 4.089029115306175e-11,
+    "max_theta_change": 5.51155574846085e-06,
+    "ok": true
+   },
+   "restart_rounds": [
+    {
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 8,
+     "evaluations": 38,
+     "passes": 38.0,
+     "seconds": 24.94121190000442,
+     "f_before": 5509936.315941024,
+     "f_after": 5509936.315940994,
+     "f_change_per_game": 3.7191504459694245e-15,
+     "validation_before": 0.6880618374271713,
+     "validation_after": 0.6880618374680616,
+     "validation_change": 4.089029115306175e-11,
+     "max_theta_change": 5.51155574846085e-06,
+     "ok": true
+    }
+   ]
+  },
+  "LR2": {
+   "key": "LR2_S+0_A-1_tight",
+   "model": "LR2",
+   "exps": {
+    "S": 0,
+    "A": -1
+   },
+   "mode": "tight",
+   "rule": null,
+   "start": "LR2_S+0_A-1_early",
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "status": 0,
+   "iterations": 159,
+   "evaluations": 165,
+   "passes": 165.0,
+   "seconds": 227.20927530009067,
+   "seconds_per_pass": 1.3770259109096403,
+   "f": 5490557.104810381,
+   "f_per_game": 0.6851884775733837,
+   "grad_norm": 0.014031793767454136,
+   "validation": 0.6866023706097835,
+   "finished_at": "2026-12-19T07:08:56",
+   "early_validation": 0.6866023703690288,
+   "early_error": 2.4075463844752676e-10,
+   "theta_sha256": "9e3c9797f9cc78575c02da4f43a76c9a41f298da7b70e34b2c0e2da73f310d05",
+   "restart": {
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "status": 0,
+    "iterations": 5,
+    "evaluations": 11,
+    "passes": 11.0,
+    "seconds": 14.657632400005241,
+    "f_before": 5490557.104810381,
+    "f_after": 5490557.104810357,
+    "f_change_per_game": 3.021809737350157e-15,
+    "validation_before": 0.6866023706097835,
+    "validation_after": 0.6866023706331682,
+    "validation_change": 2.3384738589982135e-11,
+    "max_theta_change": 6.983374095936856e-07,
+    "ok": true
+   },
+   "restart_rounds": [
+    {
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 5,
+     "evaluations": 11,
+     "passes": 11.0,
+     "seconds": 14.657632400005241,
+     "f_before": 5490557.104810381,
+     "f_after": 5490557.104810357,
+     "f_change_per_game": 3.021809737350157e-15,
+     "validation_before": 0.6866023706097835,
+     "validation_after": 0.6866023706331682,
+     "validation_change": 2.3384738589982135e-11,
+     "max_theta_change": 6.983374095936856e-07,
+     "ok": true
+    }
+   ]
+  },
+  "LR2E": {
+   "key": "LR2E_S+0_L-1_X-1_tight",
+   "model": "LR2E",
+   "exps": {
+    "S": 0,
+    "L": -1,
+    "X": -1
+   },
+   "mode": "tight",
+   "rule": null,
+   "start": "LR2E_S+0_L-1_X-1_early",
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "status": 0,
+   "iterations": 174,
+   "evaluations": 182,
+   "passes": 182.0,
+   "seconds": 310.3217030999949,
+   "seconds_per_pass": 1.7050643027472248,
+   "f": 5454923.602150762,
+   "f_per_game": 0.6807416309288856,
+   "grad_norm": 0.019890160832655226,
+   "validation": 0.6834158516373926,
+   "finished_at": "2026-12-19T07:14:25",
+   "early_validation": 0.6834159037953981,
+   "early_error": 5.2158005470204216e-08,
+   "theta_sha256": "dce57b92b5c82d5f84f1720a635977f392ab80abe27aac0de05790337c5efc4b",
+   "restart": {
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "status": 0,
+    "iterations": 39,
+    "evaluations": 51,
+    "passes": 51.0,
+    "seconds": 85.65826849998848,
+    "f_before": 5454923.602150762,
+    "f_after": 5454923.60215045,
+    "f_change_per_game": 3.893485623124241e-14,
+    "validation_before": 0.6834158516373926,
+    "validation_after": 0.6834158516653677,
+    "validation_change": 2.7975066707597307e-11,
+    "max_theta_change": 1.0486834653739008e-05,
+    "ok": true
+   },
+   "restart_rounds": [
+    {
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 39,
+     "evaluations": 51,
+     "passes": 51.0,
+     "seconds": 85.65826849998848,
+     "f_before": 5454923.602150762,
+     "f_after": 5454923.60215045,
+     "f_change_per_game": 3.893485623124241e-14,
+     "validation_before": 0.6834158516373926,
+     "validation_after": 0.6834158516653677,
+     "validation_change": 2.7975066707597307e-11,
+     "max_theta_change": 1.0486834653739008e-05,
+     "ok": true
+    }
+   ]
+  },
+  "LR3": {
+   "key": "LR3_S+0_L-1_X-1_A-1_tight",
+   "model": "LR3",
+   "exps": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "mode": "tight",
+   "rule": null,
+   "start": "LR3_S+0_L-1_X-1_A-1_early",
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "status": 0,
+   "iterations": 246,
+   "evaluations": 258,
+   "passes": 258.0,
+   "seconds": 594.7166040000884,
+   "seconds_per_pass": 2.3051031162794122,
+   "f": 5435949.501007597,
+   "f_per_game": 0.6783737773163225,
+   "grad_norm": 0.020506697814046956,
+   "validation": 0.6819820790225668,
+   "finished_at": "2026-12-19T07:25:51",
+   "early_validation": 0.6819821185621927,
+   "early_error": 3.95396259067482e-08,
+   "theta_sha256": "385865c00738a769934d78e8a1c51bcca7d1c675d73c9b4aeaf82cd32ccb796c",
+   "restart": {
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "status": 1,
+    "iterations": 50,
+    "evaluations": 65,
+    "passes": 65.0,
+    "seconds": 136.24771710002096,
+    "f_before": 5435949.501007597,
+    "f_after": 5435949.501007321,
+    "f_change_per_game": 3.440214162521717e-14,
+    "validation_before": 0.6819820790225668,
+    "validation_after": 0.6819820790666699,
+    "validation_change": 4.410305454172203e-11,
+    "max_theta_change": 1.0743146230146605e-05,
+    "ok": true
+   },
+   "restart_rounds": [
+    {
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "status": 1,
+     "iterations": 50,
+     "evaluations": 65,
+     "passes": 65.0,
+     "seconds": 136.24771710002096,
+     "f_before": 5435949.501007597,
+     "f_after": 5435949.501007321,
+     "f_change_per_game": 3.440214162521717e-14,
+     "validation_before": 0.6819820790225668,
+     "validation_after": 0.6819820790666699,
+     "validation_change": 4.410305454172203e-11,
+     "max_theta_change": 1.0743146230146605e-05,
+     "ok": true
+    }
+   ]
+  },
+  "LR3shared": {
+   "key": "LR3shared_lam+8_tight",
+   "model": "LR3shared",
+   "exps": {
+    "lam": 8
+   },
+   "mode": "tight",
+   "rule": null,
+   "start": "LR3shared_lam+8_early",
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "status": 0,
+   "iterations": 126,
+   "evaluations": 134,
+   "passes": 134.0,
+   "seconds": 282.5111139000801,
+   "seconds_per_pass": 2.108291894776717,
+   "f": 5428449.528636056,
+   "f_per_game": 0.6774378259086601,
+   "grad_norm": 0.018321013358795924,
+   "validation": 0.6824288941080056,
+   "finished_at": "2026-12-19T07:32:56",
+   "early_validation": 0.6824289116140004,
+   "early_error": 1.750599487593263e-08,
+   "theta_sha256": "fd9647a107fc5e12882f0747f88a193b0d5d4195120850e44080ce9f73932d24",
+   "restart": {
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "status": 0,
+    "iterations": 7,
+    "evaluations": 9,
+    "passes": 9.0,
+    "seconds": 18.92117130002589,
+    "f_before": 5428449.528636056,
+    "f_after": 5428449.5286360355,
+    "f_change_per_game": 2.556915931603979e-15,
+    "validation_before": 0.6824288941080056,
+    "validation_after": 0.6824288941566432,
+    "validation_change": 4.863764946350102e-11,
+    "max_theta_change": 4.799547949907446e-07,
+    "ok": true
+   },
+   "restart_rounds": [
+    {
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 7,
+     "evaluations": 9,
+     "passes": 9.0,
+     "seconds": 18.92117130002589,
+     "f_before": 5428449.528636056,
+     "f_after": 5428449.5286360355,
+     "f_change_per_game": 2.556915931603979e-15,
+     "validation_before": 0.6824288941080056,
+     "validation_after": 0.6824288941566432,
+     "validation_change": 4.863764946350102e-11,
+     "max_theta_change": 4.799547949907446e-07,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "fits": {
+  "LR1": [
+   {
+    "exps": {
+     "S": 4
+    },
+    "early": {
+     "key": "LR1_S+4_early",
+     "mode": "early",
+     "start": "counting",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 41,
+     "passes": 47.0,
+     "seconds": 28.202664800046477,
+     "seconds_per_pass": 0.6000566978733293,
+     "f_per_game": 0.6881480383652869,
+     "grad_norm": 0.7174371209832331,
+     "validation": 0.6882207145079653,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:37:42"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 2
+    },
+    "early": {
+     "key": "LR1_S+2_early",
+     "mode": "early",
+     "start": "LR1_S+4_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 49,
+     "passes": 51.0,
+     "seconds": 31.865291299982346,
+     "seconds_per_pass": 0.6248096333329872,
+     "f_per_game": 0.6877962994693856,
+     "grad_norm": 0.6783745916269249,
+     "validation": 0.688093722399704,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:38:15"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0
+    },
+    "early": {
+     "key": "LR1_S+0_early",
+     "mode": "early",
+     "start": "LR1_S+2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 57,
+     "passes": 63.0,
+     "seconds": 42.97371169994585,
+     "seconds_per_pass": 0.6821224079356485,
+     "f_per_game": 0.6876068872013199,
+     "grad_norm": 6.063514281042191,
+     "validation": 0.6880618311436386,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:38:59"
+    },
+    "tight": {
+     "key": "LR1_S+0_tight",
+     "mode": "tight",
+     "start": "LR1_S+0_early",
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 78,
+     "passes": 84.0,
+     "seconds": 60.88885559995833,
+     "seconds_per_pass": 0.7248673285709325,
+     "f_per_game": 0.6876068864739203,
+     "grad_norm": 0.012623218652633371,
+     "validation": 0.6880618374271713,
+     "early_validation": 0.6880618311436386,
+     "early_error": 6.283532694162375e-09,
+     "finished_at": "2026-12-19T07:04:41"
+    }
+   },
+   {
+    "exps": {
+     "S": -2
+    },
+    "early": {
+     "key": "LR1_S-2_early",
+     "mode": "early",
+     "start": "LR1_S+0_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 73,
+     "passes": 79.0,
+     "seconds": 50.45452429998841,
+     "seconds_per_pass": 0.6386648645568153,
+     "f_per_game": 0.6875148808256324,
+     "grad_norm": 0.44395828511762947,
+     "validation": 0.6880697502101375,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:39:50"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": -4
+    },
+    "early": {
+     "key": "LR1_S-4_early",
+     "mode": "early",
+     "start": "LR1_S-2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 46,
+     "passes": 50.0,
+     "seconds": 34.659093900045264,
+     "seconds_per_pass": 0.6931818780009052,
+     "f_per_game": 0.6874752743683031,
+     "grad_norm": 3.1769782975785086,
+     "validation": 0.6880856071047141,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:40:26"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": -1
+    },
+    "early": {
+     "key": "LR1_S-1_early",
+     "mode": "early",
+     "start": "LR1_S-2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 56,
+     "passes": 59.0,
+     "seconds": 40.69992410003033,
+     "seconds_per_pass": 0.6898292220344123,
+     "f_per_game": 0.6875519249391527,
+     "grad_norm": 0.43865166911930054,
+     "validation": 0.6880633542965614,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:41:08"
+    },
+    "tight": null
+   }
+  ],
+  "LR2": [
+   {
+    "exps": {
+     "S": 0,
+     "A": 4
+    },
+    "early": {
+     "key": "LR2_S+0_A+4_early",
+     "mode": "early",
+     "start": "counting",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 115,
+     "passes": 123.0,
+     "seconds": 171.6300245000457,
+     "seconds_per_pass": 1.3953660528459,
+     "f_per_game": 0.6871385313071868,
+     "grad_norm": 4.556248129210661,
+     "validation": 0.6874301901316041,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:44:02"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "A": 2
+    },
+    "early": {
+     "key": "LR2_S+0_A+2_early",
+     "mode": "early",
+     "start": "LR2_S+0_A+4_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 33,
+     "passes": 38.0,
+     "seconds": 52.518149999988964,
+     "seconds_per_pass": 1.382056578947078,
+     "f_per_game": 0.6866010830104096,
+     "grad_norm": 9.880007478136289,
+     "validation": 0.6870136537953766,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:44:56"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "A": 0
+    },
+    "early": {
+     "key": "LR2_S+0_A+0_early",
+     "mode": "early",
+     "start": "LR2_S+0_A+2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 78,
+     "passes": 85.0,
+     "seconds": 115.13877699998557,
+     "seconds_per_pass": 1.3545738470586537,
+     "f_per_game": 0.6857425568342236,
+     "grad_norm": 3.736028164894586,
+     "validation": 0.6866690992526971,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:46:53"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "A": -2
+    },
+    "early": {
+     "key": "LR2_S+0_A-2_early",
+     "mode": "early",
+     "start": "LR2_S+0_A+0_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 102,
+     "passes": 108.0,
+     "seconds": 220.02756669999508,
+     "seconds_per_pass": 2.037292284259214,
+     "f_per_game": 0.6845582860996711,
+     "grad_norm": 2.4920805110652915,
+     "validation": 0.6866440722330492,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:50:35"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "A": -4
+    },
+    "early": {
+     "key": "LR2_S+0_A-4_early",
+     "mode": "early",
+     "start": "LR2_S+0_A-2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 136,
+     "passes": 141.0,
+     "seconds": 368.65204099983384,
+     "seconds_per_pass": 2.614553482268325,
+     "f_per_game": 0.6830745191490667,
+     "grad_norm": 2.9651798224163697,
+     "validation": 0.687111716545716,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:56:48"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "A": -1
+    },
+    "early": {
+     "key": "LR2_S+0_A-1_early",
+     "mode": "early",
+     "start": "LR2_S+0_A-2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 54,
+     "passes": 59.0,
+     "seconds": 153.15285789995687,
+     "seconds_per_pass": 2.5958111508467265,
+     "f_per_game": 0.685188479356345,
+     "grad_norm": 3.5975767764407576,
+     "validation": 0.6866023703690288,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T04:59:24"
+    },
+    "tight": {
+     "key": "LR2_S+0_A-1_tight",
+     "mode": "tight",
+     "start": "LR2_S+0_A-1_early",
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 159,
+     "passes": 165.0,
+     "seconds": 227.20927530009067,
+     "seconds_per_pass": 1.3770259109096403,
+     "f_per_game": 0.6851884775733837,
+     "grad_norm": 0.014031793767454136,
+     "validation": 0.6866023706097835,
+     "early_validation": 0.6866023703690288,
+     "early_error": 2.4075463844752676e-10,
+     "finished_at": "2026-12-19T07:08:56"
+    }
+   },
+   {
+    "exps": {
+     "S": 2,
+     "A": -1
+    },
+    "early": {
+     "key": "LR2_S+2_A-1_early",
+     "mode": "early",
+     "start": "LR2_S+0_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 99,
+     "passes": 106.0,
+     "seconds": 165.87490599999728,
+     "seconds_per_pass": 1.5648576037735593,
+     "f_per_game": 0.6853685628767036,
+     "grad_norm": 2.165155893631324,
+     "validation": 0.6866286951372833,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:02:13"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": -2,
+     "A": -1
+    },
+    "early": {
+     "key": "LR2_S-2_A-1_early",
+     "mode": "early",
+     "start": "LR2_S+0_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 202,
+     "passes": 213.0,
+     "seconds": 342.65003830003843,
+     "seconds_per_pass": 1.6086856258217768,
+     "f_per_game": 0.6850985591462981,
+     "grad_norm": 4.809292254311056,
+     "validation": 0.6866116855029902,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:07:58"
+    },
+    "tight": null
+   }
+  ],
+  "LR2E": [
+   {
+    "exps": {
+     "S": 0,
+     "L": 4,
+     "X": 4
+    },
+    "early": {
+     "key": "LR2E_S+0_L+4_X+4_early",
+     "mode": "early",
+     "start": "counting",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 133,
+     "passes": 142.0,
+     "seconds": 237.94047489989316,
+     "seconds_per_pass": 1.6756371471823461,
+     "f_per_game": 0.685833078997379,
+     "grad_norm": 2.441534123660573,
+     "validation": 0.6856724179187476,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:11:59"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": 2,
+     "X": 2
+    },
+    "early": {
+     "key": "LR2E_S+0_L+2_X+2_early",
+     "mode": "early",
+     "start": "LR2E_S+0_L+4_X+4_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 42,
+     "passes": 46.0,
+     "seconds": 78.90590099997644,
+     "seconds_per_pass": 1.7153456739125312,
+     "f_per_game": 0.6840441501612314,
+     "grad_norm": 4.222751226362484,
+     "validation": 0.6842555810187614,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:13:20"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": 0,
+     "X": 0
+    },
+    "early": {
+     "key": "LR2E_S+0_L+0_X+0_early",
+     "mode": "early",
+     "start": "LR2E_S+0_L+2_X+2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 99,
+     "passes": 106.0,
+     "seconds": 179.01943689986365,
+     "seconds_per_pass": 1.6888626122628647,
+     "f_per_game": 0.6818695765967512,
+     "grad_norm": 5.089641906357424,
+     "validation": 0.6834605737098104,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:16:22"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -2,
+     "X": -2
+    },
+    "early": {
+     "key": "LR2E_S+0_L-2_X-2_early",
+     "mode": "early",
+     "start": "LR2E_S+0_L+0_X+0_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 137,
+     "passes": 143.0,
+     "seconds": 239.9576694999996,
+     "seconds_per_pass": 1.6780256608391582,
+     "f_per_game": 0.6796069236351481,
+     "grad_norm": 3.0208039679032677,
+     "validation": 0.683606349961536,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:20:24"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -1,
+     "X": -1
+    },
+    "early": {
+     "key": "LR2E_S+0_L-1_X-1_early",
+     "mode": "early",
+     "start": "LR2E_S+0_L-2_X-2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 106,
+     "passes": 113.0,
+     "seconds": 191.0100698999886,
+     "seconds_per_pass": 1.690354600884855,
+     "f_per_game": 0.6807416315405589,
+     "grad_norm": 8.685130975021144,
+     "validation": 0.6834159037953981,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:23:38"
+    },
+    "tight": {
+     "key": "LR2E_S+0_L-1_X-1_tight",
+     "mode": "tight",
+     "start": "LR2E_S+0_L-1_X-1_early",
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 174,
+     "passes": 182.0,
+     "seconds": 310.3217030999949,
+     "seconds_per_pass": 1.7050643027472248,
+     "f_per_game": 0.6807416309288856,
+     "grad_norm": 0.019890160832655226,
+     "validation": 0.6834158516373926,
+     "early_validation": 0.6834159037953981,
+     "early_error": 5.2158005470204216e-08,
+     "finished_at": "2026-12-19T07:14:25"
+    }
+   },
+   {
+    "exps": {
+     "S": 2,
+     "L": -1,
+     "X": -1
+    },
+    "early": {
+     "key": "LR2E_S+2_L-1_X-1_early",
+     "mode": "early",
+     "start": "LR2E_S+0_L-1_X-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 118,
+     "passes": 123.0,
+     "seconds": 207.86399019997043,
+     "seconds_per_pass": 1.689951139837158,
+     "f_per_game": 0.6809194211660785,
+     "grad_norm": 2.4589738704568815,
+     "validation": 0.683443496889333,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:27:08"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": -2,
+     "L": -1,
+     "X": -1
+    },
+    "early": {
+     "key": "LR2E_S-2_L-1_X-1_early",
+     "mode": "early",
+     "start": "LR2E_S+0_L-1_X-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 230,
+     "passes": 237.0,
+     "seconds": 397.8059652999218,
+     "seconds_per_pass": 1.678506182700092,
+     "f_per_game": 0.6806509919322871,
+     "grad_norm": 3.1568257374853124,
+     "validation": 0.683424090534598,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:33:49"
+    },
+    "tight": null
+   }
+  ],
+  "LR3": [
+   {
+    "exps": {
+     "S": 0,
+     "L": 4,
+     "X": 4,
+     "A": 4
+    },
+    "early": {
+     "key": "LR3_S+0_L+4_X+4_A+4_early",
+     "mode": "early",
+     "start": "counting",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 164,
+     "passes": 175.0,
+     "seconds": 404.3483674000745,
+     "seconds_per_pass": 2.310562099428997,
+     "f_per_game": 0.685368347658236,
+     "grad_norm": 2.47646058153673,
+     "validation": 0.6850447323826668,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:40:37"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": 2,
+     "X": 2,
+     "A": 2
+    },
+    "early": {
+     "key": "LR3_S+0_L+2_X+2_A+2_early",
+     "mode": "early",
+     "start": "LR3_S+0_L+4_X+4_A+4_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 51,
+     "passes": 57.0,
+     "seconds": 143.44606859996566,
+     "seconds_per_pass": 2.5165976947362396,
+     "f_per_game": 0.6830508916637006,
+     "grad_norm": 2.8670697339787967,
+     "validation": 0.683216119255688,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:43:03"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": 0,
+     "X": 0,
+     "A": 0
+    },
+    "early": null,
+    "tight": {
+     "key": "LR3_S+0_L+0_X+0_A+0_tight",
+     "mode": "tight",
+     "start": "counting",
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 519,
+     "passes": 533.0,
+     "seconds": 1199.0105536001502,
+     "seconds_per_pass": 2.2495507572235462,
+     "f_per_game": 0.6800394687711819,
+     "grad_norm": 0.022632214481541256,
+     "validation": 0.6820872643664784,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": null
+    }
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -2,
+     "X": -2,
+     "A": -2
+    },
+    "early": {
+     "key": "LR3_S+0_L-2_X-2_A-2_early",
+     "mode": "early",
+     "start": "LR3_S+0_L+0_X+0_A+0_tight",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 172,
+     "passes": 180.0,
+     "seconds": 422.0517637000303,
+     "seconds_per_pass": 2.344732020555724,
+     "f_per_game": 0.676628092692093,
+     "grad_norm": 5.435152108622064,
+     "validation": 0.6822216678858477,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:50:09"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -1,
+     "X": -1,
+     "A": -1
+    },
+    "early": {
+     "key": "LR3_S+0_L-1_X-1_A-1_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-2_X-2_A-2_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 134,
+     "passes": 144.0,
+     "seconds": 339.36746329996095,
+     "seconds_per_pass": 2.3567184951386175,
+     "f_per_game": 0.6783737788252308,
+     "grad_norm": 3.5169858993499106,
+     "validation": 0.6819821185621927,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T05:55:52"
+    },
+    "tight": {
+     "key": "LR3_S+0_L-1_X-1_A-1_tight",
+     "mode": "tight",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 246,
+     "passes": 258.0,
+     "seconds": 594.7166040000884,
+     "seconds_per_pass": 2.3051031162794122,
+     "f_per_game": 0.6783737773163225,
+     "grad_norm": 0.020506697814046956,
+     "validation": 0.6819820790225668,
+     "early_validation": 0.6819821185621927,
+     "early_error": 3.95396259067482e-08,
+     "finished_at": "2026-12-19T07:25:51"
+    }
+   },
+   {
+    "exps": {
+     "S": 2,
+     "L": -1,
+     "X": -1,
+     "A": -1
+    },
+    "early": {
+     "key": "LR3_S+2_L-1_X-1_A-1_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 146,
+     "passes": 152.0,
+     "seconds": 358.88812889996916,
+     "seconds_per_pass": 2.3611061111840077,
+     "f_per_game": 0.6785430213587808,
+     "grad_norm": 3.8530429888899036,
+     "validation": 0.6820048511017355,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:01:54"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": -2,
+     "L": -1,
+     "X": -1,
+     "A": -1
+    },
+    "early": {
+     "key": "LR3_S-2_L-1_X-1_A-1_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 225,
+     "passes": 235.0,
+     "seconds": 556.5549413999106,
+     "seconds_per_pass": 2.3683188995740876,
+     "f_per_game": 0.6782852283096515,
+     "grad_norm": 6.980223312683716,
+     "validation": 0.681991614524104,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:11:14"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": 0,
+     "X": -1,
+     "A": -1
+    },
+    "early": {
+     "key": "LR3_S+0_L+0_X-1_A-1_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 67,
+     "passes": 70.0,
+     "seconds": 166.49382979997608,
+     "seconds_per_pass": 2.378483282856801,
+     "f_per_game": 0.6787408878565894,
+     "grad_norm": 4.302541251014991,
+     "validation": 0.6819962715682701,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:14:04"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -2,
+     "X": -1,
+     "A": -1
+    },
+    "early": {
+     "key": "LR3_S+0_L-2_X-1_A-1_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 79,
+     "passes": 84.0,
+     "seconds": 198.69171820007614,
+     "seconds_per_pass": 2.365377597619954,
+     "f_per_game": 0.6780323954694083,
+     "grad_norm": 3.8620348801330717,
+     "validation": 0.6820402788674674,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:17:26"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -1,
+     "X": 0,
+     "A": -1
+    },
+    "early": {
+     "key": "LR3_S+0_L-1_X+0_A-1_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 111,
+     "passes": 119.0,
+     "seconds": 281.14020549997804,
+     "seconds_per_pass": 2.362522735293933,
+     "f_per_game": 0.6791302752287312,
+     "grad_norm": 4.8545451863179165,
+     "validation": 0.6820121682724101,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:22:10"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -1,
+     "X": -2,
+     "A": -1
+    },
+    "early": {
+     "key": "LR3_S+0_L-1_X-2_A-1_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 99,
+     "passes": 107.0,
+     "seconds": 252.21241030003875,
+     "seconds_per_pass": 2.3571253299069044,
+     "f_per_game": 0.6775872254025344,
+     "grad_norm": 9.384324430763881,
+     "validation": 0.6821162085020577,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:26:25"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -1,
+     "X": -1,
+     "A": 0
+    },
+    "early": {
+     "key": "LR3_S+0_L-1_X-1_A+0_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 72,
+     "passes": 78.0,
+     "seconds": 183.5066274000128,
+     "seconds_per_pass": 2.3526490692309334,
+     "f_per_game": 0.6789160813300418,
+     "grad_norm": 5.082148050209595,
+     "validation": 0.6820434588058618,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:29:32"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "S": 0,
+     "L": -1,
+     "X": -1,
+     "A": -2
+    },
+    "early": {
+     "key": "LR3_S+0_L-1_X-1_A-2_early",
+     "mode": "early",
+     "start": "LR3_S+0_L-1_X-1_A-1_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 84,
+     "passes": 91.0,
+     "seconds": 215.05447530008678,
+     "seconds_per_pass": 2.363235992308646,
+     "f_per_game": 0.677755655668623,
+     "grad_norm": 4.554070338216467,
+     "validation": 0.682028691201269,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:33:10"
+    },
+    "tight": null
+   }
+  ],
+  "LR3shared": [
+   {
+    "exps": {
+     "lam": 12
+    },
+    "early": {
+     "key": "LR3shared_lam+12_early",
+     "mode": "early",
+     "start": "counting",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 45,
+     "passes": 55.0,
+     "seconds": 130.37250870002026,
+     "seconds_per_pass": 2.3704092490912774,
+     "f_per_game": 0.685758603640707,
+     "grad_norm": 2.7849887791565613,
+     "validation": 0.6848633814510207,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:35:24"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "lam": 10
+    },
+    "early": {
+     "key": "LR3shared_lam+10_early",
+     "mode": "early",
+     "start": "LR3shared_lam+12_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 71,
+     "passes": 77.0,
+     "seconds": 182.1201547999808,
+     "seconds_per_pass": 2.3651968155841665,
+     "f_per_game": 0.6817072144327624,
+     "grad_norm": 3.443537533246702,
+     "validation": 0.6827888023581953,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:38:29"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "lam": 8
+    },
+    "early": {
+     "key": "LR3shared_lam+8_early",
+     "mode": "early",
+     "start": "LR3shared_lam+10_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 122,
+     "passes": 132.0,
+     "seconds": 309.7775247000536,
+     "seconds_per_pass": 2.346799429545861,
+     "f_per_game": 0.6774378264903074,
+     "grad_norm": 4.2280506525347,
+     "validation": 0.6824289116140004,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:43:43"
+    },
+    "tight": {
+     "key": "LR3shared_lam+8_tight",
+     "mode": "tight",
+     "start": "LR3shared_lam+8_early",
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 126,
+     "passes": 134.0,
+     "seconds": 282.5111139000801,
+     "seconds_per_pass": 2.108291894776717,
+     "f_per_game": 0.6774378259086601,
+     "grad_norm": 0.018321013358795924,
+     "validation": 0.6824288941080056,
+     "early_validation": 0.6824289116140004,
+     "early_error": 1.750599487593263e-08,
+     "finished_at": "2026-12-19T07:32:56"
+    }
+   },
+   {
+    "exps": {
+     "lam": 6
+    },
+    "early": {
+     "key": "LR3shared_lam+6_early",
+     "mode": "early",
+     "start": "LR3shared_lam+8_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 197,
+     "passes": 205.0,
+     "seconds": 483.31817890011007,
+     "seconds_per_pass": 2.3576496531712685,
+     "f_per_game": 0.6730873631736499,
+     "grad_norm": 4.841176544929922,
+     "validation": 0.6837768105829114,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T06:51:49"
+    },
+    "tight": null
+   },
+   {
+    "exps": {
+     "lam": 4
+    },
+    "early": {
+     "key": "LR3shared_lam+4_early",
+     "mode": "early",
+     "start": "LR3shared_lam+6_early",
+     "message": "`callback` raised `StopIteration`.",
+     "status": 99,
+     "iterations": 288,
+     "passes": 299.0,
+     "seconds": 705.9187323000078,
+     "seconds_per_pass": 2.3609322150501932,
+     "f_per_game": 0.6684503623889037,
+     "grad_norm": 4.915739009289673,
+     "validation": 0.6867902118273534,
+     "early_validation": null,
+     "early_error": null,
+     "finished_at": "2026-12-19T07:03:39"
+    },
+    "tight": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "model": "LR1",
+   "step": "LR1 kappa_S: grid",
+   "candidates": [
+    {
+     "S": 4
+    },
+    {
+     "S": 2
+    },
+    {
+     "S": 0
+    },
+    {
+     "S": -2
+    },
+    {
+     "S": -4
+    }
+   ],
+   "validation": [
+    0.6882207145079653,
+    0.688093722399704,
+    0.6880618374271713,
+    0.6880697502101375,
+    0.6880856071047141
+   ],
+   "tight": [
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0
+   }
+  },
+  {
+   "model": "LR1",
+   "step": "LR1 kappa_S: better neighbour",
+   "candidates": [
+    {
+     "S": 2
+    },
+    {
+     "S": -2
+    }
+   ],
+   "validation": [
+    0.688093722399704,
+    0.6880697502101375
+   ],
+   "tight": [
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": -2
+   }
+  },
+  {
+   "model": "LR1",
+   "step": "LR1 kappa_S: after the factor-2 step",
+   "candidates": [
+    {
+     "S": 4
+    },
+    {
+     "S": 2
+    },
+    {
+     "S": 0
+    },
+    {
+     "S": -2
+    },
+    {
+     "S": -4
+    },
+    {
+     "S": -1
+    }
+   ],
+   "validation": [
+    0.6882207145079653,
+    0.688093722399704,
+    0.6880618374271713,
+    0.6880697502101375,
+    0.6880856071047141,
+    0.6880633542965614
+   ],
+   "tight": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0
+   }
+  },
+  {
+   "model": "LR2",
+   "step": "LR2 kappa_I: grid",
+   "candidates": [
+    {
+     "S": 0,
+     "A": 4
+    },
+    {
+     "S": 0,
+     "A": 2
+    },
+    {
+     "S": 0,
+     "A": 0
+    },
+    {
+     "S": 0,
+     "A": -2
+    }
+   ],
+   "validation": [
+    0.6874301901316041,
+    0.6870136537953766,
+    0.6866690992526971,
+    0.6866440722330492
+   ],
+   "tight": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "A": -2
+   }
+  },
+  {
+   "model": "LR2",
+   "step": "LR2 kappa_I: grid",
+   "candidates": [
+    {
+     "S": 0,
+     "A": 4
+    },
+    {
+     "S": 0,
+     "A": 2
+    },
+    {
+     "S": 0,
+     "A": 0
+    },
+    {
+     "S": 0,
+     "A": -2
+    },
+    {
+     "S": 0,
+     "A": -4
+    }
+   ],
+   "validation": [
+    0.6874301901316041,
+    0.6870136537953766,
+    0.6866690992526971,
+    0.6866440722330492,
+    0.687111716545716
+   ],
+   "tight": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "A": -2
+   }
+  },
+  {
+   "model": "LR2",
+   "step": "LR2 kappa_I: better neighbour",
+   "candidates": [
+    {
+     "S": 0,
+     "A": 0
+    },
+    {
+     "S": 0,
+     "A": -4
+    }
+   ],
+   "validation": [
+    0.6866690992526971,
+    0.687111716545716
+   ],
+   "tight": [
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "A": 0
+   }
+  },
+  {
+   "model": "LR2",
+   "step": "LR2 kappa_I: after the factor-2 step",
+   "candidates": [
+    {
+     "S": 0,
+     "A": 4
+    },
+    {
+     "S": 0,
+     "A": 2
+    },
+    {
+     "S": 0,
+     "A": 0
+    },
+    {
+     "S": 0,
+     "A": -2
+    },
+    {
+     "S": 0,
+     "A": -4
+    },
+    {
+     "S": 0,
+     "A": -1
+    }
+   ],
+   "validation": [
+    0.6874301901316041,
+    0.6870136537953766,
+    0.6866690992526971,
+    0.6866440722330492,
+    0.687111716545716,
+    0.6866023706097835
+   ],
+   "tight": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "A": -1
+   }
+  },
+  {
+   "model": "LR2",
+   "step": "LR2 kappa_S: grid",
+   "candidates": [
+    {
+     "S": 0,
+     "A": -1
+    },
+    {
+     "S": 2,
+     "A": -1
+    },
+    {
+     "S": -2,
+     "A": -1
+    }
+   ],
+   "validation": [
+    0.6866023706097835,
+    0.6866286951372833,
+    0.6866116855029902
+   ],
+   "tight": [
+    true,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "A": -1
+   }
+  },
+  {
+   "model": "LR2E",
+   "step": "LR2E kappa_I: grid",
+   "candidates": [
+    {
+     "S": 0,
+     "L": 4,
+     "X": 4
+    },
+    {
+     "S": 0,
+     "L": 2,
+     "X": 2
+    },
+    {
+     "S": 0,
+     "L": 0,
+     "X": 0
+    },
+    {
+     "S": 0,
+     "L": -2,
+     "X": -2
+    }
+   ],
+   "validation": [
+    0.6856724179187476,
+    0.6842555810187614,
+    0.6834605737098104,
+    0.683606349961536
+   ],
+   "tight": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": 0,
+    "X": 0
+   }
+  },
+  {
+   "model": "LR2E",
+   "step": "LR2E kappa_I: better neighbour",
+   "candidates": [
+    {
+     "S": 0,
+     "L": 2,
+     "X": 2
+    },
+    {
+     "S": 0,
+     "L": -2,
+     "X": -2
+    }
+   ],
+   "validation": [
+    0.6842555810187614,
+    0.683606349961536
+   ],
+   "tight": [
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": -2,
+    "X": -2
+   }
+  },
+  {
+   "model": "LR2E",
+   "step": "LR2E kappa_I: after the factor-2 step",
+   "candidates": [
+    {
+     "S": 0,
+     "L": 4,
+     "X": 4
+    },
+    {
+     "S": 0,
+     "L": 2,
+     "X": 2
+    },
+    {
+     "S": 0,
+     "L": 0,
+     "X": 0
+    },
+    {
+     "S": 0,
+     "L": -2,
+     "X": -2
+    },
+    {
+     "S": 0,
+     "L": -1,
+     "X": -1
+    }
+   ],
+   "validation": [
+    0.6856724179187476,
+    0.6842555810187614,
+    0.6834605737098104,
+    0.683606349961536,
+    0.6834158516373926
+   ],
+   "tight": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": -1,
+    "X": -1
+   }
+  },
+  {
+   "model": "LR2E",
+   "step": "LR2E kappa_S: grid",
+   "candidates": [
+    {
+     "S": 0,
+     "L": -1,
+     "X": -1
+    },
+    {
+     "S": 2,
+     "L": -1,
+     "X": -1
+    },
+    {
+     "S": -2,
+     "L": -1,
+     "X": -1
+    }
+   ],
+   "validation": [
+    0.6834158516373926,
+    0.683443496889333,
+    0.683424090534598
+   ],
+   "tight": [
+    true,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": -1,
+    "X": -1
+   }
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_I: grid",
+   "candidates": [
+    {
+     "S": 0,
+     "L": 4,
+     "X": 4,
+     "A": 4
+    },
+    {
+     "S": 0,
+     "L": 2,
+     "X": 2,
+     "A": 2
+    },
+    {
+     "S": 0,
+     "L": 0,
+     "X": 0,
+     "A": 0
+    },
+    {
+     "S": 0,
+     "L": -2,
+     "X": -2,
+     "A": -2
+    }
+   ],
+   "validation": [
+    0.6850447323826668,
+    0.683216119255688,
+    0.6820872643664784,
+    0.6822216678858477
+   ],
+   "tight": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": 0,
+    "X": 0,
+    "A": 0
+   }
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_I: better neighbour",
+   "candidates": [
+    {
+     "S": 0,
+     "L": 2,
+     "X": 2,
+     "A": 2
+    },
+    {
+     "S": 0,
+     "L": -2,
+     "X": -2,
+     "A": -2
+    }
+   ],
+   "validation": [
+    0.683216119255688,
+    0.6822216678858477
+   ],
+   "tight": [
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": -2,
+    "X": -2,
+    "A": -2
+   }
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_I: after the factor-2 step",
+   "candidates": [
+    {
+     "S": 0,
+     "L": 4,
+     "X": 4,
+     "A": 4
+    },
+    {
+     "S": 0,
+     "L": 2,
+     "X": 2,
+     "A": 2
+    },
+    {
+     "S": 0,
+     "L": 0,
+     "X": 0,
+     "A": 0
+    },
+    {
+     "S": 0,
+     "L": -2,
+     "X": -2,
+     "A": -2
+    },
+    {
+     "S": 0,
+     "L": -1,
+     "X": -1,
+     "A": -1
+    }
+   ],
+   "validation": [
+    0.6850447323826668,
+    0.683216119255688,
+    0.6820872643664784,
+    0.6822216678858477,
+    0.6819820790225668
+   ],
+   "tight": [
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   }
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_S: grid",
+   "candidates": [
+    {
+     "S": 0,
+     "L": -1,
+     "X": -1,
+     "A": -1
+    },
+    {
+     "S": 2,
+     "L": -1,
+     "X": -1,
+     "A": -1
+    },
+    {
+     "S": -2,
+     "L": -1,
+     "X": -1,
+     "A": -1
+    }
+   ],
+   "validation": [
+    0.6819820790225668,
+    0.6820048511017355,
+    0.681991614524104
+   ],
+   "tight": [
+    true,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   }
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_L: x2 or x1/2",
+   "candidates": [
+    {
+     "S": 0,
+     "L": 0,
+     "X": -1,
+     "A": -1
+    },
+    {
+     "S": 0,
+     "L": -2,
+     "X": -1,
+     "A": -1
+    }
+   ],
+   "validation": [
+    0.6819962715682701,
+    0.6820402788674674
+   ],
+   "tight": [
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": 0,
+    "X": -1,
+    "A": -1
+   }
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_L",
+   "base": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "candidate": {
+    "S": 0,
+    "L": 0,
+    "X": -1,
+    "A": -1
+   },
+   "gain": -1.4192545703339832e-05,
+   "threshold": 1e-05,
+   "margin": 1e-06,
+   "adopted": false
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_X: x2 or x1/2",
+   "candidates": [
+    {
+     "S": 0,
+     "L": -1,
+     "X": 0,
+     "A": -1
+    },
+    {
+     "S": 0,
+     "L": -1,
+     "X": -2,
+     "A": -1
+    }
+   ],
+   "validation": [
+    0.6820121682724101,
+    0.6821162085020577
+   ],
+   "tight": [
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": -1,
+    "X": 0,
+    "A": -1
+   }
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_X",
+   "base": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "candidate": {
+    "S": 0,
+    "L": -1,
+    "X": 0,
+    "A": -1
+   },
+   "gain": -3.0089249843268107e-05,
+   "threshold": 1e-05,
+   "margin": 1e-06,
+   "adopted": false
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_A: x2 or x1/2",
+   "candidates": [
+    {
+     "S": 0,
+     "L": -1,
+     "X": -1,
+     "A": 0
+    },
+    {
+     "S": 0,
+     "L": -1,
+     "X": -1,
+     "A": -2
+    }
+   ],
+   "validation": [
+    0.6820434588058618,
+    0.682028691201269
+   ],
+   "tight": [
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -2
+   }
+  },
+  {
+   "model": "LR3",
+   "step": "LR3 kappa_A",
+   "base": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "candidate": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -2
+   },
+   "gain": -4.661217870216561e-05,
+   "threshold": 1e-05,
+   "margin": 1e-06,
+   "adopted": false
+  },
+  {
+   "model": "LR3shared",
+   "step": "LR3shared lambda: grid",
+   "candidates": [
+    {
+     "lam": 12
+    },
+    {
+     "lam": 10
+    },
+    {
+     "lam": 8
+    },
+    {
+     "lam": 6
+    },
+    {
+     "lam": 4
+    }
+   ],
+   "validation": [
+    0.6848633814510207,
+    0.6827888023581953,
+    0.6824288941080056,
+    0.6837768105829114,
+    0.6867902118273534
+   ],
+   "tight": [
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "margin": 1e-06,
+   "chosen": {
+    "lam": 8
+   }
+  }
+ ],
+ "flags": [],
+ "configurations": {
+  "LR1": 6,
+  "LR2": 8,
+  "LR2E": 7,
+  "LR3": 13,
+  "LR3shared": 5
+ },
+ "compute": {
+  "fits": 44,
+  "passes": 5748.0,
+  "seconds": 11358.924283900109
+ },
+ "complete": true,
+ "run": {
+  "seconds": 2.0,
+  "memory": {
+   "peak_working_set_mb": 907,
+   "peak_private_mb": 674
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "f0fc0ce157542870233257d46ed35ed7ba5382bb",
+   "git_dirty": true,
+   "files": {
+    "scripts/q1_4/tune.py": "54c51c997aa8a5b436df06dd823c3ef241563a88cb4f76723f88f1ed0a3e1889",
+    "scripts/q1_4/logistic.py": "91928005a54d14181a9548c7ad423146f6d79881d4d971154e777961fc0ea984",
+    "src/logistic.py": "8d9f1731c43f3083cd9b1be78175184fdb5895a35c57e9942920affee0453a24",
+    "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",
+    "scripts/q1_3/counting.py": "caa52ef1e625987247b0e0b8da26b03767b4b1285d0e64ca6465e5ff2b95e89c"
+   }
+  },
+  "seconds_with_load": 14.8
+ }
+}

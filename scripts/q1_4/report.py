@@ -275,7 +275,8 @@ def render_tuning(r: dict) -> str:
 
 LABELS = {"count_strength": "count_strength", "count_pairs": "count_pairs", "pooled": "pooled control",
           "LR1": "LR1", "LR2": "LR2", "LR2E": "LR2E", "LR3": "LR3", "LR3shared": "LR3, shared λ", "LR3_eb": "LR3 at κ = 1",
-          "LR1_eb": "LR1 at κ_S = 1", "LR3_unrefined": "LR3 before per-class refinement"}
+          "LR1_eb": "LR1 at κ_S = 1", "LR2_eb": "LR2 at κ = 1", "LR2E_eb": "LR2E at κ = 1",
+          "LR3_unrefined": "LR3 before per-class refinement"}
 
 
 def render_validation(r: dict) -> str:
@@ -307,6 +308,24 @@ def render_validation(r: dict) -> str:
     return "\n".join(lines + run_lines(r))
 
 
+def example_lines(ex: dict | None) -> list[str]:
+    if not ex:
+        return []
+    blocks = {}
+    for t in ex["terms"]:
+        b = blocks.setdefault(t["block"], [0.0, 0.0])
+        b[0] += t["raw"]
+        b[1] += t["fixed"]
+    top = sorted(ex["terms"], key=lambda t: -abs(t["fixed"]))[:15]
+    return ["## The brief's worked example under the final LR3", "",
+            f"P0 row {ex['row']:,} (Q1.4 §3.4): blue {', '.join(ex['champions'][:5])} against red {', '.join(ex['champions'][5:])}. "
+            f"Contributions to blue's log-odds; α = {ex['alpha']:+.4f}. Raw and gauge-fixed coefficients give the same total, "
+            f"{ex['logit_raw']:+.4f} and {ex['logit_fixed']:+.4f}, but split it differently between strengths and pairs.", "",
+            table(["Block", "Raw sum", "Fixed sum"], [[b, f"{v[0]:+.4f}", f"{v[1]:+.4f}"] for b, v in blocks.items()]), "",
+            "The 15 largest terms after the gauge fix, with the training games behind each cell:", "",
+            table(["Term", "Games", "Raw", "Fixed"], [[t["term"], f"{t['games']:,}", f"{t['raw']:+.4f}", f"{t['fixed']:+.4f}"] for t in top]), ""]
+
+
 def render_coefficients(r: dict) -> str:
     lines = provenance(r, "Q1.4 coefficients of the LR models after the gauge fix", "python -m scripts.q1_4.evaluate")
     lines += ["## The gauge fix", "",
@@ -317,6 +336,9 @@ def render_coefficients(r: dict) -> str:
               table(["Model", "Largest logit change", "Strength moved", "Table sum of squares, raw", "fixed"],
                     [[LABELS.get(k, k), sci(v["max_logit_change"]), f"{v['strength_moved_by_gauge_fix']:.1%}",
                       f"{v['table_sum_of_squares_raw']:.4g}", f"{v['table_sum_of_squares_fixed']:.4g}"] for k, v in r["models"].items()]), "",
+              f"§4.1's optimality condition on raw LR3 (the penalty's derivative along each strength-to-row null direction is "
+              f"zero): largest residual {r['optimality']['largest_relative_residual']:.1e} relative to the largest λ_S Σ_p S, "
+              "over champions with at least 2,000 games in the role.", "",
               "Connected components of seen cells per table (a fixed table is unique up to one constant per component): "
               + ", ".join(f"{k} {v}" for k, v in r["components"].items() if v != 1) + (" (every other table: 1)." if any(v == 1 for v in r["components"].values()) else "."), ""]
     for role, t in r["strengths"].items():
@@ -326,7 +348,10 @@ def render_coefficients(r: dict) -> str:
                   f"({t['cells']} of them). Weighted correlation of fixed LR3 with LR1 {t['corr_LR3_LR1']:.3f}, with count_strength "
                   f"{t['corr_LR3_count_strength']:.3f}; raw LR3 with LR1 {t['corr_LR3raw_LR1']:.3f}.", "",
                   table(["Strongest", "Games", "LR3", "LR1", "count_strength", "LR3 raw"], [row(x) for x in t["top"]]), "",
-                  table(["Weakest", "Games", "LR3", "LR1", "count_strength", "LR3 raw"], [row(x) for x in t["bottom"]]), ""]
+                  table(["Weakest", "Games", "LR3", "LR1", "count_strength", "LR3 raw"], [row(x) for x in t["bottom"]]), "",
+                  f"Among the {t['popular_cells']} champions with at least {r['min_games']['popular_strength']:,} games in the role:", "",
+                  table(["Strongest, popular", "Games", "LR3", "LR1", "count_strength", "LR3 raw"], [row(x) for x in t["popular_top"]]), "",
+                  table(["Weakest, popular", "Games", "LR3", "LR1", "count_strength", "LR3 raw"], [row(x) for x in t["popular_bottom"]]), ""]
     lines += ["## Pair tables", "",
               "λ is the final LR3 penalty. Correlations are weighted by games over cells with at least 100 games: fixed LR3 against "
               "count_pairs' residuals averaged over patches, against the pooled control, and against raw LR3.", "",
@@ -351,7 +376,14 @@ def render_coefficients(r: dict) -> str:
     for block, name in (("ally", "Allied synergies"), ("lane", "Lane matchups"), ("cross_role", "Cross-role matchups")):
         lines += [f"### {name}, most positive", "", table(head, [cell(x) for x in r["largest"][block]["positive"]]), "",
                   f"### {name}, most negative", "", table(head, [cell(x) for x in r["largest"][block]["negative"]]), ""]
+    for block, name in (("ally", "Allied synergies"), ("lane", "Lane matchups"), ("cross_role", "Cross-role matchups")):
+        ws = r["largest_well_supported"][block]
+        lines += [f"### {name} with at least {r['min_games']['well_supported_pair']:,} games, most positive", "",
+                  table(head, [cell(x) for x in ws["positive"]]), "",
+                  f"### {name} with at least {r['min_games']['well_supported_pair']:,} games, most negative", "",
+                  table(head, [cell(x) for x in ws["negative"]]), ""]
     lines += ["### Five largest |effects| per group", "", table(head, [cell(x) for v in r["by_group_largest"].values() for x in v]), "",
+              *example_lines(r.get("worked_example")),
               "## Rare cells with extreme raw residuals", "", "Cells under 50 games: the penalty pulls them to near zero.", "",
               table(["Group", "a", "b", "Games", "Raw residual", "LR3 fixed", "Pooled control"],
                     [[x["group"], x["a"], x["b"], x["games"], f"{x['raw_residual']:+.3f}", f"{x['LR3']:+.4f}", f"{x['pooled']:+.4f}"]

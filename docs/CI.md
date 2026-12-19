@@ -12,7 +12,7 @@ From the project root:
 .venv\Scripts\python -m unittest discover -s tests -t .
 ```
 
-This is the command CI runs. Since stage 1.4's checkpoint A it runs 197 tests in about 81 seconds on the project machine. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
+This is the command CI runs. Since stage 1.4's tuning it runs 235 tests. They took 182 seconds on the project machine while a tuning run held most of the CPU; checkpoint A's 197 took about 81 seconds on an idle machine. `tests/test_tune.py` runs checkpoint B, the whole tuning protocol and the evaluation on one small synthetic dataset, which is most of the added time. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
 
 Eight tests run only locally. CI has no data, so it reports them as skipped:
 

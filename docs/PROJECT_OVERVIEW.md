@@ -1,6 +1,6 @@
 # Project overview
 
-*Last updated 2026-12-18, after stage 1.3's benchmark run (roadmap D-039 to D-052). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
+*Last updated 2026-12-19, after the logistic-regression part of stage 1.4 (roadmap D-053 to D-069). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
 
 ## 1. What we are building
 
@@ -72,7 +72,29 @@ Stage 1.3 defined how every Q1 claim is tested. It fits no model. [`research/Q1.
 
 The benchmark's results are in [`research/Q1.3.md`](research/Q1.3.md) (benchmark report) and [`outputs/q1_3/benchmark.md`](../outputs/q1_3/benchmark.md). The counting pair model improves on the side-and-server baseline by 8.69 × 10⁻³ nats, and exact leave-ten-players-out removal keeps 99.7% of its pair gain.
 
-## 5. How to run everything
+## 5. Stage 1.4's logistic-regression models
+
+Stage 1.4 fits the first models of Q1's ladder that are not counts: four L2-regularized logistic regressions on the draft ([`research/Q1.4.md`](research/Q1.4.md)). A game's log-odds is the side-and-server log-odds plus a sum of signed coefficients, + for blue's terms and − for red's.
+
+| Model | Terms per game | Coefficients seen in training |
+|---|---|---|
+| LR1 | 10 per-patch champion-role strengths | 4,310 |
+| LR2 | LR1 and 20 ally pairs (10 role-pair tables) | 218,117 |
+| LR2E | LR1, 5 lane matchups and 20 cross-role enemy pairs (15 tables) | 264,810 |
+| LR3 | All 55 terms (25 tables) | 478,617 |
+
+Pair tables are pooled across the five patches. Each table has its own penalty, a tuned multiplier κ times the empirical-Bayes value 1/(16 τ²) from the counting pair model. A sixth model, LR3 with one shared λ for every coefficient, measures what group penalties are worth.
+
+- [`src/logistic.py`](../src/logistic.py) holds the encoding, the objective in sum form with its gradient and Hessian-vector product, and the gauge fix. Passes never store a feature matrix: each chunk of 32,768 games is encoded from the champion codes, one term row at a time, and gathers and scatters work one table slice at a time (D-065). Every pass gives the same bits on any thread count.
+- [`scripts/q1_4/pooled.py`](../scripts/q1_4/pooled.py) is the pooled counting control. It takes `count_pairs`' one-step rule, applied to cells pooled across patches.
+- [`scripts/q1_4/logistic.py`](../scripts/q1_4/logistic.py) loads the train and validation folds, never a test-fold outcome. It also holds the optimizers, the warm start and checkpoint A's counting controls and optimizer benchmark.
+- [`scripts/q1_4/tune.py`](../scripts/q1_4/tune.py) is checkpoint B's full-scale fit and the tuning protocol. Fits are saved to `outputs/q1_4/fits/`, which is git-ignored at 6 MB per fit, and tuning replays its decisions over them, so a stopped run resumes.
+- [`scripts/q1_4/evaluate.py`](../scripts/q1_4/evaluate.py) scores every selected model and the counting models on the validation fold, with player-clustered intervals, and writes the gauge-fixed coefficient analysis.
+- [`scripts/q1_4/report.py`](../scripts/q1_4/report.py) writes the markdown reports from the JSON and reads no data. [`scripts/q1_4/pass_bench.py`](../scripts/q1_4/pass_bench.py) times the blocked pass against checkpoint A's.
+
+The results are in [`research/Q1.4.md`](research/Q1.4.md) (final report). On the validation fold, LR3 improves on the side-and-server baseline by 11.05 × 10⁻³ nats, against 10.62 for the pooled control and 8.61 for `count_pairs`. Every model selected the empirical-Bayes strength penalty and half the empirical-Bayes interaction penalties. These are validation numbers from models tuned on the same games; stage 1.5 takes the frozen test-fold look.
+
+## 6. How to run everything
 
 One-time setup, on Windows, from the project root:
 
@@ -96,10 +118,17 @@ py -3.13 -m venv .venv
 | Freeze the benchmark plan (about 4 minutes, 1.0 GB). Already done; rerunning changes the plan's hash | `.venv\Scripts\python -m scripts.q1_3.benchmark --freeze` |
 | The benchmark scoring run (about 28 minutes, 1.4 GB). Done once on 2026-12-18; it refuses to run again | `.venv\Scripts\python -m scripts.q1_3.benchmark` |
 | Rewrite `benchmark.md` from `benchmark.json` (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_3.benchmark --report` |
+| Stage 1.4: the counting controls on validation (about 1 minute, 0.7 GB) | `$env:OPENBLAS_NUM_THREADS = "1"; .venv\Scripts\python -m scripts.q1_4.logistic --controls` |
+| Stage 1.4: the optimizer benchmark on 1M games (about 2 hours, 1.1 GB) | `.venv\Scripts\python -m scripts.q1_4.logistic --bench` |
+| Stage 1.4: the blocked pass against checkpoint A's (about 4 minutes, 0.9 GB) | `.venv\Scripts\python -m scripts.q1_4.pass_bench` |
+| Stage 1.4: checkpoint B's full-scale LR3 fit (about 25 minutes, 1.1 GB) | `.venv\Scripts\python -m scripts.q1_4.tune --full-run` |
+| Stage 1.4: tune every LR model; resumes from saved fits (hours) | `.venv\Scripts\python -m scripts.q1_4.tune --tune` |
+| Stage 1.4: the validation evaluation and coefficient analysis | `.venv\Scripts\python -m scripts.q1_4.evaluate` |
+| Stage 1.4: rewrite every report from its JSON (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.report` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
 
-## 6. Repository map
+## 7. Repository map
 
 | Path | What it is |
 |---|---|
@@ -113,9 +142,10 @@ py -3.13 -m venv .venv
 | `scripts/p0/` | Build, verify and audit the P0 arrays, and print one game. The P0 manifest records the hash of `build.py`. |
 | `scripts/q1_2/` | Write the Q1 selection manifest. |
 | `scripts/q1_3/` | Write the split manifest and coverage report, run the synthetic validations, and the counting benchmark with its exact leave-ten-players-out evaluation (§4). |
+| `src/logistic.py`, `scripts/q1_4/` | Stage 1.4's LR models: encoding and objective, the pooled control, the benchmark, checkpoint B, tuning, evaluation and reports (§5). |
 | `scripts/feasibility_audit/` | The read-only extraction and the analyses behind the feasibility study. |
 | `tests/` | Unit and integration tests on synthetic data, local-only checks against the real data, and the check that active code never imports `legacy/` ([`CI.md`](CI.md)). |
-| `outputs/p0/`, `outputs/q1_2/`, `outputs/q1_3/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. `outputs/q1_3/test_plan.json` is the test plan, written by hand, with the benchmark's frozen evaluations added by `scripts/q1_3/benchmark.py --freeze`. `outputs/q1_3/test_log.jsonl` is the append-only log of every test-fold evaluation. |
+| `outputs/p0/`, `outputs/q1_2/`, `outputs/q1_3/`, `outputs/q1_4/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. `outputs/q1_4/fits/` holds the fitted LR coefficients and is git-ignored. `outputs/q1_3/test_plan.json` is the test plan, written by hand, with the benchmark's frozen evaluations added by `scripts/q1_3/benchmark.py --freeze`. `outputs/q1_3/test_log.jsonl` is the append-only log of every test-fold evaluation. |
 | `data/collector/` | The fixed dataset `drafts.sqlite` (read-only), the collector log and old CSV exports. Git-ignored. |
 | `data/arrays/` | The P0 arrays and their manifest. Git-ignored. |
 | `docs/` | The roadmap, this overview, the frozen feasibility study, the CI guide, and `research/`, which holds one brief and report per stage. |

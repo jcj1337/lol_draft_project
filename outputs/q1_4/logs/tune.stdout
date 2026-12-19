@@ -1,0 +1,122 @@
+2026-12-19T04:37:13 [peak 692 MB] loaded and set up in 12 s
+2026-12-19T04:37:13 [peak 692 MB] tuning LR1, LR2, LR2E, LR3, LR3shared; early-stop rule 1e-09, observed error 1.26e-08, margin 1.0e-06
+2026-12-19T04:37:13 [peak 692 MB] fit LR1_S+4_early from counting
+2026-12-19T04:37:42 [peak 834 MB]   LR1_S+4_early: 47 passes, 28 s, val 0.6882207145, `callback` raised `StopIteration`.
+2026-12-19T04:37:43 [peak 834 MB] fit LR1_S+2_early from LR1_S+4_early
+2026-12-19T04:38:15 [peak 835 MB]   LR1_S+2_early: 51 passes, 32 s, val 0.6880937224, `callback` raised `StopIteration`.
+2026-12-19T04:38:15 [peak 835 MB] fit LR1_S+0_early from LR1_S+2_early
+2026-12-19T04:38:59 [peak 835 MB]   LR1_S+0_early: 63 passes, 43 s, val 0.6880618311, `callback` raised `StopIteration`.
+2026-12-19T04:38:59 [peak 835 MB] fit LR1_S-2_early from LR1_S+0_early
+2026-12-19T04:39:50 [peak 835 MB]   LR1_S-2_early: 79 passes, 50 s, val 0.6880697502, `callback` raised `StopIteration`.
+2026-12-19T04:39:50 [peak 835 MB] fit LR1_S-4_early from LR1_S-2_early
+2026-12-19T04:40:26 [peak 836 MB]   LR1_S-4_early: 50 passes, 35 s, val 0.6880856071, `callback` raised `StopIteration`.
+2026-12-19T04:40:26 [peak 836 MB] decide LR1 kappa_S: grid: LR1_S+0 (margin 1.0e-06)
+2026-12-19T04:40:26 [peak 836 MB] decide LR1 kappa_S: better neighbour: LR1_S-2 (margin 1.0e-06)
+2026-12-19T04:40:26 [peak 836 MB] fit LR1_S-1_early from LR1_S-2_early
+2026-12-19T04:41:08 [peak 836 MB]   LR1_S-1_early: 59 passes, 41 s, val 0.6880633543, `callback` raised `StopIteration`.
+2026-12-19T04:41:08 [peak 836 MB] decide LR1 kappa_S: after the factor-2 step: LR1_S+0 (margin 1.0e-06)
+2026-12-19T04:41:08 [peak 836 MB] fit LR2_S+0_A+4_early from counting
+2026-12-19T04:44:02 [peak 883 MB]   LR2_S+0_A+4_early: 123 passes, 172 s, val 0.6874301901, `callback` raised `StopIteration`.
+2026-12-19T04:44:02 [peak 883 MB] fit LR2_S+0_A+2_early from LR2_S+0_A+4_early
+2026-12-19T04:44:56 [peak 883 MB]   LR2_S+0_A+2_early: 38 passes, 53 s, val 0.6870136538, `callback` raised `StopIteration`.
+2026-12-19T04:44:56 [peak 883 MB] fit LR2_S+0_A+0_early from LR2_S+0_A+2_early
+2026-12-19T04:46:53 [peak 883 MB]   LR2_S+0_A+0_early: 85 passes, 115 s, val 0.6866690993, `callback` raised `StopIteration`.
+2026-12-19T04:46:53 [peak 883 MB] fit LR2_S+0_A-2_early from LR2_S+0_A+0_early
+2026-12-19T04:50:35 [peak 883 MB]   LR2_S+0_A-2_early: 108 passes, 220 s, val 0.6866440722, `callback` raised `StopIteration`.
+2026-12-19T04:50:35 [peak 883 MB] decide LR2 kappa_I: grid: LR2_S+0_A-2 (margin 1.0e-06)
+2026-12-19T04:50:35 [peak 883 MB] fit LR2_S+0_A-4_early from LR2_S+0_A-2_early
+2026-12-19T04:56:48 [peak 883 MB]   LR2_S+0_A-4_early: 141 passes, 369 s, val 0.6871117165, `callback` raised `StopIteration`.
+2026-12-19T04:56:48 [peak 883 MB] decide LR2 kappa_I: grid: LR2_S+0_A-2 (margin 1.0e-06)
+2026-12-19T04:56:48 [peak 883 MB] decide LR2 kappa_I: better neighbour: LR2_S+0_A+0 (margin 1.0e-06)
+2026-12-19T04:56:48 [peak 883 MB] fit LR2_S+0_A-1_early from LR2_S+0_A-2_early
+2026-12-19T04:59:24 [peak 883 MB]   LR2_S+0_A-1_early: 59 passes, 153 s, val 0.6866023704, `callback` raised `StopIteration`.
+2026-12-19T04:59:24 [peak 883 MB] decide LR2 kappa_I: after the factor-2 step: LR2_S+0_A-1 (margin 1.0e-06)
+2026-12-19T04:59:24 [peak 883 MB] fit LR2_S+2_A-1_early from LR2_S+0_A-1_early
+2026-12-19T05:02:13 [peak 883 MB]   LR2_S+2_A-1_early: 106 passes, 166 s, val 0.6866286951, `callback` raised `StopIteration`.
+2026-12-19T05:02:13 [peak 883 MB] fit LR2_S-2_A-1_early from LR2_S+0_A-1_early
+2026-12-19T05:07:58 [peak 883 MB]   LR2_S-2_A-1_early: 213 passes, 343 s, val 0.6866116855, `callback` raised `StopIteration`.
+2026-12-19T05:07:58 [peak 883 MB] decide LR2 kappa_S: grid: LR2_S+0_A-1 (margin 1.0e-06)
+2026-12-19T05:07:59 [peak 883 MB] fit LR2E_S+0_L+4_X+4_early from counting
+2026-12-19T05:11:59 [peak 906 MB]   LR2E_S+0_L+4_X+4_early: 142 passes, 238 s, val 0.6856724179, `callback` raised `StopIteration`.
+2026-12-19T05:11:59 [peak 906 MB] fit LR2E_S+0_L+2_X+2_early from LR2E_S+0_L+4_X+4_early
+2026-12-19T05:13:20 [peak 906 MB]   LR2E_S+0_L+2_X+2_early: 46 passes, 79 s, val 0.6842555810, `callback` raised `StopIteration`.
+2026-12-19T05:13:20 [peak 906 MB] fit LR2E_S+0_L+0_X+0_early from LR2E_S+0_L+2_X+2_early
+2026-12-19T05:16:22 [peak 907 MB]   LR2E_S+0_L+0_X+0_early: 106 passes, 179 s, val 0.6834605737, `callback` raised `StopIteration`.
+2026-12-19T05:16:22 [peak 907 MB] fit LR2E_S+0_L-2_X-2_early from LR2E_S+0_L+0_X+0_early
+2026-12-19T05:20:24 [peak 907 MB]   LR2E_S+0_L-2_X-2_early: 143 passes, 240 s, val 0.6836063500, `callback` raised `StopIteration`.
+2026-12-19T05:20:24 [peak 907 MB] decide LR2E kappa_I: grid: LR2E_S+0_L+0_X+0 (margin 1.0e-06)
+2026-12-19T05:20:24 [peak 907 MB] decide LR2E kappa_I: better neighbour: LR2E_S+0_L-2_X-2 (margin 1.0e-06)
+2026-12-19T05:20:24 [peak 907 MB] fit LR2E_S+0_L-1_X-1_early from LR2E_S+0_L-2_X-2_early
+2026-12-19T05:23:38 [peak 907 MB]   LR2E_S+0_L-1_X-1_early: 113 passes, 191 s, val 0.6834159038, `callback` raised `StopIteration`.
+2026-12-19T05:23:38 [peak 907 MB] decide LR2E kappa_I: after the factor-2 step: LR2E_S+0_L-1_X-1 (margin 1.0e-06)
+2026-12-19T05:23:38 [peak 907 MB] fit LR2E_S+2_L-1_X-1_early from LR2E_S+0_L-1_X-1_early
+2026-12-19T05:27:08 [peak 907 MB]   LR2E_S+2_L-1_X-1_early: 123 passes, 208 s, val 0.6834434969, `callback` raised `StopIteration`.
+2026-12-19T05:27:08 [peak 907 MB] fit LR2E_S-2_L-1_X-1_early from LR2E_S+0_L-1_X-1_early
+2026-12-19T05:33:49 [peak 907 MB]   LR2E_S-2_L-1_X-1_early: 237 passes, 398 s, val 0.6834240905, `callback` raised `StopIteration`.
+2026-12-19T05:33:49 [peak 907 MB] decide LR2E kappa_S: grid: LR2E_S+0_L-1_X-1 (margin 1.0e-06)
+2026-12-19T05:33:49 [peak 907 MB] fit LR3_S+0_L+4_X+4_A+4_early from counting
+2026-12-19T05:40:37 [peak 954 MB]   LR3_S+0_L+4_X+4_A+4_early: 175 passes, 404 s, val 0.6850447324, `callback` raised `StopIteration`.
+2026-12-19T05:40:37 [peak 954 MB] fit LR3_S+0_L+2_X+2_A+2_early from LR3_S+0_L+4_X+4_A+4_early
+2026-12-19T05:43:03 [peak 954 MB]   LR3_S+0_L+2_X+2_A+2_early: 57 passes, 143 s, val 0.6832161193, `callback` raised `StopIteration`.
+2026-12-19T05:43:03 [peak 954 MB] fit LR3_S+0_L-2_X-2_A-2_early from LR3_S+0_L+0_X+0_A+0_tight
+2026-12-19T05:50:09 [peak 954 MB]   LR3_S+0_L-2_X-2_A-2_early: 180 passes, 422 s, val 0.6822216679, `callback` raised `StopIteration`.
+2026-12-19T05:50:09 [peak 954 MB] decide LR3 kappa_I: grid: LR3_S+0_L+0_X+0_A+0 (margin 1.0e-06)
+2026-12-19T05:50:09 [peak 954 MB] decide LR3 kappa_I: better neighbour: LR3_S+0_L-2_X-2_A-2 (margin 1.0e-06)
+2026-12-19T05:50:09 [peak 954 MB] fit LR3_S+0_L-1_X-1_A-1_early from LR3_S+0_L-2_X-2_A-2_early
+2026-12-19T05:55:52 [peak 954 MB]   LR3_S+0_L-1_X-1_A-1_early: 144 passes, 339 s, val 0.6819821186, `callback` raised `StopIteration`.
+2026-12-19T05:55:52 [peak 954 MB] decide LR3 kappa_I: after the factor-2 step: LR3_S+0_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-19T05:55:52 [peak 954 MB] fit LR3_S+2_L-1_X-1_A-1_early from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T06:01:54 [peak 954 MB]   LR3_S+2_L-1_X-1_A-1_early: 152 passes, 359 s, val 0.6820048511, `callback` raised `StopIteration`.
+2026-12-19T06:01:54 [peak 954 MB] fit LR3_S-2_L-1_X-1_A-1_early from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T06:11:14 [peak 954 MB]   LR3_S-2_L-1_X-1_A-1_early: 235 passes, 557 s, val 0.6819916145, `callback` raised `StopIteration`.
+2026-12-19T06:11:14 [peak 954 MB] decide LR3 kappa_S: grid: LR3_S+0_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-19T06:11:14 [peak 954 MB] fit LR3_S+0_L+0_X-1_A-1_early from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T06:14:04 [peak 955 MB]   LR3_S+0_L+0_X-1_A-1_early: 70 passes, 166 s, val 0.6819962716, `callback` raised `StopIteration`.
+2026-12-19T06:14:04 [peak 955 MB] fit LR3_S+0_L-2_X-1_A-1_early from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T06:17:26 [peak 955 MB]   LR3_S+0_L-2_X-1_A-1_early: 84 passes, 199 s, val 0.6820402789, `callback` raised `StopIteration`.
+2026-12-19T06:17:26 [peak 955 MB] decide LR3 kappa_L: x2 or x1/2: LR3_S+0_L+0_X-1_A-1 (margin 1.0e-06)
+2026-12-19T06:17:26 [peak 955 MB] adopt LR3 kappa_L: LR3_S+0_L+0_X-1_A-1 gains -1.42e-05, adopted False
+2026-12-19T06:17:26 [peak 955 MB] fit LR3_S+0_L-1_X+0_A-1_early from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T06:22:10 [peak 955 MB]   LR3_S+0_L-1_X+0_A-1_early: 119 passes, 281 s, val 0.6820121683, `callback` raised `StopIteration`.
+2026-12-19T06:22:10 [peak 955 MB] fit LR3_S+0_L-1_X-2_A-1_early from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T06:26:26 [peak 955 MB]   LR3_S+0_L-1_X-2_A-1_early: 107 passes, 252 s, val 0.6821162085, `callback` raised `StopIteration`.
+2026-12-19T06:26:26 [peak 955 MB] decide LR3 kappa_X: x2 or x1/2: LR3_S+0_L-1_X+0_A-1 (margin 1.0e-06)
+2026-12-19T06:26:26 [peak 955 MB] adopt LR3 kappa_X: LR3_S+0_L-1_X+0_A-1 gains -3.00e-05, adopted False
+2026-12-19T06:26:26 [peak 955 MB] fit LR3_S+0_L-1_X-1_A+0_early from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T06:29:32 [peak 955 MB]   LR3_S+0_L-1_X-1_A+0_early: 78 passes, 184 s, val 0.6820434588, `callback` raised `StopIteration`.
+2026-12-19T06:29:32 [peak 955 MB] fit LR3_S+0_L-1_X-1_A-2_early from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T06:33:10 [peak 955 MB]   LR3_S+0_L-1_X-1_A-2_early: 91 passes, 215 s, val 0.6820286912, `callback` raised `StopIteration`.
+2026-12-19T06:33:11 [peak 955 MB] decide LR3 kappa_A: x2 or x1/2: LR3_S+0_L-1_X-1_A-2 (margin 1.0e-06)
+2026-12-19T06:33:11 [peak 955 MB] adopt LR3 kappa_A: LR3_S+0_L-1_X-1_A-2 gains -4.66e-05, adopted False
+2026-12-19T06:33:11 [peak 955 MB] fit LR3shared_lam+12_early from counting
+2026-12-19T06:35:24 [peak 955 MB]   LR3shared_lam+12_early: 55 passes, 130 s, val 0.6848633815, `callback` raised `StopIteration`.
+2026-12-19T06:35:24 [peak 955 MB] fit LR3shared_lam+10_early from LR3shared_lam+12_early
+2026-12-19T06:38:30 [peak 955 MB]   LR3shared_lam+10_early: 77 passes, 182 s, val 0.6827888024, `callback` raised `StopIteration`.
+2026-12-19T06:38:30 [peak 955 MB] fit LR3shared_lam+8_early from LR3shared_lam+10_early
+2026-12-19T06:43:43 [peak 955 MB]   LR3shared_lam+8_early: 132 passes, 310 s, val 0.6824289116, `callback` raised `StopIteration`.
+2026-12-19T06:43:43 [peak 955 MB] fit LR3shared_lam+6_early from LR3shared_lam+8_early
+2026-12-19T06:51:49 [peak 955 MB]   LR3shared_lam+6_early: 205 passes, 483 s, val 0.6837768106, `callback` raised `StopIteration`.
+2026-12-19T06:51:49 [peak 955 MB] fit LR3shared_lam+4_early from LR3shared_lam+6_early
+2026-12-19T07:03:39 [peak 955 MB]   LR3shared_lam+4_early: 299 passes, 706 s, val 0.6867902118, `callback` raised `StopIteration`.
+2026-12-19T07:03:39 [peak 955 MB] decide LR3shared lambda: grid: LR3shared_lam+8 (margin 1.0e-06)
+2026-12-19T07:03:39 [peak 955 MB] fit LR1_S+0_tight from LR1_S+0_early
+2026-12-19T07:04:41 [peak 955 MB]   LR1_S+0_tight: 84 more passes, 61 s, val 0.6880618374, early error 6.28e-09
+2026-12-19T07:04:41 [peak 955 MB] restart check of LR1_S+0_tight
+2026-12-19T07:05:07 [peak 955 MB]   validation moved 4.09e-11, ok True
+2026-12-19T07:05:07 [peak 955 MB] fit LR2_S+0_A-1_tight from LR2_S+0_A-1_early
+2026-12-19T07:08:56 [peak 955 MB]   LR2_S+0_A-1_tight: 165 more passes, 227 s, val 0.6866023706, early error 2.41e-10
+2026-12-19T07:08:56 [peak 955 MB] restart check of LR2_S+0_A-1_tight
+2026-12-19T07:09:12 [peak 955 MB]   validation moved 2.34e-11, ok True
+2026-12-19T07:09:12 [peak 955 MB] fit LR2E_S+0_L-1_X-1_tight from LR2E_S+0_L-1_X-1_early
+2026-12-19T07:14:25 [peak 955 MB]   LR2E_S+0_L-1_X-1_tight: 182 more passes, 310 s, val 0.6834158516, early error 5.22e-08
+2026-12-19T07:14:25 [peak 955 MB] restart check of LR2E_S+0_L-1_X-1_tight
+2026-12-19T07:15:53 [peak 955 MB]   validation moved 2.80e-11, ok True
+2026-12-19T07:15:53 [peak 955 MB] fit LR3_S+0_L-1_X-1_A-1_tight from LR3_S+0_L-1_X-1_A-1_early
+2026-12-19T07:25:51 [peak 956 MB]   LR3_S+0_L-1_X-1_A-1_tight: 258 more passes, 595 s, val 0.6819820790, early error 3.95e-08
+2026-12-19T07:25:51 [peak 956 MB] restart check of LR3_S+0_L-1_X-1_A-1_tight
+2026-12-19T07:28:10 [peak 956 MB]   validation moved 4.41e-11, ok True
+2026-12-19T07:28:11 [peak 956 MB] fit LR3shared_lam+8_tight from LR3shared_lam+8_early
+2026-12-19T07:32:56 [peak 956 MB]   LR3shared_lam+8_tight: 134 more passes, 283 s, val 0.6824288941, early error 1.75e-08
+2026-12-19T07:32:56 [peak 956 MB] restart check of LR3shared_lam+8_tight
+2026-12-19T07:33:18 [peak 956 MB]   validation moved 4.86e-11, ok True
+2026-12-19T07:33:18 [peak 956 MB] wrote outputs\q1_4\tuning.json; hard checks failed: none
