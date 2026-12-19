@@ -12,7 +12,7 @@ From the project root:
 .venv\Scripts\python -m unittest discover -s tests -t .
 ```
 
-This is the command CI runs. Since the stage 1.3 benchmark run it runs 167 tests in about 49 seconds on the project machine. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
+This is the command CI runs. Since stage 1.4's checkpoint A it runs 197 tests in about 81 seconds on the project machine. `discover` finds every `tests/test_*.py` file. `-t .` makes the project root the import root, so tests import `src.dataset` and `scripts.p0.build` exactly as the code does.
 
 Eight tests run only locally. CI has no data, so it reports them as skipped:
 
@@ -25,8 +25,8 @@ Eight tests run only locally. CI has no data, so it reports them as skipped:
 | Step | What it does | Why |
 |---|---|---|
 | Check out | Copies the commit into a new Ubuntu machine. | A clean machine has nothing we did not commit. |
-| Set up Python 3.13 | Installs the same minor version as `.venv`. It caches downloaded packages between runs, keyed on `requirements-ci.txt`. | Different Python versions can behave differently. The cache avoids downloading numpy on every run. |
-| Install test dependencies | `pip install -r requirements-ci.txt`, which is numpy only, pinned to the version in `.venv`. | The tests need nothing else. Installing the full `requirements.txt` (torch, xgboost, jupyter) would take minutes for no benefit. |
+| Set up Python 3.13 | Installs the same minor version as `.venv`. It caches downloaded packages between runs, keyed on `requirements-ci.txt`. | Different Python versions can behave differently. The cache avoids downloading numpy and scipy on every run. |
+| Install test dependencies | `pip install -r requirements-ci.txt`, which is numpy and scipy, pinned to the versions in `.venv`. scipy joined in stage 1.4 for the L-BFGS and trust-region optimizers that `tests/test_logistic.py` checks (D-060). | The tests need nothing else. Installing the full `requirements.txt` (torch, xgboost, jupyter) would take minutes for no benefit. |
 | Compile every Python file | `python -m compileall -q src scripts tests legacy` | Catches syntax errors in files no test imports, such as the archived code in `legacy/`. |
 | Run the tests | The command above, with `-v` so the log names each test. | The actual check |
 
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 ```
-One job named `test` on GitHub's current Ubuntu image. If a run hangs, it is stopped after 10 minutes. The tests themselves took 7 seconds in a Linux `python:3.13-slim` container on the project machine. Machine setup and the numpy install add the rest.
+One job named `test` on GitHub's current Ubuntu image. If a run hangs, it is stopped after 10 minutes. The tests themselves took 7 seconds in a Linux `python:3.13-slim` container on the project machine. Machine setup and the numpy and scipy installs add the rest. That timing predates stage 1.4, whose tests add about 45 seconds on the project machine.
 
 ```yaml
       - uses: actions/checkout@v7

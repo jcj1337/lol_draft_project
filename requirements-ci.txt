@@ -1,3 +1,4 @@
 # What CI installs to run the tests (docs/CI.md). Exact versions, so CI and .venv agree.
 # Add a package here when a test needs it, pinned to the version in .venv.
 numpy==2.5.3
+scipy==1.18.1
