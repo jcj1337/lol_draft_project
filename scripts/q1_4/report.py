@@ -391,8 +391,42 @@ def render_coefficients(r: dict) -> str:
     return "\n".join(lines + run_lines(r))
 
 
+def render_diagnostics(r: dict) -> str:
+    lines = provenance(r, "Q1.4 diagnostics after the review of the LR run", "python -m scripts.q1_4.diagnostics")
+    eq = r["equality"]
+    lines += ["## The blocked pass gives checkpoint A's bits", "",
+              "Every pass at the counting warm start on the real folds, against src/logistic.py at commit 6ba9747.", "",
+              table(["Model", "loss_grad", "curvature", "hess_vec", "validation logits"],
+                    [[m] + ["same bits" if v[k] else "**DIFFERENT**" for k in ("loss_grad", "curvature", "hess_vec", "logits_validation")]
+                     for m, v in eq.items() if m != "column_counts"]), "",
+              f"Column counts: {'same bits' if eq['column_counts'] else '**DIFFERENT**'}.", "",
+              "## Early-stop errors, tuning fits run on to the tight stop in memory", "",
+              table(["Fit", "Started from", "Early passes", "More passes", "Validation error", "(F − F_tight)/N"],
+                    [[x["key"], x["start"], f"{x['early_passes']:,.0f}", f"{x['more_passes']:,.0f}", sci(x["validation_error"]),
+                      sci(x["f_gap_per_game"])] for x in r["early_stop"]]), ""]
+    i = r["isolation"]
+    lines += ["## Joint estimation at the pooled control's own shrinkage", "",
+              f"LR3 with λ_g = 1/(16 τ²) from the pooled τ² and λ_S = m/4, at the pooled control's tuned prior m = {i['prior']:g}, to the "
+              f"tight stop ({i['fit']['passes']:,.0f} passes, \"{i['fit']['message']}\"; restart moved validation by {sci(i['restart_validation_change'])}). "
+              f"Δ against side and server {est(i['delta'])}; calibration slope {i['calibration_slope']['value']:.3f}, fitted slope {i['slope_fitted']:.3f}.", "",
+              table(["Difference", "Estimate (× 10⁻³)"], [[k, est(e)] for k, e in i["paired"].items()]), "",
+              "## Selection optimism by split halves", "",
+              table(["Model", "Configurations", "Selected, full fold", "Selected, half A", "Selected, half B", "Optimism (nats)"],
+                    [[m, x["configurations"], config(x["selected_full"]), config(x["selected_half_a"]), config(x["selected_half_b"]),
+                      sci(x["optimism"])] for m, x in r["selection"].items()]), ""]
+    w = r["rows"]
+    lines += ["## Why the gauge fix moves so much strength", "",
+              f"Over {w['champions']} champion-role cells with at least 2,000 games, pick-weighted RMS: strength moved by the gauge fix "
+              f"{w['rms_moved']:.4f}; pick-weighted row means in raw LR3, summed over the tables touching the role, {w['rms_weighted_row_means']:.4f} "
+              f"(correlation with the move {w['corr_moved_weighted']:.3f}); unweighted row means {w['rms_unweighted_row_means']:.4f} (correlation "
+              f"{w['corr_moved_unweighted']:.3f}); fixed strengths {w['rms_fixed_strength']:.4f}.", "",
+              table(["Role", "Champion", "Moved", "Weighted row means", "Unweighted row means"],
+                    [[x["role"], x["champion"], f"{x['moved']:+.4f}", f"{x['weighted']:+.4f}", f"{x['unweighted']:+.4f}"] for x in w["example"]]), ""]
+    return "\n".join(lines + run_lines(r))
+
+
 RENDER = {"controls": render_controls, "optimizers": render_optimizers, "full_run": render_full_run, "tuning": render_tuning,
-          "validation": render_validation, "coefficients": render_coefficients}
+          "validation": render_validation, "coefficients": render_coefficients, "diagnostics": render_diagnostics}
 
 
 def main() -> None:

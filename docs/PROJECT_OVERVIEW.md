@@ -124,6 +124,7 @@ py -3.13 -m venv .venv
 | Stage 1.4: checkpoint B's full-scale LR3 fit (about 25 minutes, 1.1 GB) | `.venv\Scripts\python -m scripts.q1_4.tune --full-run` |
 | Stage 1.4: tune every LR model; resumes from saved fits (hours) | `.venv\Scripts\python -m scripts.q1_4.tune --tune` |
 | Stage 1.4: the validation evaluation and coefficient analysis | `.venv\Scripts\python -m scripts.q1_4.evaluate` |
+| Stage 1.4: the diagnostics of the LR report's R14 (about 46 minutes, 1.1 GB) | `.venv\Scripts\python -m scripts.q1_4.diagnostics` |
 | Stage 1.4: rewrite every report from its JSON (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.report` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |

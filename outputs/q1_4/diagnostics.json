@@ -1,0 +1,441 @@
+{
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "tau2 at m = 50 against the Q1.3 benchmark's, largest relative difference",
+   "value": 0.0,
+   "expected": "below 1e-12",
+   "ok": true
+  },
+  {
+   "check": "LR1: every pass of the blocked module gives checkpoint A's bits",
+   "value": {
+    "loss_grad": true,
+    "curvature": true,
+    "hess_vec": true,
+    "logits_validation": true
+   },
+   "expected": "all true",
+   "ok": true
+  },
+  {
+   "check": "LR2: every pass of the blocked module gives checkpoint A's bits",
+   "value": {
+    "loss_grad": true,
+    "curvature": true,
+    "hess_vec": true,
+    "logits_validation": true
+   },
+   "expected": "all true",
+   "ok": true
+  },
+  {
+   "check": "LR2E: every pass of the blocked module gives checkpoint A's bits",
+   "value": {
+    "loss_grad": true,
+    "curvature": true,
+    "hess_vec": true,
+    "logits_validation": true
+   },
+   "expected": "all true",
+   "ok": true
+  },
+  {
+   "check": "LR3: every pass of the blocked module gives checkpoint A's bits",
+   "value": {
+    "loss_grad": true,
+    "curvature": true,
+    "hess_vec": true,
+    "logits_validation": true
+   },
+   "expected": "all true",
+   "ok": true
+  },
+  {
+   "check": "column_counts give checkpoint A's bits",
+   "value": true,
+   "expected": true,
+   "ok": true
+  },
+  {
+   "check": "isolation fit not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "isolation fit restart moved validation less than 1e-9",
+   "value": 2.529676468299158e-11,
+   "expected": "below 1e-9",
+   "ok": true
+  },
+  {
+   "check": "peak private memory under 1,500 MB",
+   "value": 1083,
+   "expected": "under 1,500",
+   "ok": true
+  }
+ ],
+ "sources": {
+  "p0": {
+   "built_at": "2026-12-15T14:06:36+00:00",
+   "limit": null,
+   "n_games": 11615690,
+   "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+   "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+   "arrays": {
+    "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+    "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+    "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+    "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+    "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+    "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+    "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+   }
+  },
+  "selection": {
+   "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "selected": 11450376
+  },
+  "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+ },
+ "equality": {
+  "column_counts": true,
+  "LR1": {
+   "loss_grad": true,
+   "curvature": true,
+   "hess_vec": true,
+   "logits_validation": true
+  },
+  "LR2": {
+   "loss_grad": true,
+   "curvature": true,
+   "hess_vec": true,
+   "logits_validation": true
+  },
+  "LR2E": {
+   "loss_grad": true,
+   "curvature": true,
+   "hess_vec": true,
+   "logits_validation": true
+  },
+  "LR3": {
+   "loss_grad": true,
+   "curvature": true,
+   "hess_vec": true,
+   "logits_validation": true
+  }
+ },
+ "rows": {
+  "champions": 588,
+  "rms_moved": 0.029617854013319497,
+  "rms_weighted_row_means": 0.03195247922451185,
+  "rms_unweighted_row_means": 0.0011915170028284814,
+  "rms_fixed_strength": 0.06445085450620229,
+  "corr_moved_weighted": 0.9705970938796395,
+  "corr_moved_unweighted": -0.13318095799634186,
+  "example": [
+   {
+    "role": "support",
+    "champion": "Braum",
+    "moved": 0.08891765408101424,
+    "weighted": 0.11442327414088671,
+    "unweighted": 0.0017651040287248346
+   },
+   {
+    "role": "adc",
+    "champion": "Lucian",
+    "moved": -0.012841770867618785,
+    "weighted": -0.007640208221817355,
+    "unweighted": -1.5642218329833644e-06
+   },
+   {
+    "role": "support",
+    "champion": "Nami",
+    "moved": -0.041952090734347476,
+    "weighted": -0.018880800551290426,
+    "unweighted": 0.0023948435144886086
+   }
+  ]
+ },
+ "selection": {
+  "LR1": {
+   "configurations": 6,
+   "selected_full": {
+    "S": 0
+   },
+   "selected_half_a": {
+    "S": -1
+   },
+   "selected_half_b": {
+    "S": 0
+   },
+   "optimism": 3.117660205054218e-06
+  },
+  "LR2": {
+   "configurations": 8,
+   "selected_full": {
+    "S": 0,
+    "A": -1
+   },
+   "selected_half_a": {
+    "S": 0,
+    "A": -1
+   },
+   "selected_half_b": {
+    "S": 0,
+    "A": -1
+   },
+   "optimism": 0.0
+  },
+  "LR2E": {
+   "configurations": 7,
+   "selected_full": {
+    "S": 0,
+    "L": -1,
+    "X": -1
+   },
+   "selected_half_a": {
+    "S": 0,
+    "L": -1,
+    "X": -1
+   },
+   "selected_half_b": {
+    "S": 0,
+    "L": -1,
+    "X": -1
+   },
+   "optimism": 0.0
+  },
+  "LR3": {
+   "configurations": 13,
+   "selected_full": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "selected_half_a": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "selected_half_b": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "optimism": 0.0
+  },
+  "LR3shared": {
+   "configurations": 5,
+   "selected_full": {
+    "lam": 8
+   },
+   "selected_half_a": {
+    "lam": 8
+   },
+   "selected_half_b": {
+    "lam": 8
+   },
+   "optimism": 0.0
+  }
+ },
+ "early_stop": [
+  {
+   "key": "LR1_S+0_early",
+   "start": "LR1_S+2_early",
+   "early_passes": 63.0,
+   "early_validation": 0.6880618311436386,
+   "tight_validation": 0.6880618374271713,
+   "validation_error": 6.283532694162375e-09,
+   "f_gap_per_game": 7.273995798643006e-10,
+   "more_passes": 84.0
+  },
+  {
+   "key": "LR1_S-1_early",
+   "start": "LR1_S-2_early",
+   "early_passes": 59.0,
+   "early_validation": 0.6880633542965614,
+   "tight_validation": 0.6880633589949775,
+   "validation_error": 4.698416100623604e-09,
+   "f_gap_per_game": 1.8825188945328003e-10,
+   "more_passes": 71.0
+  },
+  {
+   "key": "LR2_S+0_A+2_early",
+   "start": "LR2_S+0_A+4_early",
+   "early_passes": 38.0,
+   "early_validation": 0.6870136537953766,
+   "tight_validation": 0.6870137157398719,
+   "validation_error": 6.194449531093937e-08,
+   "f_gap_per_game": 2.8414984665459247e-09,
+   "more_passes": 143.0
+  },
+  {
+   "key": "LR2E_S+0_L-2_X-2_early",
+   "start": "LR2E_S+0_L+0_X+0_early",
+   "early_passes": 143.0,
+   "early_validation": 0.683606349961536,
+   "tight_validation": 0.6836063665894916,
+   "validation_error": 1.6627955568004893e-08,
+   "f_gap_per_game": 9.187358072718036e-10,
+   "more_passes": 213.0
+  },
+  {
+   "key": "LR3shared_lam+6_early",
+   "start": "LR3shared_lam+8_early",
+   "early_passes": 205.0,
+   "early_validation": 0.6837768105829114,
+   "tight_validation": 0.6837767793944016,
+   "validation_error": 3.118850977479326e-08,
+   "f_gap_per_game": 1.4449080791175454e-09,
+   "more_passes": 236.0
+  }
+ ],
+ "isolation": {
+  "prior": 20.0,
+  "strength_lambda": 5.0,
+  "tau2_pooled": [
+   0.00047578752908707865,
+   0.00018255512959243793,
+   0.0003746713199390793,
+   0.00014209123949782997,
+   0.00018047914813445977,
+   7.829161456896837e-05,
+   6.556444739286044e-05,
+   4.983038014025464e-05,
+   3.533958896656396e-05,
+   0.00011409820896925397,
+   7.268792619963868e-05,
+   9.844363696728812e-05,
+   6.269103780962948e-05,
+   6.780021444186366e-05,
+   0.00016108069260177356,
+   4.197358414287731e-05,
+   2.959783608681086e-05,
+   1.8431022097038697e-05,
+   2.285211477553903e-05,
+   7.556542032420914e-05,
+   4.247948506196148e-05,
+   3.935362718464388e-05,
+   5.055109582662956e-05,
+   3.100043073509153e-05,
+   0.000169543574387507
+  ],
+  "fit": {
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "status": 0,
+   "iterations": 663,
+   "evaluations": 685,
+   "passes": 685.0,
+   "seconds": 1455.9367203999427,
+   "f_per_game": 0.679685652593844
+  },
+  "validation_log_loss": 0.682035713820929,
+  "restart_validation_change": 2.529676468299158e-11,
+  "slope_fitted": 1.0067406226699638,
+  "calibration_slope": {
+   "value": 1.0099998559199304,
+   "se": 0.006468519001983918,
+   "low": 0.9973217916427289,
+   "high": 1.0226779201971319,
+   "inflation": 1.0100598621516947,
+   "n": 1146704
+  },
+  "delta": {
+   "value": 0.010997166376075127,
+   "se": 0.00013677463255259395,
+   "low": 0.010729093022273343,
+   "high": 0.01126523972987691,
+   "inflation": 1.01125385092541,
+   "n": 1146704
+  },
+  "paired": {
+   "LR3iso - pooled": {
+    "value": 0.00037863901020168716,
+    "se": 2.0399834114348574e-05,
+    "low": 0.0003386560700469724,
+    "high": 0.0004186219503564019,
+    "inflation": 1.002315575966292,
+    "n": 1146704
+   },
+   "LR3iso_slope - pooled": {
+    "value": 0.0003791153408317989,
+    "se": 2.054918621027813e-05,
+    "low": 0.0003388396759480466,
+    "high": 0.00041939100571555116,
+    "inflation": 1.0020587129368193,
+    "n": 1146704
+   },
+   "LR3 - LR3iso": {
+    "value": 5.363479836224361e-05,
+    "se": 1.606828427285083e-05,
+    "low": 2.214153989410462e-05,
+    "high": 8.51280568303826e-05,
+    "inflation": 0.9984700655920565,
+    "n": 1146704
+   },
+   "LR3_eb - LR3iso": {
+    "value": -5.1550545549348765e-05,
+    "se": 6.121036271338656e-06,
+    "low": -6.354755618923587e-05,
+    "high": -3.955353490946166e-05,
+    "inflation": 1.0065131623326582,
+    "n": 1146704
+   },
+   "pooled - count_pairs": {
+    "value": 0.002008781458631191,
+    "se": 5.4903095736726e-05,
+    "low": 0.0019011733683474536,
+    "high": 0.0021163895489149285,
+    "inflation": 0.9916121908430073,
+    "n": 1146704
+   }
+  }
+ },
+ "run": {
+  "seconds": 2777.1,
+  "memory": {
+   "peak_working_set_mb": 1025,
+   "peak_private_mb": 1083
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "fd496b39eaf203379c9b0125a8b2042b470effba",
+   "git_dirty": true,
+   "files": {
+    "scripts/q1_4/diagnostics.py": "fd3ec4484616a8c270bb48375420f6af4de7da0086d84b491f3337b911ed4831",
+    "scripts/q1_4/tune.py": "54c51c997aa8a5b436df06dd823c3ef241563a88cb4f76723f88f1ed0a3e1889",
+    "scripts/q1_4/evaluate.py": "44010a2148989efdf46ec5ccfac355985c51227821c99ae4c899b1367e1152f6",
+    "src/logistic.py": "8d9f1731c43f3083cd9b1be78175184fdb5895a35c57e9942920affee0453a24",
+    "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",
+    "scripts/q1_3/counting.py": "caa52ef1e625987247b0e0b8da26b03767b4b1285d0e64ca6465e5ff2b95e89c"
+   }
+  },
+  "seconds_with_load": 2777.2
+ }
+}

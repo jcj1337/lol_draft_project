@@ -1,0 +1,6 @@
+set up [57s]
+equality [113s]
+rows and selection [120s]
+early stop [1243s]
+isolation [2777s]
+wrote outputs\q1_4\diagnostics.json; hard checks failed: none
