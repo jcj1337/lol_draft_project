@@ -95,7 +95,7 @@ Pair tables are pooled across the five patches. Each table has its own penalty, 
 M5.0, the SVD diagnostics of LR3's interaction tables ([`research/Q1.4_M5.md`](research/Q1.4_M5.md), checkpoint B):
 
 - [`scripts/q1_4/spectral.py`](../scripts/q1_4/spectral.py) holds the matrix tools: lane tables as full antisymmetric matrices, main-effect removal, SVD with a fallback driver, real Schur factors, weighted low-rank approximation with weighted main effects, parallel-analysis nulls, principal angles and soft-thresholding.
-- [`scripts/q1_4/svd.py`](../scripts/q1_4/svd.py) runs the ten diagnostics in resumable stages, with the six half-fold LR3 fits and nine strength refits saved to `outputs/q1_4/m5/fits/` (git-ignored). It writes `outputs/q1_4/m5/svd.json`.
+- [`scripts/q1_4/svd.py`](../scripts/q1_4/svd.py) runs the ten diagnostics in resumable stages, with the six half-fold LR3 fits and nine strength refits saved to `outputs/q1_4/m5/fits/` (git-ignored). Stage results are cached in `outputs/q1_4/m5/stages/` and arrays in `artifacts/` (both git-ignored). It writes `outputs/q1_4/m5/svd.json`, the committed result of the 2026-12-19 run.
 - [`scripts/q1_4/svd_report.py`](../scripts/q1_4/svd_report.py) writes `outputs/q1_4/m5/svd.md`, `verdicts.json` and the figures in `outputs/q1_4/m5/figures/` from the JSON, and reads no data.
 
 The results are in [`research/Q1.4.md`](research/Q1.4.md) (final report). On the validation fold, LR3 improves on the side-and-server baseline by 11.05 × 10⁻³ nats, against 10.62 for the pooled control and 8.61 for `count_pairs`. Every model selected the empirical-Bayes strength penalty and half the empirical-Bayes interaction penalties. These are validation numbers from models tuned on the same games; stage 1.5 takes the frozen test-fold look.
@@ -132,7 +132,7 @@ py -3.13 -m venv .venv
 | Stage 1.4: the validation evaluation and coefficient analysis | `.venv\Scripts\python -m scripts.q1_4.evaluate` |
 | Stage 1.4: the diagnostics of the LR report's R14 (about 46 minutes, 1.1 GB) | `.venv\Scripts\python -m scripts.q1_4.diagnostics` |
 | Stage 1.4: rewrite every report from its JSON (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.report` |
-| Stage 1.4, M5.0: the SVD diagnostics, resumable (hours, 1.1 GB) | `.venv\Scripts\python -m scripts.q1_4.svd` |
+| Stage 1.4, M5.0: the SVD diagnostics, resumable with `--redo <stage>` (82 min, 1.15 GB) | `.venv\Scripts\python -m scripts.q1_4.svd` |
 | Stage 1.4, M5.0: figures and report from `svd.json` (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.svd_report` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
