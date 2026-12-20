@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../../../../.."
 export OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
 L=outputs/q1_4/m5/c2/logs
 until grep -q "^exit" $L/m5.stdout; do sleep 10; done
-step() { name=$1; shift; echo "$(date +%FT%T) start $name" >> $L/queue.log; "$@" > $L/$name.stdout 2>&1; echo "$(date +%FT%T) exit $? $name" >> $L/queue.log; }
+step() { name=$1; shift; echo "$(date +%FT%T) start $name" >> $L/queue.log; "$@" > $L/$name.stdout 2>&1; code=$?; echo "$(date +%FT%T) exit $code $name" >> $L/queue.log; }
 step pilot .venv/Scripts/python -m scripts.q1_4.m5_pilot --threads 6
 step device_cpu .venv/Scripts/python -m scripts.q1_4.m5_device --device cpu
 step device_cuda .venv/Scripts/python -m scripts.q1_4.m5_device --device cuda

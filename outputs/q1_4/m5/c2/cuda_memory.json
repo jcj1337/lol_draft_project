@@ -1,0 +1,48 @@
+{
+ "torch": "2.14.1+cu132",
+ "torch_cuda": "13.2",
+ "device": "NVIDIA GeForce RTX 3060",
+ "tensor_mb": 640,
+ "steps": [
+  {
+   "step": "numpy and scipy imported",
+   "private_mb": 52,
+   "peak_private_mb": 52,
+   "working_set_mb": 72,
+   "peak_working_set_mb": 72,
+   "private_working_set_mb": 45
+  },
+  {
+   "step": "torch imported",
+   "private_mb": 933,
+   "peak_private_mb": 933,
+   "working_set_mb": 555,
+   "peak_working_set_mb": 555,
+   "private_working_set_mb": 401
+  },
+  {
+   "step": "CUDA queried",
+   "private_mb": 944,
+   "peak_private_mb": 944,
+   "working_set_mb": 573,
+   "peak_working_set_mb": 573,
+   "private_working_set_mb": 409
+  },
+  {
+   "step": "CUDA context",
+   "private_mb": 1215,
+   "peak_private_mb": 1215,
+   "working_set_mb": 678,
+   "peak_working_set_mb": 678,
+   "private_working_set_mb": 510
+  },
+  {
+   "step": "640 MB tensor on the device",
+   "private_mb": 1856,
+   "peak_private_mb": 1856,
+   "working_set_mb": 678,
+   "peak_working_set_mb": 678,
+   "private_working_set_mb": 510
+  }
+ ]
+}

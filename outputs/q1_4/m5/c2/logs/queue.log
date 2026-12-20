@@ -9,3 +9,4 @@
 2026-12-20T05:51:44 start m5_gpu
 2026-12-20T05:59:25 exit 0 m5_gpu
 2026-12-20T05:59:25 queue done
+note (added 2026-12-20): the exit codes above are date's, not the steps' (queue.sh read $? after $(date)); m5_gpu_equivalence and m5_gpu exited 1 with the failed checks their records list. queue.sh is fixed.
