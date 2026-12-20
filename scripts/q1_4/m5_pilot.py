@@ -17,6 +17,8 @@ baseline with player-clustered intervals, calibration intercept and slope, accur
     LR3                the selected LR3 (D-070)
     pooled             the pooled counting control, its prior tuned on validation as in Q1.4
 
+M51_pilot_slope rescales M51_pilot's draft log-odds by the slope fitted on validation (counting.calibrate), as Q1.4
+did for LR3_slope. It is optimistic by construction and only says how much of the pilot's loss is overconfidence.
 Then paired log-loss differences with player-clustered intervals, the training log loss of each model with
 interaction tables, and how far M51_pilot's forecasts move from LR3's and from weighted_k8_refit's. Writes
 outputs/q1_4/m5/c2/pilot.json and pilot.md. No test-fold outcome is read (scripts.q1_4.logistic.load).
@@ -33,6 +35,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts.p0.audit import table
+from scripts.q1_3 import counting
 from scripts.q1_3.benchmark import est, nll
 from scripts.q1_3.splits import check, finish
 from scripts.q1_4 import evaluate, m5, pooled, report, tune
@@ -49,8 +52,11 @@ PILOT = m5.Config("M51", k=K)
 RESCORE = 1e-12
 PAIRS = ("pooled", "LR3", "weighted_k8", "weighted_k8_refit", "M51_start")
 CONTEXT = {"LR3 - pooled": ("LR3", "pooled"), "LR3 - weighted_k8_refit": ("LR3", "weighted_k8_refit"),
+           "M51_pilot_slope - weighted_k8_refit": ("M51_pilot_slope", "weighted_k8_refit"),
+           "M51_pilot_slope - LR3": ("M51_pilot_slope", "LR3"),
            "weighted_k8_refit - M51_start": ("weighted_k8_refit", "M51_start")}
 QUANTILES = (0.5, 0.9, 0.99, 1.0)
+USED = (1e-2, 1e-4)
 INTERACTIONS = ("lane", "cross_role", "ally")
 
 
@@ -71,6 +77,19 @@ def movement(z: np.ndarray, z_ref: np.ndarray, base: np.ndarray) -> dict:
     return {"mean_abs_dq": float(dq.mean()), "quantiles_abs_dq": {str(q): float(np.quantile(dq, q)) for q in QUANTILES},
             "favourite_changes": float(np.mean((z > 0) != (z_ref > 0))),
             "draft_logit_correlation": float(np.corrcoef(z - base, z_ref - base)[0, 1])}
+
+
+def spectra(spec: lowrank.Spec, phi: np.ndarray) -> list[dict]:
+    """Per group, the singular values of M5.1's fitted centred table L (k of them, 2k for lanes), and how many
+    exceed each absolute level in USED: the factor penalty can leave a direction empty, so the rank a fit uses
+    may be below its cap."""
+    L, _ = lowrank.decompose(spec, phi)
+    out = []
+    for g in range(len(GROUPS)):
+        cap = 2 * spec.k if sp.is_lane(g) else spec.k
+        sv = np.linalg.svd(L[g], compute_uv=False)[:cap]
+        out.append({"group": g, "singular_values": sv.tolist(), "used": {str(u): int(np.sum(sv > u)) for u in USED}})
+    return out
 
 
 def train_log_loss(s: tune.Setup, theta: np.ndarray, blocks=("strength",) + INTERACTIONS) -> float:
@@ -118,6 +137,8 @@ def compare(args, data: q14.Data, reference_tau2, log: tune.Log) -> dict:
     z["weighted_k8_refit"] = logistic.logits(b.layout, ("strength",), m50_store.theta(refit_key), va.champ, va.patch, offset_va, b.threads)
     m_pooled = pooled.tune(b.counts, *va, q14.PRIORS)[0]
     z["pooled"] = q14.family_logit(q14.POOLED, m_pooled, va.champ, va.patch, va.platform)
+    slope = counting.calibrate(z["M51_pilot"] - base, base, va.y)
+    z["M51_pilot_slope"] = base + slope * (z["M51_pilot"] - base)
     loss = {k: nll(v, va.y) for k, v in z.items()}
     base_loss = nll(base, va.y)
     log("validation logits computed")
@@ -145,12 +166,13 @@ def compare(args, data: q14.Data, reference_tau2, log: tune.Log) -> dict:
     training = {k: train_log_loss(b, th) for k, th in thetas.items()}
     out = {"hard": hard, "sources": data.sources, "train_games": len(data.train.y), "validation_games": len(va.y),
            "baseline_log_loss": float(base_loss.mean()), "pilot": {**m5._summary(r), "restart": r.get("restart")},
-           "lr3": {"key": key3, "theta_sha256": r3["theta_sha256"]}, "pooled_prior": m_pooled.prior,
+           "lr3": {"key": key3, "theta_sha256": r3["theta_sha256"]}, "pooled_prior": m_pooled.prior, "pilot_slope": slope,
            "models": models, "paired": paired, "training_log_loss": training,
            "movement": {"M51_pilot vs LR3": movement(z["M51_pilot"], z["LR3"], base),
                         "M51_pilot vs weighted_k8_refit": movement(z["M51_pilot"], z["weighted_k8_refit"], base),
                         "weighted_k8_refit vs LR3": movement(z["weighted_k8_refit"], z["LR3"], base)},
-           "parameters": {"M51_pilot": int(lowrank.size(spec)), "LR3": int(b.layout.size)}}
+           "parameters": {"M51_pilot": int(lowrank.size(spec)), "LR3": int(b.layout.size)},
+           "spectra": spectra(spec, phi)}
     finish(out, t0, FILES)
     return out
 
@@ -181,7 +203,12 @@ def render(r: dict) -> str:
               "## How far forecasts move", "",
               table(["Pair", "Mean |Δq|", "Median", "90%", "99%", "Max", "Favourite changes", "Draft logit correlation"],
                     [[k, f"{m['mean_abs_dq']:.4f}", *(f"{m['quantiles_abs_dq'][str(q)]:.4f}" for q in QUANTILES),
-                      f"{m['favourite_changes']:.4f}", f"{m['draft_logit_correlation']:.4f}"] for k, m in r["movement"].items()]), ""]
+                      f"{m['favourite_changes']:.4f}", f"{m['draft_logit_correlation']:.4f}"] for k, m in r["movement"].items()]), "",
+              "## Directions the pilot uses", "",
+              f"Singular values of each fitted centred table (cap {K}, lanes {2 * K}), and how many exceed each level.", "",
+              table(["Group", "Largest", "Smallest kept", *(f"Above {u:g}" for u in USED)],
+                    [[evaluate.group_name(x["group"]), f"{x['singular_values'][0]:.4f}", f"{x['singular_values'][-1]:.2e}",
+                      *(x["used"][str(u)] for u in USED)] for x in r["spectra"]]), ""]
     return "\n".join(lines + report.run_lines(r))
 
 

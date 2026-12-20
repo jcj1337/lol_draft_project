@@ -1,0 +1,65 @@
+{
+ "device": "cuda",
+ "threads": 6,
+ "calls": 5,
+ "memory": {
+  "start": {
+   "private_mb": 52,
+   "peak_private_mb": 52,
+   "working_set_mb": 72,
+   "peak_working_set_mb": 72,
+   "private_working_set_mb": 45
+  },
+  "setup": {
+   "private_mb": 1299,
+   "peak_private_mb": 1589,
+   "working_set_mb": 925,
+   "peak_working_set_mb": 1415,
+   "private_working_set_mb": 759
+  },
+  "pass_built": {
+   "private_mb": 3207,
+   "peak_private_mb": 3207,
+   "working_set_mb": 1779,
+   "peak_working_set_mb": 1779,
+   "private_working_set_mb": 1608
+  },
+  "after_calls": {
+   "private_mb": 3883,
+   "peak_private_mb": 3901,
+   "working_set_mb": 2173,
+   "peak_working_set_mb": 2190,
+   "private_working_set_mb": 1994
+  }
+ },
+ "games": 8013207,
+ "lr3": "LR3_S+0_L-1_X-1_A-1_tight",
+ "f": 5452139.555274418,
+ "seconds": [
+  1.7989927000016905,
+  1.5970129999914207,
+  1.5997157999954652,
+  1.59614240002702,
+  1.595979100005934
+ ],
+ "median_seconds": 1.5970129999914207,
+ "steady_median_seconds": 1.5965777000092203,
+ "device_seconds_per_pass": {
+  "calls": 5,
+  "upload": 0.0009743999980855733,
+  "compute": 1.6223355399968569,
+  "download": 0.0012514200061559677
+ },
+ "device_peak_allocated_mb": 946.2744140625,
+ "device_reserved_mb": 994.0,
+ "versions": {
+  "torch": "2.14.1+cu132",
+  "torch_cuda": "13.2",
+  "cuda_device": "NVIDIA GeForce RTX 3060"
+ },
+ "agreement": {
+  "f_relative": 5.124534497917507e-16,
+  "gradient_ratio": 0.20132176559485254
+ },
+ "seconds_total": 26.8
+}

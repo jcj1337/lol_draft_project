@@ -1,0 +1,36 @@
+wrote outputs\q1_4\m5\c2\device_cuda.json
+{
+ "device": "cuda",
+ "median_seconds": 1.5970129999914207,
+ "steady_median_seconds": 1.5965777000092203,
+ "memory": {
+  "start": {
+   "private_mb": 52,
+   "peak_private_mb": 52,
+   "working_set_mb": 72,
+   "peak_working_set_mb": 72,
+   "private_working_set_mb": 45
+  },
+  "setup": {
+   "private_mb": 1299,
+   "peak_private_mb": 1589,
+   "working_set_mb": 925,
+   "peak_working_set_mb": 1415,
+   "private_working_set_mb": 759
+  },
+  "pass_built": {
+   "private_mb": 3207,
+   "peak_private_mb": 3207,
+   "working_set_mb": 1779,
+   "peak_working_set_mb": 1779,
+   "private_working_set_mb": 1608
+  },
+  "after_calls": {
+   "private_mb": 3883,
+   "peak_private_mb": 3901,
+   "working_set_mb": 2173,
+   "peak_working_set_mb": 2190,
+   "private_working_set_mb": 1994
+  }
+ }
+}

@@ -1,0 +1,3 @@
+2026-12-20T06:00:41 [peak 674 MB] setup and fits loaded: pilot M51_k8_F+0_S+0_spectral_tight, LR3 LR3_S+0_L-1_X-1_A-1_tight
+2026-12-20T06:00:50 [peak 674 MB] validation logits computed
+2026-12-20T06:01:22 [peak 900 MB] wrote outputs\q1_4\m5\c2\pilot.json; hard checks failed: none

@@ -1,0 +1,11 @@
+2026-12-20T04:07:38 [peak 52 MB] start: stages equivalence, smoke False, threads 6, {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False, 'subsample_games': 1000000}
+2026-12-20T04:07:54 [peak 782 MB] setup: 8,013,207 training games, subsample 1,000,000; stages ['equivalence']; devices {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False}
+2026-12-20T04:07:54 [peak 782 MB] lr3_g1000000_LR3_S+0_L-1_X-1_A-1_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T04:08:51 [peak 988 MB] subsample LR3 lr3_g1000000_LR3_S+0_L-1_X-1_A-1_tight: 175 passes, 56.0 s
+2026-12-20T04:08:52 [peak 988 MB] M52_R+0_T-2_S+0_reference_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T04:09:48 [peak 1038 MB] fit M52_R+0_T-2_S+0_reference_tight on cpu: 123 passes, 54.8 s, F/N 0.6816659326, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+2026-12-20T04:09:48 [peak 1038 MB] HF_k32_R+0_T-2_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T04:12:59 [peak 1155 MB] fit HF_k32_R+0_T-2_S+0_spectral_tight on cpu: 468 passes, 187.5 s, F/N 0.6816659326, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+2026-12-20T04:13:00 [peak 1155 MB] stage equivalence done in 306 s
+2026-12-20T04:13:00 [peak 1155 MB] wrote outputs\q1_4\m5\c2\m5_equivalence.json; hard checks failed: ['H-F certificate, largest over groups']. Markdown: python -m scripts.q1_4.m5 --report --name m5_equivalence
+exit 1

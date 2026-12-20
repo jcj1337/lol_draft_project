@@ -1,0 +1,706 @@
+{
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "tau2 at m = 50 against the Q1.3 benchmark's, largest relative difference",
+   "value": 0.0,
+   "expected": "below 1e-12",
+   "ok": true
+  },
+  {
+   "check": "H-C fitted ranks below the H-F cap (32 bipartite, 64 lanes), largest",
+   "value": 12,
+   "expected": "every group below its cap",
+   "ok": true
+  },
+  {
+   "check": "(F_HF - F_HC) / N",
+   "value": 5.0640664994716645e-14,
+   "expected": "at most 1e-08",
+   "ok": true
+  },
+  {
+   "check": "H-F certificate, largest over groups",
+   "value": 1.0000047049735477,
+   "expected": "at most 1 + 1e-06",
+   "ok": false
+  },
+  {
+   "check": "H-C certificate, largest over groups",
+   "value": 1.0000002468614853,
+   "expected": "at most 1 + 1e-06",
+   "ok": true
+  },
+  {
+   "check": "H-C at tau above every singular value against LR3 with mu = lambda, relative F difference at the LR3 fit",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "H-C: not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "H-F: not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "subsample LR3: not ended by the pass cap",
+   "value": 0,
+   "expected": "not 1",
+   "ok": true
+  },
+  {
+   "check": "peak private memory under 1,500 MB",
+   "value": 1155,
+   "expected": "under 1,500",
+   "ok": true
+  }
+ ],
+ "sources": {
+  "p0": {
+   "built_at": "2026-12-15T14:06:36+00:00",
+   "limit": null,
+   "n_games": 11615690,
+   "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+   "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+   "arrays": {
+    "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+    "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+    "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+    "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+    "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+    "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+    "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+   }
+  },
+  "selection": {
+   "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "selected": 11450376
+  },
+  "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+ },
+ "name": "m5_equivalence",
+ "smoke": false,
+ "device_requested": "cpu",
+ "device_actual": "cpu",
+ "full_fit_device_requested": "cpu",
+ "full_fit_device_actual": "cpu",
+ "cpu_fallback": false,
+ "threads": 6,
+ "train_games": 8013207,
+ "validation_games": 1146704,
+ "subsample_games": 1000000,
+ "subsample_key": "0x5eed1",
+ "setup": {
+  "mu_source": "lambda_eb",
+  "games_sha": "d2f4691ff94d7df34a55fd5410bc42fc26c2230eb85c623fc764b92b08acf58e",
+  "penalties": {
+   "prior": 50.0,
+   "strength_lambda": 12.5,
+   "tau2": [
+    0.00044975338672487185,
+    0.0001673900324391392,
+    0.00036019023043476863,
+    0.0001333799591312206,
+    0.00017552523038982392,
+    7.531564088152598e-05,
+    5.232536296682434e-05,
+    4.1602358632117804e-05,
+    2.7870519536242107e-05,
+    0.00010184102202152306,
+    6.748529473675819e-05,
+    9.580259683578215e-05,
+    5.1448229525580846e-05,
+    5.680347585821538e-05,
+    0.0001501233528994135,
+    3.812074387149313e-05,
+    3.030956461796234e-05,
+    1.0124587271738326e-05,
+    1.0121953437921442e-05,
+    7.262569651443759e-05,
+    3.826478714177875e-05,
+    3.607019734163778e-05,
+    4.043561418325057e-05,
+    2.125082897358724e-05,
+    0.0001656314951111593
+   ],
+   "group_lambda": [
+    138.96504583351407,
+    373.37946046891517,
+    173.5194203478512,
+    468.58613848060816,
+    356.07416586888263,
+    829.8409104466705,
+    1194.4494305682438,
+    1502.318667859106,
+    2242.512914720754,
+    613.7016180649804,
+    926.1276881696306,
+    652.3831510239014,
+    1214.8134265519097,
+    1100.284781093387,
+    416.32430126894786,
+    1639.5272928222628,
+    2062.055354070004,
+    6173.091141647017,
+    6174.697441883754,
+    860.576944519566,
+    1633.3554860353697,
+    1732.7324108607763,
+    1545.6671368154718,
+    2941.0617382353207,
+    377.3436927442739
+   ]
+  }
+ },
+ "stages": {
+  "equivalence": {
+   "games": 1000000,
+   "games_sha": "4cad374aeb56f80bd63ef0a9d69467c5de3bcc5a4f9e386ca83fcbe8dc0b9b91",
+   "lr3": {
+    "key": "lr3_g1000000_LR3_S+0_L-1_X-1_A-1_tight",
+    "passes": 175.0,
+    "seconds": 56.02170970005682,
+    "f_per_game": 0.6795341123369042,
+    "validation": 0.6864017733955422
+   },
+   "hc": {
+    "key": "M52_R+0_T-2_S+0_reference_tight",
+    "games": 1000000,
+    "device": "cpu",
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "status": 0,
+    "iterations": 115,
+    "passes": 123.0,
+    "seconds": 54.84178339981008,
+    "seconds_per_pass": 0.4458681577220332,
+    "data_pass_seconds_per_pass": 0.29926342113635396,
+    "maps_seconds_per_pass": 0.08789568699326564,
+    "f": 681665.9325688796,
+    "f_per_game": 0.6816659325688795,
+    "grad_norm": 0.001347580062964642,
+    "validation": 0.6863133705380735,
+    "certificate_max": 1.0000002468614853,
+    "balance_max": 0.0,
+    "ranks": [
+     12,
+     4,
+     8,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ]
+   },
+   "hf": {
+    "key": "HF_k32_R+0_T-2_S+0_spectral_tight",
+    "games": 1000000,
+    "device": "cpu",
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "status": 0,
+    "iterations": 449,
+    "passes": 468.0,
+    "seconds": 187.49721380023402,
+    "seconds_per_pass": 0.40063507222272227,
+    "data_pass_seconds_per_pass": 0.29732650833304636,
+    "maps_seconds_per_pass": 0.019369554274521954,
+    "f": 681665.9325689302,
+    "f_per_game": 0.6816659325689302,
+    "grad_norm": 0.006849126938540822,
+    "validation": 0.6863133705295449,
+    "certificate_max": 1.0000047049735477,
+    "balance_max": 0.07306690448253925,
+    "ranks": [
+     12,
+     4,
+     10,
+     4,
+     4,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     1,
+     32,
+     32,
+     3,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     3
+    ]
+   },
+   "gap_per_game": 5.0640664994716645e-14,
+   "hc_ranks": [
+    12,
+    4,
+    8,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "cap": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "lr3_limit": {
+    "f_hc": 679534.1123369042,
+    "f_lr3": 679534.1123369042,
+    "relative": 0.0,
+    "tau": [
+     3.8590448566300677,
+     2.1329180608384433,
+     3.5067593346987636,
+     1.9089476533515821,
+     2.577396382789204,
+     1.2452539605859396,
+     1.517190865801413,
+     1.1534199027540097,
+     1.0181630394686512,
+     1.5426274611015933,
+     1.363860876455456,
+     1.877492789883203,
+     1.0836534176201484,
+     1.493390072421109,
+     2.2410565304613552,
+     1.017531215720621,
+     1.017235529209882,
+     1.018069402410978,
+     1.0148543232252747,
+     1.4452821008582233,
+     1.020422300463901,
+     1.0737590444088103,
+     1.1434408960207318,
+     1.016548335692577,
+     2.4855759542793026
+    ]
+   },
+   "certificate_detail": {
+    "reference_rank": [
+     12,
+     4,
+     8,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "hc": {
+     "on_support_deviation": [
+      4.4569093338164834e-07,
+      2.2280508682470668e-07,
+      3.330708714388564e-07,
+      1.2581244712706052e-07,
+      1.207548795401081e-07,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4.5909459345239156e-08,
+      null,
+      null,
+      2.1184360354808973e-07,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3.0513002335919026e-07
+     ],
+     "off_support": [
+      0.9409937853610092,
+      0.9663083234606638,
+      0.9998835627219864,
+      0.9464877676615523,
+      0.9957706482656984,
+      0.6309148930618838,
+      0.9225117313698853,
+      0.5731453015614891,
+      0.17489899914942098,
+      0.9125281374669657,
+      0.8556308103007457,
+      0.9725151559987675,
+      0.4127190114724989,
+      0.9381324765442183,
+      0.9654660399069612,
+      0.16721043835202834,
+      0.1645478629404701,
+      0.1745879001542165,
+      0.14334221936730854,
+      0.916362921529158,
+      0.19851671235093385,
+      0.3795121910920712,
+      0.5383284356784922,
+      0.159306567326911,
+      0.8989850751162853
+     ]
+    },
+    "hf": {
+     "on_support_deviation": [
+      2.5409656556618643e-06,
+      3.0921085270030346e-07,
+      5.576678756558096e-07,
+      5.646280198945419e-08,
+      6.157325163069771e-07,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5.928847934821846e-08,
+      null,
+      null,
+      9.35338712815259e-07,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4.704973547653424e-06
+     ],
+     "off_support": [
+      0.9409937419667392,
+      0.9663083216720016,
+      0.9998804216246656,
+      0.9464870301127044,
+      0.9957705520997313,
+      0.6309148946099967,
+      0.9225117335536991,
+      0.5731452429991047,
+      0.17489899716088023,
+      0.9125281529494434,
+      0.8556306788265677,
+      0.9725150892622513,
+      0.41271897143329345,
+      0.9381326806739982,
+      0.9654658440419472,
+      0.16721043426837628,
+      0.16454786038888128,
+      0.1745878551925446,
+      0.14334221912888223,
+      0.9163629494494993,
+      0.19851669911302808,
+      0.3795121854639043,
+      0.5383283789326684,
+      0.1593065656403689,
+      0.8989850557258452
+     ]
+    },
+    "hf_L_singular_values": [
+     [
+      1.2219001170086379,
+      1.2219001170086374,
+      0.9397694621703467,
+      0.9397694621703465,
+      0.3461179234945436,
+      0.34611792349454357,
+      0.22813824816142678,
+      0.2281382481614267,
+      0.11782428457760828,
+      0.1178242845776082,
+      0.01232899219587084,
+      0.012328992195870823,
+      5.43907782515065e-11
+     ],
+     [
+      0.23464058009270775,
+      0.2346405800927077,
+      0.17521199972463658,
+      0.17521199972463652,
+      4.4942355466375665e-11
+     ],
+     [
+      1.0208856427403452,
+      1.020885642740345,
+      0.2980674756730842,
+      0.2980674756730842,
+      0.1754591935486139,
+      0.17545919354861383,
+      0.07674695669721641,
+      0.07674695669721639,
+      3.554375696580657e-06
+     ],
+     [
+      0.09538968601893556,
+      0.09538968601893556,
+      1.161262519036501e-10
+     ],
+     [
+      0.5588470700048778,
+      0.5588470700048775,
+      1.4995842615497798e-08
+     ],
+     [
+      5.4742112049752366e-14
+     ],
+     [
+      1.6312498732223856e-13
+     ],
+     [
+      6.977210698361044e-15
+     ],
+     [
+      1.2073303886856048e-16
+     ],
+     [
+      7.870013883374784e-13
+     ],
+     [
+      2.0761570491044057e-13
+     ],
+     [
+      0.19614886423093258,
+      2.956956004019492e-11
+     ],
+     [
+      2.5595378471387693e-15
+     ],
+     [
+      6.263217484369542e-13
+     ],
+     [
+      0.3181241058379473,
+      0.08204936110604412,
+      0.04652783398404099,
+      4.49283501935154e-11
+     ],
+     [
+      1.195875575494002e-16
+     ],
+     [
+      1.192816468976598e-16
+     ],
+     [
+      1.157559954448482e-16
+     ],
+     [
+      1.2638955436907861e-16
+     ],
+     [
+      1.71414382772969e-13
+     ],
+     [
+      5.919997954513457e-16
+     ],
+     [
+      2.199612168136628e-15
+     ],
+     [
+      2.8934039780140925e-15
+     ],
+     [
+      1.2845695330787657e-16
+     ],
+     [
+      0.5422426357646489,
+      0.14036073709979519,
+      0.03414582319027911,
+      5.787981682252732e-12
+     ]
+    ]
+   },
+   "gpu": "skipped: --device cpu",
+   "seconds": 306.0,
+   "hard": [
+    {
+     "check": "H-C fitted ranks below the H-F cap (32 bipartite, 64 lanes), largest",
+     "value": 12,
+     "expected": "every group below its cap",
+     "ok": true
+    },
+    {
+     "check": "(F_HF - F_HC) / N",
+     "value": 5.0640664994716645e-14,
+     "expected": "at most 1e-08",
+     "ok": true
+    },
+    {
+     "check": "H-F certificate, largest over groups",
+     "value": 1.0000047049735477,
+     "expected": "at most 1 + 1e-06",
+     "ok": false
+    },
+    {
+     "check": "H-C certificate, largest over groups",
+     "value": 1.0000002468614853,
+     "expected": "at most 1 + 1e-06",
+     "ok": true
+    },
+    {
+     "check": "H-C at tau above every singular value against LR3 with mu = lambda, relative F difference at the LR3 fit",
+     "value": 0.0,
+     "expected": "at most 1e-12",
+     "ok": true
+    },
+    {
+     "check": "H-C: not ended by the pass cap",
+     "value": 0,
+     "expected": "not 1",
+     "ok": true
+    },
+    {
+     "check": "H-F: not ended by the pass cap",
+     "value": 0,
+     "expected": "not 1",
+     "ok": true
+    },
+    {
+     "check": "subsample LR3: not ended by the pass cap",
+     "value": 0,
+     "expected": "not 1",
+     "ok": true
+    }
+   ],
+   "finished_at": "2026-12-20T04:13:00"
+  }
+ },
+ "skipped_stages": [],
+ "run": {
+  "seconds": 319.8,
+  "memory": {
+   "peak_working_set_mb": 1090,
+   "peak_private_mb": 1155
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "22e955f37054b496ab98dd31d6580f7b466f42f4",
+   "git_dirty": true,
+   "files": {
+    "scripts/q1_4/m5.py": "4739bccf724aa9f969ae871f4e79285dada8fa24201896541cfbed3f110390cd",
+    "scripts/q1_4/m5_torch.py": "0c40aad76e9dc3dccc9fb0e5e7f5c1f4ca08707b749bf7bc769570208ff1560d",
+    "src/lowrank.py": "d8048f1bce8a994d39f5c4175b7621c2163a02606d02ddbff7ed9f1dd6617389",
+    "src/logistic.py": "8d9f1731c43f3083cd9b1be78175184fdb5895a35c57e9942920affee0453a24",
+    "scripts/q1_4/spectral.py": "e211265f6bafb3fb7969a1d0614e573848a470a26828492f00f6ae83537ab744",
+    "scripts/q1_4/tune.py": "897682632b2fa226277a38c4dcb5d2bea6f53aa0ad78a380865fb03c2b09255c",
+    "scripts/q1_4/logistic.py": "91928005a54d14181a9548c7ad423146f6d79881d4d971154e777961fc0ea984",
+    "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",
+    "scripts/q1_3/counting.py": "caa52ef1e625987247b0e0b8da26b03767b4b1285d0e64ca6465e5ff2b95e89c"
+   }
+  },
+  "seconds_with_load": 322.2
+ }
+}

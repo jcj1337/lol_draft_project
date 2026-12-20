@@ -1,0 +1,27 @@
+2026-12-20T03:56:42 [peak 52 MB] start: stages equivalence,bench,full_fit, smoke False, threads 6, {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False, 'subsample_games': 1000000}
+2026-12-20T03:56:59 [peak 781 MB] setup: 8,013,207 training games, subsample 1,000,000; stages ['equivalence', 'bench', 'full_fit']; devices {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False}
+2026-12-20T03:58:01 [peak 989 MB] subsample LR3 lr3_g1000000_LR3_S+0_L-1_X-1_A-1_tight: 175 passes, 61.0 s
+2026-12-20T03:58:57 [peak 1040 MB] fit M52_R+0_T-2_S+0_reference_tight on cpu: 123 passes, 54.4 s, F/N 0.6816659326, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+2026-12-20T04:01:58 [peak 1158 MB] fit HF_k32_R+0_T-2_S+0_spectral_tight on cpu: 468 passes, 178.3 s, F/N 0.6816659326, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+2026-12-20T04:01:59 [peak 1158 MB] stage equivalence done in 300 s
+2026-12-20T04:01:59 [peak 1158 MB] stage bench not run: an earlier hard check failed
+2026-12-20T04:01:59 [peak 1158 MB] stage full_fit not run: an earlier hard check failed
+2026-12-20T04:01:59 [peak 1158 MB] wrote outputs\q1_4\m5\c2\m5.json; hard checks failed: ['H-F certificate, largest over groups']. Markdown: python -m scripts.q1_4.m5 --report --name m5
+2026-12-20T04:13:01 [peak 52 MB] start: stages bench,full_fit, smoke False, threads 6, {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False, 'subsample_games': 1000000}
+2026-12-20T04:13:18 [peak 786 MB] setup: 8,013,207 training games, subsample 1,000,000; stages ['bench', 'full_fit']; devices {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False}
+2026-12-20T04:13:18 [peak 786 MB] lr3_g1000000_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-20T04:16:50 [peak 794 MB] bench bench_M51_k8_F+0_S+0_lbfgs_spectral_cpu on cpu: 422.0 passes, 124.5 s
+2026-12-20T04:20:44 [peak 795 MB] bench bench_M51_k8_F+0_S+0_lbfgs_random1_cpu on cpu: 504.0 passes, 150.6 s
+2026-12-20T04:24:38 [peak 798 MB] bench bench_M51_k8_F+0_S+0_lbfgs_random2_cpu on cpu: 587.0 passes, 162.3 s
+2026-12-20T04:28:58 [peak 799 MB] bench bench_M51_k8_F+0_S+0_lbfgs_random3_cpu on cpu: 637.0 passes, 165.9 s
+2026-12-20T04:30:14 [peak 799 MB] bench bench_M51_k8_F+0_S+0_adam_0.001 on cpu: 30.0 passes, 67.4 s
+2026-12-20T04:31:30 [peak 799 MB] bench bench_M51_k8_F+0_S+0_adam_0.003 on cpu: 30.0 passes, 67.8 s
+2026-12-20T04:32:46 [peak 799 MB] bench bench_M51_k8_F+0_S+0_adam_0.01 on cpu: 30.0 passes, 67.5 s
+2026-12-20T04:33:56 [peak 1042 MB] bench bench_M52_R+0_T-2_S+0_lbfgs_spectral_cpu on cpu: 123.0 passes, 47.0 s
+2026-12-20T04:40:45 [peak 1042 MB] bench bench_M52_R+0_T-2_S+0_adam_0.001 on cpu: 30.0 passes, 398.7 s
+2026-12-20T04:47:35 [peak 1042 MB] bench bench_M52_R+0_T-2_S+0_adam_0.003 on cpu: 30.0 passes, 399.7 s
+2026-12-20T04:54:26 [peak 1042 MB] bench bench_M52_R+0_T-2_S+0_adam_0.01 on cpu: 30.0 passes, 400.4 s
+2026-12-20T04:54:26 [peak 1042 MB] stage bench done in 2468 s
+2026-12-20T05:49:04 [peak 1042 MB] fit M51_k8_F+0_S+0_spectral_tight on cpu: 1652 passes, 3269.6 s, F/N 0.6783377203, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+2026-12-20T05:49:29 [peak 1042 MB] stage full_fit done in 3303 s
+2026-12-20T05:49:29 [peak 1042 MB] wrote outputs\q1_4\m5\c2\m5.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name m5

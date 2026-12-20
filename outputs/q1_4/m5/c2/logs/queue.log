@@ -1,0 +1,11 @@
+2026-12-20T05:49:34 start pilot
+2026-12-20T05:50:24 exit 0 pilot
+2026-12-20T05:50:24 start device_cpu
+2026-12-20T05:50:49 exit 0 device_cpu
+2026-12-20T05:50:49 start device_cuda
+2026-12-20T05:51:17 exit 0 device_cuda
+2026-12-20T05:51:17 start m5_gpu_equivalence
+2026-12-20T05:51:44 exit 0 m5_gpu_equivalence
+2026-12-20T05:51:44 start m5_gpu
+2026-12-20T05:59:25 exit 0 m5_gpu
+2026-12-20T05:59:25 queue done

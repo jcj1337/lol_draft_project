@@ -1,0 +1,21 @@
+2026-12-20T05:51:46 [peak 946 MB] start: stages bench, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}
+2026-12-20T05:52:02 [peak 1679 MB] setup: 8,013,207 training games, subsample 1,000,000; stages ['bench']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-20T05:52:02 [peak 1679 MB] lr3_g1000000_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-20T05:52:03 [peak 1994 MB] bench_M51_k8_F+0_S+0_lbfgs_spectral_cpu: reused, fingerprint matches
+2026-12-20T05:52:03 [peak 1995 MB] bench_M51_k8_F+0_S+0_lbfgs_random1_cpu: reused, fingerprint matches
+2026-12-20T05:52:03 [peak 1996 MB] bench_M51_k8_F+0_S+0_lbfgs_random2_cpu: reused, fingerprint matches
+2026-12-20T05:52:03 [peak 1996 MB] bench_M51_k8_F+0_S+0_lbfgs_random3_cpu: reused, fingerprint matches
+2026-12-20T05:54:34 [peak 2859 MB] bench bench_M51_k8_F+0_S+0_lbfgs_spectral_cuda on cuda: 425.0 passes, 83.3 s
+2026-12-20T05:54:34 [peak 2859 MB] bench_M51_k8_F+0_S+0_adam_0.001: stored result not reused, its fingerprint differs in ['reference']
+2026-12-20T05:55:50 [peak 2859 MB] bench bench_M51_k8_F+0_S+0_adam_0.001 on cpu: 30.0 passes, 67.6 s
+2026-12-20T05:55:50 [peak 2859 MB] bench_M51_k8_F+0_S+0_adam_0.003: stored result not reused, its fingerprint differs in ['reference']
+2026-12-20T05:57:06 [peak 2859 MB] bench bench_M51_k8_F+0_S+0_adam_0.003 on cpu: 30.0 passes, 67.3 s
+2026-12-20T05:57:06 [peak 2859 MB] bench_M51_k8_F+0_S+0_adam_0.01: stored result not reused, its fingerprint differs in ['reference']
+2026-12-20T05:58:22 [peak 2859 MB] bench bench_M51_k8_F+0_S+0_adam_0.01 on cpu: 30.0 passes, 67.5 s
+2026-12-20T05:58:22 [peak 2859 MB] bench_M52_R+0_T-2_S+0_lbfgs_spectral_cpu: reused, fingerprint matches
+2026-12-20T05:59:24 [peak 3027 MB] bench bench_M52_R+0_T-2_S+0_lbfgs_spectral_cuda on cuda: 123.0 passes, 40.2 s
+2026-12-20T05:59:24 [peak 3027 MB] bench_M52_R+0_T-2_S+0_adam_0.001: reused, fingerprint matches
+2026-12-20T05:59:24 [peak 3027 MB] bench_M52_R+0_T-2_S+0_adam_0.003: reused, fingerprint matches
+2026-12-20T05:59:24 [peak 3027 MB] bench_M52_R+0_T-2_S+0_adam_0.01: reused, fingerprint matches
+2026-12-20T05:59:24 [peak 3027 MB] stage bench done in 442 s
+2026-12-20T05:59:24 [peak 3027 MB] wrote outputs\q1_4\m5\c2\m5_gpu.json; hard checks failed: ['peak private memory under 1,500 MB']. Markdown: python -m scripts.q1_4.m5 --report --name m5_gpu

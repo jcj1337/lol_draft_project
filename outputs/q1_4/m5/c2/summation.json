@@ -1,0 +1,96 @@
+{
+ "games": 1000000,
+ "order_seed": 20261220,
+ "gpu": true,
+ "points": {
+  "subsample LR3": {
+   "cpu_shuffled vs cpu": {
+    "f_relative": 3.4458462384840244e-16,
+    "tolerance_ratio": 25.49170469721372,
+    "norm_relative": 7.898231694893229e-16
+   },
+   "gpu vs cpu": {
+    "f_relative": 3.4458462384840244e-16,
+    "tolerance_ratio": 28.031407587396192,
+    "norm_relative": 7.570483438097717e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 16.56381997520238,
+    "norm_relative": 6.268144163960585e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 34.13570737777713,
+    "norm_relative": 7.068966822173363e-16
+   }
+  },
+  "H-C fitted": {
+   "cpu_shuffled vs cpu": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 26.953033728109062,
+    "norm_relative": 7.577012794996294e-16
+   },
+   "gpu vs cpu": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 23.410635009557588,
+    "norm_relative": 7.00600002382948e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 1.7159258760204534e-16,
+    "tolerance_ratio": 19.699699925860628,
+    "norm_relative": 5.511332827190746e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 20.84500760071546,
+    "norm_relative": 6.472936002678285e-16
+   }
+  },
+  "H-F fitted": {
+   "cpu_shuffled vs cpu": {
+    "f_relative": 1.715925876711864e-16,
+    "tolerance_ratio": 23.842201000600408,
+    "norm_relative": 7.417885549371168e-16
+   },
+   "gpu vs cpu": {
+    "f_relative": 1.715925876711864e-16,
+    "tolerance_ratio": 24.279634173234538,
+    "norm_relative": 7.114669758169817e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 16.443710300741774,
+    "norm_relative": 5.853086095144929e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 16.17666521976102,
+    "norm_relative": 6.370624609246941e-16
+   }
+  },
+  "perturbed": {
+   "cpu_shuffled vs cpu": {
+    "f_relative": 1.714131631478813e-16,
+    "tolerance_ratio": 0.05779250679471439,
+    "norm_relative": 6.782213395984337e-16
+   },
+   "gpu vs cpu": {
+    "f_relative": 1.714131631478813e-16,
+    "tolerance_ratio": 0.09925323295879955,
+    "norm_relative": 6.542855277718846e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 0.06616882197187628,
+    "norm_relative": 5.09654602124296e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 0.0,
+    "tolerance_ratio": 0.07278570416959368,
+    "norm_relative": 5.882860322116078e-16
+   }
+  }
+ },
+ "seconds": 24.0
+}

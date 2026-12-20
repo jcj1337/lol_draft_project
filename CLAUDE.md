@@ -97,7 +97,7 @@ Then stop.
 - **The database.** Open `data/collector/drafts.sqlite` read-only, as `sqlite3.connect("file:<path>?mode=ro", uri=True)`. Never write to it. Do code work on a branch or in a git worktree.
 - **Memory.** The machine has 16 GB of RAM, usually with under 3 GB free. Keep processes under about 1.5 GB. You may run lightweight read-only passes over the P0 arrays without asking, during a stage and while preparing briefs (D-037). Ask before expensive experiments, training runs and full builds, which the user runs after closing other apps. Do not load the 11M-game data through CSV or pandas. Use memory-mapped arrays, as `scripts/feasibility_audit/extract.py` does.
 - **Feasibility scripts.** Run them with `PYTHONHASHSEED=0` so player hashes match across processes.
-- **Python.** Use `.venv\Scripts\python`. As of 2026-12-15, `.venv` has a CPU-only torch build.
+- **Python.** Use `.venv\Scripts\python`. Since 2026-12-20 (checkpoint C2), `.venv` has torch 2.14.1+cu132, a CUDA build; `outputs/q1_4/m5/c2/env/ROLLBACK.md` restores the CPU build. Importing it commits about 0.9 GB of private memory, which counts against the 1,500 MB check.
 - **Legacy code.** `legacy/` holds the archived v1 models, which use leaked player win rates, the v2 draft-only models and the retired collector. They may inform new work but do not constrain it. Code in `src/`, `scripts/` and `tests/` never imports from `legacy/`, and `tests/test_layout.py` enforces that.
 - **Data and secrets.** `data/collector/` and `.env` are git-ignored. Never commit data, keys or `.env`.
 - **Git.** Commit only when the user asks. Branch before you commit if you are on `main`.

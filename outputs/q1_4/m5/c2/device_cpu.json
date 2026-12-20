@@ -1,0 +1,48 @@
+{
+ "device": "cpu",
+ "threads": 6,
+ "calls": 5,
+ "memory": {
+  "start": {
+   "private_mb": 53,
+   "peak_private_mb": 53,
+   "working_set_mb": 72,
+   "peak_working_set_mb": 72,
+   "private_working_set_mb": 45
+  },
+  "setup": {
+   "private_mb": 399,
+   "peak_private_mb": 674,
+   "working_set_mb": 417,
+   "peak_working_set_mb": 909,
+   "private_working_set_mb": 390
+  },
+  "pass_built": {
+   "private_mb": 539,
+   "peak_private_mb": 674,
+   "working_set_mb": 494,
+   "peak_working_set_mb": 909,
+   "private_working_set_mb": 466
+  },
+  "after_calls": {
+   "private_mb": 580,
+   "peak_private_mb": 715,
+   "working_set_mb": 535,
+   "peak_working_set_mb": 909,
+   "private_working_set_mb": 507
+  }
+ },
+ "games": 8013207,
+ "lr3": "LR3_S+0_L-1_X-1_A-1_tight",
+ "f": 5452139.555274415,
+ "seconds": [
+  2.2543146000243723,
+  2.11838080000598,
+  1.9841555999882985,
+  2.136548299982678,
+  2.060303100006422
+ ],
+ "median_seconds": 2.11838080000598,
+ "steady_median_seconds": 2.089341950006201,
+ "seconds_total": 23.8
+}

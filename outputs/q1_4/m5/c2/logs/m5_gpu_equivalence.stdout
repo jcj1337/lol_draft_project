@@ -1,0 +1,9 @@
+2026-12-20T05:51:19 [peak 945 MB] start: stages equivalence, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}
+2026-12-20T05:51:35 [peak 1681 MB] setup: 8,013,207 training games, subsample 1,000,000; stages ['equivalence']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-20T05:51:35 [peak 1681 MB] lr3_g1000000_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-20T05:51:35 [peak 1681 MB] M52_R+0_T-2_S+0_reference_tight: reused, fingerprint matches
+2026-12-20T05:51:35 [peak 1681 MB] fit M52_R+0_T-2_S+0_reference_tight on cpu: 123 passes, 54.8 s, F/N 0.6816659326, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+2026-12-20T05:51:35 [peak 1681 MB] HF_k32_R+0_T-2_S+0_spectral_tight: reused, fingerprint matches
+2026-12-20T05:51:35 [peak 1681 MB] fit HF_k32_R+0_T-2_S+0_spectral_tight on cpu: 468 passes, 187.5 s, F/N 0.6816659326, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+2026-12-20T05:51:43 [peak 2830 MB] stage equivalence done in 8 s
+2026-12-20T05:51:43 [peak 2830 MB] wrote outputs\q1_4\m5\c2\m5_gpu_equivalence.json; hard checks failed: ['H-F certificate, largest over groups', 'GPU against CPU pass, largest gradient difference over 1e-10 |g| + 1e-14', 'peak private memory under 1,500 MB']. Markdown: python -m scripts.q1_4.m5 --report --name m5_gpu_equivalence

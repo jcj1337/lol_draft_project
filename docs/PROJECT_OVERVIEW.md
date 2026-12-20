@@ -1,6 +1,6 @@
 # Project overview
 
-*Last updated 2026-12-20, after checkpoint C1 of M5 in stage 1.4 (roadmap D-090 to D-100). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
+*Last updated 2026-12-20, after checkpoint C2 of M5 in stage 1.4 (roadmap D-090 to D-115). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
 
 ## 1. What we are building
 
@@ -98,11 +98,12 @@ M5.0, the SVD diagnostics of LR3's interaction tables ([`research/Q1.4_M5.md`](r
 - [`scripts/q1_4/svd.py`](../scripts/q1_4/svd.py) runs the ten diagnostics in resumable stages, with the six half-fold LR3 fits and nine strength refits saved to `outputs/q1_4/m5/fits/` (git-ignored). Stage results are cached in `outputs/q1_4/m5/stages/` and arrays in `artifacts/` (both git-ignored). It writes `outputs/q1_4/m5/svd.json`, the committed result of the 2026-12-19 run.
 - [`scripts/q1_4/svd_report.py`](../scripts/q1_4/svd_report.py) writes `outputs/q1_4/m5/svd.md`, `verdicts.json` and the figures in `outputs/q1_4/m5/figures/` from the JSON, and reads no data.
 
-M5.1 and M5.2, the low-rank and hybrid interaction models ([`research/Q1.4_M5.md`](research/Q1.4_M5.md) §4, §5 and checkpoint C1). They are implemented and tested on synthetic data only. Checkpoint C2 runs them on real data after your approval.
+M5.1 and M5.2, the low-rank and hybrid interaction models ([`research/Q1.4_M5.md`](research/Q1.4_M5.md) §4, §5 and checkpoints C1 and C2). Checkpoint C2 ran them on real data: the equivalence experiment and the optimizer benchmark on 1M games, and one full-scale M5.1 pilot fit. Nothing is tuned yet.
 
 - [`src/lowrank.py`](../src/lowrank.py) holds the models. Each writes LR3's coefficient vector as a function of its own parameters and reuses LR3's pass, so `src/logistic.py` is unchanged. M5.1 builds every table from centred factors, `PQᵀ` or `PQᵀ − QPᵀ` for lanes. The convex hybrid M5.2 keeps LR3's tables under a spectral Huber penalty. The factorized hybrid M5.2F adds full residual tables to M5.1's factors. The module also holds singular value thresholding, the split of a fit into `L` and `R`, the optimality certificate and the preconditioner.
-- [`scripts/q1_4/m5.py`](../scripts/q1_4/m5.py) is the harness: configurations, setups, starts, fits with mid-fit checkpoints and the restart protocol, the residual empirical Bayes estimator, and checkpoint C2's three stages, `equivalence`, `bench` and `full_fit`. Fits go to `outputs/q1_4/m5/c2/fits/`, which is git-ignored.
-- [`scripts/q1_4/m5_torch.py`](../scripts/q1_4/m5_torch.py) is the same data pass on a torch device, for the GPU path of C2 and D. Importing it never imports torch.
+- [`scripts/q1_4/m5.py`](../scripts/q1_4/m5.py) is the harness: configurations, setups, starts, fits with mid-fit checkpoints and the restart protocol, the residual empirical Bayes estimator, and checkpoint C2's three stages, `equivalence`, `bench` and `full_fit`. Every fit and benchmark run is stored in `outputs/q1_4/m5/c2/fits/` (git-ignored) with a fingerprint of its data, games, spec, start, device, threads, code and library versions, and is reused only under an equal fingerprint. `--smoke` runs every stage on 3,000 games, and CUDA requested but missing stops a run unless `--allow-cpu-fallback`.
+- [`scripts/q1_4/m5_torch.py`](../scripts/q1_4/m5_torch.py) is the same data pass on a torch device, for the GPU path. Importing it never imports torch. C2 measured it 1.2 to 1.5 times faster than 6 CPU threads, at about 2 GB of resident memory, so the CPU stays the default (D-113).
+- [`scripts/q1_4/m5_pilot.py`](../scripts/q1_4/m5_pilot.py) compares the full-scale pilot with LR3, pooled counting and M5.0's compression; [`scripts/q1_4/m5_device.py`](../scripts/q1_4/m5_device.py) measures the full-scale pass per device; [`scripts/q1_4/m5_summation.py`](../scripts/q1_4/m5_summation.py) tests the CPU/GPU gradient tolerance against a reordering of the games.
 
 The results are in [`research/Q1.4.md`](research/Q1.4.md) (final report). On the validation fold, LR3 improves on the side-and-server baseline by 11.05 × 10⁻³ nats, against 10.62 for the pooled control and 8.61 for `count_pairs`. Every model selected the empirical-Bayes strength penalty and half the empirical-Bayes interaction penalties. These are validation numbers from models tuned on the same games; stage 1.5 takes the frozen test-fold look.
 
@@ -140,8 +141,11 @@ py -3.13 -m venv .venv
 | Stage 1.4: rewrite every report from its JSON (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.report` |
 | Stage 1.4, M5.0: the SVD diagnostics, resumable with `--redo <stage>` (82 min, 1.15 GB) | `.venv\Scripts\python -m scripts.q1_4.svd` |
 | Stage 1.4, M5.0: figures and report from `svd.json` (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.svd_report` |
-| Stage 1.4, M5 checkpoint C2: equivalence, benchmark and one full-scale fit. Needs approval first (D-097); about 1.6 hours realistic on the GPU path | `.venv\Scripts\python -m scripts.q1_4.m5 --stages equivalence,bench,full_fit --device cuda --threads 6` |
-| Stage 1.4, M5 checkpoint C2: report from `m5.json` (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.m5 --report` |
+| Stage 1.4, M5 checkpoint C2: the equivalence experiment (5 min) | `.venv\Scripts\python -m scripts.q1_4.m5 --stages equivalence --threads 6 --name m5_equivalence` |
+| Stage 1.4, M5 checkpoint C2: the benchmark and the full-scale pilot fit (41 min and 55 min, 1.04 GB) | `.venv\Scripts\python -m scripts.q1_4.m5 --stages bench,full_fit --threads 6 --name m5` |
+| Stage 1.4, M5 checkpoint C2: the GPU measurements, reusing every CPU unit (Q1.4_M5 C2.13) | `.venv\Scripts\python -m scripts.q1_4.m5 --stages bench --device cuda --threads 6 --name m5_gpu` |
+| Stage 1.4, M5 checkpoint C2: the pilot comparison (1 min) | `.venv\Scripts\python -m scripts.q1_4.m5_pilot` |
+| Stage 1.4, M5 checkpoint C2: a record's report (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.m5 --report --name m5` |
 | Check torch, CUDA and the GPU's architecture (C2 step 3) | `.venv\Scripts\python -m scripts.q1_4.m5_torch --check --device cuda` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |

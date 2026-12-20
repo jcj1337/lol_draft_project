@@ -1,0 +1,36 @@
+wrote outputs\q1_4\m5\c2\device_cpu.json
+{
+ "device": "cpu",
+ "median_seconds": 2.11838080000598,
+ "steady_median_seconds": 2.089341950006201,
+ "memory": {
+  "start": {
+   "private_mb": 53,
+   "peak_private_mb": 53,
+   "working_set_mb": 72,
+   "peak_working_set_mb": 72,
+   "private_working_set_mb": 45
+  },
+  "setup": {
+   "private_mb": 399,
+   "peak_private_mb": 674,
+   "working_set_mb": 417,
+   "peak_working_set_mb": 909,
+   "private_working_set_mb": 390
+  },
+  "pass_built": {
+   "private_mb": 539,
+   "peak_private_mb": 674,
+   "working_set_mb": 494,
+   "peak_working_set_mb": 909,
+   "private_working_set_mb": 466
+  },
+  "after_calls": {
+   "private_mb": 580,
+   "peak_private_mb": 715,
+   "working_set_mb": 535,
+   "peak_working_set_mb": 909,
+   "private_working_set_mb": 507
+  }
+ }
+}
