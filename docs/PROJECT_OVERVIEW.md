@@ -1,6 +1,6 @@
 # Project overview
 
-*Last updated 2026-12-19, after the logistic-regression part of stage 1.4 (roadmap D-053 to D-069). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
+*Last updated 2026-12-20, after checkpoint C1 of M5 in stage 1.4 (roadmap D-090 to D-100). This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
 
 ## 1. What we are building
 
@@ -98,6 +98,12 @@ M5.0, the SVD diagnostics of LR3's interaction tables ([`research/Q1.4_M5.md`](r
 - [`scripts/q1_4/svd.py`](../scripts/q1_4/svd.py) runs the ten diagnostics in resumable stages, with the six half-fold LR3 fits and nine strength refits saved to `outputs/q1_4/m5/fits/` (git-ignored). Stage results are cached in `outputs/q1_4/m5/stages/` and arrays in `artifacts/` (both git-ignored). It writes `outputs/q1_4/m5/svd.json`, the committed result of the 2026-12-19 run.
 - [`scripts/q1_4/svd_report.py`](../scripts/q1_4/svd_report.py) writes `outputs/q1_4/m5/svd.md`, `verdicts.json` and the figures in `outputs/q1_4/m5/figures/` from the JSON, and reads no data.
 
+M5.1 and M5.2, the low-rank and hybrid interaction models ([`research/Q1.4_M5.md`](research/Q1.4_M5.md) §4, §5 and checkpoint C1). They are implemented and tested on synthetic data only. Checkpoint C2 runs them on real data after your approval.
+
+- [`src/lowrank.py`](../src/lowrank.py) holds the models. Each writes LR3's coefficient vector as a function of its own parameters and reuses LR3's pass, so `src/logistic.py` is unchanged. M5.1 builds every table from centred factors, `PQᵀ` or `PQᵀ − QPᵀ` for lanes. The convex hybrid M5.2 keeps LR3's tables under a spectral Huber penalty. The factorized hybrid M5.2F adds full residual tables to M5.1's factors. The module also holds singular value thresholding, the split of a fit into `L` and `R`, the optimality certificate and the preconditioner.
+- [`scripts/q1_4/m5.py`](../scripts/q1_4/m5.py) is the harness: configurations, setups, starts, fits with mid-fit checkpoints and the restart protocol, the residual empirical Bayes estimator, and checkpoint C2's three stages, `equivalence`, `bench` and `full_fit`. Fits go to `outputs/q1_4/m5/c2/fits/`, which is git-ignored.
+- [`scripts/q1_4/m5_torch.py`](../scripts/q1_4/m5_torch.py) is the same data pass on a torch device, for the GPU path of C2 and D. Importing it never imports torch.
+
 The results are in [`research/Q1.4.md`](research/Q1.4.md) (final report). On the validation fold, LR3 improves on the side-and-server baseline by 11.05 × 10⁻³ nats, against 10.62 for the pooled control and 8.61 for `count_pairs`. Every model selected the empirical-Bayes strength penalty and half the empirical-Bayes interaction penalties. These are validation numbers from models tuned on the same games; stage 1.5 takes the frozen test-fold look.
 
 ## 6. How to run everything
@@ -134,6 +140,9 @@ py -3.13 -m venv .venv
 | Stage 1.4: rewrite every report from its JSON (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.report` |
 | Stage 1.4, M5.0: the SVD diagnostics, resumable with `--redo <stage>` (82 min, 1.15 GB) | `.venv\Scripts\python -m scripts.q1_4.svd` |
 | Stage 1.4, M5.0: figures and report from `svd.json` (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.svd_report` |
+| Stage 1.4, M5 checkpoint C2: equivalence, benchmark and one full-scale fit. Needs approval first (D-097); about 1.6 hours realistic on the GPU path | `.venv\Scripts\python -m scripts.q1_4.m5 --stages equivalence,bench,full_fit --device cuda --threads 6` |
+| Stage 1.4, M5 checkpoint C2: report from `m5.json` (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.m5 --report` |
+| Check torch, CUDA and the GPU's architecture (C2 step 3) | `.venv\Scripts\python -m scripts.q1_4.m5_torch --check --device cuda` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
 
@@ -151,10 +160,10 @@ py -3.13 -m venv .venv
 | `scripts/p0/` | Build, verify and audit the P0 arrays, and print one game. The P0 manifest records the hash of `build.py`. |
 | `scripts/q1_2/` | Write the Q1 selection manifest. |
 | `scripts/q1_3/` | Write the split manifest and coverage report, run the synthetic validations, and the counting benchmark with its exact leave-ten-players-out evaluation (§4). |
-| `src/logistic.py`, `scripts/q1_4/` | Stage 1.4's LR models: encoding and objective, the pooled control, the benchmark, checkpoint B, tuning, evaluation and reports (§5). |
+| `src/logistic.py`, `src/lowrank.py`, `scripts/q1_4/` | Stage 1.4's models: the LR encoding and objective, the pooled control, the benchmark, tuning, evaluation and reports, M5.0's diagnostics, and M5's low-rank and hybrid models with their harness (§5). |
 | `scripts/feasibility_audit/` | The read-only extraction and the analyses behind the feasibility study. |
 | `tests/` | Unit and integration tests on synthetic data, local-only checks against the real data, and the check that active code never imports `legacy/` ([`CI.md`](CI.md)). |
-| `outputs/p0/`, `outputs/q1_2/`, `outputs/q1_3/`, `outputs/q1_4/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. `outputs/q1_4/fits/` holds the fitted LR coefficients and is git-ignored, as are `outputs/q1_4/m5/fits/` and `outputs/q1_4/m5/artifacts/`. `outputs/q1_3/test_plan.json` is the test plan, written by hand, with the benchmark's frozen evaluations added by `scripts/q1_3/benchmark.py --freeze`. `outputs/q1_3/test_log.jsonl` is the append-only log of every test-fold evaluation. |
+| `outputs/p0/`, `outputs/q1_2/`, `outputs/q1_3/`, `outputs/q1_4/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. `outputs/q1_4/fits/` holds the fitted LR coefficients and is git-ignored, as are `outputs/q1_4/m5/fits/`, `outputs/q1_4/m5/artifacts/` and `outputs/q1_4/m5/c2/fits/`. `outputs/q1_3/test_plan.json` is the test plan, written by hand, with the benchmark's frozen evaluations added by `scripts/q1_3/benchmark.py --freeze`. `outputs/q1_3/test_log.jsonl` is the append-only log of every test-fold evaluation. |
 | `data/collector/` | The fixed dataset `drafts.sqlite` (read-only), the collector log and old CSV exports. Git-ignored. |
 | `data/arrays/` | The P0 arrays and their manifest. Git-ignored. |
 | `docs/` | The roadmap, this overview, the frozen feasibility study, the CI guide, and `research/`, which holds one brief and report per stage. |
