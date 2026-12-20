@@ -1,0 +1,915 @@
+"""Checkpoint C of M5: fits of M5.1, M5.2 and M5.2F, their equivalence checks, the optimizer benchmark and
+one full-scale fit (docs/research/Q1.4_M5.md §4, §5, §7.7, §9.6 and §9.7).
+
+    set OPENBLAS_NUM_THREADS=1
+    python -m scripts.q1_4.m5 [--stages equivalence,bench,full_fit] [--redo ...] [--device cpu|cuda] [--threads 6]
+                              [--games 1000000] [--root data/arrays] [--out outputs/q1_4] [--smoke]
+    python -m scripts.q1_4.m5 --report [--out outputs/q1_4] [--smoke]
+
+A configuration names a family and exponents of 2: M51 (lowrank, k, kappa_F = 2**eF, kappa_S = 2**eS), M52
+(convex H-C, kappa_R = 2**eR, kappa_tau = 2**eT) and M52F (factorized H-F at M5.1's k and kappa_F, with
+kappa_R). Penalties come from the training games of the setup a fit runs on: strengths 2**eS times LR3's
+empirical-Bayes strength penalty, factors gamma_g = kappa_F sqrt(lambda_g^EB) (lanes sqrt(2 lambda_g^EB)),
+residuals mu_g = kappa_R mu_g^EB, and H-C's threshold tau_g = kappa_tau (sqrt(K_a) + sqrt(K_b)) / sqrt(mu_g)
+with gamma = tau mu. Until checkpoint D supplies the cross-fitted mu^EB (residual_eb), mu^EB is lambda^EB.
+
+Every fit runs preconditioned L-BFGS (scripts/q1_4/logistic.lbfgs) on src/lowrank.objective, records where
+its start came from and on which games, and refuses a start fitted on other games (§7.7 rule 1). With a
+store and checkpoint_every, a fit saves phi every checkpoint_every iterations and resumes from the last
+save with an empty L-BFGS memory, then runs the restart check (§9.7).
+
+Stages write outputs/q1_4/m5/c2/stages/<stage>.json (smoke: outputs/q1_4/m5_smoke/c2/...) and a rerun reuses
+a finished stage unless --redo names it. Fits go to .../c2/fits/ through tune.Store and are reused by key.
+
+    equivalence  On the --games subsample: LR3 at the selected penalties, H-C (M52, eR 0, eT -2) from it, and
+                 H-F at k = 32 with H-C's gamma and mu from LR3's spectral start; their agreement, both
+                 certificates, H-C's limit at tau above every singular value, and CPU against GPU passes.
+    bench        The same subsample and LR3. M51 (k 8) and M52 by L-BFGS from the spectral start, M51 from
+                 three random starts, and Adam at three rates; q14.select's rule on the time to the target.
+    full_fit     M51 (k 8) on the whole training fold from the selected full-fold LR3's spectral start, with
+                 mid-fit checkpoints, the restart check and a projection of checkpoint D's cost. As in
+                 scripts/q1_4/svd.py, a smoke run records the restart check without making it a hard check.
+
+No test-fold outcome is read (scripts.q1_4.logistic.load).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from collections import deque
+from pathlib import Path
+from typing import NamedTuple
+
+import numpy as np
+
+from scripts.p0.audit import table
+from scripts.p0.build import peak_memory_mb, sha256
+from scripts.q1_3 import counting
+from scripts.q1_3.splits import check, finish
+from scripts.q1_4 import logistic as q14
+from scripts.q1_4 import m5_torch, pooled, report, tune
+from scripts.q1_4 import spectral as sp
+from src import dataset, logistic, lowrank, splits
+from src.logistic import GROUP_BLOCK, GROUPS
+from src.splits import SUBSAMPLE_KEYS
+
+FAMILIES = {"M51": "lowrank", "M52": "convex", "M52F": "factorized"}
+KS = (1, 2, 4, 8, 16, 32)
+TAU_GRID = {"full": (-1, -2, -3, -4), "pilot": (0, -1, -2, -3)}
+RANDOM_SEEDS = (1, 2, 3)
+RANDOM_SCALE = 1e-2
+CHECKPOINT_EVERY = 100
+EXPONENT_RANGE = 8
+KEY_FIELDS = {"M51": ("k", "F", "S"), "M52": ("R", "T", "S"), "M52F": ("k", "F", "R", "S")}
+FIELD = {"k": "k", "F": "eF", "S": "eS", "R": "eR", "T": "eT"}
+
+FILES = ("scripts/q1_4/m5.py", "scripts/q1_4/m5_torch.py", "src/lowrank.py", "src/logistic.py", "scripts/q1_4/spectral.py",
+         "scripts/q1_4/tune.py", "scripts/q1_4/logistic.py", "scripts/q1_4/pooled.py", "scripts/q1_3/counting.py")
+STAGES = ("equivalence", "bench", "full_fit")
+SELECTED = {"S": 0, "L": -1, "X": -1, "A": -1}
+BLOCK_CLASS = {"lane": "L", "cross_role": "X", "ally": "A"}
+FULL_GAMES, SMOKE_GAMES = 1_000_000, 3_000
+EQUIVALENCE_K = 32
+EQUIVALENCE_GAP, CERTIFICATE_TOLERANCE, LIMIT_TOLERANCE = 1e-8, 1e-6, 1e-12
+GPU_F_TOLERANCE, GPU_RELATIVE, GPU_ABSOLUTE = 1e-12, 1e-10, 1e-14
+ADAM_RATES = (1e-3, 3e-3, 1e-2)
+ADAM_EPOCHS, ADAM_BATCH, ADAM_DECAY = 30, 8192, 10
+SMOKE_ADAM_EPOCHS = 2
+D_FITS, D_SCENARIOS = 44, (250, 600, 1_700)
+TIGHT_PASSES = q14.TIGHT_PASSES
+
+
+class Config(NamedTuple):
+    """A family and its exponents of 2; k is the rank for M51 and M52F, 0 for M52."""
+    family: str
+    k: int = 0
+    eF: int = 0
+    eS: int = 0
+    eR: int = 0
+    eT: int = 0
+
+
+def check_config(cfg: Config, scale: str = "full") -> Config:
+    """cfg if it is a legal configuration at this scale ("full" or "pilot"), else ValueError."""
+    if scale not in TAU_GRID:
+        raise ValueError(f"unknown scale {scale!r}; expected one of {sorted(TAU_GRID)}")
+    if cfg.family not in FAMILIES:
+        raise ValueError(f"unknown family {cfg.family!r}; expected one of {sorted(FAMILIES)}")
+    for name in ("k", "eF", "eS", "eR", "eT"):
+        v = getattr(cfg, name)
+        if isinstance(v, bool) or not isinstance(v, (int, np.integer)):
+            raise ValueError(f"{name} must be an int, got {v!r}")
+    for name in ("eF", "eS", "eR", "eT"):
+        if abs(getattr(cfg, name)) > EXPONENT_RANGE:
+            raise ValueError(f"{name} = {getattr(cfg, name)} is outside [-{EXPONENT_RANGE}, {EXPONENT_RANGE}]")
+    if cfg.family in ("M51", "M52F") and cfg.k not in KS:
+        raise ValueError(f"{cfg.family} needs k in {KS}, got {cfg.k}")
+    if cfg.family == "M52" and cfg.k != 0:
+        raise ValueError(f"M52 has no rank cap and needs k == 0, got {cfg.k}")
+    if cfg.family == "M52" and cfg.eT not in TAU_GRID[scale]:
+        raise ValueError(f"M52 at scale {scale} needs eT in {TAU_GRID[scale]}, got {cfg.eT}")
+    if cfg.family == "M51" and (cfg.eR, cfg.eT) != (0, 0):
+        raise ValueError("M51 has no residual: eR and eT must be 0")
+    if cfg.family == "M52" and cfg.eF != 0:
+        raise ValueError("M52 has no factors: eF must be 0")
+    if cfg.family == "M52F" and cfg.eT != 0:
+        raise ValueError("M52F has no threshold: eT must be 0")
+    return cfg
+
+
+def config_key(cfg: Config) -> str:
+    """"M51_k8_F+0_S+0", "M52_R+0_T-2_S+0" or "M52F_k8_F+0_R+0_S+0"."""
+    return "_".join([cfg.family, *(f"k{cfg.k}" if f == "k" else f"{f}{getattr(cfg, FIELD[f]):+d}" for f in KEY_FIELDS[cfg.family])])
+
+
+def parse_key(key: str) -> Config:
+    """The Config whose config_key is key."""
+    family, *tokens = key.split("_")
+    if family not in KEY_FIELDS or len(tokens) != len(KEY_FIELDS[family]):
+        raise ValueError(f"not a configuration key: {key!r}")
+    values = {}
+    for field, token in zip(KEY_FIELDS[family], tokens):
+        m = re.fullmatch(r"k(\d+)" if field == "k" else re.escape(field) + r"([+-]\d+)", token)
+        if m is None:
+            raise ValueError(f"not a configuration key: {key!r}")
+        values[FIELD[field]] = int(m.group(1))
+    return Config(family, **values)
+
+
+class Setup(NamedTuple):
+    """tune.Setup on a set of training games, plus what M5 adds: the champions seen in each role, mu^EB,
+    the SHA-256 of the training rowids in setup order, and where mu^EB came from."""
+    base: tune.Setup
+    seen: np.ndarray
+    mu_eb: np.ndarray
+    games_sha: str
+    info: dict
+
+
+def games_sha(rowid: np.ndarray) -> str:
+    return hashlib.sha256(np.ascontiguousarray(rowid, dtype=np.int64).tobytes()).hexdigest()
+
+
+def _setup(base: tune.Setup, mu_eb) -> Setup:
+    seen = sp.role_counts(base.layout, base.column_counts) > 0
+    if mu_eb is None:
+        mu, info = np.asarray(base.pen["group_lambda"], dtype=np.float64), {"mu_source": "lambda_eb"}
+    else:
+        mu, info = np.asarray(mu_eb, dtype=np.float64), {"mu_source": "given"}
+    return Setup(base, seen, mu, games_sha(base.data.rowid), info)
+
+
+def make_setup(data: q14.Data, reference_tau2, threads: int, mu_eb=None) -> Setup:
+    """The setup of the whole training fold of data, with tune.setup's hard check of tau2 against the Q1.3
+    benchmark."""
+    return _setup(tune.setup(data, reference_tau2, threads), mu_eb)
+
+
+def subset(source, rowid_mask: np.ndarray, threads: int | None = None) -> Setup:
+    """A setup on the training games of source (a Setup or a q14.Data) where rowid_mask is True, with counts,
+    lambda^EB, column counts, seen, mu^EB := lambda^EB and games_sha all from those games (§7.7 rules 1, 2
+    and 4). The validation fold is unchanged."""
+    data = source.base.data if isinstance(source, Setup) else source
+    threads = threads or (source.base.threads if isinstance(source, Setup) else 1)
+    mask = np.asarray(rowid_mask, dtype=bool)
+    fold = q14.Fold(*(a[mask] for a in data.train))
+    sub = data._replace(train=fold, rowid=data.rowid[mask])
+    layout = logistic.Layout(*data.shape[:2])
+    counts = counting.count(*fold, data.shape)
+    pen, _ = q14.penalties(counts, counting.tau2(counts, q14.EB_PRIOR))
+    cc = logistic.column_counts(layout, fold.champ, fold.patch, threads)
+    return _setup(tune.Setup(sub, layout, counts, pen, cc, [], threads), None)
+
+
+def spec_for(s: Setup, cfg: Config) -> lowrank.Spec:
+    """The lowrank.Spec of a configuration on setup s."""
+    pen = s.base.pen
+    lam = np.asarray(pen["group_lambda"], dtype=np.float64)
+    gamma, mu = None, np.zeros(len(GROUPS))
+    if cfg.family in ("M51", "M52F"):
+        gamma = lowrank.factor_gamma(lam, 2.0 ** cfg.eF)
+    if cfg.family in ("M52", "M52F"):
+        mu = 2.0 ** cfg.eR * s.mu_eb
+    if cfg.family == "M52":
+        gamma = lowrank.threshold(s.seen, mu, 2.0 ** cfg.eT) * mu
+    return lowrank.make_spec(s.base.layout, FAMILIES[cfg.family], cfg.k, s.seen, 2.0 ** cfg.eS * pen["strength_lambda"],
+                             gamma, mu)
+
+
+def spec_sha(spec: lowrank.Spec) -> str:
+    h = hashlib.sha256(json.dumps([list(spec.layout), spec.form, spec.k, spec.strength_lambda]).encode())
+    for a in (spec.seen.astype(np.uint8), spec.gamma, spec.mu):
+        h.update(np.ascontiguousarray(a, dtype=np.float64 if a.dtype != np.uint8 else np.uint8).tobytes())
+    return h.hexdigest()
+
+
+def spec_summary(spec: lowrank.Spec) -> dict:
+    return {"form": spec.form, "k": spec.k, "strength_lambda": spec.strength_lambda, "gamma": spec.gamma.tolist(),
+            "mu": spec.mu.tolist(), "sha256": spec_sha(spec)}
+
+
+def train_problem(s: Setup, spec: lowrank.Spec) -> logistic.Problem:
+    """The data pass's Problem: LR3's blocks on the setup's training games, strength penalty only."""
+    return lowrank.data_problem(spec, tune.problem(s.base, "LR3", {}))
+
+
+def validate(s: Setup, spec: lowrank.Spec, phi: np.ndarray) -> float:
+    """Mean validation log loss of theta(spec, phi)."""
+    return tune.validate(s.base, "LR3", lowrank.theta(spec, phi))
+
+
+class Reference(NamedTuple):
+    """An LR3 coefficient vector that starts a fit: its store key and the games it was fitted on."""
+    theta: np.ndarray
+    key: str | None
+    games_sha: str
+
+
+def _start_info(kind: str, key: str | None, values: np.ndarray, games: str) -> dict:
+    digest = hashlib.sha256(np.ascontiguousarray(values, dtype=np.float64).tobytes()).hexdigest()
+    return {"kind": kind, "key": key, "theta_sha256": digest, "games_sha": games}
+
+
+def spectral_start(spec: lowrank.Spec, ref: Reference) -> tuple[np.ndarray, dict]:
+    """Factor forms: the strengths of ref with its tables' main effects moved in, and the balanced factors
+    of each centred table's rank-k (lane 2k) truncation, R = 0. Convex: ref itself."""
+    layout = spec.layout
+    if not lowrank.FORMS[spec.form].factors:
+        return np.array(ref.theta, dtype=np.float64), _start_info("reference", ref.key, ref.theta, ref.games_sha)
+    moved = lowrank.move_main_effects(layout, ref.theta, spec.seen)
+    factors = np.zeros((len(GROUPS), 2, layout.champions, spec.k))
+    for g in range(len(GROUPS)):
+        factors[g] = sp.spectral_start(lowrank.centre(spec, g, sp.table(layout, moved, g)), spec.k, sp.is_lane(g))
+    return lowrank.pack(spec, moved[:layout.strength_size], factors), _start_info("spectral", ref.key, ref.theta, ref.games_sha)
+
+
+def random_start(spec: lowrank.Spec, ref: Reference, seed: int) -> tuple[np.ndarray, dict]:
+    """ref's strengths with its main effects moved in, factors N(0, RANDOM_SCALE^2) from
+    default_rng([seed, g]) for group g, R = 0."""
+    layout = spec.layout
+    moved = lowrank.move_main_effects(layout, ref.theta, spec.seen)
+    factors = np.stack([np.random.default_rng([seed, g]).normal(0.0, RANDOM_SCALE, (2, layout.champions, spec.k))
+                        for g in range(len(GROUPS))])
+    return lowrank.pack(spec, moved[:layout.strength_size], factors), _start_info(f"random{seed}", ref.key, ref.theta, ref.games_sha)
+
+
+def from_lowrank(spec_f: lowrank.Spec, phi_m51: np.ndarray, record_m51: dict) -> tuple[np.ndarray, dict]:
+    """M5.2F's start: M5.1's strengths and factors, R = 0 (§7.3)."""
+    s, f, _ = lowrank.parts(spec_f._replace(form="lowrank"), phi_m51)
+    return lowrank.pack(spec_f, s, f), _start_info("from_lowrank", record_m51["key"], phi_m51, record_m51["games_sha"])
+
+
+class Trace:
+    """A fit's access to its objective, duck-typing q14.Recorder for q14.lbfgs. It counts passes, keeps the
+    optimizer's seconds and splits them between the data pass and the host maps, and keeps a trace point
+    per iteration. A trace point, its validation loss and any pass it needs run with the clock stopped
+    and count as no pass. With a reference F, validation is scored only within q14.VALIDATE_GAP per game
+    of it, and at the final point."""
+
+    def __init__(self, spec: lowrank.Spec, data_pass, n: int, validate=None, reference: float | None = None):
+        self.spec, self.data_pass, self.n, self.validate, self.reference = spec, data_pass, n, validate, reference
+        self.passes = 0.0
+        self.seconds = self.pass_seconds = self.map_seconds = 0.0
+        self.trace: list[dict] = []
+        self.phi = None
+        self._recent = deque(maxlen=4)
+        self._since = time.perf_counter()
+
+    def _timed_pass(self, theta):
+        start = time.perf_counter()
+        out = self.data_pass(theta)
+        self.pass_seconds += time.perf_counter() - start
+        return out
+
+    def loss_grad(self, phi: np.ndarray) -> tuple[float, np.ndarray]:
+        self.passes += 1
+        start, before = time.perf_counter(), self.pass_seconds
+        f, g = lowrank.objective(self.spec, self._timed_pass, phi)
+        self.map_seconds += time.perf_counter() - start - (self.pass_seconds - before)
+        self._recent.append((phi.copy(), f, g))
+        return f, g
+
+    def count(self, amount: float) -> None:
+        self.passes += amount
+
+    def point(self, phi: np.ndarray, final: bool = False) -> None:
+        self.seconds += time.perf_counter() - self._since
+        known = next(((f, g) for x, f, g in self._recent if np.array_equal(x, phi)), None)
+        f, g = known if known is not None else lowrank.objective(self.spec, self.data_pass, phi)
+        near = self.reference is None or (f - self.reference) / self.n <= q14.VALIDATE_GAP
+        score = self.validate is not None and (near or final)
+        self.trace.append({"passes": self.passes, "seconds": self.seconds, "f": f, "grad_norm": float(np.linalg.norm(g)),
+                           "validation": self.validate(phi) if score else None})
+        self.phi = np.array(phi, dtype=np.float64)
+        self._since = time.perf_counter()
+
+    def close(self, phi: np.ndarray) -> dict:
+        """The run's record, ending with a trace point at phi unless no pass has run since the last one."""
+        if self.trace[-1]["passes"] != self.passes:
+            self.point(phi, final=True)
+        elif self.trace[-1]["validation"] is None and self.validate is not None:
+            self.trace[-1]["validation"] = self.validate(phi)
+        last = self.trace[-1]
+        per = (lambda x: x / last["passes"] if last["passes"] else None)
+        return {"passes": last["passes"], "seconds": last["seconds"], "seconds_per_pass": per(last["seconds"]),
+                "data_pass_seconds_per_pass": per(self.pass_seconds), "maps_seconds_per_pass": per(self.map_seconds),
+                "trace": self.trace}
+
+
+def _partial_paths(store: tune.Store, key: str) -> tuple[Path, Path]:
+    return store.root / f"{key}.partial.npy", store.root / f"{key}.partial.json"
+
+
+def put_partial(store: tune.Store, key: str, record: dict, phi: np.ndarray) -> None:
+    """A mid-fit checkpoint as <key>.partial.npy and .json, written as tune.Store.put writes a fit."""
+    p, j = _partial_paths(store, key)
+    p_tmp, j_tmp = p.with_name(p.name + ".tmp"), j.with_name(j.name + ".tmp")
+    with open(p_tmp, "wb") as f:
+        np.save(f, phi)
+    os.replace(p_tmp, p)
+    j_tmp.write_text(json.dumps({**record, "phi_sha256": sha256(p)}, default=_plain), encoding="utf-8")
+    os.replace(j_tmp, j)
+
+
+def partial(store: tune.Store, key: str) -> tuple[dict, np.ndarray] | None:
+    """The checkpoint of key and its phi, or None if absent or its SHA-256 does not match."""
+    p, j = _partial_paths(store, key)
+    if not (p.exists() and j.exists()):
+        return None
+    r = json.loads(j.read_text(encoding="utf-8"))
+    return (r, np.load(p)) if sha256(p) == r.get("phi_sha256") else None
+
+
+def drop_partial(store: tune.Store, key: str) -> None:
+    p, j = _partial_paths(store, key)
+    j.unlink(missing_ok=True)
+    p.unlink(missing_ok=True)
+
+
+def _plain(o):
+    return o.tolist() if isinstance(o, np.ndarray) else o.item() if hasattr(o, "item") else str(o)
+
+
+def fit_key(cfg_key: str, kind: str, rule: float | None) -> str:
+    return f"{cfg_key}_{kind}_{'tight' if rule is None else 'early'}"
+
+
+def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info: dict, rule: float | None = None,
+        data_pass=None, store: tune.Store | None = None, checkpoint_every: int = 0, max_passes: int = TIGHT_PASSES,
+        phi_ref: np.ndarray | None = None) -> tuple[np.ndarray, dict]:
+    """One preconditioned L-BFGS fit, to the tight stop when rule is None, else until OD-18's rule triggers.
+    The diagonal scaling uses the factors of phi_ref (default phi0). With a store the fit is saved there;
+    with checkpoint_every as well, phi is saved every checkpoint_every iterations, and a saved checkpoint
+    with the same spec and start resumes the fit."""
+    if start_info["games_sha"] != s.games_sha:
+        raise ValueError(f"start {start_info['kind']} was fitted on games {start_info['games_sha'][:12]}..., not this "
+                         f"setup's {s.games_sha[:12]}... (§7.7 rule 1)")
+    key = fit_key(cfg_key, start_info["kind"], rule)
+    n = len(s.base.data.train.y)
+    data_pass = data_pass or lowrank.cpu_pass(train_problem(s, spec), s.base.threads)
+    sha = spec_sha(spec)
+    phi_ref = phi0 if phi_ref is None else phi_ref
+    resumed = partial(store, key) if store is not None and checkpoint_every else None
+    if resumed is not None and (resumed[0].get("spec_sha256") != sha or resumed[0].get("start_info") != start_info):
+        resumed = None
+    done = resumed[0] if resumed else {"iteration": 0, "passes": 0.0, "seconds": 0.0}
+    trace = Trace(spec, data_pass, n)
+
+    def stop(tr: Trace) -> bool:
+        it = len(tr.trace) - 1
+        if store is not None and checkpoint_every and it > 0 and it % checkpoint_every == 0:
+            put_partial(store, key, {"key": key, "iteration": done["iteration"] + it, "passes": done["passes"] + tr.passes,
+                                     "seconds": done["seconds"] + tr.seconds, "f": tr.trace[-1]["f"],
+                                     "start_info": start_info, "spec_sha256": sha}, tr.phi)
+        return rule is not None and tune.triggered(tr.trace, n, rule)
+
+    phi, info = q14.lbfgs(trace, resumed[1] if resumed else phi0, lowrank.diagonal(spec, s.base.column_counts, phi_ref),
+                          max_passes, stop)
+    run = trace.close(phi)
+    last = run["trace"][-1]
+    record = {"key": key, "config": cfg_key, "mode": "tight" if rule is None else "early", "rule": rule,
+              "spec": spec_summary(spec), "start_info": start_info, "games": n, "games_sha": s.games_sha, **info,
+              "iterations": info["iterations"] + done["iteration"], "passes": run["passes"] + done["passes"],
+              "seconds": run["seconds"] + done["seconds"]}
+    record.update({"seconds_per_pass": record["seconds"] / record["passes"] if record["passes"] else None,
+                   "data_pass_seconds_per_pass": run["data_pass_seconds_per_pass"],
+                   "maps_seconds_per_pass": run["maps_seconds_per_pass"], "f": last["f"], "f_per_game": last["f"] / n,
+                   "grad_norm": last["grad_norm"], "validation": validate(s, spec, phi), "trace": tune.compact(run["trace"]),
+                   "diagnostics": diagnostics(s, spec, phi, data_pass), "resumed": resumed is not None})
+    if resumed is not None:
+        record["resumed_from_iteration"] = done["iteration"]
+        phi, record = confirm(s, spec, cfg_key, phi, record, data_pass)
+    record["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    if store is not None:
+        store.put(record, phi)
+        drop_partial(store, key)
+    return phi, record
+
+
+def restart(s: Setup, spec: lowrank.Spec, phi: np.ndarray, record: dict, data_pass=None) -> tuple[dict, np.ndarray]:
+    """§5.2's check: RESTART_ITERATIONS L-BFGS iterations from an empty memory must move the validation loss
+    by less than tune.RESTART_TOLERANCE nats per game."""
+    n = len(s.base.data.train.y)
+    trace = Trace(spec, data_pass or lowrank.cpu_pass(train_problem(s, spec), s.base.threads), n)
+    phi2, info = q14.lbfgs(trace, phi, lowrank.diagonal(spec, s.base.column_counts, phi), options=tune.RESTART_OPTIONS)
+    run = trace.close(phi2)
+    val2 = validate(s, spec, phi2)
+    return {**info, "passes": run["passes"], "seconds": run["seconds"], "f_before": record["f"], "f_after": run["trace"][-1]["f"],
+            "f_change_per_game": (record["f"] - run["trace"][-1]["f"]) / n, "validation_before": record["validation"],
+            "validation_after": val2, "validation_change": abs(val2 - record["validation"]),
+            "max_phi_change": float(np.abs(phi2 - phi).max()), "ok": abs(val2 - record["validation"]) < tune.RESTART_TOLERANCE}, phi2
+
+
+def confirm(s: Setup, spec: lowrank.Spec, cfg_key: str, phi: np.ndarray, record: dict, data_pass=None) -> tuple[np.ndarray, dict]:
+    """D-069's protocol for a final fit: the restart check, and while it fails, L-BFGS on to the tight stop from
+    the restart's end point and the check again, at most tune.RESTART_ROUNDS checks. On small worlds a first
+    round moved validation by up to 4.4e-9 while F moved by rounding only, and later rounds by far less, so
+    one failed round alone is not a failed fit (Q1.4_M5 C1.6)."""
+    rounds = []
+    for _ in range(tune.RESTART_ROUNDS):
+        chk, phi2 = restart(s, spec, phi, record, data_pass)
+        rounds.append(chk)
+        if chk["ok"] or len(rounds) == tune.RESTART_ROUNDS:
+            break
+        phi, more = fit(s, spec, cfg_key, phi2, record["start_info"], data_pass=data_pass)
+        record = {**record, **{k: more[k] for k in ("message", "status", "f", "f_per_game", "grad_norm", "validation",
+                                                    "diagnostics")},
+                  "iterations": record["iterations"] + chk["iterations"] + more["iterations"],
+                  "passes": record["passes"] + chk["passes"] + more["passes"],
+                  "seconds": record["seconds"] + chk["seconds"] + more["seconds"]}
+    return phi, {**record, "restart": rounds[-1], "restart_rounds": rounds}
+
+
+def diagnostics(s: Setup, spec: lowrank.Spec, phi: np.ndarray, data_pass=None) -> dict:
+    """The certificate on the data gradient, balance, fitted ranks, the objective's gradient norm and F per game."""
+    data_pass = data_pass or lowrank.cpu_pass(train_problem(s, spec), s.base.threads)
+    f, g = data_pass(lowrank.theta(spec, phi))
+    pv, pg = lowrank.penalty(spec, phi)
+    grad = lowrank.pullback(spec, phi, g) + pg
+    return {"certificate": lowrank.certificate(spec, g).tolist(), "balance": lowrank.balance(spec, phi).tolist(),
+            "ranks": lowrank.ranks(spec, phi).tolist(), "grad_norm": float(np.linalg.norm(grad)),
+            "f_per_game": (f + pv) / len(s.base.data.train.y)}
+
+
+def batch_gradient(spec: lowrank.Spec, problem: logistic.Problem, phi: np.ndarray, rows: np.ndarray) -> np.ndarray:
+    """Adam's minibatch gradient in mean form, (1/B) [pullback(G_batch) + (B/N) grad penalty(phi)], with
+    G_batch from LR3's pass on the batch with the strength penalty scaled by B/N (q14.batch_gradient)."""
+    g = q14.batch_gradient(problem, lowrank.theta(spec, phi), rows)
+    return lowrank.pullback(spec, phi, g) + lowrank.penalty(spec, phi)[1] / len(problem.y)
+
+
+def adam(trace: Trace, s: Setup, spec: lowrank.Spec, phi0: np.ndarray, lr: float, epochs: int = ADAM_EPOCHS,
+         batch: int = ADAM_BATCH, decay_epochs: int = ADAM_DECAY, seed: int = 0) -> tuple[np.ndarray, dict]:
+    """q14.adam on phi: Adam at rate lr for epochs - decay_epochs epochs, then decaying linearly to 0. Epoch e
+    visits the games in the keyed order default_rng([seed, e]). A batch counts as B / N passes. One trace
+    point per epoch."""
+    problem = train_problem(s, spec)
+    n = len(problem.y)
+    per_epoch = -(-n // batch)
+    steps, decay_from = epochs * per_epoch, (epochs - decay_epochs) * per_epoch
+    phi = np.array(phi0, dtype=np.float64)
+    m, v = np.zeros_like(phi), np.zeros_like(phi)
+    b1, b2, eps = 0.9, 0.999, 1e-8
+    step = 0
+    trace.point(phi)
+    for epoch in range(epochs):
+        order = np.random.default_rng([seed, epoch]).permutation(n)
+        for start in range(0, n, batch):
+            rows = order[start:start + batch]
+            g = batch_gradient(spec, problem, phi, rows)
+            trace.count(len(rows) / n)
+            step += 1
+            m *= b1
+            m += (1 - b1) * g
+            v *= b2
+            v += (1 - b2) * g * g
+            rate = lr * min(1.0, (steps - step + 1) / max(steps - decay_from, 1))
+            phi -= rate * (m / (1 - b1 ** step)) / (np.sqrt(v / (1 - b2 ** step)) + eps)
+        trace.point(phi)
+    return phi, {"message": f"{epochs} epochs of {per_epoch} batches", "status": 0, "iterations": step, "evaluations": step}
+
+
+def residual_tau2(counts: counting.Counts, L: np.ndarray, prior: float = q14.EB_PRIOR) -> np.ndarray:
+    """Each group's between-cell variance of pooled win rates around the strength expectation plus L's
+    one-step prediction L D / N, by the method of moments over pooled cells with at least MIN_TAU_GAMES
+    games (§5.4). L is (25, K, K) full tables (lanes full antisymmetric), read at the pooled cell (x in role
+    a, y in role b) from x's team. With L = 0 this is pooled.tau2."""
+    N, W, E, D = pooled._sums(counts, prior)
+    out = np.full(len(GROUPS), counting.TAU_FLOOR)
+    for g in range(len(GROUPS)):
+        ok = N[g] >= counting.MIN_TAU_GAMES
+        if ok.any():
+            n = N[g][ok]
+            q = W[g][ok] / n
+            d2 = (q - E[g][ok] / n - L[g][ok] * D[g][ok] / n) ** 2 - q * (1 - q) / n
+            out[g] = max(float(np.sum(n * d2) / n.sum()), counting.TAU_FLOOR)
+    return out
+
+
+def residual_eb(counts_a, counts_b, L_a, L_b, L_a_in, L_b_in, prior: float = q14.EB_PRIOR) -> dict:
+    """§5.4's bracket on the residual variance. Cross-fitted: each half's residuals against the other half's
+    L; in-sample: against its own. mu_eb = 1 / (16 tau2_cross) sets the residual penalty; share is the part
+    of the pooled between-cell variance the shared structure holds."""
+    cross = (residual_tau2(counts_b, L_a, prior) + residual_tau2(counts_a, L_b, prior)) / 2
+    inside = (residual_tau2(counts_a, L_a_in, prior) + residual_tau2(counts_b, L_b_in, prior)) / 2
+    pooled_ = (pooled.tau2(counts_a, prior) + pooled.tau2(counts_b, prior)) / 2
+    return {"tau2_cross": cross, "tau2_in": inside, "tau2_pooled": pooled_, "mu_eb": 1 / (16 * cross),
+            "mu_in": 1 / (16 * inside), "share": 1 - cross / pooled_}
+
+
+class Context(NamedTuple):
+    """What every stage reads: the arguments, the log, the full-fold setup, the subsample setup, the stage
+    folder, the fit store, the hard checks so far and whether the GPU path runs."""
+    args: argparse.Namespace
+    log: tune.Log
+    s: Setup
+    sub: Setup | None
+    c2: Path
+    store: tune.Store
+    hard: list
+    gpu: bool
+
+
+def _sizes(cx: Context) -> dict:
+    smoke = cx.args.smoke
+    return {"adam_epochs": SMOKE_ADAM_EPOCHS if smoke else ADAM_EPOCHS, "max_passes": TIGHT_PASSES}
+
+
+def subsample_lr3(cx: Context) -> tuple[Reference, dict]:
+    """LR3 at the selected penalties on the subsample, fitted tight from its counting solution and stored."""
+    sub = cx.sub
+    key = f"lr3_g{len(sub.base.data.train.y)}_" + tune.key("LR3", SELECTED, "tight")
+    r = cx.store.record(key)
+    if r is None:
+        theta, r = tune.fit(sub.base, "LR3", SELECTED, tune.counting_start(sub.base, "LR3"), None,
+                            "counting solution of the subsample")
+        r.update(key=key, games=len(sub.base.data.train.y), games_sha=sub.games_sha,
+                 finished_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+        cx.store.put(r, theta)
+        cx.log(f"subsample LR3 {key}: {r['passes']:.0f} passes, {r['seconds']:.1f} s")
+    elif r.get("games_sha") != sub.games_sha:
+        raise ValueError(f"stored {key} was fitted on other games than this subsample")
+    return Reference(cx.store.theta(key), key, sub.games_sha), r
+
+
+def ensure(cx: Context, s: Setup, spec: lowrank.Spec, cfg_key: str, start: tuple[np.ndarray, dict], **kw) -> tuple[np.ndarray, dict]:
+    """The stored fit of this configuration and start if its games and spec match, else a new fit, stored."""
+    phi0, info = start
+    key = fit_key(cfg_key, info["kind"], kw.get("rule"))
+    r = cx.store.record(key)
+    if r is not None and r["games_sha"] == s.games_sha and r["spec"]["sha256"] == spec_sha(spec):
+        return cx.store.theta(key), r
+    phi, r = fit(s, spec, cfg_key, phi0, info, store=cx.store, **kw)
+    cx.log(f"fit {key}: {r['passes']:.0f} passes, {r['seconds']:.1f} s, F/N {r['f_per_game']:.10f}, {r['message']}")
+    return phi, r
+
+
+def lr3_limit_spec(sub: Setup, theta3: np.ndarray) -> lowrank.Spec:
+    """H-C with mu = the selected LR3's group lambda and tau twice each centred table's largest singular
+    value plus 1, so tau lies above every singular value of theta3's tables."""
+    lam = np.array([2.0 ** SELECTED[BLOCK_CLASS[b]] for b in GROUP_BLOCK]) * np.asarray(sub.base.pen["group_lambda"])
+    probe = lowrank.make_spec(sub.base.layout, "convex", 0, sub.seen, 1.0, np.ones(len(GROUPS)), lam)
+    top = np.array([np.linalg.svd(lowrank.centre(probe, g, sp.table(sub.base.layout, theta3, g)), compute_uv=False)[0]
+                    for g in range(len(GROUPS))])
+    return probe._replace(strength_lambda=2.0 ** SELECTED["S"] * sub.base.pen["strength_lambda"], gamma=(2 * top + 1) * lam)
+
+
+def gpu_compare(problem: logistic.Problem, cases: dict) -> dict:
+    """CPU against GPU passes at each theta of cases {name: theta}, and two GPU passes against each other."""
+    cpu, gpu = lowrank.cpu_pass(problem, 1), m5_torch.DevicePass(problem, "cuda")
+    out = {}
+    for name, theta in cases.items():
+        f_c, g_c = cpu(theta)
+        f_g, g_g = gpu(theta)
+        f_g2, g_g2 = gpu(theta)
+        out[name] = {"f_relative": abs(f_g - f_c) / abs(f_c),
+                     "gradient_ratio": float(np.max(np.abs(g_g - g_c) / (GPU_RELATIVE * np.abs(g_c) + GPU_ABSOLUTE))),
+                     "bit_identical": bool(f_g == f_g2 and np.array_equal(g_g, g_g2))}
+    return out
+
+
+def stage_equivalence(cx: Context) -> dict:
+    sub = cx.sub
+    n = len(sub.base.data.train.y)
+    ref, r3 = subsample_lr3(cx)
+    cfg = check_config(Config("M52", eR=0, eT=-2))
+    spec_c = spec_for(sub, cfg)
+    start_c = spectral_start(spec_c, ref)
+    phi_c, rc = ensure(cx, sub, spec_c, config_key(cfg), start_c)
+    spec_f = lowrank.make_spec(sub.base.layout, "factorized", EQUIVALENCE_K, sub.seen, spec_c.strength_lambda, spec_c.gamma, spec_c.mu)
+    start_f = spectral_start(spec_f, ref)
+    phi_f, rf = ensure(cx, sub, spec_f, f"HF_k{EQUIVALENCE_K}_" + config_key(cfg).removeprefix("M52_"), start_f)
+
+    limit = lr3_limit_spec(sub, ref.theta)
+    lr3_problem = tune.problem(sub.base, "LR3", SELECTED)
+    f_limit = lowrank.objective(limit, lowrank.cpu_pass(lowrank.data_problem(limit, lr3_problem), sub.base.threads), ref.theta)[0]
+    f_lr3 = logistic.loss_grad(lr3_problem, ref.theta, sub.base.threads)[0]
+    cap = np.array([2 * EQUIVALENCE_K if sp.is_lane(g) else EQUIVALENCE_K for g in range(len(GROUPS))])
+    ranks_c = np.array(rc["diagnostics"]["ranks"])
+    gap = (rf["f"] - rc["f"]) / n
+    cert_c, cert_f = max(rc["diagnostics"]["certificate"]), max(rf["diagnostics"]["certificate"])
+    limit_rel = abs(f_limit - f_lr3) / abs(f_lr3)
+    hard = [check(f"H-C fitted ranks below the H-F cap ({EQUIVALENCE_K} bipartite, {2 * EQUIVALENCE_K} lanes), largest",
+                  int(ranks_c.max()), "every group below its cap", ok=bool(np.all(ranks_c < cap))),
+            check("(F_HF - F_HC) / N", gap, f"at most {EQUIVALENCE_GAP:g}", ok=gap <= EQUIVALENCE_GAP),
+            check("H-F certificate, largest over groups", cert_f, f"at most 1 + {CERTIFICATE_TOLERANCE:g}",
+                  ok=cert_f <= 1 + CERTIFICATE_TOLERANCE),
+            check("H-C certificate, largest over groups", cert_c, f"at most 1 + {CERTIFICATE_TOLERANCE:g}",
+                  ok=cert_c <= 1 + CERTIFICATE_TOLERANCE),
+            check("H-C at tau above every singular value against LR3 with mu = lambda, relative F difference at the LR3 fit",
+                  limit_rel, f"at most {LIMIT_TOLERANCE:g}", ok=limit_rel <= LIMIT_TOLERANCE)]
+    for name, r in (("H-C", rc), ("H-F", rf), ("subsample LR3", r3)):
+        hard.append(check(f"{name}: not ended by the pass cap", int(r["status"]), "not 1", ok=int(r["status"]) != 1))
+    out = {"games": n, "games_sha": sub.games_sha, "lr3": {k: r3.get(k) for k in ("key", "passes", "seconds", "f_per_game", "validation")},
+           "hc": _summary(rc), "hf": _summary(rf), "gap_per_game": gap, "hc_ranks": ranks_c.tolist(), "cap": cap.tolist(),
+           "lr3_limit": {"f_hc": f_limit, "f_lr3": f_lr3, "relative": limit_rel, "tau": (limit.gamma / limit.mu).tolist()}}
+    if cx.gpu:
+        rng = np.random.default_rng(0)
+        problem = train_problem(sub, spec_c)
+        cases = {}
+        for form, spec, phi0, phi in (("convex", spec_c, start_c[0], phi_c), ("factorized", spec_f, start_f[0], phi_f)):
+            cases.update({f"{form} start": lowrank.theta(spec, phi0), f"{form} fitted": lowrank.theta(spec, phi),
+                          f"{form} random": lowrank.theta(spec, phi + rng.normal(0.0, 1e-2, len(phi)))})
+        out["gpu"] = gpu_compare(problem, cases)
+        worst_f = max(c["f_relative"] for c in out["gpu"].values())
+        worst_g = max(c["gradient_ratio"] for c in out["gpu"].values())
+        hard += [check("GPU against CPU pass, largest relative F difference", worst_f, f"at most {GPU_F_TOLERANCE:g}",
+                       ok=worst_f <= GPU_F_TOLERANCE),
+                 check(f"GPU against CPU pass, largest gradient difference over {GPU_RELATIVE:g} |g| + {GPU_ABSOLUTE:g}", worst_g,
+                       "at most 1", ok=worst_g <= 1),
+                 check("two GPU passes bit-identical at every theta", all(c["bit_identical"] for c in out["gpu"].values()), True)]
+    else:
+        out["gpu"] = "skipped: CUDA unavailable" if cx.args.device == "cuda" else "skipped: --device cpu"
+    cx.hard.extend(hard)
+    return out
+
+
+def _summary(r: dict) -> dict:
+    keep = ("key", "message", "status", "iterations", "passes", "seconds", "seconds_per_pass", "data_pass_seconds_per_pass",
+            "maps_seconds_per_pass", "f", "f_per_game", "grad_norm", "validation")
+    return {**{k: r.get(k) for k in keep}, "certificate_max": max(r["diagnostics"]["certificate"]),
+            "balance_max": max(r["diagnostics"]["balance"]), "ranks": r["diagnostics"]["ranks"]}
+
+
+def _run(trace: Trace, phi: np.ndarray, info: dict, start: dict, n: int) -> dict:
+    run = trace.close(phi)
+    return {"start": start, **info, **{k: v for k, v in run.items() if k != "trace"},
+            "games_per_second": n * run["passes"] / run["seconds"] if run["seconds"] else None,
+            "peak_private_mb": peak_memory_mb().get("peak_private_mb"), "f": run["trace"][-1]["f"],
+            "validation": run["trace"][-1]["validation"], "trace": tune.compact(run["trace"]),
+            "trace_validation": [p["validation"] for p in run["trace"]]}
+
+
+def _target(run: dict, f_star: float, val_star: float, n: int) -> dict | None:
+    for (passes, seconds, f, _), val in zip(run["trace"], run["trace_validation"]):
+        if (f - f_star) / n <= tune.TARGET_GAP and val is not None and abs(val - val_star) <= tune.TARGET_VALIDATION:
+            return {"passes": passes, "seconds": seconds}
+    return None
+
+
+def _starts(spec: lowrank.Spec, runs: dict, finals: dict, n: int) -> dict:
+    """Each random start's CPU L-BFGS fit against the spectral start's: F per game, validation loss and the
+    largest difference of any table cell, the initialization sensitivity of HM6 at the benchmark's size."""
+    base, size = "lbfgs_spectral_cpu", spec.layout.strength_size
+    tables = lowrank.theta(spec, finals[base])[size:]
+    return {name: {"f_gap_per_game": (runs[name]["f"] - runs[base]["f"]) / n,
+                   "validation_difference": runs[name]["validation"] - runs[base]["validation"],
+                   "table_max_difference": float(np.abs(lowrank.theta(spec, finals[name])[size:] - tables).max())}
+            for name in finals if name.startswith("lbfgs_random")}
+
+
+def stage_bench(cx: Context) -> dict:
+    sub, sizes = cx.sub, _sizes(cx)
+    n = len(sub.base.data.train.y)
+    ref, _ = subsample_lr3(cx)
+    models = {}
+    for model, cfg in (("M51", Config("M51", k=8)), ("M52", Config("M52", eT=-2))):
+        cfg = check_config(cfg)
+        spec = spec_for(sub, cfg)
+        problem = train_problem(sub, spec)
+        passes = {"cpu": lowrank.cpu_pass(problem, sub.base.threads)}
+        if cx.gpu:
+            passes["cuda"] = m5_torch.DevicePass(problem, "cuda")
+        spectral = spectral_start(spec, ref)
+        starts = {"spectral": spectral, **({f"random{s}": random_start(spec, ref, s) for s in RANDOM_SEEDS} if model == "M51" else {})}
+        runs, finals, best = {}, {}, None
+
+        def score(phi):
+            return validate(sub, spec, phi)
+
+        lbfgs = [(f"lbfgs_{name}_cpu", "cpu", name) for name in starts] + ([("lbfgs_spectral_cuda", "cuda", "spectral")] if cx.gpu else [])
+        for run_name, device, name in lbfgs:
+            phi0, info = starts[name]
+            trace = Trace(spec, passes[device], n, score, best)
+            phi, scipy_info = q14.lbfgs(trace, phi0, lowrank.diagonal(spec, sub.base.column_counts, spectral[0]),
+                                        sizes["max_passes"])
+            runs[run_name] = {"optimizer": "lbfgs", "device": device, **_run(trace, phi, scipy_info, info, n)}
+            finals[run_name] = phi
+            best = runs[run_name]["f"] if best is None else min(best, runs[run_name]["f"])
+            cx.log(f"bench {model} {run_name}: {runs[run_name]['passes']:.0f} passes, {runs[run_name]['seconds']:.1f} s")
+        for rate in ADAM_RATES:
+            trace = Trace(spec, passes["cpu"], n, score, best)
+            phi, info = adam(trace, sub, spec, spectral[0], rate, sizes["adam_epochs"])
+            runs[f"adam_{rate:g}"] = {"optimizer": "adam", "device": "cpu", **_run(trace, phi, info, spectral[1], n)}
+            cx.log(f"bench {model} adam_{rate:g}: {runs[f'adam_{rate:g}']['seconds']:.1f} s")
+        ref_run = min((k for k, r in runs.items() if r["optimizer"] == "lbfgs"), key=lambda k: runs[k]["f"])
+        f_star, val_star = runs[ref_run]["f"], runs[ref_run]["validation"]
+        for r in runs.values():
+            r["to_target"] = _target(r, f_star, val_star, n)
+            r["final_gap"] = (r["f"] - f_star) / n
+        models[model] = {"config": config_key(cfg), "spec": spec_summary(spec), "f_star": f_star, "validation_star": val_star,
+                         "reference_run": ref_run, "runs": runs, "starts": _starts(spec, runs, finals, n),
+                         "device_peak_mb": passes["cuda"].peak_mb() if cx.gpu else None}
+        cx.hard.extend(check(f"bench {model} {k}: not ended by the pass cap", int(r["status"]), "not 1", ok=int(r["status"]) != 1)
+                       for k, r in runs.items() if r["optimizer"] == "lbfgs")
+    times: dict[str, dict] = {}
+    for model, m in models.items():
+        for name, r in m["runs"].items():
+            family = "adam" if r["optimizer"] == "adam" else f"lbfgs_{r['device']}" if name.startswith("lbfgs_spectral") else None
+            if family is None:
+                continue
+            t = None if r["to_target"] is None else r["to_target"]["seconds"]
+            have = times.setdefault(family, {}).get(model)
+            times[family][model] = t if have is None else have if t is None else min(have, t)
+    return {"games": n, "games_sha": sub.games_sha, "adam": {"rates": ADAM_RATES, "epochs": sizes["adam_epochs"], "batch": ADAM_BATCH},
+            "models": models, "selection": {"times": times, **q14.select(times)}}
+
+
+def stage_full_fit(cx: Context) -> dict:
+    s = cx.s
+    n = len(s.base.data.train.y)
+    tuning = json.loads((cx.args.out / "tuning.json").read_text(encoding="utf-8"))
+    key3 = tuning["finals"]["LR3"]["key"]
+    lr3_store = tune.Store(cx.args.out / "fits")
+    r3 = lr3_store.record(key3)
+    if r3 is None:
+        raise SystemExit(f"{key3} is missing from {cx.args.out / 'fits'} or its SHA-256 does not match; run scripts.q1_4.tune --tune")
+    cx.hard.extend([check("selected full-fold LR3 present with matching SHA-256", key3, key3),
+                    check("tuning.json train games equal this setup's", tuning["train_games"], n)])
+    ref = Reference(lr3_store.theta(key3), key3, s.games_sha)
+    cfg = check_config(Config("M51", k=8))
+    spec = spec_for(s, cfg)
+    device = m5_torch.DevicePass(train_problem(s, spec), "cuda") if cx.gpu else None
+    phi, r = ensure(cx, s, spec, config_key(cfg), spectral_start(spec, ref), checkpoint_every=CHECKPOINT_EVERY, data_pass=device)
+    if "restart" not in r:
+        phi, r = confirm(s, spec, config_key(cfg), phi, r, device)
+        cx.store.put(r, phi)
+    cx.hard.append(check("full fit: not ended by the pass cap", int(r["status"]), "not 1", ok=int(r["status"]) != 1))
+    rescore = None
+    if cx.gpu:
+        f_cpu = lowrank.objective(spec, lowrank.cpu_pass(train_problem(s, spec), s.base.threads), phi)[0]
+        rescore = {"f_cpu": f_cpu, "f_record": r["f"], "relative": abs(f_cpu - r["f"]) / abs(f_cpu), "device_peak_mb": device.peak_mb()}
+        cx.hard.append(check("full fit on the GPU: F rescored on the CPU, relative difference", rescore["relative"],
+                             f"at most {GPU_F_TOLERANCE:g}", ok=rescore["relative"] <= GPU_F_TOLERANCE))
+    if not cx.args.smoke:
+        cx.hard.append(check(f"full fit: restart check moved validation loss less than {tune.RESTART_TOLERANCE:g}",
+                             r["restart"]["validation_change"], f"below {tune.RESTART_TOLERANCE:g}", ok=r["restart"]["ok"]))
+    per_iteration = r["seconds"] / max(r["iterations"], 1)
+    scenarios = {"measured": r["iterations"], **{str(i): i for i in D_SCENARIOS}}
+    return {"lr3": {"key": key3, "theta_sha256": r3["theta_sha256"], "games_sha_source":
+                    "the setup's: scripts.q1_4.tune fits LR3 on the whole training fold that scripts.q1_4.logistic.load "
+                    "returns, and tuning.json's train games are checked against this setup's"},
+            "device": "cuda" if cx.gpu else "cpu", "cpu_rescore": rescore,
+            "fit": {**_summary(r), "resumed": r["resumed"], "restart": r["restart"],
+                    "restart_rounds": len(r.get("restart_rounds", [r["restart"]]))},
+            "seconds_per_iteration": per_iteration,
+            "projection": {"fits": D_FITS, "hours": {name: it * per_iteration * D_FITS / 3600 for name, it in scenarios.items()},
+                           "iterations": scenarios}}
+
+
+RUNNERS = {"equivalence": stage_equivalence, "bench": stage_bench, "full_fit": stage_full_fit}
+
+
+def c2_dir(args) -> Path:
+    return args.out / ("m5_smoke" if args.smoke else "m5") / "c2"
+
+
+def run(args, data: q14.Data, reference_tau2, log: tune.Log) -> dict:
+    """Every requested stage in order, reusing finished ones, and the combined record."""
+    t0 = time.time()
+    c2 = c2_dir(args)
+    s = make_setup(data, reference_tau2, args.threads)
+    wanted = [st for st in STAGES if st in args.stages.split(",")]
+    redo = set(filter(None, args.redo.split(",")))
+    stage_dir = c2 / "stages"
+    stage_dir.mkdir(parents=True, exist_ok=True)
+    todo = [st for st in wanted if st in redo or not (stage_dir / f"{st}.json").exists()]
+    sub = None
+    games = args.games or (SMOKE_GAMES if args.smoke else FULL_GAMES)
+    if {"equivalence", "bench"} & set(todo):
+        sub = subset(s, splits.subsample(data.rowid, np.ones(len(data.train.y), bool), games, SUBSAMPLE_KEYS[0]))
+    gpu = args.device == "cuda" and m5_torch.available("cuda")
+    cx = Context(args, log, s, sub, c2, tune.Store(c2 / "fits"), list(s.base.hard), gpu)
+    log(f"setup: {len(data.train.y):,} training games; stages {wanted}, to run {todo}; gpu {gpu}")
+    results, skipped = {}, []
+    for st in STAGES:
+        path = stage_dir / f"{st}.json"
+        if st in todo and any(not h["ok"] for h in cx.hard):
+            skipped.append(st)
+            log(f"stage {st} not run: an earlier hard check failed")
+            continue
+        if st in todo:
+            ts, before = time.time(), len(cx.hard)
+            results[st] = RUNNERS[st](cx)
+            results[st].update(seconds=round(time.time() - ts, 1), hard=cx.hard[before:])
+            path.write_text(json.dumps(results[st], default=_plain), encoding="utf-8")
+            log(f"stage {st} done in {results[st]['seconds']:.0f} s")
+        elif st in wanted and path.exists():
+            results[st] = json.loads(path.read_text(encoding="utf-8"))
+            cx.hard.extend(results[st].get("hard", []))
+            log(f"stage {st} reused from {path}")
+    r = {"hard": cx.hard, "sources": data.sources, "smoke": args.smoke, "device": args.device, "threads": args.threads,
+         "train_games": len(data.train.y), "validation_games": len(data.validation.y), "subsample_games": games,
+         "subsample_key": hex(SUBSAMPLE_KEYS[0]), "setup": {"mu_source": s.info["mu_source"], "games_sha": s.games_sha,
+                                                              "penalties": s.base.pen},
+         "stages": results, "skipped_stages": skipped}
+    finish(r, t0, FILES)
+    return r
+
+
+def _num(x, fmt: str = ".3g") -> str:
+    return "n/a" if x is None else format(x, fmt)
+
+
+def render(r: dict) -> str:
+    """The markdown of m5.json."""
+    lines = report.provenance(r, "Q1.4 M5 checkpoint C2: equivalence, benchmark and one full-scale fit", "python -m scripts.q1_4.m5")
+    if r["smoke"]:
+        lines += ["**Smoke run.** Synthetic sizes and early settings; nothing here is a result.", ""]
+    if r.get("skipped_stages"):
+        lines += [f"**Stopped early.** {', '.join(r['skipped_stages'])} did not run because an earlier hard check failed.", ""]
+    st = r["stages"]
+    if "equivalence" in st:
+        e = st["equivalence"]
+        lines += ["## Equivalence (H-C against H-F)", "", f"{e['games']:,} games of the nested subsample.", "",
+                  table(["Fit", "Passes", "Seconds", "F per game", "Validation", "Certificate (max)", "Largest rank"],
+                        [[name, _num(f["passes"], ",.0f"), _num(f["seconds"], ".1f"), _num(f["f_per_game"], ".12f"),
+                          _num(f["validation"], ".10f"), _num(f["certificate_max"], ".8f"), max(f["ranks"])]
+                         for name, f in (("H-C (M52, eR 0, eT -2)", e["hc"]), (f"H-F (k = {EQUIVALENCE_K})", e["hf"]))]), "",
+                  f"(F_HF − F_HC) / N = {e['gap_per_game']:.2e}. H-C at τ above every singular value against LR3: relative "
+                  f"difference {e['lr3_limit']['relative']:.2e}. GPU: "
+                  f"{e['gpu'] if isinstance(e['gpu'], str) else 'compared at ' + str(len(e['gpu'])) + ' points'}.", ""]
+    if "bench" in st:
+        b = st["bench"]
+        rows = [[model, name, _num(x["passes"], ",.1f"), _num(x["seconds"], ".1f"), _num(x["seconds_per_pass"], ".3f"),
+                 _num(x["games_per_second"], ",.0f"), _num(x["peak_private_mb"], ",.0f"), _num(x["final_gap"], ".2e"),
+                 report.reached(x["to_target"])]
+                for model, m in b["models"].items() for name, x in m["runs"].items()]
+        sel = b["selection"]
+        lines += ["## Optimizer benchmark", "",
+                  f"{b['games']:,} games; Adam {b['adam']['epochs']} epochs of batch {b['adam']['batch']:,}.", "",
+                  table(["Model", "Run", "Passes", "Seconds", "s / pass", "Games / s", "Peak MB", "Final gap / N", "To target"], rows), "",
+                  f"**Winner: {sel['winner']}.** {sel['reason']}.", ""]
+    if "full_fit" in st:
+        f = st["full_fit"]
+        fit_ = f["fit"]
+        lines += ["## Full-scale fit (M51, k = 8)", "",
+                  f"From the spectral start of `{f['lr3']['key']}`: {fit_['iterations']:,} iterations, {fit_['passes']:,.0f} passes, "
+                  f"{fit_['seconds']:,.0f} s ({f['seconds_per_iteration']:.2f} s per iteration), {fit_['message']}. Restart check: "
+                  f"validation moved {fit_['restart']['validation_change']:.2e}.", "",
+                  table(["Iterations per fit", "Checkpoint D, 44 fits (hours)"],
+                        [[f"{name} ({f['projection']['iterations'][name]:,})", f"{h:.1f}"]
+                         for name, h in f["projection"]["hours"].items()]), ""]
+    return "\n".join(lines + report.run_lines(r))
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--report", action="store_true", help="write m5.md from m5.json; reads no data")
+    ap.add_argument("--stages", default=",".join(STAGES))
+    ap.add_argument("--redo", default="", help="comma-separated stages to recompute even if their JSON exists")
+    ap.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    ap.add_argument("--threads", type=int, default=6)
+    ap.add_argument("--games", type=int, help=f"subsample size, default {FULL_GAMES:,} ({SMOKE_GAMES:,} with --smoke)")
+    ap.add_argument("--root", type=Path, default=dataset.ROOT)
+    ap.add_argument("--out", type=Path, default=Path("outputs/q1_4"))
+    ap.add_argument("--smoke", action="store_true", help="tiny sizes for an end-to-end check; never a result")
+    args = ap.parse_args(argv)
+    c2 = c2_dir(args)
+    if args.report:
+        md = render(json.loads((c2 / "m5.json").read_text(encoding="utf-8")))
+        (c2 / "m5.md").write_text(md, encoding="utf-8")
+        print(f"wrote {c2 / 'm5.md'}")
+        return
+    if os.environ.get("OPENBLAS_NUM_THREADS") != "1":
+        ap.error("set OPENBLAS_NUM_THREADS=1 first: OpenBLAS thread buffers would count against the memory hard check")
+    t0 = time.time()
+    log = tune.Log(c2 / "logs" / "m5.log")
+    log(f"start: stages {args.stages}, redo {args.redo or 'none'}, device {args.device}, smoke {args.smoke}")
+    data = q14.load(args.root, json.loads(q14.SELECTION.read_text(encoding="utf-8")))
+    reference = json.loads(q14.REFERENCE.read_text(encoding="utf-8"))["primary"]["families"][q14.SP]["tau2"]
+    r = run(args, data, reference, log)
+    r["run"]["seconds_with_load"] = round(time.time() - t0, 1)
+    (c2 / "m5.json").write_text(json.dumps(r, indent=1, default=_plain), encoding="utf-8")
+    failed = [h["check"] for h in r["hard"] if not h["ok"]]
+    log(f"wrote {c2 / 'm5.json'}; hard checks failed: {failed or 'none'}. Markdown: python -m scripts.q1_4.m5 --report")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
