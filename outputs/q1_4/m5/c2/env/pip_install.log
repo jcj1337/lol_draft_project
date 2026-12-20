@@ -1,0 +1,11 @@
+Looking in indexes: https://download.pytorch.org/whl/cu132
+Collecting torch==2.14.1+cu132
+  Downloading https://download-r2.pytorch.org/whl/cu132/torch-2.14.1%2Bcu132-cp313-cp313-win_amd64.whl.metadata (37 kB)
+Downloading https://download-r2.pytorch.org/whl/cu132/torch-2.14.1%2Bcu132-cp313-cp313-win_amd64.whl (1993.7 MB)
+Installing collected packages: torch
+  Attempting uninstall: torch
+    Found existing installation: torch 2.14.1+cpu
+    Uninstalling torch-2.14.1+cpu:
+      Successfully uninstalled torch-2.14.1+cpu
+Successfully installed torch-2.14.1+cu132
+exit 0

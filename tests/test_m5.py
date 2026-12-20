@@ -21,7 +21,7 @@ import numpy as np
 from scripts.q1_3 import counting
 from scripts.q1_3.benchmark import nll
 from scripts.q1_4 import logistic as q14
-from scripts.q1_4 import m5, pooled, svd, tune
+from scripts.q1_4 import m5, m5_pilot, m5_torch, pooled, svd, tune
 from scripts.q1_4 import spectral as sp
 from src import logistic, lowrank
 from src.logistic import GROUPS, Layout
@@ -212,7 +212,7 @@ class Fits(unittest.TestCase):
             saved = m5.partial(store, key)
             self.assertIsNotNone(saved, "the checkpoint exists and its SHA-256 matches")
             self.assertEqual(saved[0]["iteration"], 10)
-            self.assertEqual(saved[0]["spec_sha256"], m5.spec_sha(spec))
+            self.assertEqual(saved[0]["fingerprint"]["spec_sha256"], m5.spec_sha(spec))
 
             phi, r = m5.fit(s, spec, m5.config_key(cfg), *start, store=store, checkpoint_every=5)
             self.assertTrue(r["resumed"])
@@ -226,7 +226,8 @@ class Fits(unittest.TestCase):
             np.testing.assert_array_equal(store.theta(key), phi)
 
             other = m5.spec_for(s, m5.Config("M51", k=16, eF=1))
-            m5.put_partial(store, key, {**saved[0], "spec_sha256": m5.spec_sha(other)}, saved[1])
+            m5.put_partial(store, key, {**saved[0], "fingerprint": {**saved[0]["fingerprint"], "spec_sha256": m5.spec_sha(other)}},
+                           saved[1])
             store_key = store.root / f"{key}.json"
             store_key.unlink()
             _, r2 = m5.fit(s, spec, m5.config_key(cfg), *start, store=store, checkpoint_every=5)
@@ -281,12 +282,12 @@ class Protocol(unittest.TestCase):
             return {}
 
         with tempfile.TemporaryDirectory() as tmp:
-            args = m5.argparse.Namespace(out=Path(tmp), smoke=True, stages="equivalence,bench", redo="", games=None,
-                                         device="cpu", threads=1)
+            args = m5.argparse.Namespace(out=Path(tmp), name="m5", smoke=True, stages="equivalence,bench", games=None, device="cpu",
+                                         full_fit_device=None, allow_cpu_fallback=False, threads=1)
             with mock.patch.dict(m5.RUNNERS, {"equivalence": failing, "bench": later}), \
                     mock.patch.object(m5, "subset", lambda *a, **k: None), quiet():
                 r = m5.run(args, data, reference_tau2(data), tune.Log(Path(tmp) / "log.txt"))
-            written = {p.stem for p in (Path(tmp) / "m5_smoke" / "c2" / "stages").iterdir()}
+            written = {p.stem for p in (Path(tmp) / "m5_smoke" / "c2" / "stages" / "m5").iterdir()}
         self.assertEqual(ran, ["equivalence"])
         self.assertEqual(r["skipped_stages"], ["bench"])
         self.assertEqual(written, {"equivalence"}, "a stage that did not run leaves no stage file")
@@ -422,54 +423,206 @@ class Adam(unittest.TestCase):
         self.assertLess(run["trace"][-1]["f"], run["trace"][0]["f"])
 
 
-class EndToEnd(unittest.TestCase):
-    """Every stage and the report through the command line, on a P0 arrays directory of 8,000 synthetic games
-    (4,670 training games, so the smoke subsample of 3,000 is a strict subset)."""
+class Pilot(unittest.TestCase):
+    """The pilot comparison's helpers (scripts/q1_4/m5_pilot.py), which run on real data only after the full fit."""
 
-    def test_smoke_run_of_every_stage_and_the_report(self):
+    def test_weighted_theta_replaces_only_the_seen_block_of_each_table(self):
+        _, s, ref = shared()
+        layout = s.base.layout
+        same = {f"g{g}_k{m5_pilot.K}": sp.table(layout, ref.theta, g)[np.ix_(*sp.block(g, s.seen))] for g in range(25)}
+        np.testing.assert_array_equal(m5_pilot.weighted_theta(layout, ref.theta, s.seen, same), ref.theta)
+        zero = {k: np.zeros_like(v) for k, v in same.items()}
+        th = m5_pilot.weighted_theta(layout, ref.theta, s.seen, zero)
+        np.testing.assert_array_equal(th[:layout.strength_size], ref.theta[:layout.strength_size], "strengths untouched")
+        for g in range(25):
+            T, T0 = sp.table(layout, th, g), sp.table(layout, ref.theta, g)
+            inside = np.zeros_like(T, bool)
+            inside[np.ix_(*sp.block(g, s.seen))] = True
+            np.testing.assert_array_equal(T[inside & ~np.eye(len(T), dtype=bool)], 0.0)
+            np.testing.assert_array_equal(T[~inside], T0[~inside], f"group {g}: cells outside the block unchanged")
+
+    def test_movement_is_zero_for_equal_forecasts_and_counts_favourite_changes(self):
+        base = np.array([0.0, 0.1, -0.1, 0.0])
+        z = base + np.array([0.3, -0.4, 0.2, 0.5])
+        same = m5_pilot.movement(z, z, base)
+        self.assertEqual((same["mean_abs_dq"], same["favourite_changes"]), (0.0, 0.0))
+        self.assertAlmostEqual(same["draft_logit_correlation"], 1.0, places=12)
+        flipped = m5_pilot.movement(-z, z, base)
+        self.assertEqual(flipped["favourite_changes"], 1.0)
+
+
+def counting_passes():
+    """(sizes, patch): patch records the number of games of every LR3 data pass while active."""
+    sizes, real = [], logistic.loss_grad
+
+    def counted(problem, theta, *a, **k):
+        sizes.append(len(problem.y))
+        return real(problem, theta, *a, **k)
+    return sizes, mock.patch.object(logistic, "loss_grad", counted)
+
+
+def interrupted_fit(s, spec, cfg_key, start, store):
+    """A fit with checkpoints every 5 iterations that crashes at its 13th trace point, leaving a checkpoint at
+    iteration 10."""
+    original, calls = m5.Trace.point, []
+
+    def crash(trace, phi, final=False):
+        calls.append(1)
+        if len(calls) > 12:
+            raise RuntimeError("interrupted")
+        return original(trace, phi, final)
+
+    with mock.patch.object(m5.Trace, "point", crash), contextlib.suppress(RuntimeError):
+        m5.fit(s, spec, cfg_key, *start, store=store, checkpoint_every=5)
+
+
+class Cache(unittest.TestCase):
+    """A stored result is reused, and a checkpoint resumed, only under an equal fingerprint."""
+
+    def test_a_stored_fit_is_reused_only_under_an_equal_fingerprint(self):
+        _, s, ref = shared()
+        cfg = m5.Config("M51", k=2)
+        key = m5.config_key(cfg)
+        spec = m5.spec_for(s, cfg)
+        start = m5.spectral_start(spec, ref)
         with tempfile.TemporaryDirectory() as tmp:
-            root, out = Path(tmp) / "arrays", Path(tmp) / "out"
-            selection_manifest, _, _ = p0_arrays(root, 8_000, seed=41)
-            data = q14.load(root, selection_manifest)
-            for name, fold in (("train", data.train), ("validation", data.validation)):
-                self.assertTrue(np.isin(fold.y, (0.0, 1.0)).all(), f"{name}: no test-fold outcome was loaded")
-            reference = reference_tau2(data)
-            s = tune.setup(data, reference, 1)
-            theta, r = tune.fit(s, "LR3", m5.SELECTED, tune.counting_start(s, "LR3"), None, "counting")
-            tune.Store(out / "fits").put(r, theta)
-            (out / "tuning.json").write_text(json.dumps({"finals": {"LR3": {"key": r["key"]}}, "train_games": len(data.train.y)}))
-            (Path(tmp) / "selection.json").write_text(json.dumps(selection_manifest))
-            (Path(tmp) / "benchmark.json").write_text(json.dumps({"primary": {"families": {q14.SP: {"tau2": reference.tolist()}}}}))
-            argv = ["--smoke", "--root", str(root), "--out", str(out), "--threads", "1"]
-            with mock.patch.object(q14, "SELECTION", Path(tmp) / "selection.json"), \
-                    mock.patch.object(q14, "REFERENCE", Path(tmp) / "benchmark.json"), \
-                    mock.patch.dict(os.environ, {"OPENBLAS_NUM_THREADS": "1"}), quiet():
-                with self.assertRaises(SystemExit) as done:
-                    m5.main(argv)
-                m5.main(["--report", "--smoke", "--out", str(out)])
-            c2 = out / "m5_smoke" / "c2"
-            record = json.loads((c2 / "m5.json").read_text(encoding="utf-8"))
-            md = (c2 / "m5.md").read_text(encoding="utf-8")
-            stages = {p.stem for p in (c2 / "stages").iterdir()}
+            store = tune.Store(Path(tmp))
+            phi, r = m5.fit(s, spec, key, *start, store=store)
+            self.assertEqual((r["fingerprint"]["code_sha256"], r["fingerprint"]["device"], r["device"]), (m5.code_sha(), "cpu", "cpu"))
+            sizes, passes = counting_passes()
+            with passes:
+                again, r2 = m5.fit(s, spec, key, *start, store=store)
+            self.assertEqual(sizes, [], "an equal fingerprint returns the stored fit without a data pass")
+            np.testing.assert_array_equal(again, phi)
+            self.assertEqual(r2["finished_at"], r["finished_at"])
 
-        self.assertEqual(done.exception.code, 0)
+            other_data = s._replace(base=s.base._replace(data=s.base.data._replace(sources={"p0": "another build"})))
+            cases = {"code_sha256": (s, spec, mock.patch.object(m5, "code_sha", return_value="0" * 64)),
+                     "threads": (s._replace(base=s.base._replace(threads=2)), spec, contextlib.nullcontext()),
+                     "spec_sha256": (s, spec._replace(strength_lambda=2 * spec.strength_lambda), contextlib.nullcontext()),
+                     "data_sha256": (other_data, spec, contextlib.nullcontext())}
+            for field, (s2, spec2, ctx) in cases.items():
+                with self.subTest(field=field):
+                    store.put(dict(r), phi)
+                    sizes, passes = counting_passes()
+                    with passes, ctx:
+                        _, r3 = m5.fit(s2, spec2, key, *start, store=store)
+                    self.assertTrue(sizes, f"a different {field} refits")
+                    diff = {k for k in r3["fingerprint"] if r3["fingerprint"][k] != r["fingerprint"][k]}
+                    self.assertEqual(diff, {field})
+
+            store.put({k: v for k, v in r.items() if k != "fingerprint"}, phi)
+            sizes, passes = counting_passes()
+            with passes:
+                m5.fit(s, spec, key, *start, store=store)
+            self.assertTrue(sizes, "a record without a fingerprint is never reused")
+
+    def test_the_device_and_torch_enter_only_gpu_fingerprints(self):
+        _, s, _ = shared()
+        versions = {"torch": "2.x+cu", "torch_cuda": "13.x", "cuda_device": "a GPU"}
+        with mock.patch.object(m5_torch, "versions", return_value=versions):
+            cpu, gpu = m5.fingerprint(s, {"result": "fit"}, "cpu"), m5.fingerprint(s, {"result": "fit"}, "cuda")
+        self.assertEqual({k for k in cpu if cpu[k] != gpu[k]}, {"device", "environment"})
+        self.assertEqual(gpu["environment"], {**cpu["environment"], **versions})
+        self.assertNotIn("torch", cpu["environment"], "torch computes nothing in a CPU result")
+        self.assertEqual(m5.device_of(lowrank.cpu_pass(m5.train_problem(s, m5.spec_for(s, m5.Config("M51", k=2))))), "cpu")
+
+    def test_a_checkpoint_resumes_only_under_an_equal_fingerprint(self):
+        _, s, ref = shared()
+        cfg = m5.Config("M51", k=16)
+        spec = m5.spec_for(s, cfg)
+        start = m5.spectral_start(spec, ref)
+        with tempfile.TemporaryDirectory() as tmp:
+            store = tune.Store(Path(tmp))
+            interrupted_fit(s, spec, m5.config_key(cfg), start, store)
+            self.assertIsNotNone(m5.partial(store, m5.fit_key(m5.config_key(cfg), "spectral", None)))
+            with mock.patch.object(m5, "code_sha", return_value="0" * 64):
+                _, r = m5.fit(s, spec, m5.config_key(cfg), *start, store=store, checkpoint_every=5)
+            self.assertFalse(r["resumed"], "a checkpoint written by other code is not resumed")
+
+
+class EndToEnd(unittest.TestCase):
+    """Every stage and the report through the command line, on a P0 arrays directory of 8,000 synthetic games.
+    Its 4,670 training games exceed the smoke cap of 3,000, so a smoke run that fitted on the full fold would show."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        tmp = Path(cls.tmp.name)
+        cls.root = tmp / "arrays"
+        selection_manifest, _, _ = p0_arrays(cls.root, 8_000, seed=41)
+        cls.data = q14.load(cls.root, selection_manifest)
+        reference = reference_tau2(cls.data)
+        (tmp / "selection.json").write_text(json.dumps(selection_manifest))
+        (tmp / "benchmark.json").write_text(json.dumps({"primary": {"families": {q14.SP: {"tau2": reference.tolist()}}}}))
+        cls.patches = (mock.patch.object(q14, "SELECTION", tmp / "selection.json"),
+                       mock.patch.object(q14, "REFERENCE", tmp / "benchmark.json"),
+                       mock.patch.dict(os.environ, {"OPENBLAS_NUM_THREADS": "1"}))
+        s = tune.setup(cls.data, reference, 1)
+        cls.lr3 = tune.fit(s, "LR3", m5.SELECTED, tune.counting_start(s, "LR3"), None, "counting")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def out(self, name: str, tuning: bool = True, lr3=None) -> Path:
+        """An output folder whose fit store holds the selected LR3 (or lr3), with tuning.json naming it."""
+        out = Path(self.tmp.name) / name
+        theta, r = lr3 or self.lr3
+        tune.Store(out / "fits").put(dict(r), theta)
+        if tuning:
+            (out / "tuning.json").write_text(json.dumps({"finals": {"LR3": {"key": r["key"]}}, "train_games": len(self.data.train.y),
+                                                         "sources": self.data.sources}))
+        return out
+
+    def main(self, *argv):
+        """m5.main under the fixture's manifests: its exit code, None for --report."""
+        with contextlib.ExitStack() as stack:
+            for p in self.patches:
+                stack.enter_context(p)
+            stack.enter_context(quiet())
+            try:
+                m5.main([str(a) for a in argv])
+            except SystemExit as e:
+                return e.code
+        return None
+
+    def test_smoke_run_stays_under_the_smoke_cap_and_reruns_from_its_stored_units(self):
+        self.assertGreater(len(self.data.train.y), m5.SMOKE_GAMES)
+        out = self.out("smoke", tuning=False)
+        argv = ("--smoke", "--root", self.root, "--out", out, "--threads", 1)
+        sizes, passes = counting_passes()
+        with passes, mock.patch.object(m5, "full_fold_lr3", side_effect=AssertionError("a smoke run read the full-fold LR3")):
+            code = self.main(*argv)
+        self.assertIsNone(self.main("--report", "--smoke", "--out", out))
+        c2 = out / "m5_smoke" / "c2"
+        record = json.loads((c2 / "m5.json").read_text(encoding="utf-8"))
+        md = (c2 / "m5.md").read_text(encoding="utf-8")
+        self.assertEqual(code, 0)
         self.assertEqual([h["check"] for h in record["hard"] if not h["ok"]], [], "every hard check passes")
+        self.assertTrue(sizes)
+        self.assertLessEqual(max(sizes), m5.SMOKE_GAMES, "no data pass of a smoke run reads more than the smoke cap")
         names = " | ".join(h["check"] for h in record["hard"])
         for name in ("test-fold games among the rows read for blue_win", "selection mask SHA-256", "tau2 at m = 50",
                      "(F_HF - F_HC) / N", "H-F certificate", "H-C certificate", "H-C at tau above every singular value",
-                     "full fit: not ended by the pass cap", "selected full-fold LR3 present", "peak private memory"):
+                     "full fit: not ended by the pass cap", "peak private memory"):
             self.assertIn(name, names)
-        self.assertEqual(stages, set(m5.STAGES))
+        self.assertNotIn("selected full-fold LR3", names, "a smoke run never reads the full-fold LR3")
+        self.assertEqual({p.stem for p in (c2 / "stages" / "m5").glob("*.json")}, set(m5.STAGES))
         st = record["stages"]
         self.assertTrue(record["smoke"])
+        self.assertEqual((record["device_requested"], record["device_actual"], record["cpu_fallback"]), ("cpu", "cpu", False))
         self.assertEqual(st["equivalence"]["gpu"], "skipped: --device cpu")
         self.assertEqual(st["equivalence"]["games"], m5.SMOKE_GAMES)
+        self.assertEqual(st["full_fit"]["fit"]["games"], m5.SMOKE_GAMES, "the smoke full fit runs on the smoke subsample")
+        self.assertTrue(st["full_fit"]["lr3"]["key"].startswith(f"lr3_g{m5.SMOKE_GAMES}_"))
         self.assertEqual(set(st["bench"]["models"]), {"M51", "M52"})
         self.assertEqual(set(st["bench"]["models"]["M51"]["runs"]),
                          {"lbfgs_spectral_cpu", "lbfgs_random1_cpu", "lbfgs_random2_cpu", "lbfgs_random3_cpu",
                           "adam_0.001", "adam_0.003", "adam_0.01"})
         self.assertEqual(set(st["bench"]["selection"]["times"]), {"lbfgs_cpu", "adam"})
         self.assertIn(st["bench"]["selection"]["winner"], {"lbfgs_cpu", "adam", None})
+        self.assertEqual(set(st["bench"]["selection"]["per_model"]), {"M51", "M52"})
         self.assertEqual(set(st["full_fit"]["projection"]["hours"]), {"measured", "250", "600", "1700"})
         self.assertIn("validation_change", st["full_fit"]["fit"]["restart"], "the smoke run records the restart check")
         self.assertGreaterEqual(st["full_fit"]["fit"]["restart_rounds"], 1)
@@ -486,7 +639,70 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("**Smoke run.**", md)
         self.assertIn("## Hard checks", md)
         self.assertNotIn("**NO**", md)
-        self.assertIn("**Winner:", md)
+        self.assertIn("**Winner over both models:", md)
+
+        (c2 / "stages" / "m5" / "bench.json").write_text("a stage file is a record, never an input", encoding="utf-8")
+
+        def refuse(*a, **k):
+            raise AssertionError("a stored unit was recomputed")
+
+        with mock.patch.object(q14, "lbfgs", refuse), mock.patch.object(tune, "fit", refuse), mock.patch.object(m5, "adam", refuse):
+            self.assertEqual(self.main(*argv), 0, "a rerun takes every fit and benchmark run from the store")
+        again = json.loads((c2 / "m5.json").read_text(encoding="utf-8"))["stages"]
+        self.assertEqual(again["equivalence"]["gap_per_game"], st["equivalence"]["gap_per_game"])
+        self.assertEqual(again["bench"]["models"]["M51"]["runs"], st["bench"]["models"]["M51"]["runs"])
+        self.assertEqual(again["full_fit"]["fit"], st["full_fit"]["fit"])
+        self.assertEqual(json.loads((c2 / "stages" / "m5" / "bench.json").read_text(encoding="utf-8"))["games"], m5.SMOKE_GAMES)
+
+    def test_smoke_refuses_a_subsample_above_its_cap_before_reading_data(self):
+        code = self.main("--smoke", "--games", m5.SMOKE_GAMES + 1, "--root", "no such folder", "--out", Path(self.tmp.name) / "x")
+        self.assertIn("--smoke runs on at most", str(code))
+
+    def test_cuda_requested_but_unavailable_stops_unless_cpu_fallback_is_allowed(self):
+        nowhere = ("--root", "no such folder", "--out", Path(self.tmp.name) / "y")
+        with mock.patch.object(m5_torch, "available", return_value=False):
+            for flag in (("--device", "cuda"), ("--full-fit-device", "cuda")):
+                with self.subTest(flag=flag):
+                    self.assertIn("--allow-cpu-fallback", str(self.main(*flag, *nowhere)), "stops before reading data")
+            out = self.out("fallback", tuning=False)
+            code = self.main("--smoke", "--device", "cuda", "--allow-cpu-fallback", "--stages", "equivalence,bench",
+                             "--root", self.root, "--out", out, "--threads", 1)
+        self.assertEqual(code, 0)
+        self.main("--report", "--smoke", "--out", out)
+        c2 = out / "m5_smoke" / "c2"
+        r = json.loads((c2 / "m5.json").read_text(encoding="utf-8"))
+        self.assertEqual((r["device_requested"], r["device_actual"], r["cpu_fallback"]), ("cuda", "cpu", True))
+        self.assertIn("CPU fallback", r["stages"]["equivalence"]["gpu"])
+        runs = [x for m in r["stages"]["bench"]["models"].values() for x in m["runs"].values()]
+        self.assertEqual({x["device"] for x in runs}, {"cpu"}, "no run claims a device it did not use")
+        self.assertIn("**CPU fallback", (c2 / "m5.md").read_text(encoding="utf-8"))
+
+    def test_full_fit_verifies_the_historical_lr3_by_recomputation(self):
+        out = self.out("full")
+        argv = ("--stages", "full_fit", "--root", self.root, "--threads", 1)
+        code = self.main(*argv, "--out", out)
+        r = json.loads((out / "m5" / "c2" / "m5.json").read_text(encoding="utf-8"))
+        prov = r["stages"]["full_fit"]["lr3"]
+        self.assertEqual(code, 0, [h["check"] for h in r["hard"] if not h["ok"]])
+        self.assertEqual(prov["games_sha_source"], "verified by recomputation on this setup's training games")
+        self.assertEqual(prov["games_sha"], r["setup"]["games_sha"])
+        self.assertLessEqual(prov["f_relative"], 1e-12)
+        self.assertLessEqual(prov["grad_norm_relative"], 1e-9)
+        self.assertLessEqual(prov["validation_difference"], 1e-12)
+        self.assertEqual(r["stages"]["full_fit"]["fit"]["games"], len(self.data.train.y), "the real run fits the whole fold")
+
+        mask = np.zeros(len(self.data.train.y), bool)
+        mask[::2] = True
+        half = m5.subset(self.data, mask)
+        other = tune.fit(half.base, "LR3", m5.SELECTED, tune.counting_start(half.base, "LR3"), None, "counting")
+        out = self.out("full_other_games", lr3=other)
+        code = self.main(*argv, "--out", out)
+        r = json.loads((out / "m5" / "c2" / "m5.json").read_text(encoding="utf-8"))
+        failed = [h["check"] for h in r["hard"] if not h["ok"]]
+        self.assertEqual(code, 1)
+        self.assertTrue(any(c.startswith("LR3 provenance: objective") for c in failed), failed)
+        self.assertIsNone(r["stages"]["full_fit"]["fit"], "no fit starts from an LR3 whose games did not verify")
+        self.assertEqual(list((out / "m5" / "c2" / "fits").glob("M51*")), [])
 
 
 if __name__ == "__main__":

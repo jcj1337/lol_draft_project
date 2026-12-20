@@ -2,9 +2,10 @@
 one full-scale fit (docs/research/Q1.4_M5.md §4, §5, §7.7, §9.6 and §9.7).
 
     set OPENBLAS_NUM_THREADS=1
-    python -m scripts.q1_4.m5 [--stages equivalence,bench,full_fit] [--redo ...] [--device cpu|cuda] [--threads 6]
-                              [--games 1000000] [--root data/arrays] [--out outputs/q1_4] [--smoke]
-    python -m scripts.q1_4.m5 --report [--out outputs/q1_4] [--smoke]
+    python -m scripts.q1_4.m5 [--stages equivalence,bench,full_fit] [--device cpu|cuda] [--full-fit-device cpu|cuda]
+                              [--allow-cpu-fallback] [--threads 6] [--games 1000000] [--root data/arrays]
+                              [--out outputs/q1_4] [--name m5] [--smoke]
+    python -m scripts.q1_4.m5 --report [--out outputs/q1_4] [--name m5] [--smoke]
 
 A configuration names a family and exponents of 2: M51 (lowrank, k, kappa_F = 2**eF, kappa_S = 2**eS), M52
 (convex H-C, kappa_R = 2**eR, kappa_tau = 2**eT) and M52F (factorized H-F at M5.1's k and kappa_F, with
@@ -18,17 +19,36 @@ its start came from and on which games, and refuses a start fitted on other game
 store and checkpoint_every, a fit saves phi every checkpoint_every iterations and resumes from the last
 save with an empty L-BFGS memory, then runs the restart check (§9.7).
 
-Stages write outputs/q1_4/m5/c2/stages/<stage>.json (smoke: outputs/q1_4/m5_smoke/c2/...) and a rerun reuses
-a finished stage unless --redo names it. Fits go to .../c2/fits/ through tune.Store and are reused by key.
+A stored result is reused only when its provenance matches. Every fit and every benchmark run goes to
+outputs/q1_4/m5/c2/fits/ (smoke: outputs/q1_4/m5_smoke/c2/...) through tune.Store with a fingerprint: the
+dataset manifests, the SHA-256 of the training rowids, the spec, the start, the stopping rule, the device
+its passes ran on, the thread count, the SHA-256 of FILES and the library versions. A finished result is
+reused, and a mid-fit checkpoint resumed, only under an equal fingerprint; otherwise the log names the
+fields that differ and the result is recomputed. Stages are always recomputed from these units, so a rerun
+after a stop repeats only the unit in progress. A run writes .../c2/<name>.json and .../c2/stages/<name>/
+<stage>.json (--name, default m5); the stage files are records and are never read back. A run under another
+name, such as the GPU measurements, shares the stored units without overwriting another run's record.
+
+--device cuda needs a CUDA build of torch and a CUDA device. Without one the run stops before it reads any
+data, unless --allow-cpu-fallback is given; then every GPU part runs on the CPU or is skipped, and the
+records say which device ran. --full-fit-device (default: --device) sets the device of the full fit.
+
+--smoke checks the code paths on at most SMOKE_GAMES training games: every stage, the full fit included,
+runs on the nested subsample of that size with an LR3 fitted on it. The full training fold is read only
+for the load's hard checks and counts, and no fit runs on it.
 
     equivalence  On the --games subsample: LR3 at the selected penalties, H-C (M52, eR 0, eT -2) from it, and
                  H-F at k = 32 with H-C's gamma and mu from LR3's spectral start; their agreement, both
                  certificates, H-C's limit at tau above every singular value, and CPU against GPU passes.
     bench        The same subsample and LR3. M51 (k 8) and M52 by L-BFGS from the spectral start, M51 from
-                 three random starts, and Adam at three rates; q14.select's rule on the time to the target.
+                 three random starts, and Adam at three rates; q14.select's rule on the time to the target,
+                 over both models and for each model.
     full_fit     M51 (k 8) on the whole training fold from the selected full-fold LR3's spectral start, with
-                 mid-fit checkpoints, the restart check and a projection of checkpoint D's cost. As in
-                 scripts/q1_4/svd.py, a smoke run records the restart check without making it a hard check.
+                 mid-fit checkpoints, the restart check and a projection of checkpoint D's cost. LR3's fit
+                 record predates the games hash, so its provenance is verified by recomputation: its
+                 objective, gradient norm and validation loss on this setup's games must equal the record.
+                 As in scripts/q1_4/svd.py, a smoke run records the restart check without making it a hard
+                 check.
 
 No test-fold outcome is read (scripts.q1_4.logistic.load).
 """
@@ -48,7 +68,7 @@ from typing import NamedTuple
 import numpy as np
 
 from scripts.p0.audit import table
-from scripts.p0.build import peak_memory_mb, sha256
+from scripts.p0.build import REPO, peak_memory_mb, sha256
 from scripts.q1_3 import counting
 from scripts.q1_3.splits import check, finish
 from scripts.q1_4 import logistic as q14
@@ -82,6 +102,7 @@ ADAM_EPOCHS, ADAM_BATCH, ADAM_DECAY = 30, 8192, 10
 SMOKE_ADAM_EPOCHS = 2
 D_FITS, D_SCENARIOS = 44, (250, 600, 1_700)
 TIGHT_PASSES = q14.TIGHT_PASSES
+LR3_F_TOLERANCE, LR3_GRADIENT_TOLERANCE, LR3_VALIDATION_TOLERANCE = 1e-12, 1e-9, 1e-12
 
 
 class Config(NamedTuple):
@@ -355,27 +376,78 @@ def _plain(o):
     return o.tolist() if isinstance(o, np.ndarray) else o.item() if hasattr(o, "item") else str(o)
 
 
+def vector_sha(a: np.ndarray) -> str:
+    return hashlib.sha256(np.ascontiguousarray(a, dtype=np.float64).tobytes()).hexdigest()
+
+
+def code_sha(files: tuple[str, ...] = FILES) -> str:
+    """One SHA-256 over the SHA-256 of each file a result depends on."""
+    return hashlib.sha256(json.dumps({f: sha256(REPO / f) for f in files}, sort_keys=True).encode()).hexdigest()
+
+
+def device_of(data_pass) -> str:
+    """"cuda" for a DevicePass on a CUDA device, else "cpu"."""
+    return data_pass.device.type if isinstance(data_pass, m5_torch.DevicePass) else "cpu"
+
+
+def fingerprint(s: Setup, unit: dict, device: str) -> dict:
+    """What a stored result depends on: the dataset manifests, the training games, the thread count, the
+    device its passes ran on, the code, the library versions (torch's only on CUDA, the one place it
+    computes), and unit, the result's own inputs. JSON-plain, so a fingerprint read back from a record
+    equals a fresh one."""
+    import scipy
+    env = {"python": sys.version.split()[0], "numpy": np.__version__, "scipy": scipy.__version__}
+    if device == "cuda":
+        env.update(m5_torch.versions())
+    data = hashlib.sha256(json.dumps(s.base.data.sources, sort_keys=True, default=str).encode()).hexdigest()
+    fp = {"data_sha256": data, "games_sha": s.games_sha, "threads": s.base.threads, "device": device,
+          "code_sha256": code_sha(), "environment": env, **unit}
+    return json.loads(json.dumps(fp, default=_plain))
+
+
+def reuse(store: tune.Store, key: str, fp: dict, log=None) -> tuple[np.ndarray, dict] | None:
+    """The stored result of key and its vector if its fingerprint equals fp, else None, logging the fields
+    that differ."""
+    r = store.record(key)
+    if r is None:
+        return None
+    old = r.get("fingerprint") or {}
+    if old == fp:
+        if log is not None:
+            log(f"{key}: reused, fingerprint matches")
+        return store.theta(key), r
+    if log is not None:
+        log(f"{key}: stored result not reused, its fingerprint differs in "
+            f"{sorted(k for k in fp.keys() | old.keys() if old.get(k) != fp.get(k))}")
+    return None
+
+
 def fit_key(cfg_key: str, kind: str, rule: float | None) -> str:
     return f"{cfg_key}_{kind}_{'tight' if rule is None else 'early'}"
 
 
 def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info: dict, rule: float | None = None,
         data_pass=None, store: tune.Store | None = None, checkpoint_every: int = 0, max_passes: int = TIGHT_PASSES,
-        phi_ref: np.ndarray | None = None) -> tuple[np.ndarray, dict]:
+        phi_ref: np.ndarray | None = None, log=None) -> tuple[np.ndarray, dict]:
     """One preconditioned L-BFGS fit, to the tight stop when rule is None, else until OD-18's rule triggers.
-    The diagonal scaling uses the factors of phi_ref (default phi0). With a store the fit is saved there;
-    with checkpoint_every as well, phi is saved every checkpoint_every iterations, and a saved checkpoint
-    with the same spec and start resumes the fit."""
+    The diagonal scaling uses the factors of phi_ref (default phi0). With a store, a finished fit of the
+    same key and fingerprint is returned as stored, and a new fit is saved there; with checkpoint_every as
+    well, phi is saved every checkpoint_every iterations, and a saved checkpoint with the same fingerprint
+    resumes the fit."""
     if start_info["games_sha"] != s.games_sha:
         raise ValueError(f"start {start_info['kind']} was fitted on games {start_info['games_sha'][:12]}..., not this "
                          f"setup's {s.games_sha[:12]}... (§7.7 rule 1)")
     key = fit_key(cfg_key, start_info["kind"], rule)
     n = len(s.base.data.train.y)
     data_pass = data_pass or lowrank.cpu_pass(train_problem(s, spec), s.base.threads)
-    sha = spec_sha(spec)
+    fp = fingerprint(s, {"result": "fit", "spec_sha256": spec_sha(spec), "start": start_info, "rule": rule,
+                         "max_passes": max_passes, "phi_ref_sha256": None if phi_ref is None else vector_sha(phi_ref)},
+                     device_of(data_pass))
+    if store is not None and (hit := reuse(store, key, fp, log)) is not None:
+        return hit
     phi_ref = phi0 if phi_ref is None else phi_ref
     resumed = partial(store, key) if store is not None and checkpoint_every else None
-    if resumed is not None and (resumed[0].get("spec_sha256") != sha or resumed[0].get("start_info") != start_info):
+    if resumed is not None and resumed[0].get("fingerprint") != fp:
         resumed = None
     done = resumed[0] if resumed else {"iteration": 0, "passes": 0.0, "seconds": 0.0}
     trace = Trace(spec, data_pass, n)
@@ -385,7 +457,7 @@ def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info
         if store is not None and checkpoint_every and it > 0 and it % checkpoint_every == 0:
             put_partial(store, key, {"key": key, "iteration": done["iteration"] + it, "passes": done["passes"] + tr.passes,
                                      "seconds": done["seconds"] + tr.seconds, "f": tr.trace[-1]["f"],
-                                     "start_info": start_info, "spec_sha256": sha}, tr.phi)
+                                     "start_info": start_info, "fingerprint": fp}, tr.phi)
         return rule is not None and tune.triggered(tr.trace, n, rule)
 
     phi, info = q14.lbfgs(trace, resumed[1] if resumed else phi0, lowrank.diagonal(spec, s.base.column_counts, phi_ref),
@@ -393,7 +465,8 @@ def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info
     run = trace.close(phi)
     last = run["trace"][-1]
     record = {"key": key, "config": cfg_key, "mode": "tight" if rule is None else "early", "rule": rule,
-              "spec": spec_summary(spec), "start_info": start_info, "games": n, "games_sha": s.games_sha, **info,
+              "spec": spec_summary(spec), "start_info": start_info, "games": n, "games_sha": s.games_sha,
+              "device": fp["device"], "fingerprint": fp, **info,
               "iterations": info["iterations"] + done["iteration"], "passes": run["passes"] + done["passes"],
               "seconds": run["seconds"] + done["seconds"]}
     record.update({"seconds_per_pass": record["seconds"] / record["passes"] if record["passes"] else None,
@@ -523,16 +596,18 @@ def residual_eb(counts_a, counts_b, L_a, L_b, L_a_in, L_b_in, prior: float = q14
 
 
 class Context(NamedTuple):
-    """What every stage reads: the arguments, the log, the full-fold setup, the subsample setup, the stage
-    folder, the fit store, the hard checks so far and whether the GPU path runs."""
+    """What every stage reads: the arguments, the log, the full-fold setup (None in a smoke run, so no stage
+    can fit on the full fold), the subsample setup, the stage folder, the fit store, the hard checks so far,
+    and whether the GPU path runs for the subsample stages and for the full fit."""
     args: argparse.Namespace
     log: tune.Log
-    s: Setup
+    s: Setup | None
     sub: Setup | None
     c2: Path
     store: tune.Store
     hard: list
     gpu: bool
+    full_gpu: bool
 
 
 def _sizes(cx: Context) -> dict:
@@ -544,28 +619,25 @@ def subsample_lr3(cx: Context) -> tuple[Reference, dict]:
     """LR3 at the selected penalties on the subsample, fitted tight from its counting solution and stored."""
     sub = cx.sub
     key = f"lr3_g{len(sub.base.data.train.y)}_" + tune.key("LR3", SELECTED, "tight")
-    r = cx.store.record(key)
-    if r is None:
+    fp = fingerprint(sub, {"result": "lr3", "exps": SELECTED, "start": "counting solution of the subsample"}, "cpu")
+    hit = reuse(cx.store, key, fp, cx.log)
+    if hit is None:
         theta, r = tune.fit(sub.base, "LR3", SELECTED, tune.counting_start(sub.base, "LR3"), None,
                             "counting solution of the subsample")
-        r.update(key=key, games=len(sub.base.data.train.y), games_sha=sub.games_sha,
+        r.update(key=key, games=len(sub.base.data.train.y), games_sha=sub.games_sha, device="cpu", fingerprint=fp,
                  finished_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
         cx.store.put(r, theta)
         cx.log(f"subsample LR3 {key}: {r['passes']:.0f} passes, {r['seconds']:.1f} s")
-    elif r.get("games_sha") != sub.games_sha:
-        raise ValueError(f"stored {key} was fitted on other games than this subsample")
-    return Reference(cx.store.theta(key), key, sub.games_sha), r
+        hit = theta, r
+    return Reference(hit[0], key, sub.games_sha), hit[1]
 
 
 def ensure(cx: Context, s: Setup, spec: lowrank.Spec, cfg_key: str, start: tuple[np.ndarray, dict], **kw) -> tuple[np.ndarray, dict]:
-    """The stored fit of this configuration and start if its games and spec match, else a new fit, stored."""
-    phi0, info = start
-    key = fit_key(cfg_key, info["kind"], kw.get("rule"))
-    r = cx.store.record(key)
-    if r is not None and r["games_sha"] == s.games_sha and r["spec"]["sha256"] == spec_sha(spec):
-        return cx.store.theta(key), r
-    phi, r = fit(s, spec, cfg_key, phi0, info, store=cx.store, **kw)
-    cx.log(f"fit {key}: {r['passes']:.0f} passes, {r['seconds']:.1f} s, F/N {r['f_per_game']:.10f}, {r['message']}")
+    """fit with the context's store: the stored fit of this configuration and start if its fingerprint
+    matches, else a new fit, stored."""
+    phi, r = fit(s, spec, cfg_key, *start, store=cx.store, log=cx.log, **kw)
+    cx.log(f"fit {r['key']} on {r['device']}: {r['passes']:.0f} passes, {r['seconds']:.1f} s, F/N {r['f_per_game']:.10f}, "
+           f"{r['message']}")
     return phi, r
 
 
@@ -644,14 +716,15 @@ def stage_equivalence(cx: Context) -> dict:
                        "at most 1", ok=worst_g <= 1),
                  check("two GPU passes bit-identical at every theta", all(c["bit_identical"] for c in out["gpu"].values()), True)]
     else:
-        out["gpu"] = "skipped: CUDA unavailable" if cx.args.device == "cuda" else "skipped: --device cpu"
+        out["gpu"] = ("skipped: CUDA requested but unavailable, CPU fallback allowed" if cx.args.device == "cuda"
+                      else "skipped: --device cpu")
     cx.hard.extend(hard)
     return out
 
 
 def _summary(r: dict) -> dict:
-    keep = ("key", "message", "status", "iterations", "passes", "seconds", "seconds_per_pass", "data_pass_seconds_per_pass",
-            "maps_seconds_per_pass", "f", "f_per_game", "grad_norm", "validation")
+    keep = ("key", "games", "device", "message", "status", "iterations", "passes", "seconds", "seconds_per_pass",
+            "data_pass_seconds_per_pass", "maps_seconds_per_pass", "f", "f_per_game", "grad_norm", "validation")
     return {**{k: r.get(k) for k in keep}, "certificate_max": max(r["diagnostics"]["certificate"]),
             "balance_max": max(r["diagnostics"]["balance"]), "ranks": r["diagnostics"]["ranks"]}
 
@@ -683,6 +756,24 @@ def _starts(spec: lowrank.Spec, runs: dict, finals: dict, n: int) -> dict:
             for name in finals if name.startswith("lbfgs_random")}
 
 
+def _bench_unit(cx: Context, key: str, fp: dict, compute) -> tuple[np.ndarray, dict]:
+    """A benchmark run from the store if its fingerprint matches, else compute() -> (phi, record), stored."""
+    hit = reuse(cx.store, key, fp, cx.log)
+    if hit is not None:
+        return hit
+    phi, r = compute()
+    r.update(key=key, device=fp["device"], fingerprint=fp, finished_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+    cx.store.put(r, phi)
+    cx.log(f"bench {key} on {fp['device']}: {r['passes']:.1f} passes, {r['seconds']:.1f} s")
+    return phi, r
+
+
+def _device_seconds(dp, before: dict) -> dict:
+    """A DevicePass's timing since the snapshot before, per pass."""
+    calls = dp.timing["calls"] - before["calls"]
+    return {"calls": calls, **{k: (dp.timing[k] - before[k]) / calls if calls else None for k in ("upload", "compute", "download")}}
+
+
 def stage_bench(cx: Context) -> dict:
     sub, sizes = cx.sub, _sizes(cx)
     n = len(sub.base.data.train.y)
@@ -698,33 +789,48 @@ def stage_bench(cx: Context) -> dict:
         spectral = spectral_start(spec, ref)
         starts = {"spectral": spectral, **({f"random{s}": random_start(spec, ref, s) for s in RANDOM_SEEDS} if model == "M51" else {})}
         runs, finals, best = {}, {}, None
+        unit = {"result": "bench", "config": config_key(cfg), "spec_sha256": spec_sha(spec), "preconditioner": spectral[1]}
 
         def score(phi):
             return validate(sub, spec, phi)
 
+        def lbfgs_run(device, phi0, info, reference):
+            trace = Trace(spec, passes[device], n, score, reference)
+            before = dict(passes[device].timing) if device == "cuda" else None
+            phi, scipy_info = q14.lbfgs(trace, phi0, lowrank.diagonal(spec, sub.base.column_counts, spectral[0]),
+                                        sizes["max_passes"])
+            r = {"optimizer": "lbfgs", **_run(trace, phi, scipy_info, info, n)}
+            if device == "cuda":
+                r.update(device_seconds_per_pass=_device_seconds(passes[device], before), device_peak_mb=passes[device].peak_mb())
+            return phi, r
+
+        def adam_run(rate, reference):
+            trace = Trace(spec, passes["cpu"], n, score, reference)
+            phi, info = adam(trace, sub, spec, spectral[0], rate, sizes["adam_epochs"])
+            return phi, {"optimizer": "adam", **_run(trace, phi, info, spectral[1], n)}
+
         lbfgs = [(f"lbfgs_{name}_cpu", "cpu", name) for name in starts] + ([("lbfgs_spectral_cuda", "cuda", "spectral")] if cx.gpu else [])
         for run_name, device, name in lbfgs:
             phi0, info = starts[name]
-            trace = Trace(spec, passes[device], n, score, best)
-            phi, scipy_info = q14.lbfgs(trace, phi0, lowrank.diagonal(spec, sub.base.column_counts, spectral[0]),
-                                        sizes["max_passes"])
-            runs[run_name] = {"optimizer": "lbfgs", "device": device, **_run(trace, phi, scipy_info, info, n)}
-            finals[run_name] = phi
+            fp = fingerprint(sub, {**unit, "run": run_name, "optimizer": "lbfgs", "start": info, "reference": best,
+                                   "max_passes": sizes["max_passes"]}, device)
+            finals[run_name], runs[run_name] = _bench_unit(cx, f"bench_{config_key(cfg)}_{run_name}", fp,
+                                                           lambda: lbfgs_run(device, phi0, info, best))
             best = runs[run_name]["f"] if best is None else min(best, runs[run_name]["f"])
-            cx.log(f"bench {model} {run_name}: {runs[run_name]['passes']:.0f} passes, {runs[run_name]['seconds']:.1f} s")
         for rate in ADAM_RATES:
-            trace = Trace(spec, passes["cpu"], n, score, best)
-            phi, info = adam(trace, sub, spec, spectral[0], rate, sizes["adam_epochs"])
-            runs[f"adam_{rate:g}"] = {"optimizer": "adam", "device": "cpu", **_run(trace, phi, info, spectral[1], n)}
-            cx.log(f"bench {model} adam_{rate:g}: {runs[f'adam_{rate:g}']['seconds']:.1f} s")
+            run_name = f"adam_{rate:g}"
+            fp = fingerprint(sub, {**unit, "run": run_name, "optimizer": "adam", "start": spectral[1], "reference": best,
+                                   "rate": rate, "epochs": sizes["adam_epochs"], "batch": ADAM_BATCH, "decay_epochs": ADAM_DECAY,
+                                   "seed": 0}, "cpu")
+            finals[run_name], runs[run_name] = _bench_unit(cx, f"bench_{config_key(cfg)}_{run_name}", fp,
+                                                           lambda: adam_run(rate, best))
         ref_run = min((k for k, r in runs.items() if r["optimizer"] == "lbfgs"), key=lambda k: runs[k]["f"])
         f_star, val_star = runs[ref_run]["f"], runs[ref_run]["validation"]
         for r in runs.values():
             r["to_target"] = _target(r, f_star, val_star, n)
             r["final_gap"] = (r["f"] - f_star) / n
         models[model] = {"config": config_key(cfg), "spec": spec_summary(spec), "f_star": f_star, "validation_star": val_star,
-                         "reference_run": ref_run, "runs": runs, "starts": _starts(spec, runs, finals, n),
-                         "device_peak_mb": passes["cuda"].peak_mb() if cx.gpu else None}
+                         "reference_run": ref_run, "runs": runs, "starts": _starts(spec, runs, finals, n)}
         cx.hard.extend(check(f"bench {model} {k}: not ended by the pass cap", int(r["status"]), "not 1", ok=int(r["status"]) != 1)
                        for k, r in runs.items() if r["optimizer"] == "lbfgs")
     times: dict[str, dict] = {}
@@ -736,11 +842,17 @@ def stage_bench(cx: Context) -> dict:
             t = None if r["to_target"] is None else r["to_target"]["seconds"]
             have = times.setdefault(family, {}).get(model)
             times[family][model] = t if have is None else have if t is None else min(have, t)
+    per_model = {m: q14.select({f: {m: t[m]} for f, t in times.items() if m in t}) for m in models}
     return {"games": n, "games_sha": sub.games_sha, "adam": {"rates": ADAM_RATES, "epochs": sizes["adam_epochs"], "batch": ADAM_BATCH},
-            "models": models, "selection": {"times": times, **q14.select(times)}}
+            "models": models, "selection": {"times": times, **q14.select(times), "per_model": per_model}}
 
 
-def stage_full_fit(cx: Context) -> dict:
+def full_fold_lr3(cx: Context) -> tuple[Reference | None, dict]:
+    """The selected full-fold LR3 of tuning.json with its provenance verified on this setup. LR fit records
+    predate the games hash, so the check is by recomputation: tuning.json's manifests and training-game count
+    equal this load's, and the stored theta's LR3 objective, gradient norm and validation loss on this setup's
+    games equal its record. An objective summed over other games would not agree to 1e-12, so the setup's
+    games_sha is given to the start only when every check passes; otherwise the Reference is None."""
     s = cx.s
     n = len(s.base.data.train.y)
     tuning = json.loads((cx.args.out / "tuning.json").read_text(encoding="utf-8"))
@@ -749,21 +861,57 @@ def stage_full_fit(cx: Context) -> dict:
     r3 = lr3_store.record(key3)
     if r3 is None:
         raise SystemExit(f"{key3} is missing from {cx.args.out / 'fits'} or its SHA-256 does not match; run scripts.q1_4.tune --tune")
-    cx.hard.extend([check("selected full-fold LR3 present with matching SHA-256", key3, key3),
-                    check("tuning.json train games equal this setup's", tuning["train_games"], n)])
-    ref = Reference(lr3_store.theta(key3), key3, s.games_sha)
+    theta = lr3_store.theta(key3)
+    f, g = logistic.loss_grad(tune.problem(s.base, "LR3", r3["exps"]), theta, s.base.threads)
+    grad_norm, val = float(np.linalg.norm(g)), tune.validate(s.base, "LR3", theta)
+    rel_f, rel_g = abs(f - r3["f"]) / abs(r3["f"]), abs(grad_norm - r3["grad_norm"]) / r3["grad_norm"]
+    d_val = abs(val - r3["validation"])
+    hard = [check("selected full-fold LR3 present with matching SHA-256", key3, key3),
+            check("selected full-fold LR3 at the selected penalties", r3["exps"], SELECTED),
+            check("tuning.json's dataset manifests equal this load's", tuning.get("sources"),
+                  json.loads(json.dumps(s.base.data.sources, default=_plain))),
+            check("tuning.json train games equal this setup's", tuning["train_games"], n),
+            check("LR3 provenance: objective recomputed on this setup's training games against its record, relative "
+                  "difference", rel_f, f"at most {LR3_F_TOLERANCE:g}", ok=rel_f <= LR3_F_TOLERANCE),
+            check("LR3 provenance: gradient norm recomputed against its record, relative difference", rel_g,
+                  f"at most {LR3_GRADIENT_TOLERANCE:g}", ok=rel_g <= LR3_GRADIENT_TOLERANCE),
+            check("LR3 provenance: validation loss recomputed against its record", d_val,
+                  f"at most {LR3_VALIDATION_TOLERANCE:g}", ok=d_val <= LR3_VALIDATION_TOLERANCE)]
+    cx.hard.extend(hard)
+    ok = all(h["ok"] for h in hard)
+    provenance = {"key": key3, "theta_sha256": r3["theta_sha256"], "f_record": r3["f"], "f_recomputed": f, "f_relative": rel_f,
+                  "grad_norm_record": r3["grad_norm"], "grad_norm_recomputed": grad_norm, "grad_norm_relative": rel_g,
+                  "validation_record": r3["validation"], "validation_recomputed": val, "validation_difference": d_val,
+                  "games_sha": s.games_sha if ok else None,
+                  "games_sha_source": ("verified by recomputation on this setup's training games" if ok else
+                                       "not verified: a provenance check failed, so no fit starts from this LR3")}
+    return (Reference(theta, key3, s.games_sha) if ok else None), provenance
+
+
+def stage_full_fit(cx: Context) -> dict:
+    if cx.args.smoke:
+        s, (ref, _) = cx.sub, subsample_lr3(cx)
+        lr3 = {"key": ref.key, "games_sha": ref.games_sha,
+               "games_sha_source": "smoke run: LR3 fitted on the smoke subsample; no fit runs on the full fold"}
+    else:
+        s = cx.s
+        ref, lr3 = full_fold_lr3(cx)
+        if ref is None:
+            return {"lr3": lr3, "fit": None, "not_run": "the selected LR3's provenance did not verify"}
+    n = len(s.base.data.train.y)
     cfg = check_config(Config("M51", k=8))
     spec = spec_for(s, cfg)
-    device = m5_torch.DevicePass(train_problem(s, spec), "cuda") if cx.gpu else None
+    device = m5_torch.DevicePass(train_problem(s, spec), "cuda") if cx.full_gpu else None
     phi, r = ensure(cx, s, spec, config_key(cfg), spectral_start(spec, ref), checkpoint_every=CHECKPOINT_EVERY, data_pass=device)
     if "restart" not in r:
         phi, r = confirm(s, spec, config_key(cfg), phi, r, device)
         cx.store.put(r, phi)
     cx.hard.append(check("full fit: not ended by the pass cap", int(r["status"]), "not 1", ok=int(r["status"]) != 1))
     rescore = None
-    if cx.gpu:
+    if r["device"] == "cuda":
         f_cpu = lowrank.objective(spec, lowrank.cpu_pass(train_problem(s, spec), s.base.threads), phi)[0]
-        rescore = {"f_cpu": f_cpu, "f_record": r["f"], "relative": abs(f_cpu - r["f"]) / abs(f_cpu), "device_peak_mb": device.peak_mb()}
+        rescore = {"f_cpu": f_cpu, "f_record": r["f"], "relative": abs(f_cpu - r["f"]) / abs(f_cpu),
+                   "device_peak_mb": device.peak_mb() if device is not None else None}
         cx.hard.append(check("full fit on the GPU: F rescored on the CPU, relative difference", rescore["relative"],
                              f"at most {GPU_F_TOLERANCE:g}", ok=rescore["relative"] <= GPU_F_TOLERANCE))
     if not cx.args.smoke:
@@ -771,10 +919,7 @@ def stage_full_fit(cx: Context) -> dict:
                              r["restart"]["validation_change"], f"below {tune.RESTART_TOLERANCE:g}", ok=r["restart"]["ok"]))
     per_iteration = r["seconds"] / max(r["iterations"], 1)
     scenarios = {"measured": r["iterations"], **{str(i): i for i in D_SCENARIOS}}
-    return {"lr3": {"key": key3, "theta_sha256": r3["theta_sha256"], "games_sha_source":
-                    "the setup's: scripts.q1_4.tune fits LR3 on the whole training fold that scripts.q1_4.logistic.load "
-                    "returns, and tuning.json's train games are checked against this setup's"},
-            "device": "cuda" if cx.gpu else "cpu", "cpu_rescore": rescore,
+    return {"lr3": lr3, "games": n, "device": r["device"], "cpu_rescore": rescore,
             "fit": {**_summary(r), "resumed": r["resumed"], "restart": r["restart"],
                     "restart_rounds": len(r.get("restart_rounds", [r["restart"]]))},
             "seconds_per_iteration": per_iteration,
@@ -789,41 +934,61 @@ def c2_dir(args) -> Path:
     return args.out / ("m5_smoke" if args.smoke else "m5") / "c2"
 
 
+def preflight(args) -> dict:
+    """The devices the run will use, after the checks that must pass before any data is read: a smoke run's
+    subsample is at most SMOKE_GAMES, and CUDA requested but unavailable stops the run unless
+    --allow-cpu-fallback is given."""
+    games = args.games or (SMOKE_GAMES if args.smoke else FULL_GAMES)
+    if args.smoke and games > SMOKE_GAMES:
+        raise SystemExit(f"--smoke runs on at most {SMOKE_GAMES:,} games; --games {games:,} would make it a real run")
+    full = args.full_fit_device or args.device
+    cuda = "cuda" in (args.device, full) and m5_torch.available("cuda")
+    if "cuda" in (args.device, full) and not cuda and not args.allow_cpu_fallback:
+        raise SystemExit("CUDA was requested, but torch reports no CUDA device (torch missing, a CPU-only build or no "
+                         "driver). Install a CUDA build of torch, ask for --device cpu, or pass --allow-cpu-fallback to "
+                         "run the GPU parts on the CPU and record them as CPU runs.")
+    out = {"device_requested": args.device, "device_actual": "cuda" if args.device == "cuda" and cuda else "cpu",
+           "full_fit_device_requested": full, "full_fit_device_actual": "cuda" if full == "cuda" and cuda else "cpu"}
+    out["cpu_fallback"] = (out["device_requested"], out["full_fit_device_requested"]) != (out["device_actual"], out["full_fit_device_actual"])
+    return {**out, "subsample_games": games}
+
+
+def _write(path: Path, r: dict) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(r, indent=1, default=_plain), encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def run(args, data: q14.Data, reference_tau2, log: tune.Log) -> dict:
-    """Every requested stage in order, reusing finished ones, and the combined record."""
+    """Every requested stage in order, each recomputed from the stored units whose fingerprints match, and the
+    combined record. A failed hard check stops the later stages."""
     t0 = time.time()
+    pre = preflight(args)
+    games = pre["subsample_games"]
+    devices = {k: v for k, v in pre.items() if k != "subsample_games"}
     c2 = c2_dir(args)
     s = make_setup(data, reference_tau2, args.threads)
     wanted = [st for st in STAGES if st in args.stages.split(",")]
-    redo = set(filter(None, args.redo.split(",")))
-    stage_dir = c2 / "stages"
+    stage_dir = c2 / "stages" / args.name
     stage_dir.mkdir(parents=True, exist_ok=True)
-    todo = [st for st in wanted if st in redo or not (stage_dir / f"{st}.json").exists()]
     sub = None
-    games = args.games or (SMOKE_GAMES if args.smoke else FULL_GAMES)
-    if {"equivalence", "bench"} & set(todo):
+    if {"equivalence", "bench"} & set(wanted) or (args.smoke and "full_fit" in wanted):
         sub = subset(s, splits.subsample(data.rowid, np.ones(len(data.train.y), bool), games, SUBSAMPLE_KEYS[0]))
-    gpu = args.device == "cuda" and m5_torch.available("cuda")
-    cx = Context(args, log, s, sub, c2, tune.Store(c2 / "fits"), list(s.base.hard), gpu)
-    log(f"setup: {len(data.train.y):,} training games; stages {wanted}, to run {todo}; gpu {gpu}")
+    cx = Context(args, log, None if args.smoke else s, sub, c2, tune.Store(c2 / "fits"), list(s.base.hard),
+                 devices["device_actual"] == "cuda", devices["full_fit_device_actual"] == "cuda")
+    log(f"setup: {len(data.train.y):,} training games, subsample {games:,}; stages {wanted}; devices {devices}")
     results, skipped = {}, []
-    for st in STAGES:
-        path = stage_dir / f"{st}.json"
-        if st in todo and any(not h["ok"] for h in cx.hard):
+    for st in wanted:
+        if any(not h["ok"] for h in cx.hard):
             skipped.append(st)
             log(f"stage {st} not run: an earlier hard check failed")
             continue
-        if st in todo:
-            ts, before = time.time(), len(cx.hard)
-            results[st] = RUNNERS[st](cx)
-            results[st].update(seconds=round(time.time() - ts, 1), hard=cx.hard[before:])
-            path.write_text(json.dumps(results[st], default=_plain), encoding="utf-8")
-            log(f"stage {st} done in {results[st]['seconds']:.0f} s")
-        elif st in wanted and path.exists():
-            results[st] = json.loads(path.read_text(encoding="utf-8"))
-            cx.hard.extend(results[st].get("hard", []))
-            log(f"stage {st} reused from {path}")
-    r = {"hard": cx.hard, "sources": data.sources, "smoke": args.smoke, "device": args.device, "threads": args.threads,
+        ts, before = time.time(), len(cx.hard)
+        results[st] = RUNNERS[st](cx)
+        results[st].update(seconds=round(time.time() - ts, 1), hard=cx.hard[before:], finished_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+        _write(stage_dir / f"{st}.json", results[st])
+        log(f"stage {st} done in {results[st]['seconds']:.0f} s")
+    r = {"hard": cx.hard, "sources": data.sources, "name": args.name, "smoke": args.smoke, **devices, "threads": args.threads,
          "train_games": len(data.train.y), "validation_games": len(data.validation.y), "subsample_games": games,
          "subsample_key": hex(SUBSAMPLE_KEYS[0]), "setup": {"mu_source": s.info["mu_source"], "games_sha": s.games_sha,
                                                               "penalties": s.base.pen},
@@ -841,6 +1006,9 @@ def render(r: dict) -> str:
     lines = report.provenance(r, "Q1.4 M5 checkpoint C2: equivalence, benchmark and one full-scale fit", "python -m scripts.q1_4.m5")
     if r["smoke"]:
         lines += ["**Smoke run.** Synthetic sizes and early settings; nothing here is a result.", ""]
+    lines += [f"Devices: the subsample stages asked for {r['device_requested']} and ran on {r['device_actual']}; the full fit "
+              f"asked for {r['full_fit_device_requested']} and ran on {r['full_fit_device_actual']}."
+              + (" **CPU fallback: a part requested on CUDA ran on the CPU.**" if r["cpu_fallback"] else ""), ""]
     if r.get("skipped_stages"):
         lines += [f"**Stopped early.** {', '.join(r['skipped_stages'])} did not run because an earlier hard check failed.", ""]
     st = r["stages"]
@@ -856,25 +1024,34 @@ def render(r: dict) -> str:
                   f"{e['gpu'] if isinstance(e['gpu'], str) else 'compared at ' + str(len(e['gpu'])) + ' points'}.", ""]
     if "bench" in st:
         b = st["bench"]
-        rows = [[model, name, _num(x["passes"], ",.1f"), _num(x["seconds"], ".1f"), _num(x["seconds_per_pass"], ".3f"),
+        rows = [[model, name, x["device"], _num(x["passes"], ",.1f"), _num(x["seconds"], ".1f"), _num(x["seconds_per_pass"], ".3f"),
+                 _num(x["data_pass_seconds_per_pass"], ".3f"), _num(x["maps_seconds_per_pass"], ".3f"),
                  _num(x["games_per_second"], ",.0f"), _num(x["peak_private_mb"], ",.0f"), _num(x["final_gap"], ".2e"),
                  report.reached(x["to_target"])]
                 for model, m in b["models"].items() for name, x in m["runs"].items()]
         sel = b["selection"]
         lines += ["## Optimizer benchmark", "",
                   f"{b['games']:,} games; Adam {b['adam']['epochs']} epochs of batch {b['adam']['batch']:,}.", "",
-                  table(["Model", "Run", "Passes", "Seconds", "s / pass", "Games / s", "Peak MB", "Final gap / N", "To target"], rows), "",
-                  f"**Winner: {sel['winner']}.** {sel['reason']}.", ""]
+                  table(["Model", "Run", "Device", "Passes", "Seconds", "s / pass", "Pass s", "Maps s", "Games / s", "Peak MB",
+                         "Final gap / N", "To target"], rows), "",
+                  f"**Winner over both models: {sel['winner']}.** {sel['reason']}.", ""]
+        lines += [f"- {model}: {p['winner']}. {p['reason']}." for model, p in sel.get("per_model", {}).items()] + [""]
     if "full_fit" in st:
         f = st["full_fit"]
         fit_ = f["fit"]
-        lines += ["## Full-scale fit (M51, k = 8)", "",
-                  f"From the spectral start of `{f['lr3']['key']}`: {fit_['iterations']:,} iterations, {fit_['passes']:,.0f} passes, "
-                  f"{fit_['seconds']:,.0f} s ({f['seconds_per_iteration']:.2f} s per iteration), {fit_['message']}. Restart check: "
-                  f"validation moved {fit_['restart']['validation_change']:.2e}.", "",
-                  table(["Iterations per fit", "Checkpoint D, 44 fits (hours)"],
-                        [[f"{name} ({f['projection']['iterations'][name]:,})", f"{h:.1f}"]
-                         for name, h in f["projection"]["hours"].items()]), ""]
+        prov = f["lr3"]
+        lines += ["## Full-scale fit (M51, k = 8)", "", f"LR3 start `{prov['key']}`: {prov['games_sha_source']}."
+                  + (f" Objective relative difference {prov['f_relative']:.1e}, gradient norm {prov['grad_norm_relative']:.1e}, "
+                     f"validation {prov['validation_difference']:.1e}." if "f_relative" in prov else ""), ""]
+        if fit_ is None:
+            lines += [f"**Not run:** {f['not_run']}.", ""]
+        else:
+            lines += [f"On {f['device']}, {fit_['games']:,} games: {fit_['iterations']:,} iterations, {fit_['passes']:,.0f} passes, "
+                      f"{fit_['seconds']:,.0f} s ({f['seconds_per_iteration']:.2f} s per iteration), {fit_['message']}. Restart "
+                      f"check: validation moved {fit_['restart']['validation_change']:.2e} over {fit_['restart_rounds']} round(s).", "",
+                      table(["Iterations per fit", "Checkpoint D, 44 fits (hours)"],
+                            [[f"{name} ({f['projection']['iterations'][name]:,})", f"{h:.1f}"]
+                             for name, h in f["projection"]["hours"].items()]), ""]
     return "\n".join(lines + report.run_lines(r))
 
 
@@ -882,32 +1059,37 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--report", action="store_true", help="write m5.md from m5.json; reads no data")
     ap.add_argument("--stages", default=",".join(STAGES))
-    ap.add_argument("--redo", default="", help="comma-separated stages to recompute even if their JSON exists")
     ap.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    ap.add_argument("--full-fit-device", choices=("cpu", "cuda"), help="the full fit's device, default --device")
+    ap.add_argument("--allow-cpu-fallback", action="store_true",
+                    help="if CUDA is requested but unavailable, run the GPU parts on the CPU instead of stopping")
     ap.add_argument("--threads", type=int, default=6)
-    ap.add_argument("--games", type=int, help=f"subsample size, default {FULL_GAMES:,} ({SMOKE_GAMES:,} with --smoke)")
+    ap.add_argument("--games", type=int, help=f"subsample size, default {FULL_GAMES:,} ({SMOKE_GAMES:,} with --smoke, its cap)")
     ap.add_argument("--root", type=Path, default=dataset.ROOT)
     ap.add_argument("--out", type=Path, default=Path("outputs/q1_4"))
-    ap.add_argument("--smoke", action="store_true", help="tiny sizes for an end-to-end check; never a result")
+    ap.add_argument("--name", default="m5", help="stem of the run's record, log and stage folder")
+    ap.add_argument("--smoke", action="store_true", help=f"every stage on at most {SMOKE_GAMES:,} games; never a result")
     args = ap.parse_args(argv)
     c2 = c2_dir(args)
     if args.report:
-        md = render(json.loads((c2 / "m5.json").read_text(encoding="utf-8")))
-        (c2 / "m5.md").write_text(md, encoding="utf-8")
-        print(f"wrote {c2 / 'm5.md'}")
+        md = render(json.loads((c2 / f"{args.name}.json").read_text(encoding="utf-8")))
+        (c2 / f"{args.name}.md").write_text(md, encoding="utf-8")
+        print(f"wrote {c2 / f'{args.name}.md'}")
         return
     if os.environ.get("OPENBLAS_NUM_THREADS") != "1":
         ap.error("set OPENBLAS_NUM_THREADS=1 first: OpenBLAS thread buffers would count against the memory hard check")
+    pre = preflight(args)
     t0 = time.time()
-    log = tune.Log(c2 / "logs" / "m5.log")
-    log(f"start: stages {args.stages}, redo {args.redo or 'none'}, device {args.device}, smoke {args.smoke}")
+    log = tune.Log(c2 / "logs" / f"{args.name}.log")
+    log(f"start: stages {args.stages}, smoke {args.smoke}, threads {args.threads}, {pre}")
     data = q14.load(args.root, json.loads(q14.SELECTION.read_text(encoding="utf-8")))
     reference = json.loads(q14.REFERENCE.read_text(encoding="utf-8"))["primary"]["families"][q14.SP]["tau2"]
     r = run(args, data, reference, log)
     r["run"]["seconds_with_load"] = round(time.time() - t0, 1)
-    (c2 / "m5.json").write_text(json.dumps(r, indent=1, default=_plain), encoding="utf-8")
+    _write(c2 / f"{args.name}.json", r)
     failed = [h["check"] for h in r["hard"] if not h["ok"]]
-    log(f"wrote {c2 / 'm5.json'}; hard checks failed: {failed or 'none'}. Markdown: python -m scripts.q1_4.m5 --report")
+    log(f"wrote {c2 / f'{args.name}.json'}; hard checks failed: {failed or 'none'}. Markdown: python -m scripts.q1_4.m5 --report "
+        f"--name {args.name}")
     sys.exit(1 if failed else 0)
 
 

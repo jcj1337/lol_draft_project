@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 
 import numpy as np
 
@@ -34,13 +35,23 @@ def available(device: str) -> bool:
     return device == "cpu" or (device.startswith("cuda") and torch.cuda.is_available())
 
 
+def versions() -> dict:
+    """torch's version, the CUDA version it was built for and the name of CUDA device 0, which a GPU result
+    depends on."""
+    import torch
+    return {"torch": torch.__version__, "torch_cuda": torch.version.cuda, "cuda_device": torch.cuda.get_device_name(0)}
+
+
 class DevicePass:
     """theta -> (F, gradient on theta) for problem on a torch device.
 
     Scatters use index_add_ under torch.use_deterministic_algorithms(True), set here for the process.
     Checkpoint C2 must confirm that two passes on the GPU give bit-identical results; if index_add_ is not
     deterministic there, the fallback is a torch.sort of each table's column indices, computed once,
-    followed by segment_reduce."""
+    followed by segment_reduce.
+
+    timing accumulates, over calls, the seconds spent moving theta to the device, computing, and moving F
+    and the gradient back, each measured after a device synchronization."""
 
     def __init__(self, problem: Problem, device: str = "cuda", chunk: int = 1 << 20):
         import torch
@@ -57,6 +68,11 @@ class DevicePass:
         self.patch = put(problem.patch, torch.int64)
         self.offset = put(problem.offset, torch.float64)
         self.y = put(problem.y, torch.float64)
+        self.timing = {"calls": 0, "upload": 0.0, "compute": 0.0, "download": 0.0}
+
+    def _sync(self) -> None:
+        if self.device.type == "cuda":
+            self.torch.cuda.synchronize(self.device)
 
     def peak_mb(self) -> float | None:
         """The peak memory torch has allocated on this pass's CUDA device, in MB; None off CUDA."""
@@ -80,7 +96,10 @@ class DevicePass:
 
     def __call__(self, theta: np.ndarray) -> tuple[float, np.ndarray]:
         torch = self.torch
+        t0 = time.perf_counter()
         th = torch.as_tensor(np.ascontiguousarray(theta, dtype=np.float64)).to(self.device)
+        self._sync()
+        t1 = time.perf_counter()
         grad = torch.zeros_like(th)
         loss = torch.zeros((), dtype=torch.float64, device=self.device)
         for start in range(0, len(self.y), self.chunk):
@@ -96,9 +115,15 @@ class DevicePass:
             r = torch.exp(-torch.logaddexp(zero, -eta)) - y
             for col, sign in self._columns(c, p):
                 grad.index_add_(0, col, r * sign)
+        self._sync()
+        t2 = time.perf_counter()
+        g, f = grad.cpu().numpy(), float(loss.item())
+        t3 = time.perf_counter()
+        for name, seconds in (("upload", t1 - t0), ("compute", t2 - t1), ("download", t3 - t2)):
+            self.timing[name] += seconds
+        self.timing["calls"] += 1
         theta = np.asarray(theta, dtype=np.float64)
-        g = grad.cpu().numpy()
-        return float(loss.item() + 0.5 * np.sum(self.penalty * theta * theta)), g + self.penalty * theta
+        return f + 0.5 * float(np.sum(self.penalty * theta * theta)), g + self.penalty * theta
 
 
 def check(device: str = "cuda") -> dict:
@@ -117,8 +142,10 @@ def check(device: str = "cuda") -> dict:
     if device.startswith("cuda") and torch.cuda.is_available():
         torch.zeros(1, device=device)
         arch = torch.cuda.get_arch_list()
-        out.update({"device_name": torch.cuda.get_device_name(device), "arch_list": arch, "sm_86": "sm_86" in arch,
-                    "peak_private_mb_after_cuda": peak_memory_mb().get("peak_private_mb")})
+        free, total = torch.cuda.mem_get_info(device)
+        out.update({"device_name": torch.cuda.get_device_name(device), "capability": torch.cuda.get_device_capability(device),
+                    "arch_list": arch, "sm_86": "sm_86" in arch, "vram_free_mb": round(free / 2 ** 20),
+                    "vram_total_mb": round(total / 2 ** 20), "peak_private_mb_after_cuda": peak_memory_mb().get("peak_private_mb")})
     return out
 
 

@@ -1,0 +1,26 @@
+{
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "device": "cuda",
+ "torch": "2.14.1+cu132",
+ "torch_cuda": "13.2",
+ "cuda_available": true,
+ "peak_private_mb_before_cuda": 916,
+ "device_name": "NVIDIA GeForce RTX 3060",
+ "capability": [
+  8,
+  6
+ ],
+ "arch_list": [
+  "sm_75",
+  "sm_80",
+  "sm_86",
+  "sm_90",
+  "sm_100",
+  "sm_120"
+ ],
+ "sm_86": true,
+ "vram_free_mb": 11237,
+ "vram_total_mb": 12288,
+ "peak_private_mb_after_cuda": 1187
+}
