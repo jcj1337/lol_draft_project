@@ -51,6 +51,16 @@ for the load's hard checks and counts, and no fit runs on it.
                  check.
 
 No test-fold outcome is read (scripts.q1_4.logistic.load).
+
+Checkpoint C2.1 (Q1.4_M5, C21.2 to C21.6). A real run belongs to an execution plan: --plan and --experiment name
+its entry, its arguments must equal the entry's, and scripts.q1_4.m5_guard's gate lets it start only when every
+experiment it requires is completed under the current code and data; the outcome goes to the plan's ledger.
+Only --smoke runs need no plan. A watchdog (m5_guard.CPU_POLICY or GPU_POLICY) is polled at every L-BFGS iteration,
+restart check and certificate group: the pause file, Ctrl+C or a resource breach saves the fit's checkpoint and
+exits 4, and the same command resumes. Exit codes: 0 completed, 1 a hard check failed, 2 usage, 3 blocked by a
+gate, 4 interrupted, 5 crashed, 6 too little free memory. The certificate checks are D-119's (certificate_checks)
+and the CPU/GPU gradient check is D-120's (gpu_checks); a GPU run records D-121's memory checks instead of the
+1,500 MB rule.
 """
 from __future__ import annotations
 
@@ -72,7 +82,7 @@ from scripts.p0.build import REPO, peak_memory_mb, sha256
 from scripts.q1_3 import counting
 from scripts.q1_3.splits import check, finish
 from scripts.q1_4 import logistic as q14
-from scripts.q1_4 import m5_torch, pooled, report, tune
+from scripts.q1_4 import m5_guard, m5_torch, pooled, report, tune
 from scripts.q1_4 import spectral as sp
 from src import dataset, logistic, lowrank, splits
 from src.logistic import GROUP_BLOCK, GROUPS
@@ -90,13 +100,16 @@ FIELD = {"k": "k", "F": "eF", "S": "eS", "R": "eR", "T": "eT"}
 
 FILES = ("scripts/q1_4/m5.py", "scripts/q1_4/m5_torch.py", "src/lowrank.py", "src/logistic.py", "scripts/q1_4/spectral.py",
          "scripts/q1_4/tune.py", "scripts/q1_4/logistic.py", "scripts/q1_4/pooled.py", "scripts/q1_3/counting.py")
+WATCHDOG: m5_guard.Watchdog | None = None
 STAGES = ("equivalence", "bench", "full_fit")
 SELECTED = {"S": 0, "L": -1, "X": -1, "A": -1}
 BLOCK_CLASS = {"lane": "L", "cross_role": "X", "ally": "A"}
 FULL_GAMES, SMOKE_GAMES = 1_000_000, 3_000
 EQUIVALENCE_K = 32
 EQUIVALENCE_GAP, CERTIFICATE_TOLERANCE, LIMIT_TOLERANCE = 1e-8, 1e-6, 1e-12
+STATIONARITY_RELATIVE = 1e-12
 GPU_F_TOLERANCE, GPU_RELATIVE, GPU_ABSOLUTE = 1e-12, 1e-10, 1e-14
+GPU_NORM_RELATIVE = 1e-12
 ADAM_RATES = (1e-3, 3e-3, 1e-2)
 ADAM_EPOCHS, ADAM_BATCH, ADAM_DECAY = 30, 8192, 10
 SMOKE_ADAM_EPOCHS = 2
@@ -446,22 +459,36 @@ def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info
     if store is not None and (hit := reuse(store, key, fp, log)) is not None:
         return hit
     phi_ref = phi0 if phi_ref is None else phi_ref
-    resumed = partial(store, key) if store is not None and checkpoint_every else None
+    resumed = partial(store, key) if store is not None else None
     if resumed is not None and resumed[0].get("fingerprint") != fp:
         resumed = None
     done = resumed[0] if resumed else {"iteration": 0, "passes": 0.0, "seconds": 0.0}
     trace = Trace(spec, data_pass, n)
 
+    def save(tr: Trace) -> None:
+        it = len(tr.trace) - 1
+        put_partial(store, key, {"key": key, "iteration": done["iteration"] + it, "passes": done["passes"] + tr.passes,
+                                 "seconds": done["seconds"] + tr.seconds, "f": tr.trace[-1]["f"],
+                                 "start_info": start_info, "fingerprint": fp}, tr.phi)
+
     def stop(tr: Trace) -> bool:
         it = len(tr.trace) - 1
         if store is not None and checkpoint_every and it > 0 and it % checkpoint_every == 0:
-            put_partial(store, key, {"key": key, "iteration": done["iteration"] + it, "passes": done["passes"] + tr.passes,
-                                     "seconds": done["seconds"] + tr.seconds, "f": tr.trace[-1]["f"],
-                                     "start_info": start_info, "fingerprint": fp}, tr.phi)
+            save(tr)
+        if WATCHDOG is not None:
+            WATCHDOG.poll()
         return rule is not None and tune.triggered(tr.trace, n, rule)
 
-    phi, info = q14.lbfgs(trace, resumed[1] if resumed else phi0, lowrank.diagonal(spec, s.base.column_counts, phi_ref),
-                          max_passes, stop)
+    try:
+        phi, info = q14.lbfgs(trace, resumed[1] if resumed else phi0, lowrank.diagonal(spec, s.base.column_counts, phi_ref),
+                              max_passes, stop)
+    except (KeyboardInterrupt, m5_guard.Interrupt) as e:
+        # D-122: an interrupted fit keeps its last iterate as a checkpoint, so a rerun resumes it.
+        if store is not None and trace.phi is not None and len(trace.trace) > 1:
+            save(trace)
+            if log is not None:
+                log(f"{key}: interrupted at iteration {done['iteration'] + len(trace.trace) - 1}; checkpoint saved")
+        raise m5_guard.Interrupt(str(e) or "Ctrl+C") from e
     run = trace.close(phi)
     last = run["trace"][-1]
     record = {"key": key, "config": cfg_key, "mode": "tight" if rule is None else "early", "rule": rule,
@@ -484,12 +511,19 @@ def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info
     return phi, record
 
 
+def _poll(*_) -> bool:
+    """A stop callback that never stops a run but lets the watchdog interrupt it (D-122)."""
+    if WATCHDOG is not None:
+        WATCHDOG.poll()
+    return False
+
+
 def restart(s: Setup, spec: lowrank.Spec, phi: np.ndarray, record: dict, data_pass=None) -> tuple[dict, np.ndarray]:
     """§5.2's check: RESTART_ITERATIONS L-BFGS iterations from an empty memory must move the validation loss
     by less than tune.RESTART_TOLERANCE nats per game."""
     n = len(s.base.data.train.y)
     trace = Trace(spec, data_pass or lowrank.cpu_pass(train_problem(s, spec), s.base.threads), n)
-    phi2, info = q14.lbfgs(trace, phi, lowrank.diagonal(spec, s.base.column_counts, phi), options=tune.RESTART_OPTIONS)
+    phi2, info = q14.lbfgs(trace, phi, lowrank.diagonal(spec, s.base.column_counts, phi), stop=_poll, options=tune.RESTART_OPTIONS)
     run = trace.close(phi2)
     val2 = validate(s, spec, phi2)
     return {**info, "passes": run["passes"], "seconds": run["seconds"], "f_before": record["f"], "f_after": run["trace"][-1]["f"],
@@ -634,7 +668,8 @@ def subsample_lr3(cx: Context) -> tuple[Reference, dict]:
 
 def ensure(cx: Context, s: Setup, spec: lowrank.Spec, cfg_key: str, start: tuple[np.ndarray, dict], **kw) -> tuple[np.ndarray, dict]:
     """fit with the context's store: the stored fit of this configuration and start if its fingerprint
-    matches, else a new fit, stored."""
+    matches, else a new fit, stored, with a checkpoint every CHECKPOINT_EVERY iterations (D-122)."""
+    kw.setdefault("checkpoint_every", CHECKPOINT_EVERY)
     phi, r = fit(s, spec, cfg_key, *start, store=cx.store, log=cx.log, **kw)
     cx.log(f"fit {r['key']} on {r['device']}: {r['passes']:.0f} passes, {r['seconds']:.1f} s, F/N {r['f_per_game']:.10f}, "
            f"{r['message']}")
@@ -651,18 +686,70 @@ def lr3_limit_spec(sub: Setup, theta3: np.ndarray) -> lowrank.Spec:
     return probe._replace(strength_lambda=2.0 ** SELECTED["S"] * sub.base.pen["strength_lambda"], gamma=(2 * top + 1) * lam)
 
 
-def gpu_compare(problem: logistic.Problem, cases: dict) -> dict:
-    """CPU against GPU passes at each theta of cases {name: theta}, and two GPU passes against each other."""
-    cpu, gpu = lowrank.cpu_pass(problem, 1), m5_torch.DevicePass(problem, "cuda")
+def gpu_compare(problem: logistic.Problem, cases: dict, threads: int = 1) -> dict:
+    """CPU against GPU passes at each theta of cases {name: theta}, and two GPU passes against each other. The
+    gradient is judged by C2.1's criteria (D-120): each component within m5_torch.gradient_bound, the summation
+    bound of its own terms, and the difference's norm within GPU_NORM_RELATIVE of the gradient's. §9.4's
+    per-component ratio (1e-10 |g| + 1e-14) is kept as gradient_ratio, a diagnostic: it fails at stationary
+    points for any reordering of the sum, the CPU against itself included (C2.5)."""
+    cpu, gpu = lowrank.cpu_pass(problem, threads), m5_torch.DevicePass(problem, "cuda")
     out = {}
     for name, theta in cases.items():
         f_c, g_c = cpu(theta)
         f_g, g_g = gpu(theta)
         f_g2, g_g2 = gpu(theta)
+        A, n = m5_torch.summation_scale(problem, theta, threads)
+        diff = np.abs(g_g - g_c)
         out[name] = {"f_relative": abs(f_g - f_c) / abs(f_c),
-                     "gradient_ratio": float(np.max(np.abs(g_g - g_c) / (GPU_RELATIVE * np.abs(g_c) + GPU_ABSOLUTE))),
+                     "gradient_ratio": float(np.max(diff / (GPU_RELATIVE * np.abs(g_c) + GPU_ABSOLUTE))),
+                     "bound_ratio": m5_torch.bound_ratio(g_g, g_c, A, n),
+                     "norm_relative": float(np.linalg.norm(g_g - g_c) / np.linalg.norm(g_c)),
                      "bit_identical": bool(f_g == f_g2 and np.array_equal(g_g, g_g2))}
     return out
+
+
+def gpu_checks(compared: dict) -> list[dict]:
+    """The hard checks on gpu_compare's output: F within GPU_F_TOLERANCE relative (§9.4, unchanged), every gradient
+    component within its summation bound and the norm of the difference within GPU_NORM_RELATIVE (D-120), and two
+    GPU passes bit-identical (§9.4, unchanged)."""
+    worst = {k: max(c[k] for c in compared.values()) for k in ("f_relative", "bound_ratio", "norm_relative")}
+    return [check("GPU against CPU pass, largest relative F difference", worst["f_relative"], f"at most {GPU_F_TOLERANCE:g}",
+                  ok=worst["f_relative"] <= GPU_F_TOLERANCE),
+            check("GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + "
+                  f"{m5_torch.RESIDUAL_ULPS} u n + 2 u |g|", worst["bound_ratio"], "at most 1", ok=worst["bound_ratio"] <= 1),
+            check("GPU against CPU pass, norm of the gradient difference over the gradient's", worst["norm_relative"],
+                  f"at most {GPU_NORM_RELATIVE:g}", ok=worst["norm_relative"] <= GPU_NORM_RELATIVE),
+            check("two GPU passes bit-identical at every theta", all(c["bit_identical"] for c in compared.values()), True)]
+
+
+def certificate_checks(name: str, cert: dict, allow_cap: bool = False) -> list[dict]:
+    """C2.1's optimality checks on a lowrank.certify record (D-119). On the support: the Newton decrements of every
+    singular direction of L, summed, at most STATIONARITY_RELATIVE |F|. Off it: the decrement of every direction
+    whose certificate exceeds 1 in a group below its rank cap, summed, at most STATIONARITY_RELATIVE |F|. Unless
+    allow_cap, no group may bind its rank cap, because then the fit is not the solution of the convex problem."""
+    f = abs(cert["f"])
+    on, off = cert["stationarity"]["decrement"] / f, cert["off_support"]["decrement"] / f
+    out = [check(f"{name}: on-support stationarity, Newton decrements over |F|", on, f"at most {STATIONARITY_RELATIVE:g}",
+                 ok=on <= STATIONARITY_RELATIVE),
+           check(f"{name}: off-support optimality, decrements of entering directions over |F|", off,
+                 f"at most {STATIONARITY_RELATIVE:g}", ok=off <= STATIONARITY_RELATIVE)]
+    if not allow_cap:
+        out.append(check(f"{name}: groups that bind the rank cap", cert["off_support"]["cap_binds"], []))
+    return out
+
+
+def certificate_summary(cert: dict) -> dict:
+    """The parts of a certify record a stage keeps: totals, the duality gap and, per group, rank, cap, the largest
+    on-support deviation and its float64 floor, the off-support value, the decrements and the balance excess."""
+    groups = [{"rank": gr["rank"], "cap": gr["cap"], "cap_binds": gr["cap_binds"], "off_support": gr["off_support"],
+               "off_decrement": gr["off_decrement"], "balance_excess": gr["balance_excess"],
+               "on_decrement": sum(x["decrement"] for x in gr["on_support"]),
+               "max_deviation": max((x["deviation"] for x in gr["on_support"]), default=None),
+               "max_floor": max((x["floor"] for x in gr["on_support"]), default=None),
+               "smallest_singular_value": min(gr["singular_values"], default=None)} for gr in cert["groups"]]
+    return {k: cert[k] for k in ("games", "f", "f_per_game", "eps_f", "rounding_floor", "threshold", "stationarity",
+                                 "off_support", "balance_excess", "original")} | {"duality_gap": cert["duality_gap"],
+                                                                                  "groups": groups}
 
 
 def support_split(spec: lowrank.Spec, grad: np.ndarray, rank: np.ndarray) -> dict:
@@ -695,20 +782,25 @@ def stage_equivalence(cx: Context) -> dict:
     gap = (rf["f"] - rc["f"]) / n
     cert_c, cert_f = max(rc["diagnostics"]["certificate"]), max(rf["diagnostics"]["certificate"])
     limit_rel = abs(f_limit - f_lr3) / abs(f_lr3)
+    cert_hc = lowrank.certify(spec_c, phi_c, train_problem(sub, spec_c), sub.base.threads, poll=_poll)
+    cert_hf = lowrank.certify(spec_f, phi_f, train_problem(sub, spec_f), sub.base.threads, poll=_poll)
     hard = [check(f"H-C fitted ranks below the H-F cap ({EQUIVALENCE_K} bipartite, {2 * EQUIVALENCE_K} lanes), largest",
                   int(ranks_c.max()), "every group below its cap", ok=bool(np.all(ranks_c < cap))),
             check("(F_HF - F_HC) / N", gap, f"at most {EQUIVALENCE_GAP:g}", ok=gap <= EQUIVALENCE_GAP),
-            check("H-F certificate, largest over groups", cert_f, f"at most 1 + {CERTIFICATE_TOLERANCE:g}",
-                  ok=cert_f <= 1 + CERTIFICATE_TOLERANCE),
-            check("H-C certificate, largest over groups", cert_c, f"at most 1 + {CERTIFICATE_TOLERANCE:g}",
-                  ok=cert_c <= 1 + CERTIFICATE_TOLERANCE),
+            *certificate_checks("H-F", cert_hf), *certificate_checks("H-C", cert_hc),
+            check("H-F and H-C: same rank in every group by the absolute support rule",
+                  [gr["rank"] for gr in cert_hf["groups"]], [gr["rank"] for gr in cert_hc["groups"]]),
             check("H-C at tau above every singular value against LR3 with mu = lambda, relative F difference at the LR3 fit",
                   limit_rel, f"at most {LIMIT_TOLERANCE:g}", ok=limit_rel <= LIMIT_TOLERANCE)]
     for name, r in (("H-C", rc), ("H-F", rf), ("subsample LR3", r3)):
         hard.append(check(f"{name}: not ended by the pass cap", int(r["status"]), "not 1", ok=int(r["status"]) != 1))
+    superseded = [check(f"{name} certificate, largest over groups (C2's approved check, superseded by D-119; a diagnostic)",
+                        c, f"at most 1 + {CERTIFICATE_TOLERANCE:g}", ok=c <= 1 + CERTIFICATE_TOLERANCE)
+                  for name, c in (("H-F", cert_f), ("H-C", cert_c))]
     out = {"games": n, "games_sha": sub.games_sha, "lr3": {k: r3.get(k) for k in ("key", "passes", "seconds", "f_per_game", "validation")},
            "hc": _summary(rc), "hf": _summary(rf), "gap_per_game": gap, "hc_ranks": ranks_c.tolist(), "cap": cap.tolist(),
-           "lr3_limit": {"f_hc": f_limit, "f_lr3": f_lr3, "relative": limit_rel, "tau": (limit.gamma / limit.mu).tolist()}}
+           "lr3_limit": {"f_hc": f_limit, "f_lr3": f_lr3, "relative": limit_rel, "tau": (limit.gamma / limit.mu).tolist()},
+           "certify": {"hc": certificate_summary(cert_hc), "hf": certificate_summary(cert_hf)}, "superseded_checks": superseded}
     data_pass = lowrank.cpu_pass(train_problem(sub, spec_c), sub.base.threads)
     L_f, _ = lowrank.decompose(spec_f, phi_f)
     out["certificate_detail"] = {
@@ -723,14 +815,12 @@ def stage_equivalence(cx: Context) -> dict:
         for form, spec, phi0, phi in (("convex", spec_c, start_c[0], phi_c), ("factorized", spec_f, start_f[0], phi_f)):
             cases.update({f"{form} start": lowrank.theta(spec, phi0), f"{form} fitted": lowrank.theta(spec, phi),
                           f"{form} random": lowrank.theta(spec, phi + rng.normal(0.0, 1e-2, len(phi)))})
-        out["gpu"] = gpu_compare(problem, cases)
-        worst_f = max(c["f_relative"] for c in out["gpu"].values())
+        out["gpu"] = gpu_compare(problem, cases, sub.base.threads)
+        hard += gpu_checks(out["gpu"])
         worst_g = max(c["gradient_ratio"] for c in out["gpu"].values())
-        hard += [check("GPU against CPU pass, largest relative F difference", worst_f, f"at most {GPU_F_TOLERANCE:g}",
-                       ok=worst_f <= GPU_F_TOLERANCE),
-                 check(f"GPU against CPU pass, largest gradient difference over {GPU_RELATIVE:g} |g| + {GPU_ABSOLUTE:g}", worst_g,
-                       "at most 1", ok=worst_g <= 1),
-                 check("two GPU passes bit-identical at every theta", all(c["bit_identical"] for c in out["gpu"].values()), True)]
+        out["superseded_checks"].append(check(f"GPU against CPU pass, largest gradient difference over {GPU_RELATIVE:g} |g| + "
+                                              f"{GPU_ABSOLUTE:g} (§9.4, superseded by D-120; a diagnostic)", worst_g, "at most 1",
+                                              ok=worst_g <= 1))
     else:
         out["gpu"] = ("skipped: CUDA requested but unavailable, CPU fallback allowed" if cx.args.device == "cuda"
                       else "skipped: --device cpu")
@@ -1010,7 +1100,29 @@ def run(args, data: q14.Data, reference_tau2, log: tune.Log) -> dict:
                                                               "penalties": s.base.pen},
          "stages": results, "skipped_stages": skipped}
     finish(r, t0, FILES)
+    if devices["device_actual"] == "cuda" or devices["full_fit_device_actual"] == "cuda":
+        r["hard"] = [h for h in r["hard"] if not h["check"].startswith("peak private memory under")]
+        r["hard"] += policy_checks(m5_guard.GPU_POLICY, r["run"]["memory"], WATCHDOG)
+    if WATCHDOG is not None:
+        r["run"]["watchdog"] = WATCHDOG.summary()
     return r
+
+
+def policy_checks(policy: m5_guard.Policy, memory: dict, watchdog: m5_guard.Watchdog | None) -> list[dict]:
+    """D-121's caps for a GPU process in place of the 1,500 MB private-commit rule, which WDDM's accounting makes every
+    GPU process fail: peak private commit, and, as sampled by the watchdog, the peak private working set and the
+    process's dedicated and shared GPU memory."""
+    peak = (watchdog.peak if watchdog is not None else {})
+    out = [check(f"peak private commit under {policy.private_commit_mb:,} MB ({policy.name} policy, D-121)", memory.get("peak_private_mb"),
+                 f"under {policy.private_commit_mb:,}", ok=memory.get("peak_private_mb") is None or memory["peak_private_mb"] < policy.private_commit_mb)]
+    for key, cap, label in (("private_working_set_mb", policy.private_ws_mb, "private working set"),
+                            ("gpu_dedicated_mb", policy.gpu_dedicated_mb, "dedicated GPU memory"),
+                            ("gpu_shared_mb", policy.gpu_shared_mb, "shared GPU memory")):
+        if cap is not None:
+            v = peak.get(key)
+            out.append(check(f"peak {label} under {cap:,} MB, sampled ({policy.name} policy, D-121)", v, f"under {cap:,}",
+                             ok=v is None or v < cap))
+    return out
 
 
 def _num(x, fmt: str = ".3g") -> str:
@@ -1096,6 +1208,9 @@ def main(argv=None) -> None:
     ap.add_argument("--out", type=Path, default=Path("outputs/q1_4"))
     ap.add_argument("--name", default="m5", help="stem of the run's record, log and stage folder")
     ap.add_argument("--smoke", action="store_true", help=f"every stage on at most {SMOKE_GAMES:,} games; never a result")
+    ap.add_argument("--plan", type=Path, help="the execution plan (JSON) this run belongs to; required for a real run (D-122)")
+    ap.add_argument("--experiment", help="the plan's experiment id this run carries out")
+    ap.add_argument("--rerun", action="store_true", help="run an experiment the ledger already records as completed")
     args = ap.parse_args(argv)
     c2 = c2_dir(args)
     if args.report:
@@ -1105,19 +1220,79 @@ def main(argv=None) -> None:
         return
     if os.environ.get("OPENBLAS_NUM_THREADS") != "1":
         ap.error("set OPENBLAS_NUM_THREADS=1 first: OpenBLAS thread buffers would count against the memory hard check")
+    unknown = sorted(set(args.stages.split(",")) - set(STAGES))
+    if unknown:
+        ap.error(f"unknown stages {unknown}; this code implements {list(STAGES)}")
     pre = preflight(args)
-    t0 = time.time()
+    if (args.plan is None) != (args.experiment is None):
+        ap.error("--plan and --experiment go together")
+    if args.plan is None and not args.smoke:
+        ap.error("a real run belongs to an execution plan: pass --plan and --experiment, or run it through "
+                 "python -m scripts.q1_4.m5_queue (D-122). Only --smoke runs need no plan.")
+    gpu = "cuda" in (pre["device_actual"], pre["full_fit_device_actual"])
+    policy = m5_guard.GPU_POLICY if gpu else m5_guard.CPU_POLICY
     log = tune.Log(c2 / "logs" / f"{args.name}.log")
-    log(f"start: stages {args.stages}, smoke {args.smoke}, threads {args.threads}, {pre}")
-    data = q14.load(args.root, json.loads(q14.SELECTION.read_text(encoding="utf-8")))
-    reference = json.loads(q14.REFERENCE.read_text(encoding="utf-8"))["primary"]["families"][q14.SP]["tau2"]
-    r = run(args, data, reference, log)
-    r["run"]["seconds_with_load"] = round(time.time() - t0, 1)
-    _write(c2 / f"{args.name}.json", r)
-    failed = [h["check"] for h in r["hard"] if not h["ok"]]
-    log(f"wrote {c2 / f'{args.name}.json'}; hard checks failed: {failed or 'none'}. Markdown: python -m scripts.q1_4.m5 --report "
-        f"--name {args.name}")
-    sys.exit(1 if failed else 0)
+    ledger, exp_id = None, args.experiment
+    if args.plan is not None:
+        plan = m5_guard.load_plan(args.plan)
+        if plan.get("draft"):
+            ap.error(f"{args.plan} is a draft plan; it runs only after its review removes \"draft\" (D-122)")
+        planned = ap.parse_args(m5_guard.entry(plan, exp_id)["args"])
+        differ = sorted(k for k in vars(args) if k not in ("plan", "experiment", "rerun") and getattr(args, k) != getattr(planned, k))
+        if differ:
+            ap.error(f"the arguments differ from experiment {exp_id}'s entry in {args.plan} in {differ}")
+        ledger = m5_guard.Ledger(Path(plan["ledger"]))
+        fp = m5_guard.fingerprint(plan, exp_id, code_sha(), [args.root / "manifest.json", q14.SELECTION, splits_manifest()])
+        g = m5_guard.gate(ledger, plan, exp_id, fp, rerun=args.rerun)
+        log(f"gate {exp_id}: {g.action}: {g.reason}")
+        if g.action != "run":
+            sys.exit(g.exit_code)
+    m5_guard.preflight(policy)
+    if ledger is not None:
+        ledger.begin(exp_id, fp, list(argv if argv is not None else sys.argv[1:]))
+    global WATCHDOG
+    WATCHDOG = m5_guard.Watchdog(policy)
+    t0 = time.time()
+    try:
+        log(f"start: stages {args.stages}, smoke {args.smoke}, threads {args.threads}, {pre}, policy {policy.name}")
+        data = q14.load(args.root, json.loads(q14.SELECTION.read_text(encoding="utf-8")))
+        reference = json.loads(q14.REFERENCE.read_text(encoding="utf-8"))["primary"]["families"][q14.SP]["tau2"]
+        r = run(args, data, reference, log)
+        r["run"]["seconds_with_load"] = round(time.time() - t0, 1)
+        r["experiment"] = {"plan": str(args.plan), "id": exp_id} if ledger is not None else None
+        _write(c2 / f"{args.name}.json", r)
+        failed = [h["check"] for h in r["hard"] if not h["ok"]]
+        code = m5_guard.EXIT_FAILED if failed else m5_guard.EXIT_OK
+        log(f"wrote {c2 / f'{args.name}.json'}; hard checks failed: {failed or 'none'}. Markdown: python -m scripts.q1_4.m5 "
+            f"--report --name {args.name}")
+        if ledger is not None:
+            ledger.finish(exp_id, "failed" if failed else "completed", code, failed, extra={"record": str(c2 / f"{args.name}.json")})
+    except (m5_guard.Interrupt, KeyboardInterrupt) as e:
+        reason = str(e) or "Ctrl+C"
+        log(f"interrupted: {reason}. Rerun the same command to resume from the last checkpoint.")
+        if ledger is not None:
+            ledger.finish(exp_id, "interrupted", m5_guard.EXIT_INTERRUPTED, reason=reason)
+        sys.exit(m5_guard.EXIT_INTERRUPTED)
+    except SystemExit as e:
+        if ledger is not None:
+            ledger.finish(exp_id, "crashed", m5_guard.EXIT_CRASHED, reason=f"stopped: {e.code}")
+        log(f"stopped: {e.code}")
+        sys.exit(e.code if isinstance(e.code, int) else m5_guard.EXIT_CRASHED)
+    except Exception as e:
+        where = ledger.crash_log(exp_id) if ledger is not None else None
+        log(f"crashed: {type(e).__name__}: {e}" + (f"; traceback in {where}" if where else ""))
+        if ledger is not None:
+            ledger.finish(exp_id, "crashed", m5_guard.EXIT_CRASHED, reason=f"{type(e).__name__}: {e}", extra={"failure_log": str(where)})
+        import traceback
+        traceback.print_exc()
+        sys.exit(m5_guard.EXIT_CRASHED)
+    finally:
+        WATCHDOG = None
+    sys.exit(code)
+
+
+def splits_manifest() -> Path:
+    return Path("outputs/q1_3/splits.json")
 
 
 if __name__ == "__main__":

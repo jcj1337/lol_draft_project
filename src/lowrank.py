@@ -27,6 +27,14 @@ The factor penalty is a nuclear-norm penalty at balanced factors (§2.6). certif
 spectral-norm check of §4.8 on the data gradient: a value at most 1 at a stationary point certifies the
 global optimum of the nuclear-norm problem. balance() is the necessary condition of §4.9, with the lane's
 second condition P^T Q + Q^T P = 0 from its symplectic invariance orbit.
+
+certify() is checkpoint C2.1's optimality record (Q1.4_M5, C21.2). It separates five things the single
+certificate value mixed: the duality gap, a rigorous bound on F(phi) - F* in nats; on-support stationarity,
+the Newton decrement d_i^2 / (2 h_i) along each of L's own singular directions, where d_i = gamma + <G, E_i>
+is F's derivative in that singular value and h_i the data curvature along E_i; off-support optimality, the
+spectral norm of the centred data gradient with L's support projected out, also as a Newton decrement;
+factor balance, as the penalty the factors pay above gamma ||L||_*; and the float64 floor below which a
+decrement cannot be resolved.
 """
 from __future__ import annotations
 
@@ -35,11 +43,13 @@ from typing import Callable, NamedTuple
 import numpy as np
 
 from src import logistic
-from src.logistic import GROUPS, ROLES, Layout, Problem
+from src.logistic import GROUP_BLOCK, GROUPS, ROLES, Layout, Problem
 
 LR3 = logistic.MODELS["LR3"]
 TINY = 1e-300
-RANK_TOLERANCE = 1e-9
+SUPPORT_ABSOLUTE = 1e-4
+UNIT_ROUNDOFF = 2.0 ** -53
+LBFGS_FTOL = 1e-15
 
 
 class Form(NamedTuple):
@@ -357,14 +367,11 @@ def _singular_values(M: np.ndarray) -> np.ndarray:
 
 def ranks(spec: Spec, phi: np.ndarray) -> np.ndarray:
     """Each group's fitted matrix rank: convex counts singular values of P_g(beta) above tau; factor
-    forms count singular values of L above RANK_TOLERANCE times the largest."""
+    forms count singular values of L above SUPPORT_ABSOLUTE, the absolute rule of support() (C2.1; a rule
+    relative to the largest value counted rounding noise as rank in empty tables, C2.12 item 3)."""
     out = np.zeros(len(GROUPS), dtype=int)
     if FORMS[spec.form].factors:
-        L, _ = decompose(spec, phi)
-        for g in range(len(GROUPS)):
-            s = _singular_values(L[g])
-            out[g] = int(np.sum(s > RANK_TOLERANCE * max(s[0], TINY)))
-        return out
+        return np.array([len(s) for _, s, _ in support(spec, phi)])
     _, _, tables = parts(spec, phi)
     for g in range(len(GROUPS)):
         s = _huber(spec, g, tables[g])[3]
@@ -472,3 +479,169 @@ def threshold(seen: np.ndarray, mu, kappa_tau: float) -> np.ndarray:
     root = np.sqrt(np.asarray(seen).sum(1))
     edge = np.array([root[a] + root[b] for a, b, _ in GROUPS])
     return kappa_tau * edge / np.sqrt(np.asarray(mu, dtype=np.float64))
+
+
+# Checkpoint C2.1: the optimality record (Q1.4_M5, C21.2).
+
+def support(spec: Spec, phi: np.ndarray, threshold: float = SUPPORT_ABSOLUTE) -> list[tuple[np.ndarray, np.ndarray, np.ndarray]]:
+    """Per group, (U, s, V) of L's singular directions whose singular value exceeds threshold, an absolute value
+    in log-odds: a direction below 1e-4 moves no cell of its table by more than 1e-4. A lane's singular values come
+    in equal pairs, which are kept or dropped together."""
+    L, _ = decompose(spec, phi)
+    out = []
+    for g in range(len(GROUPS)):
+        U, s, Vt = _svd(L[g])
+        m = int(np.sum(s > threshold))
+        if is_lane(g):
+            m -= m % 2
+        out.append((U[:, :m], s[:m], Vt[:m].T))
+    return out
+
+
+def directions(U: np.ndarray, V: np.ndarray, lane: bool) -> list[np.ndarray]:
+    """The unit directions in which each singular value of L grows: u_i v_i^T, or for a lane the pair's
+    antisymmetric u_1 v_1^T + u_2 v_2^T, whose two singular values grow together."""
+    if not lane:
+        return [np.outer(U[:, i], V[:, i]) for i in range(U.shape[1])]
+    out = []
+    for j in range(0, U.shape[1] - 1, 2):
+        E = np.outer(U[:, j], V[:, j]) + np.outer(U[:, j + 1], V[:, j + 1])
+        out.append((E - E.T) / 2)
+    return out
+
+
+def _small_side_entropy(a: np.ndarray) -> np.ndarray:
+    """h(a) = a log a + (1 - a) log(1 - a) for a in [0, 1], 0 at a = 0, with log1p for the side near 1."""
+    from scipy.special import xlogy
+    return xlogy(a, a) + (1.0 - a) * np.log1p(-a)
+
+
+def duality_gap(spec: Spec, f_model: float, eta: np.ndarray, y: np.ndarray, offset: np.ndarray,
+                grad_data: np.ndarray) -> dict:
+    """A rigorous upper bound on F(phi) - F*, where F* is the optimum of the convex problem (H-C's spectral Huber
+    penalty, or the nuclear norm for the lowrank form) and so a lower bound on the optimum of any factor form
+    at any rank cap. eta are the training games' logits at theta(phi), grad_data = Z^T (sigmoid(eta) - y) with no
+    penalty, f_model = F(phi).
+
+    Fenchel duality: for any per-game alpha with y + alpha in [0, 1], D(alpha) = -sum_i [h(y_i + alpha_i) -
+    alpha_i o_i] - Omega*(-Z^T alpha) <= F*. Omega* is the strength ridge's |Z_S|^2 / (2 lambda_S) plus, per
+    table, |Z_g|^2 / (2 mu_g) (no such term for the lowrank form) and the indicator of sigma_max(P_g(full Z_g))
+    <= gamma_g. The dual point is alpha = s (p - y), the residuals scaled by s in [0, s_max], s_max = min(1,
+    1 / max_g certificate_g), so the indicator is met; s is chosen to maximize D. At the exact optimum the gap is
+    0. Near it the bound is first order: the optimal dual point lies on the boundary of the feasible set, so a
+    largest certificate of 1 + delta costs about delta sum_g gamma_g ||L_g||_* through the scaling alone, however
+    small F(phi) - F* is."""
+    from scipy import optimize
+    layout = spec.layout
+    sign = 1.0 - 2.0 * np.asarray(y, dtype=np.float64)
+    absr = np.exp(-np.logaddexp(0.0, -sign * eta))          # |p - y| = sigmoid((1 - 2y) eta), no cancellation
+    linear = float(np.sum(absr * sign * offset))              # sum_i r_i o_i with r_i = p_i - y_i
+    cert = np.array([_singular_values(_gradient_table(spec, g, grad_data))[0] / spec.gamma[g] for g in range(len(GROUPS))])
+    s_max = float(min(1.0, 1.0 / cert.max()))
+    g_s = grad_data[:layout.strength_size]
+    quad = float(g_s @ g_s) / (2 * spec.strength_lambda)
+    if FORMS[spec.form].tables is not None:
+        for g in range(len(GROUPS)):
+            gg = grad_data[layout.group_slice(g)]
+            quad += float(gg @ gg) / (2 * spec.mu[g])
+
+    def dual(s):
+        return -float(np.sum(_small_side_entropy(s * absr))) + s * linear - s * s * quad
+
+    def slope(s):
+        a = s * absr
+        return -float(np.sum(absr * (np.log(a) - np.log1p(-a)))) + linear - 2 * s * quad
+
+    s = s_max
+    if slope(s_max) < 0:
+        s = optimize.brentq(slope, 1e-12 * s_max, s_max, xtol=1e-15, rtol=4 * np.finfo(float).eps)
+    d = dual(s)
+    return {"gap": f_model - d, "gap_per_game": (f_model - d) / len(eta), "dual": d, "primal": f_model, "s": s,
+            "s_max": s_max, "certificate": cert.tolist()}
+
+
+def certify(spec: Spec, phi: np.ndarray, problem: Problem, threads: int = 1, threshold: float = SUPPORT_ABSOLUTE,
+            poll=None) -> dict:
+    """The optimality record of phi on problem, data_problem(spec, ...): every quantity in nats, per group and in
+    total, so that each can be judged against the objective's own precision.
+
+    For each of L's singular directions above threshold (support), d_i = gamma + <G_g, stored(E_i)> is F's
+    derivative in that singular value (the factor forms at balanced factors, where their penalty is gamma times
+    the singular value) and h_i = sum_games w (Z E_i)^2, w = p (1 - p), the data curvature along E_i, so d_i^2 /
+    (2 h_i) is the decrease a Newton step in that singular value would give. |d_i| / gamma is the on-support
+    deviation of the certificate measured along L's own directions, and sqrt(2 h_i eps_F) / gamma, eps_F =
+    LBFGS_FTOL |F|, is the deviation below which the decrease falls under the tight stop's resolution. Off the
+    support, c_off = sigma_max((I - U U^T) P_g(G) (I - V V^T)) / gamma; above 1, the direction could enter, and
+    (gamma (c_off - 1))^2 / (2 h_off) is the decrease it offers. A group binds its rank cap when it uses all k
+    (lane 2k) directions and c_off > 1: then the global certificate does not apply to it, but stationarity does.
+    balance_excess is the factor penalty above gamma ||L||_* (half the full norm for a lane), 0 at balanced
+    factors. poll, if given, is called once per group, so a caller's watchdog can interrupt a long certificate."""
+    layout, K = spec.layout, spec.layout.champions
+    th = theta(spec, phi)
+    f_pass, g_pass = logistic.loss_grad(problem, th, threads)
+    pv, _ = penalty(spec, phi)
+    f_model = f_pass + pv
+    grad_data = g_pass - problem.penalty * th
+    eta = logistic.logits(layout, problem.blocks, th, problem.champ, problem.patch, problem.offset, threads)
+    w = np.exp(-np.logaddexp(0.0, eta) - np.logaddexp(0.0, -eta))
+    zero = np.zeros(len(eta))
+    eps_f = LBFGS_FTOL * abs(f_model)
+
+    def curvature_along(g: int, E: np.ndarray) -> float:
+        v = np.zeros(layout.size)
+        v[layout.group_slice(g)] = stored(E, is_lane(g)).ravel()
+        z = logistic.logits(layout, (GROUP_BLOCK[g],), v, problem.champ, problem.patch, zero, threads)
+        return float(np.dot(w, z * z))
+
+    form = FORMS[spec.form]
+    _, factors, _ = parts(spec, phi)
+    L, _ = decompose(spec, phi)
+    groups = []
+    for g, (U, s, V) in enumerate(support(spec, phi, threshold)):
+        if poll is not None:
+            poll()
+        lane, gamma = is_lane(g), spec.gamma[g]
+        G_stored = grad_data[layout.group_slice(g)].reshape(K, K)
+        on = []
+        for E in directions(U, V, lane):
+            d = gamma + float(np.sum(G_stored * stored(E, lane)))
+            h = curvature_along(g, E)
+            on.append({"derivative": d, "curvature": h, "deviation": abs(d) / gamma, "decrement": d * d / (2 * h),
+                       "newton_step": abs(d) / h, "floor": float(np.sqrt(2 * h * eps_f)) / gamma})
+        G_bar = _gradient_table(spec, g, grad_data)
+        off_matrix = (G_bar - U @ (U.T @ G_bar)) - ((G_bar - U @ (U.T @ G_bar)) @ V) @ V.T
+        Ua, sa, Vat = _svd(off_matrix)
+        c_off = float(sa[0] / gamma)
+        off_decrement, off_curvature = 0.0, None
+        if c_off > 1:
+            E_off = directions(Ua[:, :2], Vat[:2].T, lane)[0] if lane else np.outer(Ua[:, 0], Vat[0])
+            off_curvature = curvature_along(g, E_off)
+            off_decrement = (gamma * (c_off - 1)) ** 2 / (2 * off_curvature)
+        cap = (2 * spec.k if lane else spec.k) if form.factors else None
+        rank = len(s)
+        nuclear = float(_singular_values(L[g]).sum()) * (0.5 if lane else 1.0)
+        excess = 0.5 * gamma * float(np.sum(factors[g] ** 2)) - gamma * nuclear if factors is not None else 0.0
+        groups.append({"rank": rank, "cap": cap, "singular_values": s.tolist(), "on_support": on,
+                       "off_support": c_off, "off_decrement": off_decrement, "off_curvature": off_curvature,
+                       "cap_binds": bool(cap is not None and rank >= cap and c_off > 1), "balance_excess": excess,
+                       "nuclear_penalty": gamma * nuclear})
+    gap = duality_gap(spec, f_model, eta, problem.y, problem.offset, grad_data)
+    # At the optimum the dual point lies on the boundary of the feasible set (on-support values equal gamma), so the
+    # scaling that restores feasibility costs first order: about (1 - s) sum_g gamma_g ||L_g||_*.
+    gap["nuclear_penalty"] = float(sum(gr["nuclear_penalty"] for gr in groups))
+    gap["scaling_term"] = (1.0 - gap["s"]) * gap["nuclear_penalty"]
+    on_all = [x for gr in groups for x in gr["on_support"]]
+    free = [gr for gr in groups if not gr["cap_binds"]]
+    n = len(eta)
+    return {"games": n, "f": f_model, "f_per_game": f_model / n, "eps_f": eps_f,
+            "rounding_floor": UNIT_ROUNDOFF * np.log2(max(n, 2)) * abs(f_model), "threshold": threshold,
+            "groups": groups, "duality_gap": gap,
+            "stationarity": {"directions": len(on_all), "decrement": float(sum(x["decrement"] for x in on_all)),
+                             "max_deviation": max((x["deviation"] for x in on_all), default=0.0),
+                             "max_newton_step": max((x["newton_step"] for x in on_all), default=0.0),
+                             "max_deviation_over_floor": max((x["deviation"] / x["floor"] for x in on_all), default=0.0)},
+            "off_support": {"max": max((gr["off_support"] for gr in free), default=0.0),
+                            "decrement": float(sum(gr["off_decrement"] for gr in free)),
+                            "cap_binds": [g for g, gr in enumerate(groups) if gr["cap_binds"]]},
+            "balance_excess": float(sum(gr["balance_excess"] for gr in groups)),
+            "original": {"certificate_max": max(gap["certificate"])}}

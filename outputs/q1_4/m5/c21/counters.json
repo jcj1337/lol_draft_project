@@ -1,0 +1,76 @@
+{
+ "before_cuda": {
+  "gpu": null,
+  "process": {
+   "private_mb": 941,
+   "peak_private_mb": 942,
+   "working_set_mb": 563,
+   "peak_working_set_mb": 563,
+   "private_working_set_mb": 408
+  }
+ },
+ "allocations": [
+  {
+   "tensor_mb": 64,
+   "gpu": {
+    "dedicated_mb": 173,
+    "shared_mb": 76
+   },
+   "reserved_mb": 64.0,
+   "device_free_mb": 11175,
+   "process": {
+    "private_mb": 1281,
+    "peak_private_mb": 1281,
+    "working_set_mb": 683,
+    "peak_working_set_mb": 683,
+    "private_working_set_mb": 514
+   }
+  },
+  {
+   "tensor_mb": 300,
+   "gpu": {
+    "dedicated_mb": 409,
+    "shared_mb": 76
+   },
+   "reserved_mb": 300.0,
+   "device_free_mb": 10939,
+   "process": {
+    "private_mb": 1538,
+    "peak_private_mb": 1538,
+    "working_set_mb": 683,
+    "peak_working_set_mb": 683,
+    "private_working_set_mb": 514
+   }
+  },
+  {
+   "tensor_mb": 900,
+   "gpu": {
+    "dedicated_mb": 1009,
+    "shared_mb": 76
+   },
+   "reserved_mb": 900.0,
+   "device_free_mb": 10339,
+   "process": {
+    "private_mb": 2303,
+    "peak_private_mb": 2303,
+    "working_set_mb": 683,
+    "peak_working_set_mb": 683,
+    "private_working_set_mb": 514
+   }
+  }
+ ],
+ "seconds": 8.8,
+ "memory": {
+  "private_mb": 1367,
+  "peak_private_mb": 2303,
+  "working_set_mb": 683,
+  "peak_working_set_mb": 683,
+  "private_working_set_mb": 514
+ },
+ "system": {
+  "available_mb": 6731,
+  "total_mb": 16253,
+  "commit_limit_mb": 26493,
+  "commit_mb": 14584
+ }
+}

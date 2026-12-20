@@ -126,6 +126,50 @@ class DevicePass:
         return f + 0.5 * float(np.sum(self.penalty * theta * theta)), g + self.penalty * theta
 
 
+UNIT_ROUNDOFF = 2.0 ** -53
+RESIDUAL_ULPS = 64
+
+
+def summation_scale(problem: Problem, theta: np.ndarray, threads: int = 1) -> tuple[np.ndarray, np.ndarray]:
+    """Per column j of theta, A_j = sum_i |r_i| |z_ij| and n_j = sum_i |z_ij|, over the games of problem at theta,
+    r_i = sigmoid(eta_i) - y_i. g_j - lambda_j theta_j is the sum of the n_j terms r_i z_ij, so A_j is the scale of
+    its rounding error, which a tolerance relative to |g_j| ignores where the terms cancel (Q1.4_M5, C21.3)."""
+    from src import logistic as lg
+    pr = problem
+    segments = lg._segments(pr.layout, pr.blocks)
+
+    def chunk(part):
+        cols, signs = lg._encode(pr.layout, pr.champ[part], pr.patch[part], pr.blocks)
+        eta = pr.offset[part] + lg._dot(theta, cols, signs, segments)
+        absr = np.abs(lg._sigmoid(eta) - pr.y[part])
+        unit = [np.abs(s) if isinstance(s, np.ndarray) else abs(float(s)) for s in signs]
+        return lg._scatter(cols, unit, absr, segments), lg._scatter(cols, unit, np.ones_like(absr), segments)
+
+    A, n = np.zeros(pr.layout.size), np.zeros(pr.layout.size)
+    for _, (a, c) in lg._map(chunk, len(pr.y), threads):
+        lg._add(A, segments, a)
+        lg._add(n, segments, c)
+    return A, n
+
+
+def gradient_bound(A: np.ndarray, n: np.ndarray, g: np.ndarray) -> np.ndarray:
+    """The largest difference two float64 evaluations of the same gradient can show per component, whatever order
+    each sums its terms in: 2 gamma_{n_j} A_j for the two sums (Higham, Accuracy and Stability of Numerical
+    Algorithms, 2002, eq. 4.4: |fl(sum x) - sum x| <= gamma_{n-1} sum |x| for any order), RESIDUAL_ULPS u n_j for
+    residuals computed by two exp/log1p implementations from the same logits, and 2 u |g_j| for adding the penalty
+    term. gamma_n = n u / (1 - n u)."""
+    nu = n * UNIT_ROUNDOFF
+    return 2 * nu / (1 - nu) * A + RESIDUAL_ULPS * UNIT_ROUNDOFF * n + 2 * UNIT_ROUNDOFF * np.abs(g)
+
+
+def bound_ratio(g_a: np.ndarray, g_b: np.ndarray, A: np.ndarray, n: np.ndarray) -> float:
+    """The largest |g_a - g_b| / gradient_bound over components; a component whose bound is 0 (a cell no game
+    touches, with no penalty term) must agree exactly, else the ratio is infinite."""
+    diff, bound = np.abs(g_a - g_b), gradient_bound(A, n, g_b)
+    ratio = np.divide(diff, bound, out=np.where(diff > 0, np.inf, 0.0), where=bound > 0)
+    return float(ratio.max())
+
+
 def check(device: str = "cuda") -> dict:
     """What checkpoint C needs to know before using the GPU: versions, CUDA availability, the device and
     its architectures, and the process's peak private memory before and after CUDA starts."""

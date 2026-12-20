@@ -1,0 +1,44 @@
+{
+ "games": 1000000,
+ "rule": 1e-09,
+ "criteria": {
+  "gap": 1e-08,
+  "validation": 1e-07
+ },
+ "fits": {
+  "k8": {
+   "iterations": 251,
+   "seconds": 71.21658699994441,
+   "early_stop_iteration": 61,
+   "early_stop_seconds": 18.110049899987644,
+   "gap_per_game": 3.762430278584361e-10,
+   "validation_difference": 7.036465643484036e-08,
+   "adopted": true,
+   "largest_validation_move_after_stop": 8.680907104263724e-08
+  },
+  "k16": {
+   "iterations": 272,
+   "seconds": 83.72877769975457,
+   "early_stop_iteration": 64,
+   "early_stop_seconds": 19.721508299873676,
+   "gap_per_game": 4.564847331494093e-10,
+   "validation_difference": 7.772009869011498e-08,
+   "adopted": true,
+   "largest_validation_move_after_stop": 8.97506386987601e-08
+  }
+ },
+ "seconds": 277.5,
+ "memory": {
+  "private_mb": 120,
+  "peak_private_mb": 787,
+  "working_set_mb": 76,
+  "peak_working_set_mb": 909,
+  "private_working_set_mb": 47
+ },
+ "system": {
+  "available_mb": 7730,
+  "total_mb": 16253,
+  "commit_limit_mb": 26493,
+  "commit_mb": 12834
+ }
+}

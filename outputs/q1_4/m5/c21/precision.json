@@ -1,0 +1,406 @@
+{
+ "worlds": [
+  {
+   "games": 3000,
+   "hf_minus_hc_per_game": 1.470349767866234e-14,
+   "iterations": {
+    "hc": 98,
+    "hf": 292
+   },
+   "status": {
+    "hc": 0,
+    "hf": 0
+   },
+   "hc": {
+    "original_minus_1": 1.1397245480715412e-07,
+    "max_deviation": 9.746148420267563e-08,
+    "deviation_over_floor": 0.06678241519324911,
+    "on_decrement_relative": 6.065747415536404e-17,
+    "off_max": 0.9943734868952763,
+    "off_decrement_relative": 0.0,
+    "gap_per_game": 4.093985050227881e-09,
+    "scaling_term_per_game": 3.789906954645604e-09,
+    "ranks": [
+     2,
+     2,
+     4,
+     2,
+     2,
+     3,
+     2,
+     3,
+     3,
+     3,
+     2,
+     2,
+     3,
+     3,
+     1,
+     2,
+     3,
+     2,
+     4,
+     2,
+     3,
+     2,
+     3,
+     3,
+     2
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "hf": {
+    "original_minus_1": 4.3813077632570696e-07,
+    "max_deviation": 3.1356034397438702e-06,
+    "deviation_over_floor": 2.1721461468469374,
+    "on_decrement_relative": 5.053590921031858e-15,
+    "off_max": 0.9943735605965027,
+    "off_decrement_relative": 0.0,
+    "gap_per_game": 1.511286131972156e-08,
+    "scaling_term_per_game": 1.4569086195203202e-08,
+    "ranks": [
+     2,
+     2,
+     4,
+     2,
+     2,
+     3,
+     2,
+     3,
+     3,
+     3,
+     2,
+     2,
+     3,
+     3,
+     1,
+     2,
+     3,
+     2,
+     4,
+     2,
+     3,
+     2,
+     3,
+     3,
+     2
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "seconds": 1.9
+  },
+  {
+   "games": 12000,
+   "hf_minus_hc_per_game": 2.1827872842550278e-14,
+   "iterations": {
+    "hc": 136,
+    "hf": 645
+   },
+   "status": {
+    "hc": 0,
+    "hf": 0
+   },
+   "hc": {
+    "original_minus_1": 5.748362019719622e-07,
+    "max_deviation": 5.671624917797553e-07,
+    "deviation_over_floor": 0.09535345616735702,
+    "on_decrement_relative": 2.1603058426445843e-17,
+    "off_max": 0.9971904834680733,
+    "off_decrement_relative": 0.0,
+    "gap_per_game": 4.861167326453142e-10,
+    "scaling_term_per_game": 1.4697168833330427e-09,
+    "ranks": [
+     2,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     2,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "hf": {
+    "original_minus_1": 1.5048599075750957e-06,
+    "max_deviation": 2.018991584230975e-06,
+    "deviation_over_floor": 0.3056248690213753,
+    "on_decrement_relative": 3.5847572918835003e-16,
+    "off_max": 0.9971901908582683,
+    "off_decrement_relative": 0.0,
+    "gap_per_game": 4.242370626646637e-09,
+    "scaling_term_per_game": 3.847560118346991e-09,
+    "ranks": [
+     2,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     2,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "seconds": 6.8
+  },
+  {
+   "games": 48000,
+   "hf_minus_hc_per_game": 1.4855080128957826e-14,
+   "iterations": {
+    "hc": 201,
+    "hf": 309
+   },
+   "status": {
+    "hc": 0,
+    "hf": 0
+   },
+   "hc": {
+    "original_minus_1": 6.516718081384099e-06,
+    "max_deviation": 6.268900813593639e-06,
+    "deviation_over_floor": 0.24821531742972366,
+    "on_decrement_relative": 6.198506566729391e-17,
+    "off_max": 0.7304079833357164,
+    "off_decrement_relative": 0.0,
+    "gap_per_game": 6.025710111619749e-10,
+    "scaling_term_per_game": 2.837681375815313e-09,
+    "ranks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "hf": {
+    "original_minus_1": 4.2701659741517517e-07,
+    "max_deviation": 5.574232709405533e-06,
+    "deviation_over_floor": 0.22071014055807045,
+    "on_decrement_relative": 4.877857848769262e-17,
+    "off_max": 0.7304064002098919,
+    "off_decrement_relative": 0.0,
+    "gap_per_game": 2.2121588851102084e-09,
+    "scaling_term_per_game": 1.859440925039941e-10,
+    "ranks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "seconds": 13.6
+  },
+  {
+   "games": 192000,
+   "hf_minus_hc_per_game": -4.49441965126122e-14,
+   "iterations": {
+    "hc": 247,
+    "hf": 515
+   },
+   "status": {
+    "hc": 0,
+    "hf": 0
+   },
+   "hc": {
+    "original_minus_1": 1.5256187076762018e-05,
+    "max_deviation": 1.3007519980528391e-05,
+    "deviation_over_floor": 0.12717425752937586,
+    "on_decrement_relative": 1.7858554777899312e-17,
+    "off_max": 0.4349549136866728,
+    "off_decrement_relative": 0.0,
+    "gap_per_game": 5.231358197003526e-10,
+    "scaling_term_per_game": 1.6727239538704664e-09,
+    "ranks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "hf": {
+    "original_minus_1": 8.197914037166854e-06,
+    "max_deviation": 7.244178670783169e-06,
+    "deviation_over_floor": 0.067654260221993,
+    "on_decrement_relative": 4.626531506720763e-18,
+    "off_max": 0.4349612090321119,
+    "off_decrement_relative": 0.0,
+    "gap_per_game": 1.001945596120398e-09,
+    "scaling_term_per_game": 8.988445060860009e-10,
+    "ranks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "seconds": 52.8
+  }
+ ],
+ "seconds": 75.1,
+ "memory": {
+  "private_mb": 121,
+  "peak_private_mb": 216,
+  "working_set_mb": 78,
+  "peak_working_set_mb": 168,
+  "private_working_set_mb": 50
+ },
+ "system": {
+  "available_mb": 7734,
+  "total_mb": 16253,
+  "commit_limit_mb": 26493,
+  "commit_mb": 12899
+ }
+}

@@ -21,7 +21,7 @@ import numpy as np
 from scripts.q1_3 import counting
 from scripts.q1_3.benchmark import nll
 from scripts.q1_4 import logistic as q14
-from scripts.q1_4 import m5, m5_pilot, m5_torch, pooled, svd, tune
+from scripts.q1_4 import m5, m5_guard, m5_pilot, m5_torch, pooled, svd, tune
 from scripts.q1_4 import spectral as sp
 from src import logistic, lowrank
 from src.logistic import GROUPS, Layout
@@ -604,7 +604,8 @@ class EndToEnd(unittest.TestCase):
         self.assertLessEqual(max(sizes), m5.SMOKE_GAMES, "no data pass of a smoke run reads more than the smoke cap")
         names = " | ".join(h["check"] for h in record["hard"])
         for name in ("test-fold games among the rows read for blue_win", "selection mask SHA-256", "tau2 at m = 50",
-                     "(F_HF - F_HC) / N", "H-F certificate", "H-C certificate", "H-C at tau above every singular value",
+                     "(F_HF - F_HC) / N", "H-F: on-support stationarity", "H-F: off-support optimality",
+                     "H-C: on-support stationarity", "H-F and H-C: same rank", "H-C at tau above every singular value",
                      "full fit: not ended by the pass cap", "peak private memory"):
             self.assertIn(name, names)
         self.assertNotIn("selected full-fold LR3", names, "a smoke run never reads the full-fold LR3")
@@ -677,10 +678,87 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual({x["device"] for x in runs}, {"cpu"}, "no run claims a device it did not use")
         self.assertIn("**CPU fallback", (c2 / "m5.md").read_text(encoding="utf-8"))
 
+    def plan(self, name: str, experiments: list[tuple[str, tuple]], independent: dict | None = None) -> Path:
+        """A plan in the fixture's folder: each experiment an id and m5's arguments."""
+        tmp = Path(self.tmp.name)
+        entries = [{"id": i, "module": "scripts.q1_4.m5", "args": [str(a) for a in args],
+                    **({"independent_of": independent[i]} if independent and i in independent else {})} for i, args in experiments]
+        path = tmp / f"{name}.json"
+        path.write_text(json.dumps({"name": name, "ledger": str(tmp / "ledger" / name), "experiments": entries}), encoding="utf-8")
+        return path
+
+    def planned(self, plan: Path, exp: str, args: tuple):
+        return self.main(*args, "--plan", plan, "--experiment", exp)
+
+    def test_a_real_run_needs_a_plan_and_its_arguments_must_match_the_entry(self):
+        out = self.out("noplan")
+        self.assertEqual(self.main("--stages", "full_fit", "--root", self.root, "--threads", 1, "--out", out), 2)
+        args = ("--stages", "full_fit", "--root", self.root, "--threads", 1, "--out", out)
+        plan = self.plan("mismatch", [("fit", args)])
+        self.assertEqual(self.planned(plan, "fit", ("--stages", "full_fit", "--root", self.root, "--threads", 2, "--out", out)), 2)
+
+    def test_a_failed_experiment_blocks_its_dependents_across_invocations_until_independence_is_declared(self):
+        mask = np.zeros(len(self.data.train.y), bool)
+        mask[::2] = True
+        half = m5.subset(self.data, mask)
+        other = tune.fit(half.base, "LR3", m5.SELECTED, tune.counting_start(half.base, "LR3"), None, "counting")
+        bad = ("--stages", "full_fit", "--root", self.root, "--threads", 1, "--out", self.out("gate_bad", lr3=other))
+        good = ("--stages", "full_fit", "--root", self.root, "--threads", 1, "--out", self.out("gate_good"))
+        plan = self.plan("gate", [("first", bad), ("second", good)])
+        self.assertEqual(self.planned(plan, "first", bad), m5_guard.EXIT_FAILED)
+        ledger = m5_guard.Ledger(Path(self.tmp.name) / "ledger" / "gate")
+        self.assertEqual(ledger.get("first")["state"], "failed")
+        self.assertTrue(any(c.startswith("LR3 provenance") for c in ledger.get("first")["failed_checks"]))
+        with mock.patch.object(m5, "run", side_effect=AssertionError("a blocked experiment ran")):
+            self.assertEqual(self.planned(plan, "second", good), m5_guard.EXIT_BLOCKED, "launched separately, still refused")
+        self.assertIsNone(ledger.get("second"))
+        free = self.plan("gate_free", [("first", bad), ("second", good)], {"second": {"first": "different LR3 and output folder"}})
+        self.assertEqual(self.planned(free, "second", good), m5_guard.EXIT_OK)
+        with mock.patch.object(m5, "run", side_effect=AssertionError("a completed experiment ran again")):
+            self.assertEqual(self.planned(free, "second", good), m5_guard.EXIT_OK, "a completed experiment is not repeated")
+
+    def test_a_paused_fit_saves_a_checkpoint_exits_4_and_resumes(self):
+        out = self.out("pause")
+        args = ("--stages", "full_fit", "--root", self.root, "--threads", 1, "--out", out)
+        plan = self.plan("pause", [("fit", args)])
+        calls = {"n": 0}
+        real = m5_guard.Watchdog.violation
+
+        def violation(dog, force=False):
+            calls["n"] += 1
+            return "pause requested (test)" if calls["n"] == 25 else real(dog, force)
+
+        with mock.patch.object(m5_guard.Watchdog, "violation", violation):
+            self.assertEqual(self.planned(plan, "fit", args), m5_guard.EXIT_INTERRUPTED)
+        ledger = m5_guard.Ledger(Path(self.tmp.name) / "ledger" / "pause")
+        self.assertEqual(ledger.get("fit")["state"], "interrupted")
+        partials = list((out / "m5" / "c2" / "fits").glob("*.partial.json"))
+        self.assertEqual(len(partials), 1, "the interrupted fit left its checkpoint")
+        saved = json.loads(partials[0].read_text(encoding="utf-8"))["iteration"]
+        self.assertGreater(saved, 0)
+        self.assertEqual(self.planned(plan, "fit", args), m5_guard.EXIT_OK)
+        r = json.loads((out / "m5" / "c2" / "m5.json").read_text(encoding="utf-8"))
+        self.assertTrue(r["stages"]["full_fit"]["fit"]["resumed"], "the rerun resumed from the checkpoint")
+        self.assertEqual([h["check"] for h in r["hard"] if not h["ok"]], [])
+        self.assertEqual(ledger.get("fit")["state"], "completed")
+        self.assertEqual([h["state"] for h in ledger.get("fit")["history"]], ["interrupted"])
+        self.assertEqual(list((out / "m5" / "c2" / "fits").glob("*.partial.*")), [])
+
+    def test_a_crash_exits_5_and_logs_its_traceback(self):
+        out = self.out("crash")
+        args = ("--stages", "full_fit", "--root", self.root, "--threads", 1, "--out", out)
+        plan = self.plan("crash", [("fit", args)])
+        with mock.patch.object(m5, "run", side_effect=RuntimeError("planted")):
+            self.assertEqual(self.planned(plan, "fit", args), m5_guard.EXIT_CRASHED)
+        rec = m5_guard.Ledger(Path(self.tmp.name) / "ledger" / "crash").get("fit")
+        self.assertEqual(rec["state"], "crashed")
+        self.assertIn("RuntimeError: planted", Path(rec["failure_log"]).read_text(encoding="utf-8"))
+
     def test_full_fit_verifies_the_historical_lr3_by_recomputation(self):
         out = self.out("full")
         argv = ("--stages", "full_fit", "--root", self.root, "--threads", 1)
-        code = self.main(*argv, "--out", out)
+        plan = self.plan("full", [("fit", (*argv, "--out", out))])
+        code = self.planned(plan, "fit", (*argv, "--out", out))
         r = json.loads((out / "m5" / "c2" / "m5.json").read_text(encoding="utf-8"))
         prov = r["stages"]["full_fit"]["lr3"]
         self.assertEqual(code, 0, [h["check"] for h in r["hard"] if not h["ok"]])
@@ -696,7 +774,8 @@ class EndToEnd(unittest.TestCase):
         half = m5.subset(self.data, mask)
         other = tune.fit(half.base, "LR3", m5.SELECTED, tune.counting_start(half.base, "LR3"), None, "counting")
         out = self.out("full_other_games", lr3=other)
-        code = self.main(*argv, "--out", out)
+        plan = self.plan("full_other", [("fit", (*argv, "--out", out))])
+        code = self.planned(plan, "fit", (*argv, "--out", out))
         r = json.loads((out / "m5" / "c2" / "m5.json").read_text(encoding="utf-8"))
         failed = [h["check"] for h in r["hard"] if not h["ok"]]
         self.assertEqual(code, 1)

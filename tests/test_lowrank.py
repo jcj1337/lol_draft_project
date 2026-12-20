@@ -629,6 +629,112 @@ class Optimality(unittest.TestCase):
         self.assertLess((res.fun - F) / len(self.problem.y), -1e-4, "a short fit from a nearby point lowers F")
 
 
+class Certify(unittest.TestCase):
+    """Checkpoint C2.1's optimality record (lr.certify) on Optimality's planted world: the duality gap bounds
+    F - F* from above everywhere, the Newton decrements vanish at a solution and not at an early stop, the
+    directional derivative and curvature are what finite differences give, and a binding cap and a saddle are
+    told apart."""
+
+    @classmethod
+    def setUpClass(cls):
+        rng = np.random.default_rng(23)
+        T = np.outer(rng.normal(0, 0.8, 8), rng.normal(0, 0.8, 8))
+        T[2, 3] += 1.5
+        cls.problem, cls.cc, cls.seen = planted(Layout(1, 8), 6000, 23, {7: T})
+        mu = np.full(25, 10.0)
+        cls.spec_c = lr.make_spec(cls.problem.layout, "convex", 0, cls.seen, 5.0, lr.threshold(cls.seen, mu, 0.25) * mu, mu)
+        cls.pr = lr.data_problem(cls.spec_c, cls.problem)
+        cls.dp = staticmethod(lr.cpu_pass(cls.pr))
+        zero = np.zeros(lr.size(cls.spec_c))
+        cls.phi_c, cls.res_c = fit(cls.spec_c, lr.cpu_pass(cls.pr), zero, lr.diagonal(cls.spec_c, cls.cc, zero))
+        cls.zero = zero
+
+    def factorized(self, k=8, maxiter=20000):
+        spec_f = lr.make_spec(self.spec_c.layout, "factorized", k, self.seen, 5.0, self.spec_c.gamma, self.spec_c.mu)
+        spec_3 = self.spec_c._replace(gamma=np.full(25, 1e6))
+        theta3, _ = fit(spec_3, self.dp, self.zero, lr.diagonal(spec_3, self.cc, self.zero))
+        moved = lr.move_main_effects(self.spec_c.layout, theta3, self.seen)
+        phi0 = lr.pack(spec_f, moved[:self.spec_c.layout.strength_size], spectral_factors(spec_f, moved))
+        return (spec_f, *fit(spec_f, self.dp, phi0, lr.diagonal(spec_f, self.cc, phi0), maxiter))
+
+    def test_convex_optimum_passes_and_the_gap_bounds_any_point(self):
+        c = lr.certify(self.spec_c, self.phi_c, self.pr)
+        F = abs(c["f"])
+        self.assertEqual([g["rank"] for g in c["groups"]], lr.ranks(self.spec_c, self.phi_c).tolist())
+        self.assertLessEqual(c["stationarity"]["decrement"] / F, 1e-12)
+        self.assertLess(c["off_support"]["max"], 1.0)
+        self.assertEqual(c["off_support"]["decrement"], 0.0)
+        gap = c["duality_gap"]
+        self.assertGreaterEqual(gap["gap"], -1e-12 * F, "weak duality, up to rounding")
+        self.assertLessEqual(gap["gap_per_game"], 1e-8)
+        self.assertLess(abs(gap["gap"] - gap["scaling_term"]), 0.5 * gap["scaling_term"] + 1e-9 * F,
+                        "the gap at a solution is the first-order cost of scaling the dual point into the feasible set")
+        for maxiter, seed in ((5, None), (40, None), (0, 1)):
+            phi = self.phi_c + np.random.default_rng(seed).normal(0, 0.05, len(self.phi_c)) if seed else \
+                fit(self.spec_c, self.dp, self.zero, lr.diagonal(self.spec_c, self.cc, self.zero), maxiter=maxiter)[0]
+            ce = lr.certify(self.spec_c, phi, self.pr)
+            self.assertGreaterEqual(ce["duality_gap"]["gap"], ce["f"] - self.res_c.fun - 1e-9 * F, "the gap bounds F - F*")
+            self.assertGreater(ce["stationarity"]["decrement"] + ce["off_support"]["decrement"], 1e-12 * F,
+                               "an unconverged point fails the decrement checks")
+
+    def test_derivative_and_curvature_are_the_finite_differences_along_each_direction(self):
+        spec_f, phi, _ = self.factorized(maxiter=60)
+        c = lr.certify(spec_f, phi, self.pr)
+        lay, K = spec_f.layout, 8
+        th = lr.theta(spec_f, phi)
+        sup = lr.support(spec_f, phi)
+        L, _ = lr.decompose(spec_f, phi)
+        checked = 0
+        for g in (0, 7):
+            U, s, V = sup[g]
+            for E, rec in zip(lr.directions(U, V, lr.is_lane(g)), c["groups"][g]["on_support"]):
+                v = np.zeros(lay.size)
+                v[lay.group_slice(g)] = lr.stored(E, lr.is_lane(g)).ravel()
+                t = 1e-3
+                fp, fm, f0 = self.dp(th + t * v)[0], self.dp(th - t * v)[0], self.dp(th)[0]
+                self.assertAlmostEqual((fp - fm) / (2 * t), rec["derivative"] - spec_f.gamma[g], delta=1e-5 * abs(rec["curvature"]))
+                self.assertAlmostEqual((fp - 2 * f0 + fm) / t ** 2, rec["curvature"], delta=1e-3 * rec["curvature"])
+                half = 0.5 if lr.is_lane(g) else 1.0
+                grow = half * (np.linalg.svd(L[g] + t * E, compute_uv=False).sum() - np.linalg.svd(L[g], compute_uv=False).sum())
+                self.assertAlmostEqual(grow, t, delta=1e-6, msg="the penalty grows by gamma t along E")
+                checked += 1
+        self.assertGreater(checked, 2)
+
+    def test_factorized_at_a_cap_that_cannot_bind_is_certified(self):
+        spec_f, phi_f, res_f = self.factorized()
+        c = lr.certify(spec_f, phi_f, self.pr)
+        cc = lr.certify(self.spec_c, self.phi_c, self.pr)
+        F = abs(c["f"])
+        self.assertEqual([g["rank"] for g in c["groups"]], [g["rank"] for g in cc["groups"]])
+        self.assertEqual(c["off_support"]["cap_binds"], [])
+        self.assertLessEqual(c["stationarity"]["decrement"] / F, 1e-12)
+        self.assertLessEqual(c["off_support"]["decrement"] / F, 1e-12)
+        self.assertGreaterEqual(c["duality_gap"]["gap"], res_f.fun - self.res_c.fun - 1e-9 * F,
+                                "the gap bounds F_HF - F_HC, since the convex optimum bounds every factor form")
+        self.assertGreaterEqual(c["balance_excess"], -1e-9 * F)
+        self.assertLess(c["stationarity"]["max_deviation_over_floor"], 30,
+                        "the on-support deviation sits within a small factor of the tight stop's float64 floor")
+
+    def test_a_binding_cap_and_a_saddle_are_told_apart(self):
+        spec_1, phi_1, res_1 = self.factorized(k=1)
+        c1 = lr.certify(spec_1, phi_1, self.pr)
+        self.assertGreater(len(c1["off_support"]["cap_binds"]), 0, "rank 1 cannot hold the convex optimum")
+        self.assertLessEqual(c1["stationarity"]["decrement"] / abs(c1["f"]), 1e-12, "but the fit is stationary on its support")
+        self.assertGreater(c1["duality_gap"]["gap"], res_1.fun - self.res_c.fun - 1e-9 * abs(c1["f"]))
+        self.assertGreater(res_1.fun - self.res_c.fun, 1e-6 * len(self.problem.y), "and the cap costs objective")
+        layout, K = self.problem.layout, 8
+        gamma = lr.factor_gamma(np.full(25, 10.0), 1.0)
+        spec1 = lr.make_spec(layout, "lowrank", 1, self.seen, 5.0, gamma, np.zeros(25))
+        start = lr.pack(spec1, np.zeros(layout.strength_size), np.random.default_rng(24).normal(0, 0.05, (25, 2, K, 1)))
+        phi1, _ = fit(spec1, self.dp, start, lr.diagonal(spec1, self.cc, start))
+        spec2 = spec1._replace(k=2)
+        s, f, _ = lr.parts(spec1, phi1)
+        padded = lr.pack(spec2, s, np.concatenate([f, np.zeros_like(f)], axis=-1))
+        c2 = lr.certify(spec2, padded, self.pr)
+        self.assertLessEqual(c2["stationarity"]["decrement"] / abs(c2["f"]), 1e-12, "stationary on its support")
+        self.assertGreater(c2["off_support"]["decrement"] / abs(c2["f"]), 1e-12, "a saddle: a direction below the cap would enter")
+
+
 class PlantedRecovery(unittest.TestCase):
     """M5.1 at the empirical-Bayes factor penalty of each world (§4.7: gamma = sqrt(lambda), lanes
     sqrt(2 lambda), lambda = 1 / (16 tau2) from the world's own counting fit). The noise edge of a table is

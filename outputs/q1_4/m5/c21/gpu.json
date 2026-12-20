@@ -1,0 +1,243 @@
+{
+ "games": 1000000,
+ "order_seed": 20261220,
+ "points": {
+  "convex start": {
+   "gpu vs cpu": {
+    "f_relative": 3.4458462384840244e-16,
+    "old_ratio": 28.031407587396192,
+    "bound_ratio": 0.030301143473560735,
+    "norm_relative": 7.570483438097717e-16
+   },
+   "cpu_shuffled vs cpu": {
+    "f_relative": 3.4458462384840244e-16,
+    "old_ratio": 25.49170469721372,
+    "bound_ratio": 0.022833358272684366,
+    "norm_relative": 7.898231694893229e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 0.0,
+    "old_ratio": 16.56381997520238,
+    "bound_ratio": 0.02294838932854046,
+    "norm_relative": 6.268144163960585e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 0.0,
+    "old_ratio": 34.13570737777713,
+    "bound_ratio": 0.030301143473560735,
+    "norm_relative": 7.068966822173363e-16
+   },
+   "bit_identical": true
+  },
+  "convex fitted": {
+   "gpu vs cpu": {
+    "f_relative": 0.0,
+    "old_ratio": 23.410635009557588,
+    "bound_ratio": 0.03048819951221623,
+    "norm_relative": 7.00600002382948e-16
+   },
+   "cpu_shuffled vs cpu": {
+    "f_relative": 0.0,
+    "old_ratio": 26.953033728109062,
+    "bound_ratio": 0.02285843578500731,
+    "norm_relative": 7.577012794996294e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 1.7159258760204534e-16,
+    "old_ratio": 19.699699925860628,
+    "bound_ratio": 0.022762552121288297,
+    "norm_relative": 5.511332827190746e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 0.0,
+    "old_ratio": 20.84500760071546,
+    "bound_ratio": 0.03048819951221623,
+    "norm_relative": 6.472936002678285e-16
+   },
+   "bit_identical": true
+  },
+  "convex random": {
+   "gpu vs cpu": {
+    "f_relative": 1.714131631478813e-16,
+    "old_ratio": 0.09925323295879955,
+    "bound_ratio": 0.03048581792258783,
+    "norm_relative": 6.542855277718846e-16
+   },
+   "cpu_shuffled vs cpu": {
+    "f_relative": 1.714131631478813e-16,
+    "old_ratio": 0.05779250679471439,
+    "bound_ratio": 0.023379418898242195,
+    "norm_relative": 6.782213395984337e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 0.0,
+    "old_ratio": 0.06616882197187628,
+    "bound_ratio": 0.028916521147254123,
+    "norm_relative": 5.09654602124296e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 0.0,
+    "old_ratio": 0.07278570416959368,
+    "bound_ratio": 0.03048581792258783,
+    "norm_relative": 5.882860322116078e-16
+   },
+   "bit_identical": true
+  },
+  "factorized start": {
+   "gpu vs cpu": {
+    "f_relative": 1.7221527061728317e-16,
+    "old_ratio": 0.280382829463768,
+    "bound_ratio": 0.03074194626799609,
+    "norm_relative": 7.62858416513985e-16
+   },
+   "cpu_shuffled vs cpu": {
+    "f_relative": 3.4443054123456634e-16,
+    "old_ratio": 0.531013013561949,
+    "bound_ratio": 0.023939572009389627,
+    "norm_relative": 8.226477708629751e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 0.0,
+    "old_ratio": 0.3958345827834768,
+    "bound_ratio": 0.024112333854046635,
+    "norm_relative": 6.254207509365224e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 1.7221527061728322e-16,
+    "old_ratio": 0.3982597601503136,
+    "bound_ratio": 0.03074194626799609,
+    "norm_relative": 6.867771803996023e-16
+   },
+   "bit_identical": true
+  },
+  "factorized fitted": {
+   "gpu vs cpu": {
+    "f_relative": 1.715925876711864e-16,
+    "old_ratio": 24.279634173234538,
+    "bound_ratio": 0.030484926188698656,
+    "norm_relative": 7.114669758169817e-16
+   },
+   "cpu_shuffled vs cpu": {
+    "f_relative": 1.715925876711864e-16,
+    "old_ratio": 23.842201000600408,
+    "bound_ratio": 0.023020783589132194,
+    "norm_relative": 7.417885549371168e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 0.0,
+    "old_ratio": 16.443710300741774,
+    "bound_ratio": 0.02314462843474806,
+    "norm_relative": 5.853086095144929e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 0.0,
+    "old_ratio": 16.17666521976102,
+    "bound_ratio": 0.030484926188698656,
+    "norm_relative": 6.370624609246941e-16
+   },
+   "bit_identical": true
+  },
+  "factorized random": {
+   "gpu vs cpu": {
+    "f_relative": 1.7141969079372908e-16,
+    "old_ratio": 0.052795923394517226,
+    "bound_ratio": 0.030470272785518015,
+    "norm_relative": 6.77151713510702e-16
+   },
+   "cpu_shuffled vs cpu": {
+    "f_relative": 0.0,
+    "old_ratio": 0.07453706645850672,
+    "bound_ratio": 0.022626208750238196,
+    "norm_relative": 6.860270790104963e-16
+   },
+   "gpu_shuffled vs gpu": {
+    "f_relative": 1.714196907937291e-16,
+    "old_ratio": 0.15388297591507644,
+    "bound_ratio": 0.022896418915512393,
+    "norm_relative": 5.091798876586968e-16
+   },
+   "gpu vs cpu_shuffled": {
+    "f_relative": 1.7141969079372908e-16,
+    "old_ratio": 0.07349208073287065,
+    "bound_ratio": 0.030470272785518015,
+    "norm_relative": 6.048057482909476e-16
+   },
+   "bit_identical": true
+  }
+ },
+ "residual_ulps": {
+  "convex start": 2.0,
+  "convex fitted": 2.0,
+  "convex random": 2.0,
+  "factorized start": 2.0,
+  "factorized fitted": 2.0,
+  "factorized random": 2.0
+ },
+ "checks": [
+  {
+   "check": "GPU against CPU pass, largest relative F difference",
+   "value": 3.4458462384840244e-16,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",
+   "value": 0.03074194626799609,
+   "expected": "at most 1",
+   "ok": true
+  },
+  {
+   "check": "GPU against CPU pass, norm of the gradient difference over the gradient's",
+   "value": 7.62858416513985e-16,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "two GPU passes bit-identical at every theta",
+   "value": true,
+   "expected": true,
+   "ok": true
+  }
+ ],
+ "cpu_self_checks": [
+  {
+   "check": "GPU against CPU pass, largest relative F difference",
+   "value": 3.4458462384840244e-16,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",
+   "value": 0.023939572009389627,
+   "expected": "at most 1",
+   "ok": true
+  },
+  {
+   "check": "GPU against CPU pass, norm of the gradient difference over the gradient's",
+   "value": 8.226477708629751e-16,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "two GPU passes bit-identical at every theta",
+   "value": true,
+   "expected": true,
+   "ok": true
+  }
+ ],
+ "device_peak_mb": 348.9208984375,
+ "seconds": 34.1,
+ "memory": {
+  "private_mb": 2342,
+  "peak_private_mb": 3166,
+  "working_set_mb": 1233,
+  "peak_working_set_mb": 2030,
+  "private_working_set_mb": 1054
+ },
+ "system": {
+  "available_mb": 6571,
+  "total_mb": 16253,
+  "commit_limit_mb": 26493,
+  "commit_mb": 15092
+ }
+}
