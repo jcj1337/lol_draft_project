@@ -61,6 +61,22 @@ def run_lines(r: dict) -> list[str]:
             f"{run['environment']['numpy']}.", "", table(["File", "SHA-256"], [[f, f"`{h}`"] for f, h in run["code"]["files"].items()]), ""]
 
 
+def nested_lines(r: dict) -> list[str]:
+    """D-084: validation differences between nested models are diagnostics; only the training objective at matched
+    penalties, both fits tight, is a hard check."""
+    if not r.get("nested"):
+        return []
+    rows = [[f"{n['larger']} − {n['smaller']}", f"{n['validation_difference'] * 1e3:.4f}",
+             "yes" if n["matched_penalties"] else "no", "yes" if n["both_tight"] else "no",
+             "" if n.get("training_objective_difference_per_game") is None else f"{n['training_objective_difference_per_game'] * 1e3:.4f}"]
+            for n in r["nested"]]
+    return ["## Nested models (D-084)", "",
+            "A larger model need not forecast validation games better than a nested smaller one, so the validation difference is a "
+            "diagnostic. Only the training objective per game is a hard check, and only where the shared penalties match and both "
+            "fits are tight. Negative means the larger model is lower. Nats × 10⁻³.", "",
+            table(["Larger − smaller", "Validation log loss", "Penalties match", "Both tight", "Training objective per game"], rows), ""]
+
+
 def penalty_lines(pen: dict) -> list[str]:
     return [f"Strength λ = {pen['strength_lambda']:g} (prior m = {pen['prior']:g}). Group λ = 1 / (16 τ²) from count_pairs at "
             f"m = {pen['prior']:g} on the whole train fold; n50 = 4λ is the cell size shrunk halfway.", "",
@@ -269,7 +285,8 @@ def render_tuning(r: dict) -> str:
     c = r["compute"]
     lines += ["## Decisions, in order", "", "Validation losses as saved at the end of the run (tight where a tight fit exists).", "",
               table(["Model", "Step", "Result", "Candidates"], steps), "",
-              "## Compute", "", f"{c['fits']} fits, {c['passes']:,.0f} passes, {c['seconds'] / 3600:.2f} h of optimizer time.", ""]
+              "## Compute", "", f"{c['fits']} fits, {c['passes']:,.0f} passes, {c['seconds'] / 3600:.2f} h of optimizer time.", "",
+              *nested_lines(r)]
     return "\n".join(lines + run_lines(r))
 
 
@@ -304,7 +321,8 @@ def render_validation(r: dict) -> str:
               "## Δ by patch", "", "A diagnostic, not a test.", "",
               table(["Model"] + [f"patch {i}" for i in range(len(next(iter(m.values()))["delta_by_patch"]))],
                     [[LABELS.get(k, k)] + [est(e, digits=2) for e in v["delta_by_patch"]] for k, v in m.items()]), "",
-              "## Swap antisymmetry", "", table(["Model", "Largest violation"], [[LABELS.get(k, k), sci(v)] for k, v in r["swap_violation"].items()]), ""]
+              "## Swap antisymmetry", "", table(["Model", "Largest violation"], [[LABELS.get(k, k), sci(v)] for k, v in r["swap_violation"].items()]), "",
+              *nested_lines(r)]
     return "\n".join(lines + run_lines(r))
 
 

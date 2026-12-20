@@ -60,24 +60,20 @@ def fmt(e: dict, digits: int = 3) -> str:
 def fig_spectra(plt, R, path, fam):
     groups = fam_groups(R, fam)
     nulls = {n["group"]: n for n in R["nulls"]["selected"]}
-    emp = {e["group"]: e for e in R.get("replication", {}).get("empirical_noise", [])}
     cols = 5
     rows = (len(groups) + cols - 1) // cols
     fig, axes = plt.subplots(rows, cols, figsize=(13, 2.9 * rows), sharex=True, sharey=True, squeeze=False)
     lo, hi = np.inf, 0.0
     for ax, g in zip(axes.flat, groups):
         s = np.array(g["singular_values"][:40])
-        cut = np.array(nulls[g["group"]]["cut"][:40])
+        n = nulls[g["group"]]
+        cut = np.array(n["cut"][:40])
         i = np.arange(1, len(s) + 1)
-        ax.fill_between(i[:len(cut)], 1e-4, cut, color=GRID, lw=0, label="analytic noise floor (95%, one-cell model)")
-        if g["group"] in emp:
-            e = np.array(emp[g["group"]]["cut"][:40])
-            ax.plot(i[:len(e)], e, color=INK, lw=1.2, ls="--", label="empirical noise floor (split-half differences)")
+        ax.fill_between(i[:len(cut)], 1e-4, cut, color=GRID, lw=0, label="noise floor (95% of the analytic null's same-index value)")
+        ax.axhline(n["null_top_q95"], color=NEUTRAL, lw=1, ls="--", label="max rule cut (95% of the null's largest value)")
         ax.plot(i, s, color=COLOR[fam], marker="o", ms=3, label="LR3 table")
         ax.set_yscale("log")
-        n = nulls[g["group"]]
-        extra = f", empirical {emp[g['group']]['horn']}" if g["group"] in emp else ""
-        ax.set_title(f"{g['name']}\nabove floor: analytic {n['horn']}{extra}", loc="left", fontsize=8.5)
+        ax.set_title(f"{g['name']}\nabove floor: Horn {n['horn']}, max rule {n['max_rule']}", loc="left", fontsize=8.5)
         lo, hi = min(lo, s[:40].min(), cut.min()), max(hi, s.max())
     for ax in axes.flat[len(groups):]:
         ax.axis("off")
@@ -87,10 +83,14 @@ def fig_spectra(plt, R, path, fam):
         ax.set_xlabel("singular value index i")
     for ax in axes[:, 0]:
         ax.set_ylabel("singular value (log-odds)")
+    from matplotlib.ticker import FuncFormatter, NullFormatter
+    for ax in axes.flat:
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.yaxis.set_minor_formatter(NullFormatter())
     handles, labels = axes.flat[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper right", ncol=3, fontsize=8, bbox_to_anchor=(1.0, 1.0))
-    fig.suptitle(f"{FAMILY[fam]}: singular values of LR3's tables against two noise floors", x=0.01, y=1.0, ha="left", fontsize=11)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.legend(handles, labels, loc="lower left", ncol=3, fontsize=8, bbox_to_anchor=(0.0, 0.0))
+    fig.suptitle(f"{FAMILY[fam]}: singular values of LR3's tables against the analytic noise floor", x=0.01, y=1.0, ha="left", fontsize=11)
+    fig.tight_layout(rect=(0, 0.07 if rows == 1 else 0.03, 1, 0.97))
     fig.savefig(path)
     plt.close(fig)
 
@@ -201,6 +201,7 @@ def fig_predictive_groups(plt, R, path):
     for ax in axes[:, 0]:
         ax.set_ylabel("cost x 10^-3")
     fig.suptitle("Each group compressed alone (weighted), other tables unchanged: validation cost against k", x=0.01, ha="left", fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(path)
     plt.close(fig)
 
@@ -210,16 +211,19 @@ def fig_reproducibility(plt, R, path):
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.8), sharey=True)
     for ax, fam in zip(axes, FAMILY):
         meds, floors = [], []
+        top = 16 if fam == "lane" else 32
+        grid = np.arange(1, top + 1)
         for g in fam_groups(R, fam):
             c = rep[g["group"]]["curve"]
             x = np.array([k_of(g, row["r"]) for row in c])
             y = np.array([row["mean_cos2"] for row in c])
             f = np.array([row["floor"] for row in c])
             ax.plot(x, y, color=NEUTRAL, lw=0.8, alpha=0.7)
-            meds.append(np.interp(np.arange(1, 17), x, y))
-            floors.append(np.interp(np.arange(1, 17), x, f))
-        ax.plot(np.arange(1, 17), np.median(meds, axis=0), color=COLOR[fam], lw=2.2, label="median over groups")
-        ax.plot(np.arange(1, 17), np.median(floors, axis=0), color=INK, lw=1, ls="--", label="random subspaces")
+            meds.append(np.interp(grid, x, y))
+            floors.append(np.interp(grid, x, f))
+        ax.plot(grid, np.median(meds, axis=0), color=COLOR[fam], lw=2.2, label="median over groups")
+        ax.plot(grid, np.median(floors, axis=0), color=INK, lw=1, ls="--", label="random subspaces")
+        ax.set_xticks([1, 4, 8, 16] + ([] if fam == "lane" else [24, 32]))
         ax.set_ylim(0, 1)
         ax.set_title(FAMILY[fam], loc="left")
         ax.set_xlabel("k (top-k subspace; lane rank 2k)")
@@ -237,7 +241,7 @@ def short(name: str) -> str:
 
 def fig_alignment(plt, R, path, r=4):
     A = R["replication"]["alignment"]
-    fig, axes = plt.subplots(2, 3, figsize=(16, 11))
+    fig, axes = plt.subplots(2, 3, figsize=(16, 12.5))
     im = None
     for ax, role in zip(axes.flat, ROLES):
         d = A[role]["by_rank"][str(r)]
@@ -254,13 +258,13 @@ def fig_alignment(plt, R, path, r=4):
             for j in range(len(labels)):
                 ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=7,
                         color="white" if M[i, j] > 0.6 else INK, fontweight="bold" if i == j else "normal")
-        ax.set_title(f"{role} champions (floor {d['floor']:.2f}; 90% of the nine subspaces fit in "
-                     f"{d['union_dimension_90']} of {d['union_if_independent']} dims)", loc="left", fontsize=9)
+        ax.set_title(f"{role} champions: random floor {d['floor']:.2f}\n90% of the nine subspaces fit in "
+                     f"{d['union_dimension_90']} of {d['union_if_independent']} dimensions", loc="left", fontsize=9)
     axes.flat[-1].axis("off")
     fig.colorbar(im, ax=axes.flat[-1], location="left", shrink=0.7, label="mean squared principal cosine")
     fig.suptitle(f"Do the tables touching a role share its champions' top-{r} subspace? Off-diagonal: between two tables. "
                  "Diagonal (bold): one table across split halves, the ceiling.", x=0.01, ha="left", fontsize=11)
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    fig.tight_layout(rect=(0, 0, 1, 0.96), h_pad=3)
     fig.savefig(path)
     plt.close(fig)
 
@@ -273,21 +277,59 @@ def _blues():
 def fig_tails(plt, R, path):
     T = {t["group"]: t for t in R["replication"]["tails"]}
     from scipy.stats import norm
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.8), sharey=True, sharex=True)
-    for ax, fam in zip(axes, FAMILY):
-        for g in fam_groups(R, fam):
-            z = np.array(T[g["group"]]["noise_floor_rank"]["z_sample"])
-            q = norm.ppf((np.arange(1, len(z) + 1) - 0.5) / len(z))
-            ax.plot(q, z, color=COLOR[fam], lw=0.9, alpha=0.55)
-        ax.plot([-4, 4], [-4, 4], color=INK, lw=1, ls="--", label="Gaussian")
-        ax.set_xlim(-4, 4)
-        ax.set_ylim(-8, 8)
-        ax.set_title(FAMILY[fam], loc="left")
+    fig, axes = plt.subplots(2, 3, figsize=(12, 7.4), sharey=True, sharex=True)
+    for row, (which, label) in enumerate((("k8", "after k = 8"), ("noise_floor_rank", "after the Horn noise-floor rank"))):
+        for ax, fam in zip(axes[row], FAMILY):
+            for g in fam_groups(R, fam):
+                z = np.array(T[g["group"]][which]["z_sample"])
+                q = norm.ppf((np.arange(1, len(z) + 1) - 0.5) / len(z))
+                ax.plot(q, z, color=COLOR[fam], lw=0.9, alpha=0.55)
+            ax.plot([-4, 4], [-4, 4], color=INK, lw=1, ls="--", label="Gaussian")
+            ax.set_xlim(-4, 4)
+            ax.set_ylim(-8, 8)
+            ax.set_title(f"{FAMILY[fam]}, {label}", loc="left", fontsize=9.5)
+        axes[row, 0].set_ylabel("residual quantile (robust z)")
+    for ax in axes[-1]:
         ax.set_xlabel("Gaussian quantile")
-    axes[0].set_ylabel("standardized residual quantile")
-    axes[0].legend(loc="upper left")
-    fig.suptitle("Residuals of cells with at least 1,000 games after the noise-floor rank, standardized by noise plus residual spread",
-                 x=0.01, ha="left", fontsize=11)
+    axes[0, 0].legend(loc="upper left")
+    fig.suptitle("QQ plots of truncation residuals in cells with at least 1,000 games (one line per group), "
+                 "divided by analytic noise and rescaled to unit robust spread", x=0.01, ha="left", fontsize=10.5)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def fig_noise_calibration(plt, R, path):
+    E = [e for e in R["replication"]["empirical_noise"] if "ratio_to_analytic_null" in e]
+    fam_of = {g["group"]: g["block"] for g in R["structure"]["groups"]}
+    lane_of = {g["group"]: g["lane"] for g in R["structure"]["groups"]}
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
+    ax = axes[0]
+    for fam in FAMILY:
+        for e in E:
+            if fam_of[e["group"]] == fam:
+                y = np.array(e["ratio_to_analytic_null"][:40])
+                ax.plot(np.arange(1, len(y) + 1), y, color=COLOR[fam], lw=0.9, alpha=0.7)
+        ax.plot([], [], color=COLOR[fam], label=FAMILY[fam])
+    ax.axhline(1, color=INK, lw=1, ls="--")
+    ax.set_ylim(0, 2)
+    ax.set_xlabel("singular value index i")
+    ax.set_ylabel("empirical / analytic noise singular value")
+    ax.set_title("Split-half noise against the analytic null (both at κ_I = 1)", loc="left", fontsize=10)
+    ax.legend(loc="upper right", fontsize=8)
+    ax = axes[1]
+    top = 0
+    for fam in FAMILY:
+        xs = [e["analytic_mean_rule"] / (2 if lane_of[e["group"]] else 1) for e in E if fam_of[e["group"]] == fam]
+        ys = [e["horn"] / (2 if lane_of[e["group"]] else 1) for e in E if fam_of[e["group"]] == fam]
+        top = max([top, *xs, *ys])
+        ax.scatter(xs, ys, s=40, color=COLOR[fam], edgecolor="white", linewidth=1.5, label=FAMILY[fam], zorder=3)
+    ax.plot([0, top + 2], [0, top + 2], color=NEUTRAL, lw=1, ls="--")
+    ax.set_xlabel("analytic count at κ_I = 1 (null-mean rule, k units)")
+    ax.set_ylabel("split-half count (half mean vs half difference, k units)")
+    ax.set_title("Dimensions above noise: analytic against empirical", loc="left", fontsize=10)
+    ax.legend(loc="upper left", fontsize=8)
+    fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
 
@@ -295,9 +337,11 @@ def fig_tails(plt, R, path):
 def fig_complexity(plt, R, path):
     nulls = {n["group"]: n for n in R["nulls"]["selected"]}
     rep = {g["group"]: g for g in R["replication"]["groups"]}
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
-    for ax, (title, value) in zip(axes, (("Dimensions above the noise floor (D3)", lambda g: nulls[g["group"]]["horn"]),
-                                         ("Dimensions reproduced across halves (D4)", lambda g: rep[g["group"]]["reproducible_rank"]))):
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    panels = (("Above the largest noise value (D3, max rule)", lambda g: nulls[g["group"]]["max_rule"]),
+              ("Above same-index noise (D3, Horn; overcounts)", lambda g: nulls[g["group"]]["horn"]),
+              ("Reproduced across halves (D4, min cos² ≥ 0.5)", lambda g: rep[g["group"]]["reproducible_rank"]))
+    for ax, (title, value) in zip(axes, panels):
         M = np.full((5, 5), np.nan)
         for g in R["structure"]["groups"]:
             a, b = _roles(g["name"])
@@ -400,8 +444,9 @@ def table_groups(R) -> list[str]:
     W = {w["group"]: w for w in R["weighted"]["groups"]}
     P = R["predictive"]["methods"]
     rep = {g["group"]: g for g in R.get("replication", {}).get("groups", [])}
-    lines = ["| Group | Champions (rows × cols) | Seen cells | Cells ≥ 100 games | λ | Above noise (Horn / max rule) | "
-             "Reproduced | Leading cos² | Share kept k=4 / 16 | Weighted share k=4 / 16 | Cost k=0 | Cost k=4 | Cost k=16 |",
+    lines = ["*Ranks, not k: a lane's rank is 2k. Shares and costs are at k (lane rank 2k).*", "",
+             "| Group | Champions (rows × cols) | Seen cells | Cells ≥ 100 games | λ | Rank above noise (Horn / max rule) | "
+             "Reproduced rank | Leading cos² | Share kept k=4 / 16 | Weighted share k=4 / 16 | Cost k=0 | Cost k=4 | Cost k=16 |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for g in R["structure"]["groups"]:
         i = g["group"]
@@ -461,6 +506,26 @@ def markdown(R, figs: list[str]) -> str:
         for key, r in R["refits"]["refits"].items():
             L.append(f"| {r['method']} k={r['k']} | {r['passes']:.0f} | {fmt(r['plug_in_cost'])} | {fmt(r['refit_cost'])} | "
                      f"{fmt(r['refit_gain_over_plug_in'])} |")
+    if "replication" in R:
+        L += ["", "## Noise-floor calibration (D3b, exploratory), ranks", "",
+              "Half mean against half difference for each split-half key (median of 3), and the analytic null of the κ_I = 1 "
+              "fit, which has the same per-cell noise variance to first order. Analytic counts stop at 64.", "",
+              "| Group | Empirical Horn | Empirical max rule | Analytic Horn, 95% | Analytic, null mean | Analytic max rule | "
+              "Noise ratio, top | Noise ratio, median of 32 |", "|---|---|---|---|---|---|---|---|"]
+        for e in R["replication"]["empirical_noise"]:
+            if "ratio_to_analytic_null" not in e:
+                continue
+            L.append(f"| {R['structure']['groups'][e['group']]['name']} | {e['horn']:g} | {e['max_rule']:g} | {e['analytic_horn']} | "
+                     f"{e['analytic_mean_rule']} | {e['analytic_max_rule']} | {e['top_ratio_to_analytic_null']:.2f} | "
+                     f"{e['median_ratio_to_analytic_null']:.2f} |")
+        L += ["", "## Residual tails (D9, exploratory), cells with at least 1,000 games", "",
+              "| Group | Cells | Rank, k = 8 | Mean residual² / analytic noise | Excess kurtosis | Robust \\|z\\| > 3 | Robust \\|z\\| > 4 | "
+              "Horn rank | Mean residual² / noise | Excess kurtosis |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for t in R["replication"]["tails"]:
+            a, b = t["k8"], t["noise_floor_rank"]
+            L.append(f"| {R['structure']['groups'][t['group']]['name']} | {a['cells']:,} | {a['rank']} | {a['residual_to_noise_ratio']:.2f} | "
+                     f"{a['excess_kurtosis']:.2f} | {a['beyond_3']:.4f} | {a['beyond_4']:.4f} | {b['rank']} | "
+                     f"{b['residual_to_noise_ratio']:.2f} | {b['excess_kurtosis']:.2f} |")
     L += ["", "## Figures", ""] + [f"![{f}](figures/{f})" for f in figs]
     hard = R["hard"]
     L += ["", f"## Hard checks: {sum(not h['ok'] for h in hard)} of {len(hard)} failed", ""]
@@ -497,6 +562,7 @@ def main() -> None:
         save("reproducibility.png", fig_reproducibility)
         save("alignment.png", fig_alignment)
         save("tails.png", fig_tails)
+        save("noise_calibration.png", fig_noise_calibration)
         save("complexity.png", fig_complexity)
     (m5 / "svd.md").write_text(markdown(R, figs), encoding="utf-8")
     (m5 / "verdicts.json").write_text(json.dumps(verdicts(R), indent=1), encoding="utf-8")

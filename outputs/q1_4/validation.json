@@ -105,32 +105,32 @@
    "ok": true
   },
   {
-   "check": "nested: LR3 validation loss not above LR2's",
-   "value": -0.004620291587216663,
-   "expected": "at most 0",
+   "check": "nested training objective: LR3 not above LR2 at matched penalties, per game",
+   "value": -0.006814700257061167,
+   "expected": "at most 1e-10",
    "ok": true
   },
   {
-   "check": "nested: LR3 validation loss not above LR2E's",
-   "value": -0.0014337726148258012,
-   "expected": "at most 0",
+   "check": "nested training objective: LR3 not above LR2E at matched penalties, per game",
+   "value": -0.0023678536125630464,
+   "expected": "at most 1e-10",
    "ok": true
   },
   {
-   "check": "nested: LR2 validation loss not above LR1's",
-   "value": -0.0014594668173878445,
-   "expected": "at most 0",
+   "check": "nested training objective: LR2 not above LR1 at matched penalties, per game",
+   "value": -0.0024184089005366183,
+   "expected": "at most 1e-10",
    "ok": true
   },
   {
-   "check": "nested: LR2E validation loss not above LR1's",
-   "value": -0.004645985789778706,
-   "expected": "at most 0",
+   "check": "nested training objective: LR2E not above LR1 at matched penalties, per game",
+   "value": -0.006865255545034739,
+   "expected": "at most 1e-10",
    "ok": true
   },
   {
    "check": "peak private memory under 1,500 MB",
-   "value": 904,
+   "value": 903,
    "expected": "under 1,500",
    "ok": true
   }
@@ -1683,22 +1683,56 @@
   "pooled": 1.7555401576885288e-15
  },
  "slope_gap": 0.02,
+ "nested": [
+  {
+   "larger": "LR3",
+   "smaller": "LR2",
+   "validation_difference": -0.004620291587216663,
+   "matched_penalties": true,
+   "both_tight": true,
+   "training_objective_difference_per_game": -0.006814700257061167
+  },
+  {
+   "larger": "LR3",
+   "smaller": "LR2E",
+   "validation_difference": -0.0014337726148258012,
+   "matched_penalties": true,
+   "both_tight": true,
+   "training_objective_difference_per_game": -0.0023678536125630464
+  },
+  {
+   "larger": "LR2",
+   "smaller": "LR1",
+   "validation_difference": -0.0014594668173878445,
+   "matched_penalties": true,
+   "both_tight": true,
+   "training_objective_difference_per_game": -0.0024184089005366183
+  },
+  {
+   "larger": "LR2E",
+   "smaller": "LR1",
+   "validation_difference": -0.004645985789778706,
+   "matched_penalties": true,
+   "both_tight": true,
+   "training_objective_difference_per_game": -0.006865255545034739
+  }
+ ],
  "run": {
-  "seconds": 61.8,
+  "seconds": 70.6,
   "memory": {
    "peak_working_set_mb": 908,
-   "peak_private_mb": 904
+   "peak_private_mb": 903
   },
   "environment": {
    "python": "3.13.9",
    "numpy": "2.5.3"
   },
   "code": {
-   "git_head": "f0fc0ce157542870233257d46ed35ed7ba5382bb",
+   "git_head": "bc267a5eea4a4902fd7f044ce407cc65b264b35d",
    "git_dirty": true,
    "files": {
-    "scripts/q1_4/evaluate.py": "44010a2148989efdf46ec5ccfac355985c51227821c99ae4c899b1367e1152f6",
-    "scripts/q1_4/tune.py": "54c51c997aa8a5b436df06dd823c3ef241563a88cb4f76723f88f1ed0a3e1889",
+    "scripts/q1_4/evaluate.py": "fb5e4145153cc3e244a26481e95e9f9589c4c7d6ad239740b82dd26533ffc77e",
+    "scripts/q1_4/tune.py": "897682632b2fa226277a38c4dcb5d2bea6f53aa0ad78a380865fb03c2b09255c",
     "scripts/q1_4/logistic.py": "91928005a54d14181a9548c7ad423146f6d79881d4d971154e777961fc0ea984",
     "src/logistic.py": "8d9f1731c43f3083cd9b1be78175184fdb5895a35c57e9942920affee0453a24",
     "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",
@@ -1706,6 +1740,6 @@
     "src/evaluation.py": "0db60c2f8058ace81fdb753741daaa57719b67a2915e2860aea1f4f20cadbc1f"
    }
   },
-  "seconds_with_load": 119.8
+  "seconds_with_load": 137.1
  }
 }

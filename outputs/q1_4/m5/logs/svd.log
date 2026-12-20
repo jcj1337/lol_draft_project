@@ -1,0 +1,75 @@
+2026-12-19T21:58:45 [peak 53 MB] start: stages structure,nulls,weighted,predictive,refits,halves,replication, redo none, smoke False
+2026-12-19T21:58:58 [peak 675 MB] loaded and set up in 13 s; LR3 = LR3_S+0_L-1_X-1_A-1_tight
+2026-12-19T21:59:00 [peak 675 MB] stage structure done in 2 s
+2026-12-19T21:59:57 [peak 675 MB] stage nulls done in 57 s
+2026-12-19T22:00:47 [peak 675 MB] weighted: group 0 done
+2026-12-19T22:01:52 [peak 675 MB] weighted: group 1 done
+2026-12-19T22:02:53 [peak 675 MB] weighted: group 2 done
+2026-12-19T22:04:16 [peak 675 MB] weighted: group 3 done
+2026-12-19T22:05:12 [peak 675 MB] weighted: group 4 done
+2026-12-19T22:05:36 [peak 675 MB] weighted: group 5 done
+2026-12-19T22:06:09 [peak 675 MB] weighted: group 6 done
+2026-12-19T22:06:40 [peak 675 MB] weighted: group 7 done
+2026-12-19T22:06:57 [peak 675 MB] weighted: group 8 done
+2026-12-19T22:07:43 [peak 675 MB] weighted: group 9 done
+2026-12-19T22:08:18 [peak 675 MB] weighted: group 10 done
+2026-12-19T22:08:43 [peak 675 MB] weighted: group 11 done
+2026-12-19T22:09:11 [peak 675 MB] weighted: group 12 done
+2026-12-19T22:09:31 [peak 675 MB] weighted: group 13 done
+2026-12-19T22:10:08 [peak 675 MB] weighted: group 14 done
+2026-12-19T22:10:35 [peak 675 MB] weighted: group 15 done
+2026-12-19T22:11:08 [peak 675 MB] weighted: group 16 done
+2026-12-19T22:11:40 [peak 675 MB] weighted: group 17 done
+2026-12-19T22:11:56 [peak 675 MB] weighted: group 18 done
+2026-12-19T22:12:31 [peak 675 MB] weighted: group 19 done
+2026-12-19T22:13:07 [peak 675 MB] weighted: group 20 done
+2026-12-19T22:13:33 [peak 675 MB] weighted: group 21 done
+2026-12-19T22:14:08 [peak 675 MB] weighted: group 22 done
+2026-12-19T22:14:33 [peak 675 MB] weighted: group 23 done
+2026-12-19T22:15:13 [peak 675 MB] weighted: group 24 done
+2026-12-19T22:15:14 [peak 675 MB] stage weighted done in 917 s
+2026-12-19T22:15:29 [peak 789 MB] predictive: unweighted k=0: all-table cost 7.1216 x 1e-3
+2026-12-19T22:15:41 [peak 789 MB] predictive: unweighted k=1: all-table cost 4.2767 x 1e-3
+2026-12-19T22:15:53 [peak 789 MB] predictive: unweighted k=2: all-table cost 2.7078 x 1e-3
+2026-12-19T22:16:05 [peak 789 MB] predictive: unweighted k=4: all-table cost 1.3639 x 1e-3
+2026-12-19T22:16:17 [peak 789 MB] predictive: unweighted k=8: all-table cost 0.6254 x 1e-3
+2026-12-19T22:16:30 [peak 789 MB] predictive: unweighted k=16: all-table cost 0.2478 x 1e-3
+2026-12-19T22:16:42 [peak 789 MB] predictive: unweighted k=32: all-table cost 0.1013 x 1e-3
+2026-12-19T22:16:55 [peak 790 MB] predictive: weighted k=0: all-table cost 6.1076 x 1e-3
+2026-12-19T22:17:08 [peak 790 MB] predictive: weighted k=1: all-table cost 3.2896 x 1e-3
+2026-12-19T22:17:20 [peak 790 MB] predictive: weighted k=2: all-table cost 1.9583 x 1e-3
+2026-12-19T22:17:33 [peak 791 MB] predictive: weighted k=4: all-table cost 0.8133 x 1e-3
+2026-12-19T22:17:45 [peak 791 MB] predictive: weighted k=8: all-table cost 0.0976 x 1e-3
+2026-12-19T22:17:58 [peak 791 MB] predictive: weighted k=16: all-table cost -0.0629 x 1e-3
+2026-12-19T22:18:10 [peak 791 MB] predictive: weighted k=32: all-table cost -0.0091 x 1e-3
+2026-12-19T22:19:25 [peak 941 MB] predictive: HM3 budget sensitivity done
+2026-12-19T22:19:26 [peak 941 MB] stage predictive done in 252 s
+2026-12-19T22:20:41 [peak 941 MB] refit strength_refit_weighted_k1: 95.0 passes, 72 s
+2026-12-19T22:21:42 [peak 941 MB] refit strength_refit_weighted_k2: 83.0 passes, 57 s
+2026-12-19T22:22:48 [peak 941 MB] refit strength_refit_weighted_k4: 86.0 passes, 62 s
+2026-12-19T22:23:49 [peak 941 MB] refit strength_refit_weighted_k8: 79.0 passes, 57 s
+2026-12-19T22:24:55 [peak 941 MB] refit strength_refit_weighted_k16: 90.0 passes, 61 s
+2026-12-19T22:25:26 [peak 941 MB] refit strength_refit_weighted_k32: 41.0 passes, 27 s
+2026-12-19T22:26:39 [peak 941 MB] refit strength_refit_unweighted_k2: 99.0 passes, 70 s
+2026-12-19T22:27:44 [peak 941 MB] refit strength_refit_unweighted_k8: 87.0 passes, 61 s
+2026-12-19T22:28:41 [peak 941 MB] refit strength_refit_unweighted_k32: 73.0 passes, 53 s
+2026-12-19T22:28:42 [peak 941 MB] stage refits done in 556 s
+2026-12-19T22:37:19 [peak 1141 MB] half half_4a1f1_A_LR3_S+0_L-1_X-1_A-1_tight: 4,006,991 games, 412.0 passes, 485 s, restart ok [True]
+2026-12-19T22:45:01 [peak 1146 MB] half half_4a1f1_B_LR3_S+0_L-1_X-1_A-1_tight: 4,006,216 games, 378.0 passes, 442 s, restart ok [True]
+2026-12-19T22:54:22 [peak 1148 MB] half half_4a1f2_A_LR3_S+0_L-1_X-1_A-1_tight: 4,005,716 games, 381.0 passes, 448 s, restart ok [True]
+2026-12-19T23:03:08 [peak 1150 MB] half half_4a1f2_B_LR3_S+0_L-1_X-1_A-1_tight: 4,007,491 games, 384.0 passes, 472 s, restart ok [True]
+2026-12-19T23:12:23 [peak 1150 MB] half half_4a1f3_A_LR3_S+0_L-1_X-1_A-1_tight: 4,005,077 games, 416.0 passes, 463 s, restart ok [True]
+2026-12-19T23:20:18 [peak 1150 MB] half half_4a1f3_B_LR3_S+0_L-1_X-1_A-1_tight: 4,008,130 games, 401.0 passes, 460 s, restart ok [True]
+2026-12-19T23:20:18 [peak 1150 MB] stage halves done in 3096 s
+2026-12-19T23:20:31 [peak 1150 MB] stage replication done in 12 s
+2026-12-19T23:20:31 [peak 1150 MB] wrote outputs\q1_4\m5\svd.json; hard checks failed: none
+2026-12-19T23:25:50 [peak 53 MB] start: stages replication, redo replication, smoke False
+2026-12-19T23:26:04 [peak 674 MB] loaded and set up in 14 s; LR3 = LR3_S+0_L-1_X-1_A-1_tight
+2026-12-19T23:26:04 [peak 674 MB] stage structure reused from outputs\q1_4\m5\stages\structure.json
+2026-12-19T23:26:04 [peak 674 MB] stage nulls reused from outputs\q1_4\m5\stages\nulls.json
+2026-12-19T23:26:04 [peak 674 MB] stage weighted reused from outputs\q1_4\m5\stages\weighted.json
+2026-12-19T23:26:04 [peak 674 MB] stage predictive reused from outputs\q1_4\m5\stages\predictive.json
+2026-12-19T23:26:04 [peak 674 MB] stage refits reused from outputs\q1_4\m5\stages\refits.json
+2026-12-19T23:26:04 [peak 674 MB] stage halves reused from outputs\q1_4\m5\stages\halves.json
+2026-12-19T23:26:20 [peak 884 MB] stage replication done in 15 s
+2026-12-19T23:26:20 [peak 884 MB] wrote outputs\q1_4\m5\svd.json; hard checks failed: none

@@ -698,26 +698,50 @@ def stage_replication(cx: Context, nulls: dict) -> dict:
             per_r[r] = {"matrix": M, "ceiling": ceiling, "floor": r / (K_r - 1), "union_dimension_90": d90,
                         "union_if_identical": r, "union_if_independent": min(len(sides) * r, K_r - 1)}
         align[ROLE_NAMES[role]] = {"tables": [f"{group_name(g)} ({side})" for g, side in sides], "champions": K_r, "by_rank": per_r}
-    analytic = {r["group"]: r for r in nulls["selected"]}
-    empirical = []
+    empirical = empirical_noise(cx, nulls, halves)
+    tails = tail_analysis(cx, nulls, halves)
+    league = league_examples(cx, halves)
+    return {"groups": groups, "alignment": align, "empirical_noise": empirical, "tails": tails, "league": league}
+
+
+def seq_count(above: np.ndarray) -> int:
+    return int(np.argmin(above) if not above.all() else len(above))
+
+
+def empirical_noise(cx: Context, nulls: dict, halves: dict) -> list:
+    """D3b. The two fits of one split-half key share the model and the penalty and see disjoint games. Their
+    mean and half their difference carry the same noise, (n/4)/(n/4 + 2λ)² per cell to first order, and the
+    difference carries no signal, so the difference's spectrum is a noise floor for the mean's. That variance
+    is the analytic null of a full-fold fit at twice the selected penalty (κ_I = 1), so comparing the two
+    calibrates the analytic null. Comparing the full fit with the difference would not: a half fit at the
+    full-fold penalty is shrunk harder, so its noise is smaller than the full fit's."""
+    k1 = {r["group"]: r for r in nulls["kappa"].get("1", {}).get("groups", [])}
+    out = []
     for g in range(len(GROUPS)):
         lane = sp.is_lane(g)
         rows, cols = cx.block(g)
         ix = np.ix_(rows, cols)
-        s_full = sp.singular_values(sp.center(cx.table(g)[ix], lane)[0])
-        D = np.array([sp.singular_values(sp.center((cx.table(g, halves[(key, "A")]) - cx.table(g, halves[(key, "B")]))[ix] / 2, lane)[0])
-                      for key in HALF_KEYS])
-        cut = D.max(0)
-        above = s_full > cut
-        horn = int(np.argmin(above) if not above.all() else len(cut))
-        above_max = s_full > D[:, 0].max()
-        empirical.append({"group": g, "horn": horn, "max_rule": int(np.argmin(above_max) if not above_max.all() else len(s_full)),
-                          "difference_singular_values": D.mean(0)[:64], "cut": cut[:64],
-                          "top_ratio_to_analytic_null": float(D[:, 0].mean() / analytic[g]["null_mean"][0]),
-                          "median_ratio_to_analytic_null": float(np.median(D.mean(0)[:32] / np.array(analytic[g]["null_mean"][:32])))})
-    tails = tail_analysis(cx, nulls, halves)
-    league = league_examples(cx, halves)
-    return {"groups": groups, "alignment": align, "empirical_noise": empirical, "tails": tails, "league": league}
+        per_key, diff = [], []
+        for key in HALF_KEYS:
+            TA, TB = cx.table(g, halves[(key, "A")])[ix], cx.table(g, halves[(key, "B")])[ix]
+            sM = sp.singular_values(sp.center((TA + TB) / 2, lane)[0])
+            sD = sp.singular_values(sp.center((TA - TB) / 2, lane)[0])
+            per_key.append({"key": key, "horn": seq_count(sM > sD), "max_rule": seq_count(sM > sD[0])})
+            diff.append(sD)
+        D = np.array(diff)
+        row = {"group": g, "horn": float(np.median([p["horn"] for p in per_key])),
+               "max_rule": float(np.median([p["max_rule"] for p in per_key])), "per_key": per_key,
+               "difference_singular_values": D.mean(0)[:64]}
+        if g in k1:
+            a = k1[g]
+            null_mean, s1 = np.asarray(a["null_mean"]), np.asarray(a["singular_values"])
+            row.update({"top_ratio_to_analytic_null": float(D[:, 0].mean() / null_mean[0]),
+                        "ratio_to_analytic_null": D.mean(0)[:len(null_mean)] / null_mean,
+                        "median_ratio_to_analytic_null": float(np.median(D.mean(0)[:32] / null_mean[:32])),
+                        "analytic_horn": a["horn"], "analytic_max_rule": a["max_rule"],
+                        "analytic_mean_rule": seq_count(s1[:len(null_mean)] > null_mean)})
+        out.append(row)
+    return out
 
 
 def tail_analysis(cx: Context, nulls: dict, halves: dict) -> list:
@@ -741,10 +765,14 @@ def tail_analysis(cx: Context, nulls: dict, halves: dict) -> list:
             z = e / np.sqrt(v + tau2)
             zc = z - z.mean()
             kurt = float(np.mean(zc ** 4) / np.mean(zc ** 2) ** 2 - 3)
-            qs = np.quantile(z, [0.001, 0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99, 0.999])
+            # A rank-r truncation also absorbs part of the noise, so e is smaller than noise plus signal
+            # residual and z is too narrow; the tail rates use z rescaled to unit robust spread instead.
+            zr = zc / (1.4826 * np.median(np.abs(zc - np.median(zc))))
+            qs = np.quantile(zr, [0.001, 0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99, 0.999])
             res[label] = {"rank": r, "cells": int(thick.sum()), "residual_signal_variance": tau2, "noise_variance_mean": float(v.mean()),
-                          "excess_kurtosis": kurt, "beyond_3": float(np.mean(np.abs(z) > 3)), "beyond_4": float(np.mean(np.abs(z) > 4)),
-                          "quantiles": qs, "z_sample": np.sort(z)[:: max(1, len(z) // 400)]}
+                          "residual_to_noise_ratio": float(np.mean(e ** 2) / v.mean()),
+                          "excess_kurtosis": kurt, "beyond_3": float(np.mean(np.abs(zr) > 3)), "beyond_4": float(np.mean(np.abs(zr) > 4)),
+                          "quantiles": qs, "z_sample": np.sort(zr)[:: max(1, len(zr) // 400)]}
         out.append({"group": g, **res})
     return out
 

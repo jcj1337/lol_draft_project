@@ -7829,7 +7829,7 @@
   },
   {
    "check": "peak private memory under 1,500 MB",
-   "value": 904,
+   "value": 903,
    "expected": "under 1,500",
    "ok": true
   }
@@ -7865,21 +7865,21 @@
   "well_supported_pair": 10000
  },
  "run": {
-  "seconds": 3.1,
+  "seconds": 3.3,
   "memory": {
    "peak_working_set_mb": 908,
-   "peak_private_mb": 904
+   "peak_private_mb": 903
   },
   "environment": {
    "python": "3.13.9",
    "numpy": "2.5.3"
   },
   "code": {
-   "git_head": "f0fc0ce157542870233257d46ed35ed7ba5382bb",
+   "git_head": "bc267a5eea4a4902fd7f044ce407cc65b264b35d",
    "git_dirty": true,
    "files": {
-    "scripts/q1_4/evaluate.py": "44010a2148989efdf46ec5ccfac355985c51227821c99ae4c899b1367e1152f6",
-    "scripts/q1_4/tune.py": "54c51c997aa8a5b436df06dd823c3ef241563a88cb4f76723f88f1ed0a3e1889",
+    "scripts/q1_4/evaluate.py": "fb5e4145153cc3e244a26481e95e9f9589c4c7d6ad239740b82dd26533ffc77e",
+    "scripts/q1_4/tune.py": "897682632b2fa226277a38c4dcb5d2bea6f53aa0ad78a380865fb03c2b09255c",
     "scripts/q1_4/logistic.py": "91928005a54d14181a9548c7ad423146f6d79881d4d971154e777961fc0ea984",
     "src/logistic.py": "8d9f1731c43f3083cd9b1be78175184fdb5895a35c57e9942920affee0453a24",
     "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",

@@ -201,6 +201,16 @@ class NoiseAndSubspaces(unittest.TestCase):
         est = (wins - n / 2) / (n / 4 + lam)
         self.assertAlmostEqual(est.var() / sp.noise_variance(n, lam), 1.0, delta=0.02)
 
+    def test_split_half_difference_is_the_noise_of_a_fit_at_twice_the_penalty(self):
+        rng = np.random.default_rng(16)
+        n, lam = 400, 50.0
+        a, b = rng.binomial(n // 2, 0.5, 200_000), rng.binomial(n // 2, 0.5, 200_000)
+        half_a, half_b = (a - n / 4) / (n / 8 + lam), (b - n / 4) / (n / 8 + lam)
+        target = sp.noise_variance(n, 2 * lam)
+        self.assertAlmostEqual(((half_a - half_b) / 2).var() / target, 1.0, delta=0.02)
+        self.assertAlmostEqual(((half_a + half_b) / 2).var() / target, 1.0, delta=0.02)
+        self.assertLess(((half_a - half_b) / 2).var() / sp.noise_variance(n, lam), 0.8)
+
 
 class CompressionArithmetic(unittest.TestCase):
     """The M5.0 pipeline changes predictions by group contributions; these must equal full logits."""
