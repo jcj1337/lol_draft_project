@@ -562,6 +562,10 @@ class Optimality(unittest.TestCase):
             self.assertLess(np.abs(Gg + spec.mu[g] * Rs).max(), 1e-6 * scale, f"group {g}: data gradient + mu R = 0")
         cert = lr.certificate(spec, G)
         self.assertLessEqual(cert.max(), 1 + 1e-6)
+        sv = lr.certificate_spectrum(spec, G, int(r.max()) + 1)
+        np.testing.assert_array_equal(sv[:, 0], cert, "the spectrum starts with the certificate")
+        np.testing.assert_allclose(sv[7, :int(r[7])], 1.0, atol=1e-6, err_msg="on L's support the values are 1")
+        self.assertLess(sv[7, int(r[7])], 1.0, "and the next one is below 1")
         U, s, Vt = np.linalg.svd(L[7])
         k = int(r[7])
         np.testing.assert_allclose(U[:, :k].T @ (-lr.centre(spec, 7, G[spec.layout.group_slice(7)].reshape(K, K))) @ Vt[:k].T,

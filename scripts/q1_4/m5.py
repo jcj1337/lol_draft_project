@@ -665,6 +665,15 @@ def gpu_compare(problem: logistic.Problem, cases: dict) -> dict:
     return out
 
 
+def support_split(spec: lowrank.Spec, grad: np.ndarray, rank: np.ndarray) -> dict:
+    """Per group, the certificate split at rank, the number of directions the reference fit keeps: the largest
+    |sigma_i / gamma - 1| over those directions, which measures stationarity on the support, and
+    sigma_{rank+1} / gamma, the certificate on the directions left out, which must be at most 1 at the optimum."""
+    sv = lowrank.certificate_spectrum(spec, grad, int(rank.max()) + 1)
+    return {"on_support_deviation": [float(np.abs(sv[g, :r] - 1).max()) if r else None for g, r in enumerate(rank)],
+            "off_support": [float(sv[g, r]) for g, r in enumerate(rank)]}
+
+
 def stage_equivalence(cx: Context) -> dict:
     sub = cx.sub
     n = len(sub.base.data.train.y)
@@ -700,6 +709,13 @@ def stage_equivalence(cx: Context) -> dict:
     out = {"games": n, "games_sha": sub.games_sha, "lr3": {k: r3.get(k) for k in ("key", "passes", "seconds", "f_per_game", "validation")},
            "hc": _summary(rc), "hf": _summary(rf), "gap_per_game": gap, "hc_ranks": ranks_c.tolist(), "cap": cap.tolist(),
            "lr3_limit": {"f_hc": f_limit, "f_lr3": f_lr3, "relative": limit_rel, "tau": (limit.gamma / limit.mu).tolist()}}
+    data_pass = lowrank.cpu_pass(train_problem(sub, spec_c), sub.base.threads)
+    L_f, _ = lowrank.decompose(spec_f, phi_f)
+    out["certificate_detail"] = {
+        "reference_rank": ranks_c.tolist(),
+        "hc": support_split(spec_c, data_pass(lowrank.theta(spec_c, phi_c))[1], ranks_c),
+        "hf": support_split(spec_f, data_pass(lowrank.theta(spec_f, phi_f))[1], ranks_c),
+        "hf_L_singular_values": [np.linalg.svd(L_f[g], compute_uv=False)[:int(ranks_c[g]) + 1].tolist() for g in range(len(GROUPS))]}
     if cx.gpu:
         rng = np.random.default_rng(0)
         problem = train_problem(sub, spec_c)
@@ -1022,6 +1038,17 @@ def render(r: dict) -> str:
                   f"(F_HF − F_HC) / N = {e['gap_per_game']:.2e}. H-C at τ above every singular value against LR3: relative "
                   f"difference {e['lr3_limit']['relative']:.2e}. GPU: "
                   f"{e['gpu'] if isinstance(e['gpu'], str) else 'compared at ' + str(len(e['gpu'])) + ' points'}.", ""]
+        d = e.get("certificate_detail")
+        if d:
+            def dev(x):
+                return "" if x is None else f"{x:.1e}"
+            lines += ["Certificate split at H-C's rank r: on the support, max |σᵢ/γ − 1| over i ≤ r (stationarity); off it, "
+                      "σ_{r+1}/γ (at most 1 at the optimum). H-F's L: its singular value r + 1, which is 0 when its rank "
+                      "matches H-C's.", "",
+                      table(["Group", "r", "H-C on", "H-C off", "H-F on", "H-F off", "H-F L σ_{r+1}"],
+                            [[g, r, dev(d["hc"]["on_support_deviation"][g]), f"{d['hc']['off_support'][g]:.6f}",
+                              dev(d["hf"]["on_support_deviation"][g]), f"{d['hf']['off_support'][g]:.6f}",
+                              f"{d['hf_L_singular_values'][g][r]:.1e}"] for g, r in enumerate(d["reference_rank"])]), ""]
     if "bench" in st:
         b = st["bench"]
         rows = [[model, name, x["device"], _num(x["passes"], ",.1f"), _num(x["seconds"], ".1f"), _num(x["seconds_per_pass"], ".3f"),

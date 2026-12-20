@@ -386,6 +386,13 @@ def certificate(spec: Spec, grad_theta: np.ndarray) -> np.ndarray:
                      for g in range(len(GROUPS))])
 
 
+def certificate_spectrum(spec: Spec, grad_theta: np.ndarray, count: int) -> np.ndarray:
+    """(25, count): the count largest singular values of each group's centred data gradient over gamma. The first
+    is the certificate. At a solution the values on L's support equal 1 and the rest are below it, so the
+    split separates stationarity on the support from optimality off it (§4.8)."""
+    return np.array([_singular_values(_gradient_table(spec, g, grad_theta))[:count] / spec.gamma[g] for g in range(len(GROUPS))])
+
+
 def balance(spec: Spec, phi: np.ndarray) -> np.ndarray:
     """(||P^T P - Q^T Q||_F + [lane] ||P^T Q + Q^T P||_F) / ||P^T P||_F per group on the raw factors; zeros
     for the convex form."""
