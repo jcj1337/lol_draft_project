@@ -374,7 +374,10 @@ class Tuning(unittest.TestCase):
     def test_hard_checks_and_final_fits(self):
         s, store, t = self.r.s, self.r.store, self.t
         self.assertEqual([h["check"] for h in t["hard"] if not h["ok"]], [])
-        self.assertEqual(sum(h["check"].startswith("nested:") for h in t["hard"]), 4)
+        self.assertEqual(len(t["nested"]), 4)
+        guaranteed = [row for row in t["nested"] if row["matched_penalties"] and row["both_tight"]]
+        self.assertEqual(sum(h["check"].startswith("nested training objective") for h in t["hard"]), len(guaranteed))
+        self.assertFalse(any(h["check"].startswith("nested:") for h in t["hard"]), "validation nesting is a diagnostic (D-084)")
         self.assertTrue(t["complete"])
         val = {}
         for m in LR:
@@ -383,8 +386,12 @@ class Tuning(unittest.TestCase):
             self.assertTrue(final["restart"]["ok"], m)
             val[m] = validation_loss(s, m, store.theta(final["key"]))
             self.assertAlmostEqual(val[m], final["validation"], delta=1e-12, msg=m)
-        for big, small in (("LR3", "LR2"), ("LR3", "LR2E"), ("LR2", "LR1"), ("LR2E", "LR1")):
-            self.assertLessEqual(val[big], val[small], f"{big} nests {small}")
+        for row in t["nested"]:
+            self.assertAlmostEqual(row["validation_difference"], val[row["larger"]] - val[row["smaller"]], delta=1e-12)
+            if row["matched_penalties"] and row["both_tight"]:
+                f_big, f_small = t["finals"][row["larger"]]["f"], t["finals"][row["smaller"]]["f"]
+                self.assertLessEqual(f_big, f_small + tune.NESTED_TOLERANCE * len(s.data.train.y),
+                                     f"{row['larger']} nests {row['smaller']} at matched penalties")
 
     def test_early_stop_errors_are_recorded_once_per_tightened_configuration(self):
         expected = {}
@@ -559,7 +566,10 @@ class Evaluation(unittest.TestCase):
         self.assertEqual([h["check"] for h in v["hard"] if not h["ok"]], [])
         names = [h["check"] for h in v["hard"]]
         self.assertEqual(sum("rescored validation loss equals the fit's record" in n for n in names), 8)
-        self.assertEqual(sum(n.startswith("nested:") for n in names), 4)
+        self.assertEqual(len(v["nested"]), 4)
+        self.assertFalse(any(n.startswith("nested:") for n in names), "validation nesting is a diagnostic (D-084)")
+        guaranteed = [row for row in v["nested"] if row["matched_penalties"] and row["both_tight"]]
+        self.assertEqual(sum(n.startswith("nested training objective") for n in names), len(guaranteed))
         self.assertTrue(any(n.startswith("swap antisymmetry") for n in names))
         for m in LR:
             self.assertEqual(v["configs"][m], {"key": tune.key(m, t["selected"][m], "tight"), "exps": t["selected"][m], "mode": "tight"})

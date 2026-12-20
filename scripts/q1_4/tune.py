@@ -276,6 +276,8 @@ RESTART_ROUNDS = 3
 GRIDS = {"LR1": (4, 2, 0, -2, -4), "interaction": (4, 2, 0, -2), "LR3shared": (12, 10, 8, 6, 4)}
 INTERACTION = {"LR2": ("A",), "LR2E": ("L", "X"), "LR3": ("L", "X", "A")}
 ORDER = ("LR1", "LR2", "LR2E", "LR3", "LR3shared")
+NESTED = (("LR3", "LR2"), ("LR3", "LR2E"), ("LR2", "LR1"), ("LR2E", "LR1"))
+NESTED_TOLERANCE = 1e-10
 SUMMARY = ("key", "mode", "start", "message", "status", "iterations", "passes", "seconds", "seconds_per_pass", "f_per_game",
            "grad_norm", "validation", "early_validation", "early_error", "finished_at")
 
@@ -516,10 +518,7 @@ def tune(s: Setup, store: Store, log: Log, full: dict, models=ORDER) -> dict:
         hard.append(check(f"{m}: final fit not ended by the pass cap", int(f["status"]), "not 1", ok=int(f["status"]) != 1))
         hard.append(check(f"{m}: restart check moved validation loss less than {RESTART_TOLERANCE:g}",
                           f["restart"]["validation_change"], f"below {RESTART_TOLERANCE:g}", ok=f["restart"]["ok"]))
-    for big, small in (("LR3", "LR2"), ("LR3", "LR2E"), ("LR2", "LR1"), ("LR2E", "LR1")):
-        if big in val and small in val:
-            hard.append(check(f"nested: {big} validation loss not above {small}'s", val[big] - val[small], "at most 0",
-                              ok=val[big] <= val[small]))
+    nested = nested_checks(selected, finals, val, len(s.data.train.y), hard)
     errors = {}
     for m, done in tu.done.items():
         for e in done:
@@ -539,12 +538,36 @@ def tune(s: Setup, store: Store, log: Log, full: dict, models=ORDER) -> dict:
          "rule_error_checkpoint_b": error, "errors": errors, "margin_floor": MARGIN_FLOOR, "final_margin": tu.margin(),
          "refine_threshold": REFINE_THRESHOLD, "grids": GRIDS, "max_extensions": MAX_EXTENSIONS, "selected": selected,
          "finals": {m: {k: v for k, v in f.items() if k != "trace"} for m, f in finals.items()}, "fits": fits,
-         "steps": tu.steps, "flags": tu.flags, "configurations": {m: len(v) for m, v in tu.done.items()},
+         "steps": tu.steps, "flags": tu.flags, "configurations": {m: len(v) for m, v in tu.done.items()}, "nested": nested,
          "compute": {"fits": len(records), "passes": sum(x["passes"] for x in records),
                      "seconds": sum(x["seconds"] for x in records)},
          "complete": tuple(models) == ORDER}
     finish(r, t0, FILES)
     return r
+
+
+def nested_checks(exps: dict, records: dict, val: dict, n: int, hard: list) -> list[dict]:
+    """D-075 and D-084. A larger model's tuned validation loss may exceed a smaller model's, so that difference
+    is recorded, not checked. What nesting guarantees is narrower: when the larger model's penalties on the
+    smaller model's blocks are the smaller model's, the smaller model's optimum padded with zero blocks is
+    feasible for the larger one at no extra penalty, so the larger model's penalized training objective at
+    its optimum cannot be higher. That is a hard check for pairs of fits run to the tight stop at matched
+    penalties, and only for them."""
+    out = []
+    for big, small in NESTED:
+        if big not in val or small not in val:
+            continue
+        matched = all(exps[big].get(c) == exps[small].get(c) for c in CLASSES[small])
+        tight = records[big].get("mode", "tight") == records[small].get("mode", "tight") == "tight"
+        row = {"larger": big, "smaller": small, "validation_difference": val[big] - val[small],
+               "matched_penalties": matched, "both_tight": tight}
+        if matched and tight:
+            diff = (records[big]["f"] - records[small]["f"]) / n
+            row["training_objective_difference_per_game"] = diff
+            hard.append(check(f"nested training objective: {big} not above {small} at matched penalties, per game", diff,
+                              f"at most {NESTED_TOLERANCE:g}", ok=diff <= NESTED_TOLERANCE))
+        out.append(row)
+    return out
 
 
 def main() -> None:

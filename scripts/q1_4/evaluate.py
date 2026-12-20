@@ -160,15 +160,14 @@ def evaluate(s: tune.Setup, store: tune.Store, tuning: dict, full: dict, cz: dic
     hard.append(check(f"swap antisymmetry on {len(idx):,} validation games, largest violation", swap,
                       f"below {q14.SWAP_TOLERANCE:g}", ok=all(v < q14.SWAP_TOLERANCE for v in swap.values())))
     val = {m: out[m]["validation_log_loss"] for m in ("LR1", "LR2", "LR2E", "LR3")}
-    for big, small in (("LR3", "LR2"), ("LR3", "LR2E"), ("LR2", "LR1"), ("LR2E", "LR1")):
-        hard.append(check(f"nested: {big} validation loss not above {small}'s", val[big] - val[small], "at most 0",
-                          ok=val[big] <= val[small]))
+    records = {m: store.record(keys[m]) for m in val}
+    nested = tune.nested_checks({m: r["exps"] for m, r in records.items()}, records, val, len(s.data.train.y), hard)
 
     r = {"hard": hard, "sources": s.data.sources, "train_games": len(s.data.train.y), "validation_games": len(va.y),
          "baseline_log_loss": float(base_loss.mean()), "configs": configs,
          "counting": {f: {"prior": m.prior, "slope": m.slope} for f, m in cmodels.items()},
          "configurations_tried": {**tuning["configurations"], **{f: len(q14.PRIORS) for f in COUNTING}},
-         "models": out, "paired": paired, "shapley": shapley, "swap_violation": swap, "slope_gap": SLOPE_GAP}
+         "models": out, "paired": paired, "shapley": shapley, "swap_violation": swap, "slope_gap": SLOPE_GAP, "nested": nested}
     finish(r, t0, FILES)
     return r
 

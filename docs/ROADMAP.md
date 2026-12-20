@@ -833,6 +833,7 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-085 | 2026-12-19 | CUDA PyTorch is not installed until after checkpoint B. Checkpoint B runs on the CPU only. OD-35 stays open. | Your decision. M5.0 fits only LR3 models, which the CPU handles. | Decided |
 | D-086 | 2026-12-19 | The 500k-game validation pilot is approved in principle for checkpoint D. Resolves OD-36 in principle; its exact grid comes with checkpoint D's plan. | Your approval. | Decided (in principle) |
 | D-087 | 2026-12-19 | Checkpoints C and D stay separate, each with its own review. Resolves OD-37. | Your decision. | Decided |
+| D-088 | 2026-12-19 | Correct the M5 brief's statements that the fitted models are singular-value shrinkers (Summary item 3, §2.6, §2.7 item 3). Exact and kept: the penalty identities, the hybrid's split `L = SVT_τ(β)` for a fixed `β`, its penalty written on `β` with gradient `μR`, and the prediction classes. True only of the idealized equal-precision quadratic problem: the shrinkage formulas. The original text stays, with dated correction notes. | Your instruction at checkpoint B (item C). Unequal cell frequencies, correlated features and the nonlinear logistic loss mean that fitting LR3 is not shrinking the singular values of an observed matchup matrix. The alternative was to rewrite the passages, which would hide what the brief claimed when you approved it. | Decided |
 
 ---
 
