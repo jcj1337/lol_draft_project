@@ -6,8 +6,9 @@
 
 | | |
 |---|---|
-| Current stage | 1.4, model architecture. The logistic-regression part (D-053 to D-069) is **complete on the validation fold** and waits for your review. LR3 with group penalties gains 11.05 [10.77, 11.33] × 10⁻³ nats over the side-and-server baseline, 0.43 [0.38, 0.49] × 10⁻³ more than the pooled counting control and 2.44 × 10⁻³ more than `count_pairs`. Pooling across patches is 82% of that gain over `count_pairs`; joint estimation at matched shrinkage is worth 0.38 × 10⁻³. The empirical-Bayes penalties were within a factor of 2 of the selected ones. Group penalties beat one shared penalty by 0.45 × 10⁻³. The report is at the end of [`docs/research/Q1.4.md`](research/Q1.4.md); the numbers are in [`outputs/q1_4/validation.md`](../outputs/q1_4/validation.md), [`tuning.md`](../outputs/q1_4/tuning.md) and [`coefficients.md`](../outputs/q1_4/coefficients.md). The work is on branch `q1-4-logistic`, pushed and not merged. No test-fold outcome was read. 1.3, 1.2, 1.1 and P0 are done. |
-| Proposed next stage | The brief for M5, the low-rank interaction model of stage 1.4, with LR3 as its reference, after your decisions on OD-23 to OD-26 (CUDA is OD-24). |
+| Current stage | 1.4, model architecture, part 2: M5. **Checkpoint A, the M5 brief, is proposed and waits for your review** ([`docs/research/Q1.4_M5.md`](research/Q1.4_M5.md)). It plans M5.0 (SVD diagnostics of LR3's tables), M5.1 (pure low-rank interactions), M5.2 (hybrid low-rank plus explicit residuals), M5.3 (residual analysis) and the M6 decision (D-076). Its central finding is algebraic. With a nuclear-norm penalty on the shared part and a ridge on the residual, the hybrid is LR3 with a spectral prior: the split into shared and residual parts is fixed by the penalty, so it is identified only through the prior. That makes the hybrid a smooth convex problem that LR3's optimizer can fit (Q1.4_M5 §2.7). No code was written and nothing was fitted or installed. |
+| Done in stage 1.4 | The logistic-regression part, accepted as the cell-by-cell benchmark (D-070). LR3 with group penalties gains 11.05 [10.77, 11.33] × 10⁻³ nats over the side-and-server baseline on validation, 2.44 × 10⁻³ more than `count_pairs`, of which pooling across patches is 82%. Selected LR3 (κ_S = 1, κ_I = 1/2) is the reference for M5 and H1.3 (D-070). Report: end of [`docs/research/Q1.4.md`](research/Q1.4.md). It is merged into `main` at `9196c56`. No test-fold outcome was read. 1.3, 1.2, 1.1 and P0 are done. |
+| Proposed next stage | Checkpoint B, M5.0's diagnostics, after your decisions on OD-29 to OD-37. |
 | Repository | Restructured on 2026-12-16 (D-022). Archived models and the retired collector are in [`legacy/`](../legacy/README.md). |
 | Last updated | 2026-12-19 |
 
@@ -132,7 +133,7 @@ These items were in the earlier plan or in feasibility §6 and §7. The fixed sc
 | [`legacy/README.md`](../legacy/README.md) | The archived v1 and v2 models and the retired collector. It holds the overview as of 2026-12-15, a map from old paths to new ones, and how to run archived code. | Do not extend it. Update its path map only if archived files move. |
 | [`docs/FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) | A dated snapshot of what the data supported on 2026-12-15. | Do not edit. Its measurements are the baseline this roadmap cites as established. This roadmap replaces its §7 plan. Its §6 collection plan and its advice to keep collecting do not apply (D-006). |
 | [`CLAUDE.md`](../CLAUDE.md) | The working agreement for every session. | Change it only by agreement. |
-| `docs/research/<stage>.md` | One file per stage: its brief, then its report (D-013). | Write the brief before any code. Append the report when the stage ends. |
+| `docs/research/<stage>.md` | One file per stage: its brief, then its report (D-013). Stage 1.4 has two: [`Q1.4.md`](research/Q1.4.md) for the LR part and [`Q1.4_M5.md`](research/Q1.4_M5.md) for M5 (D-077). | Write the brief before any code. Append the report when the stage ends. |
 | [`docs/CI.md`](CI.md) | How continuous integration works, what it verifies, and how stages extend it. | Update it when the workflow or the test layout changes. |
 
 Each stage has one file under `docs/research/` that holds its brief and, later, its report (D-013).
@@ -307,6 +308,21 @@ These replace the placeholder table adopted on 2026-12-15. [`research/Q1.1.md`](
 
 The largest available n is fixed at about 11.4M games, so H1.5 can be refuted but not followed past that point.
 
+**H1.3 stays as accepted (D-029).** The M5 brief measures it with the M5.1 family as the low-rank form and the LR3 family as the cell-by-cell form, each tuned at each training size, and changes neither its statement nor its criteria ([`research/Q1.4_M5.md`](research/Q1.4_M5.md) §8.1).
+
+### Hypotheses proposed for M5, 2026-12-19 (not accepted)
+
+Written after LR3's validation results and before any SVD, low-rank fit or hybrid fit. They are distinct from H1.1 to H1.7 and change none of them. If accepted (OD-32), they are measured on the test fold in stage 1.5 with the same `ε` and interval rules. Both compare families that are tuned independently, and each verdict reports the two models' leaks `L` side by side.
+
+| ID | Hypothesis | Supported if | Refuted if |
+|---|---|---|---|
+| H1.8 | Shared structure improves on cell-by-cell estimation at full scale: the hybrid M5.2 beats LR3 by at least `ε`. | The lower bound of M5.2 − LR3 at `n_max` is at least `ε`. | The upper bound is below `ε`. |
+| H1.9 | Pair-specific residuals carry predictive information beyond shared structure: adding tuned residuals to the selected pure low-rank model (M5.2F, the factorized hybrid at M5.1's rank and factor penalty) beats M5.1 by at least `ε`. | The lower bound of M5.2F − M5.1 at `n_max` is at least `ε`. | The upper bound is below `ε`. |
+
+Each compares a model with the model it nests, so its difference measures one added component. H1.9 uses M5.2F rather than the convex M5.2, which has no rank cap, so that a gain cannot come from extra rank instead of residuals.
+
+The brief also proposes seven stage forecasts, HM1 to HM7, for M5's validation readouts ([`research/Q1.4_M5.md`](research/Q1.4_M5.md) §8.3). They are not Q1 hypotheses.
+
 **How stage 1.3 measures them (D-039 to D-043).** Every hypothesis is measured on the random split's test fold, with player-clustered intervals and Bonferroni corrections for H1.2a. H1.1 is measured by the paired leave-players-out comparison. Its directly measured part is the slope of the per-game loss difference on the number of reserved ids. `R` extrapolates that slope to ten unseen players under two untestable assumptions, so it is exploratory. Its verdict rule is D-048: the widened bracket and exact leave-ten-players-out removal must agree. H1.6 is measured on Diamond+-crawled test games only. H1.7 was added at the 1.3 approval and replaces Q1.2's weaker "the gap is positive".
 
 ### The mathematical frame (decided, D-024)
@@ -415,9 +431,11 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 ### 1.4 Model architecture and mathematical justification
 
+*The LR part is done and accepted (D-053 to D-070, [`research/Q1.4.md`](research/Q1.4.md)). The rest of the stage was expanded on 2026-12-19 into M5.0 to M5.3 and a pending M6 (D-076). Its brief is [`research/Q1.4_M5.md`](research/Q1.4_M5.md), proposed at checkpoint A. The revised plan follows the original text below, which is kept as the record.*
+
 **Objective.** A ladder of nested models in which each step adds one effect class, and a written justification for each functional form.
 
-**The proposed ladder.** The 1.4 brief argues for it and weighs alternatives.
+**The ladder as proposed on 2026-12-15.** The 1.4 brief argues for it and weighs alternatives. The revised ladder is in "The revised plan for the rest of stage 1.4" below.
 
 | Step | Adds | Form |
 |---|---|---|
@@ -457,6 +475,68 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - CUDA PyTorch is installed in `.venv` (D-014), and the full ladder runs end to end on a small sample on the GPU.
 - The decision log records whether M6 is worth building.
 
+**Where these criteria stand (2026-12-19).** The specification and unit-test criteria are met for the LR rungs (Q1.4 §3, §4, A2). CUDA PyTorch is approved in principle for M5 and not installed (D-071); the M5 brief proposes installing it after checkpoint B (OD-35). The M6 decision is pending (D-076). One criterion of the stage 1.3 protocol is corrected: a nested model's validation loss may exceed its predecessor's, so that check becomes a diagnostic (D-075).
+
+#### The revised plan for the rest of stage 1.4 (D-076)
+
+**The ladder, revised 2026-12-19.**
+
+| Step | Adds | Form | Status |
+|---|---|---|---|
+| M0 | Side advantage by region | The fixed side-and-server offset (D-050, D-055) | Done |
+| M1 to M4 | Strength, lane, cross-role and ally pairs | LR1, LR2, LR2E and LR3, the two-by-two square of D-054, with per-patch strengths and 25 pair tables pooled across patches | Done (D-053 to D-070) |
+| M5.0 | Nothing. Diagnostics. | SVD and interaction-structure diagnostics of LR3's gauge-fixed tables: spectra, weighted reconstruction, a noise floor, split-half replication and validation scores of compressed tables | Brief proposed |
+| M5.1 | Low-rank pairs instead of cells | One factorization per table: `PQᵀ` for cross-role and ally tables, `UVᵀ − VUᵀ` for lanes, factors centred so that strength stays in the strength block | Brief proposed |
+| M5.2 | Low-rank pairs plus explicit residual cells | `β = L + R` with a nuclear-norm penalty on `L` and a ridge on `R`, fitted in its convex form. Its factorized form at M5.1's rank, M5.2F, isolates what the residuals add. | Brief proposed |
+| M5.3 | Nothing. Interpretation. | Residual analysis: sizes, stability, replication, support strata, examples | Brief proposed |
+| M6 | Effects beyond pairs | A set model or transformer, fitted on top of the selected M5 | Pending decision after M5 |
+
+The 2026-12-15 ladder named a factorization machine for M5. The M5 brief shows that a conventional factorization machine on signed features cannot be antisymmetric, and that the field-aware version with role and team fields is the per-table factorization of M5.1 (Q1.4_M5 §4.3).
+
+**Research questions for M5.** Each is in [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §1.3.
+
+- How many dimensions of structure do LR3's tables show above estimation noise, and does it reproduce in independent halves of the training data?
+- How much validation performance does LR3 keep when its tables are compressed to rank r?
+- Does a low-rank model learned from outcomes beat cell-by-cell LR3, and at which sizes (H1.3)?
+- Does adding residuals to shared structure help, and does adding shared structure to explicit cells help (H1.8 and H1.9, proposed)?
+- Where do the gains come from, thin cells or well-observed ones?
+- Which residuals are large, stable and replicable, and what do they mean for Q2 and the engine?
+- Is M6 worth building?
+
+**Completion criteria for each part (proposed in the M5 brief, §13).**
+
+| Part | Done when |
+|---|---|
+| M5.0, checkpoint B | The diagnostics report with plots and the per-group table is reviewed, and the rank grid, the M5.1 architecture, the residual penalty family and the hybrid's threshold scale are frozen. |
+| M5.1 and M5.2, checkpoint C | Each has a written specification. Unit tests pass locally and in CI, and CPU/GPU equivalence tests pass locally. The optimizer is chosen by a rule fixed in advance, and one full-scale fit gives a revised ETA. The nested validation checks are diagnostics (D-075). |
+| Tuning and evaluation, checkpoint D | Each family is tuned by its fixed procedure with converged fits and the seed protocol. The paired validation comparisons are reported with intervals, and every stage forecast is judged by its rule. |
+| M5.3, checkpoint D | The residual protocol of Q1.4_M5 §6.2 is reported. |
+| Stage 1.4 as a whole | The additions to stage 1.5's frozen test plan are drafted, and the decision log records whether M6 is worth building. |
+
+**Experimental dependencies.**
+
+```
+LR3 (done, D-070)
+ ├─▶ M5.0 diagnostics ──▶ checkpoint B: rank grid, architecture, residual penalty, threshold scale
+ │                          │
+ │                          ▼
+ │                     M5.1 pure low-rank ──┐
+ │                          │               ├─▶ checkpoint C: tests, CPU/GPU equivalence, benchmark
+ │                          ▼               │
+ │                     M5.2 hybrid ─────────┘
+ │                          │
+ │                          ▼
+ │                     checkpoint D: tuning, evaluation, optional 500k pilot, M5.3 residual analysis
+ │                          │
+ │                          ▼
+ │                     M6 decision ──▶ stage 1.5 frozen test plan (H1.3, and H1.8 and H1.9 if accepted)
+ └─▶ spectral starts at each training size come from an LR3 fitted on the same games, never the full fold
+```
+
+M5.1 needs M5.0's rank grid. M5.2 needs M5.1's code and, for its cross-check, M5.1's selected rank. M5.3 needs both fitted families. CUDA (D-071) serves checkpoint D's tuning. Every subset fit follows the leakage rules of Q1.4_M5 §7.7.
+
+**A methodological correction (D-075).** Stage 1.3's protocol said that a nested model must not lose on validation and that a loss means the fit failed (Q1.3 §8). A nested model can represent its predecessor, so its penalized training objective cannot be worse at matched penalties for a convex fit run to convergence. Its tuned validation loss can be worse, through estimation variance, a finite grid, selection noise, different penalties on shared blocks or a local optimum. The LR code's four validation hard checks become diagnostics at the next approved implementation stage. No code changes until then.
+
 ### 1.5 Evaluation, ablations and scaling experiments
 
 **Objective.** Measure each effect class's contribution, and how it grows with data and with model capacity.
@@ -468,6 +548,8 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - **Ablations.** Remove each effect class from the full model. Decompose the interaction gain by role pair.
 - **Spread and calibration.** For every model, including the tails.
 - **Subgroups.** Region. Rank mix appears only as a diagnostic (D-018). Per-player rank at game time does not exist, and the lobby counts were recorded after the game, so they are never model inputs (D-035).
+
+**What M5 adds to this stage (proposed in [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §7.7 and §7.8).** The frozen test plan adds the M5.1 and M5.2 families beside LR3 (D-072), and H1.8 and H1.9 if they are accepted. Capacity scaling uses the per-table rank `k` of M5.1 in place of "FM rank `k`". Every subset fit uses spectral starts and empirical-Bayes penalties from the same subset, never from a full-fold fit, and tunes its multipliers and rank on validation at its own size. Gradient-trained families keep the three seeds of Q1.3 §9.3 at 500k and `n_max`.
 
 **Completion criteria.**
 
@@ -522,6 +604,13 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 - Neighbourhood stability under bootstrap resampling, because rotations make coordinates meaningless.
 - Agreement and disagreement across the three sources. Champions close in one source and far apart in another are candidates for "unexpected relationships".
 - A practical test: do the representations improve `V` for rare pairs?
+
+**What M5 will hand to Q2 (proposed, [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §6.5).**
+
+- **Outcome-based representations, one per champion, role and table.** Only the tables, their singular subspaces and inner products are identified. Individual axes depend on a rotation, so factors are reported in the SVD gauge of each fitted table and compared across split halves before anyone reads them.
+- **Whether one representation per champion-role can serve every table.** M5.0's cross-table alignment diagnostic answers it. If not, Q2 inherits 25 relation-specific views per champion-role, or a shared-embedding architecture.
+- **A list of exceptions.** Large, stable residuals of the hybrid mark the pairs where reasoning by similarity fails, which are candidates for "unexpected relationships". The split into shared and residual parts is set by the prior, so a residual is not a mechanism.
+- **A first answer to the practical test.** M5's results in thin-support strata show whether shared coordinates improve `V` for rare pairs.
 
 **Likely deliverables.** Trained representations, an analysis report with figures, and a decision on which representation the engine uses.
 
@@ -602,6 +691,8 @@ One subtlety matters for 1.1. The increments in a nested sequence of models depe
 
 **The key risk is search exploiting errors in `V`** (§1 of this roadmap). Uncertainty estimates and depth limits are the first defenses.
 
+**What M5 implies for the engine (speculative until M5 reports).** A hybrid value model gives unseen and thin pairs a value from shared structure instead of zero. Those values are extrapolations, and search will seek out the ones that are wrong in its favour, so the engine should carry wider uncertainty for cells whose value comes mostly from shared structure. Large, stable residuals are candidate counterpick and synergy signals, associational and without pick order. If the hybrid does not beat LR3, the engine uses LR3.
+
 ### Deployment and MLOps, once the engine is deployable
 
 *Not scheduled. Nothing is deployed until E0 or Q4 produces something a person uses. Building deployment infrastructure earlier would be infrastructure without a stage that needs it (D-021).*
@@ -631,7 +722,13 @@ A deployed engine adds four concerns that research code does not have.
 | 1.1 Problem formulation | Done | 2026-12-16 | 2026-12-16 | [`research/Q1.1.md`](research/Q1.1.md) |
 | 1.2 Data preparation and representation | Done | 2026-12-16 | 2026-12-16 | [`research/Q1.2.md`](research/Q1.2.md) |
 | 1.3 Experimental design, validation and leakage prevention | Done, with the real-data benchmark run (D-046 to D-052) | 2026-12-16 | 2026-12-18 | [`research/Q1.3.md`](research/Q1.3.md) |
-| 1.4 Model architecture and mathematical justification | In progress: the LR part is done on the validation fold (D-053 to D-069); M5, M6 and CUDA are not started | 2026-12-18 | | [`research/Q1.4.md`](research/Q1.4.md) |
+| 1.4 Model architecture and mathematical justification | In progress | 2026-12-18 | | [`research/Q1.4.md`](research/Q1.4.md), [`research/Q1.4_M5.md`](research/Q1.4_M5.md) |
+| 1.4, LR part (M0 to M4) | Done, accepted as the cell-by-cell benchmark (D-053 to D-070) | 2026-12-18 | 2026-12-19 | [`research/Q1.4.md`](research/Q1.4.md) |
+| 1.4, M5.0 SVD and interaction-structure diagnostics | Brief proposed (checkpoint A) | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §3 |
+| 1.4, M5.1 pure low-rank interactions | Brief proposed (checkpoint A) | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §4 |
+| 1.4, M5.2 hybrid low-rank and residual interactions | Brief proposed (checkpoint A) | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §5 |
+| 1.4, M5.3 residual analysis | Brief proposed (checkpoint A) | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §6 |
+| 1.4, M6 higher-order effects | Not designed, pending a decision after M5 (D-076) | | | |
 | 1.5 Evaluation, ablations and scaling experiments | Not started | | | |
 | 1.6 Interpretation and conclusions | Not started | | | |
 | Q2 Champion representations | Not designed | | | |
@@ -717,21 +814,34 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-066 | 2026-12-19 | No CPU worker processes, neither inside a pass nor as concurrent tuning runs. Resolves OD-20. | Your approval at checkpoint A. Six processes gave 1.79 times one process's throughput against 1.67 for six threads (§A7). After the blocked pass, two three-thread processes gave 1.15 times one six-thread process (§B1). The alternative was process-parallel passes or one process per model. | Decided |
 | D-067 | 2026-12-19 | The LR study runs on the CPU. CUDA is not installed, and the final LR report reassesses it for later stages. OD-21 is deferred, not resolved. | Your instruction for the overnight run. The CPU tuning fitted in a night once the blocked pass and the early stop were in. The alternative was to install CUDA PyTorch now. | Decided |
 | D-068 | 2026-12-19 | Claude ran checkpoint B, and checkpoint B became an automatic review. Tuning proceeds without a stop if the safeguards pass, the optimized pass is equivalent and deterministic, the fit converges, the restart check passes, no methodological problem appears and resources stay in limits. Resolves OD-22. | Your approval for the unattended run. All six conditions held, so tuning started automatically (Q1.4 §B6). The alternative was a manual stop at checkpoint B, as D-061 had planned. Amends D-061. | Decided |
-| D-069 | 2026-12-19 | How §5.3 is carried out, inside the approved design. Penalties are exponents of 2. The shared-penalty grid is λ ∈ {4096, 1024, 256, 64, 16}, strengths included. The edge rule repeats while a new edge wins, at most 3 extensions per grid. LR3's per-class refinement is one sequential sweep, L then X then A. Each fit starts from its nearest fitted neighbour, and each model's first fit from the counting solution. A final fit that fails the restart check runs on from the restart's end point, up to 3 rounds. Tuning is a replay over a store of saved fits, so a stopped run resumes and a finished one summarizes without refitting. The code is in `scripts/q1_4/tune.py`, `evaluate.py` and `pass_bench.py`. | §5.3 names no shared-penalty values, no rule for a new edge and no order for the refinement. These choices were written into the decision trail before tuning started. The replay design makes an unattended run safe to interrupt. The alternatives were a hand-picked shared grid and a one-shot tuning script that could not resume. | Proposed: Claude's choices under the overnight authorization, for your confirmation (OD-27) |
+| D-069 | 2026-12-19 | How §5.3 is carried out, inside the approved design. Penalties are exponents of 2. The shared-penalty grid is λ ∈ {4096, 1024, 256, 64, 16}, strengths included. The edge rule repeats while a new edge wins, at most 3 extensions per grid. LR3's per-class refinement is one sequential sweep, L then X then A. Each fit starts from its nearest fitted neighbour, and each model's first fit from the counting solution. A final fit that fails the restart check runs on from the restart's end point, up to 3 rounds. Tuning is a replay over a store of saved fits, so a stopped run resumes and a finished one summarizes without refitting. The code is in `scripts/q1_4/tune.py`, `evaluate.py` and `pass_bench.py`. | §5.3 names no shared-penalty values, no rule for a new edge and no order for the refinement. These choices were written into the decision trail before tuning started. The replay design makes an unattended run safe to interrupt. The alternatives were a hand-picked shared grid and a one-shot tuning script that could not resume. Confirmed by D-074 on 2026-12-19. | Decided |
+| D-070 | 2026-12-19 | Accept the logistic-regression study as stage 1.4's explicit, cell-by-cell interaction benchmark. The selected LR3 (κ_S = 1, κ_I = 1/2) is the reference model for M5 and for H1.3. Resolves OD-23. | Your approval. It is the strongest model so far on validation, every check passed, and its coefficients are interpretable after the gauge fix ([`research/Q1.4.md`](research/Q1.4.md) R2, R5, R6). The alternative was LR3 at the empirical-Bayes penalties, which scored 0.105 × 10⁻³ lower. | Decided |
+| D-071 | 2026-12-19 | CUDA PyTorch is approved in principle for M5, subject to the architecture brief, a compatibility assessment and approval of the implementation. Nothing is installed yet. Resolves OD-24 in principle; when and how to install it is OD-35. Amends D-067. | Your decision. M5 and M6 are nonconvex and need many more fits than LR. The CPU sufficed for LR, which tuned in 2 h 56 min. The M5 brief finds a full-batch M5 iteration costs about an LR3 pass, but estimates about 21 hours of unattended CPU compute for checkpoint D's tuning against about 3.5 hours on the GPU ([`research/Q1.4_M5.md`](research/Q1.4_M5.md) §9.9, speculative). The alternative was to stay on the CPU. | Decided (in principle) |
+| D-072 | 2026-12-19 | The selected LR3, as it is, is the proposed primary comparator in stage 1.5's frozen test plan, with the slope-calibrated LR3 as a secondary variant. The frozen test plan gives the final confirmation. Resolves OD-25 provisionally. | Your decision. The fitted slope adds only 0.022 × 10⁻³ on validation (Q1.4 R3.8), and a model scored as selected is the cleaner comparison. The alternative was the slope-fitted LR3 as primary. | Decided (provisional until the stage 1.5 test plan) |
+| D-073 | 2026-12-19 | Proceed to M5. Defer the optional side-specific LR3, which would test the calibration intercept of about 0.015, and keep it as an open diagnostic (OD-28). Resolves OD-26. | Your decision. M5 is the next question on the plan, and the side-specific test is cheap to run later (Q1.4 R11). The alternative was to run it before M5. | Decided |
+| D-074 | 2026-12-19 | Confirm D-069, the choices Claude made to carry out Q1.4 §5.3 overnight. Resolves OD-27. | Your confirmation. None of the choices changed a selection (Q1.4 R7). | Decided |
+| D-075 | 2026-12-19 | Methodological correction. Nested architectures are not guaranteed to improve validation performance. Q1.3 §8's rule "nested models must not lose on validation", under which a worse tuned validation loss for the larger model meant a failed fit, becomes a reported diagnostic. What is guaranteed is weaker: at matched penalties on the shared blocks, a convex nested model run to convergence cannot have a worse penalized training objective. The LR code's four validation hard checks (`scripts/q1_4/tune.py` lines 519 to 522, `scripts/q1_4/evaluate.py` lines 162 to 165, asserted in `tests/test_tune.py` lines 377, 386 to 387 and 562) become diagnostics during the next approved implementation stage. No code changes now. Amends the stage 1.3 protocol (Q1.3 §8) and Q1.4 §4.6. | Your instruction. A tuned larger model can lose on validation because its extra parameters add estimation variance, because a finite grid may not contain the penalty at which the extra block vanishes, because validation differences near 10⁻⁵ nats are within selection noise, because its shared blocks are tuned to different penalties, or, for nonconvex models, because of a local optimum. Treating such a result as a failed fit would hide a real finding. Every LR nested check passed (Q1.4 R6), so no LR result changes. The M5 brief proposes a hard check on the training objective at matched penalties in its place (OD-34). The alternative was to keep the hard check, which M5.2 would meet only at limits that are not on its grid. | Decided |
+| D-076 | 2026-12-19 | Expand the rest of stage 1.4 into M5.0 (SVD and interaction-structure diagnostics), M5.1 (pure low-rank interactions), M5.2 (hybrid low-rank and explicit residual interactions), M5.3 (residual analysis and interpretability) and M6 (higher-order interactions, pending a decision). The four objectives of the roadmap and the fixed-dataset scope are unchanged. H1.3 and its criteria are unchanged. | Your instruction, after further mathematical and architectural discussion. Diagnostics on LR3's fitted tables come before any nonconvex model is built, and the hybrid separates structure shared across champions from pair-specific information. The brief is [`research/Q1.4_M5.md`](research/Q1.4_M5.md). The alternative was the 2026-12-15 ladder, with one factorization machine as M5. | Decided |
+| D-077 | 2026-12-19 | The M5 part of stage 1.4 has its own research file, `docs/research/Q1.4_M5.md`, linked from `Q1.4.md` and this roadmap. Amends D-013 for stage 1.4. | Your preference. `Q1.4.md` already holds 1,344 lines of brief and three reports, and M5 is a separate set of models with its own checkpoints. The alternative was to append M5 to `Q1.4.md`. | Decided |
 
 ---
 
 ## 13. Open decisions
 
-These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, D-013 resolved OD-1, D-023 resolved OD-2, D-035 resolved OD-8, D-039 to D-044 resolved OD-10, D-046 to D-049 resolved OD-11 to OD-14, D-058 resolved OD-16, D-059 resolved OD-15, and D-063 to D-068 resolved OD-17 to OD-22, except that D-067 deferred OD-21, which returns as OD-24.
+These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, D-013 resolved OD-1, D-023 resolved OD-2, D-035 resolved OD-8, D-039 to D-044 resolved OD-10, D-046 to D-049 resolved OD-11 to OD-14, D-058 resolved OD-16, D-059 resolved OD-15, and D-063 to D-068 resolved OD-17 to OD-22, except that D-067 deferred OD-21, which returned as OD-24. D-070 to D-074 resolved OD-23 to OD-27: D-071 approves CUDA in principle, with its timing in OD-35, and D-072 resolves OD-25 provisionally, until the stage 1.5 test plan. OD-29 to OD-37 are the decisions of the M5 brief ([`research/Q1.4_M5.md`](research/Q1.4_M5.md), Decisions for you).
 
 | ID | Question | Claude's recommendation | Needed by |
 |---|---|---|---|
 | OD-4 | Build E0 before Q3? | Decide after Q2. Lean towards yes, because Q3 is the riskiest study and E0 shows which engine parts need personalization. | End of Q2 |
 | OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Q4 design |
 | OD-9 | What form does the deployed engine take (a local app, a web service, an in-client overlay), and where are model artifacts stored? | Decide in the Q4 design, or in E0 if it is built. The form decides the artifact store and the release workflow (§10, deployment and MLOps). | E0 or Q4 design |
-| OD-23 | Accept the LR study as stage 1.4's cell-by-cell record, with LR3 (κ_S = 1, κ_I = 1/2) as the reference for M5 and for H1.3? | Yes. It is the strongest model so far on validation, every check passed, and its coefficients are interpretable after the gauge fix (Q1.4 R2, R5). | M5 brief |
-| OD-24 | Install CUDA PyTorch? This replaces OD-21, which D-067 deferred. | Yes, when the M5 brief is approved. The CPU sufficed for LR, which tuned in 2 h 56 min, but M5 and M6 need minibatch training over many epochs, plausibly 10 to 40 h on the CPU (speculative, Q1.4 R9). Require deterministic segment sums or a measured tolerance against the CPU reference. | M5 brief |
-| OD-25 | Which LR3 enters stage 1.5's frozen test plan: the selected LR3 as it is, or with a slope fitted on validation? | The selected LR3 as it is, with the slope-fitted variant as a secondary row. The fitted slope adds only 0.022 × 10⁻³ (Q1.4 R3.8). | Stage 1.5 test plan |
-| OD-26 | The next stage, and one optional addition: a side-specific LR3 to test the 0.015 intercept (about 1 h and a short brief) | Write the M5 brief next. The addition is cheap and optional (Q1.4 R11). The isolation of joint optimization already ran (Q1.4 R14). | Now |
-| OD-27 | Confirm D-069, the choices Claude made to carry out §5.3 overnight: the shared-penalty grid values, the repeated edge rule, the order of LR3's per-class sweep, nearest-neighbour warm starts, restart continuation and the replay design | Confirm. None of them changed a selection: no grid needed more than one extension, the per-class sweep adopted nothing, and no restart check failed (Q1.4 R7). | Now |
+| OD-28 | Run the side-specific LR3 diagnostic, which tests whether the calibration intercept of about 0.015 comes from side-dependent pair effects? Deferred by D-073. | Revisit after M5, before stage 1.5's test plan is frozen. About 1 h of compute and a short brief (Q1.4 R11). | Stage 1.5 test plan |
+| OD-29 | M5.0's protocol: lightweight (15 to 45 min, no new fits) or rigorous (1.5 to 3.5 h, three split-half keys, per-group compression and refitted strengths)? | Rigorous. Only split halves can tell reproducible structure from noise without an analytic approximation (Q1.4_M5 §3.8). | Checkpoint B |
+| OD-30 | M5.1's architecture: one factorization per table, lanes as `UVᵀ − VUᵀ`, factors centred over seen champions, rank convention `k` (lanes `2k`), factor penalties `κ_F √(λ_g^EB)` (lanes `√(2λ_g^EB)`) held fixed across `k`, spectral starts. Shared embeddings decided at checkpoint B from M5.0's alignment diagnostic. | Yes (Q1.4_M5 §4.10). | Checkpoint B |
+| OD-31 | M5.2's estimator: the convex form as M5.2 (H1.8's model); the factorized form at M5.1's selected rank and factor penalty, with only its residual penalty tuned, as M5.2F (H1.9's model and the cross-check); L2 residuals with cross-fitted empirical-Bayes group penalties; the threshold scale `κ_τ(√K_a + √K_b)/√μ_g` with `κ_τ` from 1 down to 1/8; lane penalties counting each unordered pair once. L1 or elastic net decided at checkpoint B from residual tails. | Yes (Q1.4_M5 §5.10). | Checkpoint C |
+| OD-32 | Accept H1.8 and H1.9 as Q1 hypotheses and HM1 to HM7 as stage forecasts, and freeze them before M5.0 runs? | Accept and freeze (Q1.4_M5 §8). H1.3 is unchanged. | Checkpoint B |
+| OD-33 | Tuning procedures, budgets of 13 to 16 configurations per family with measured selection optimism, the parsimony rule for rank and the seed protocol | Yes (Q1.4_M5 §7.3, §3.6, §4.8). | Checkpoint C |
+| OD-34 | When D-075 turns the validation checks into diagnostics, add a hard check on the penalized training objective at matched shared penalties for convex fits? | Yes. Nesting is guaranteed there, so a violation means a failed fit (Q1.4_M5 §7.9). | Checkpoint C |
+| OD-35 | When and how to install CUDA PyTorch under D-071 | After checkpoint B is approved, following the compatibility steps of Q1.4_M5 §9.3. Deterministic segment sums on the GPU, the CPU as the reference for every protocol check, and torch kept out of CI. | Checkpoint C |
+| OD-36 | A validation-only pilot at 500k games in checkpoint D: LR3, M5.1 and M5.2 tuned at that size on reduced grids? | Yes. About 18 fits and 1.5 h on the CPU, an early reading on H1.3's crux and a cost estimate for stage 1.5 (Q1.4_M5 §7.7). | Checkpoint D |
+| OD-37 | Can checkpoints C and D run as one unattended job? | Not the first time. You review C, then D's tuning runs unattended under the nine safeguards of Q1.4_M5 §10.2. | Checkpoint C |
