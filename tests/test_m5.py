@@ -461,6 +461,10 @@ def counting_passes():
     return sizes, mock.patch.object(logistic, "loss_grad", counted)
 
 
+def with_device(args: tuple) -> tuple:
+    return tuple(args) if "--device" in [str(a) for a in args] else (*args, "--device", "cpu")
+
+
 def interrupted_fit(s, spec, cfg_key, start, store):
     """A fit with checkpoints every 5 iterations that crashes at its 13th trace point, leaving a checkpoint at
     iteration 10."""
@@ -679,16 +683,19 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("**CPU fallback", (c2 / "m5.md").read_text(encoding="utf-8"))
 
     def plan(self, name: str, experiments: list[tuple[str, tuple]], independent: dict | None = None) -> Path:
-        """A plan in the fixture's folder: each experiment an id and m5's arguments."""
+        """A plan in the fixture's folder: each experiment an id and m5's arguments (with --device cpu unless they name a
+        device, as a plan must), the code m5 computes with and the fixture's dataset manifests."""
         tmp = Path(self.tmp.name)
-        entries = [{"id": i, "module": "scripts.q1_4.m5", "args": [str(a) for a in args],
+        entries = [{"id": i, "module": "scripts.q1_4.m5", "args": [str(a) for a in with_device(args)],
                     **({"independent_of": independent[i]} if independent and i in independent else {})} for i, args in experiments]
         path = tmp / f"{name}.json"
-        path.write_text(json.dumps({"name": name, "ledger": str(tmp / "ledger" / name), "experiments": entries}), encoding="utf-8")
+        path.write_text(json.dumps({"name": name, "ledger": str(tmp / "ledger" / name), "code": list(m5.FILES),
+                                    "data": [str(self.root / "manifest.json"), str(tmp / "selection.json"), "outputs/q1_3/splits.json"],
+                                    "experiments": entries}), encoding="utf-8")
         return path
 
     def planned(self, plan: Path, exp: str, args: tuple):
-        return self.main(*args, "--plan", plan, "--experiment", exp)
+        return self.main(*with_device(args), "--plan", plan, "--experiment", exp)
 
     def test_a_real_run_needs_a_plan_and_its_arguments_must_match_the_entry(self):
         out = self.out("noplan")

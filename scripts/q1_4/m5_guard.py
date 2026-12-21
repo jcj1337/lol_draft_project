@@ -9,15 +9,22 @@ every optimizer iteration, samples at most every POLL_SECONDS and raises Interru
 when the machine's available memory falls below the run threshold, or when the process exceeds a cap; the fit
 saves a checkpoint first, so the run can resume.
 
-Plans, the ledger and gates (D-122). A plan (JSON) lists experiments in order, each with an id and the
-arguments of the command that runs it. By default an experiment requires every experiment listed before it;
-it is independent of one only if its entry names it under "independent_of" with a rationale. The ledger keeps
-one JSON per experiment: its state (running, completed, failed, interrupted, crashed), its fingerprint (the plan
-entry, the SHA-256 of the code that computes results and of the dataset manifests), process id, times, exit
-code, failed checks and earlier attempts. gate() lets an experiment start only if every experiment it requires
-is completed under the current code and data; it reports an experiment already completed under the same
-fingerprint as done (no duplicate run) and refuses one that a live process is running. The ledger lives on
-disk, so the gate holds across separate invocations.
+Plans, the ledger and gates (D-122). A plan (JSON) lists experiments in order, each with an id, the module and
+arguments of the command that runs it, and optionally "estimate_hours" and a "purpose". The plan's optional "code"
+and "data" list repo-relative files (the code that computes results; dataset manifests and upstream artifacts).
+By default an experiment requires every experiment listed before it; it is independent of one only if its entry
+names it under "independent_of" with a rationale. plan_fingerprints() gives each experiment's expected
+fingerprint: the SHA-256 of its plan entry (id, module and args, not its purpose or estimate), of the code files,
+of each data file, and of the fingerprints of the experiments it requires. A change anywhere upstream therefore
+changes the fingerprint of everything downstream, while an experiment declared independent of the changed one
+keeps its own. The plan's name is not part of it, so two plans that share a ledger and an entry share its result.
+
+The ledger keeps one JSON per experiment: its state (running, completed, failed, interrupted, crashed), the
+fingerprint it ran under, process id, times, exit code, failed checks and earlier attempts. A result is current
+when its recorded fingerprint equals the expected one; stale_reasons() says why it is not. gate() lets an
+experiment start only if every experiment it requires is completed and current. It reports an experiment already
+completed and current as done (no duplicate run), lets a stale one run again, and refuses one that a live process
+is running. The ledger lives on disk, so the gate holds across separate invocations.
 
 Exit codes, shared by scripts.q1_4.m5 and scripts.q1_4.m5_queue: EXIT_OK 0 (also an experiment already
 completed), EXIT_FAILED 1 (a hard check failed), 2 (usage, from argparse), EXIT_BLOCKED 3 (a gate refused),
@@ -36,6 +43,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 EXIT_OK, EXIT_FAILED, EXIT_BLOCKED, EXIT_INTERRUPTED, EXIT_CRASHED, EXIT_RESOURCES = 0, 1, 3, 4, 5, 6
+REPO = Path(__file__).resolve().parents[2]
 PAUSE_FILE = Path("outputs/q1_4/m5/PAUSE")
 POLL_SECONDS = 10.0
 GPU_POLL_SECONDS = 60.0
@@ -253,15 +261,25 @@ def file_sha(path: Path) -> str | None:
 
 
 def load_plan(path: Path) -> dict:
-    """A validated plan: unique ids, every independent_of naming an earlier experiment with a nonempty rationale."""
+    """A validated plan: unique ids, every independent_of naming an earlier experiment with a nonempty rationale,
+    "code" and "data" lists of paths (default []), estimate_hours a number >= 0 and purpose a string when given."""
     plan = json.loads(Path(path).read_text(encoding="utf-8"))
     for key in ("name", "ledger", "experiments"):
         if key not in plan:
             raise ValueError(f"plan {path} has no {key!r}")
+    for key in ("code", "data"):
+        plan.setdefault(key, [])
+        if not isinstance(plan[key], list) or not all(isinstance(p, str) for p in plan[key]):
+            raise ValueError(f"plan {path}: {key!r} must be a list of paths")
     seen = []
     for e in plan["experiments"]:
         if e["id"] in seen:
             raise ValueError(f"plan {path}: experiment {e['id']!r} is listed twice")
+        hours = e.get("estimate_hours", 0)
+        if isinstance(hours, bool) or not isinstance(hours, (int, float)) or hours < 0:
+            raise ValueError(f"plan {path}: {e['id']!r} has estimate_hours {hours!r}; it must be a number >= 0")
+        if not isinstance(e.get("purpose", ""), str):
+            raise ValueError(f"plan {path}: {e['id']!r} has a purpose that is not a string")
         for other, why in e.get("independent_of", {}).items():
             if other not in seen:
                 raise ValueError(f"plan {path}: {e['id']!r} declares independence of {other!r}, which is not listed before it")
@@ -290,12 +308,55 @@ def requires(plan: dict, exp_id: str) -> list[str]:
     raise ValueError(f"experiment {exp_id!r} is not in plan {plan['path']}")
 
 
-def fingerprint(plan: dict, exp_id: str, code_sha: str, manifests) -> dict:
-    """What a completed experiment's result depends on: its plan entry, the code and the dataset manifests (the P0,
-    selection and split manifests, by SHA-256)."""
-    e = entry(plan, exp_id)
-    return {"plan": plan["name"], "entry_sha256": hashlib.sha256(json.dumps(e, sort_keys=True).encode()).hexdigest(),
-            "code_sha256": code_sha, "data": {Path(m).name: file_sha(m) for m in manifests}}
+def fingerprint_sha(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
+
+
+def plan_fingerprints(plan: dict) -> dict[str, dict]:
+    """Each experiment's expected fingerprint, in plan order: its entry (id, module, args), the plan's code files, its
+    data files (a missing file counts as None), and the fingerprint of every experiment it requires."""
+    code = fingerprint_sha({p: file_sha(REPO / p) for p in plan["code"]})
+    data = {p: file_sha(REPO / p) for p in plan["data"]}
+    fps: dict[str, dict] = {}
+    for e in plan["experiments"]:
+        fps[e["id"]] = {"entry_sha256": fingerprint_sha({k: e[k] for k in ("id", "module", "args")}),
+                        "code_sha256": code, "data": dict(data),
+                        "requires": {r: fingerprint_sha(fps[r]) for r in requires(plan, e["id"])}}
+    return fps
+
+
+def stale_reasons(recorded: dict | None, expected: dict) -> list[str]:
+    """Why a result recorded under fingerprint `recorded` does not hold under `expected`; [] when it is current."""
+    if not isinstance(recorded, dict) or set(recorded) != set(expected):
+        return ["recorded under an older fingerprint format"]
+    reasons = []
+    if recorded["entry_sha256"] != expected["entry_sha256"]:
+        reasons.append("its plan entry changed")
+    if recorded["code_sha256"] != expected["code_sha256"]:
+        reasons.append("code changed")
+    old, new = recorded["data"], expected["data"]
+    reasons += [f"data changed: {p}" for p in sorted(set(old) | set(new)) if old.get(p) != new.get(p)]
+    old, new = recorded["requires"], expected["requires"]
+    for words, ids in (("upstream {} changed", [r for r in new if r in old and old[r] != new[r]]),
+                       ("now requires {}", [r for r in new if r not in old]),
+                       ("no longer requires {}", [r for r in old if r not in new])):
+        if ids:
+            reasons.append(words.format(", ".join(ids)))
+    return reasons
+
+
+def requirement_problem(ledger: Ledger, req: str, fps: dict[str, dict]) -> str | None:
+    """Why requirement req does not hold now, phrased to follow "requires"; None when it is completed and current."""
+    r = ledger.get(req)
+    if r is None:
+        return f"{req}, which has not run"
+    if r["state"] != "completed":
+        checks = r.get("failed_checks") or []
+        return f"{req}, which is {r['state']}" + (f" ({', '.join(checks[:3])})" if checks else "")
+    if r.get("fingerprint") != fps[req]:
+        why = "; ".join(stale_reasons(r.get("fingerprint"), fps[req]))
+        return f"{req}, which completed under an outdated configuration ({why}); rerun it first"
+    return None
 
 
 def pid_alive(pid: int | None) -> bool:
@@ -318,11 +379,10 @@ def pid_alive(pid: int | None) -> bool:
 
 
 class Ledger:
-    """One JSON per experiment under root, written by atomic replace."""
+    """One JSON per experiment under root, written by atomic replace. Reading creates nothing."""
 
     def __init__(self, root: Path):
         self.root = Path(root)
-        self.root.mkdir(parents=True, exist_ok=True)
 
     def path(self, exp_id: str) -> Path:
         return self.root / f"{exp_id.replace('/', '__')}.json"
@@ -333,9 +393,18 @@ class Ledger:
 
     def put(self, exp_id: str, record: dict) -> None:
         p = self.path(exp_id)
+        p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_name(p.name + ".tmp")
         tmp.write_text(json.dumps(record, indent=1, default=str), encoding="utf-8")
-        os.replace(tmp, p)
+        for attempt in range(40):
+            try:
+                os.replace(tmp, p)
+                return
+            except PermissionError:
+                # Windows refuses to replace a file another process has open, e.g. --status or --pause reading it.
+                if attempt == 39:
+                    raise
+                time.sleep(0.05)
 
     def begin(self, exp_id: str, fp: dict, argv: list[str]) -> dict:
         old = self.get(exp_id)
@@ -369,28 +438,27 @@ class Gate(NamedTuple):
     exit_code: int
 
 
-def gate(ledger: Ledger, plan: dict, exp_id: str, fp: dict, rerun: bool = False) -> Gate:
-    """Whether exp_id may start now. done: completed under this fingerprint (exit 0, nothing runs) unless rerun.
-    blocked (exit 3): a live process is running it, or a required experiment is not completed under the current
-    code and data. A record left "running" by a dead process is marked interrupted first."""
+def gate(ledger: Ledger, plan: dict, exp_id: str, fps: dict[str, dict], rerun: bool = False) -> Gate:
+    """Whether exp_id may start now, given every experiment's expected fingerprint (plan_fingerprints). done:
+    completed under its current fingerprint (exit 0, nothing runs) unless rerun. blocked (exit 3): a live process is
+    running it, or a required experiment is not completed under its current fingerprint. A result completed under an
+    outdated fingerprint runs again. A record left "running" by a dead process is marked interrupted first."""
     own = ledger.get(exp_id)
     if own and own["state"] == "running":
         if pid_alive(own.get("pid")) and own.get("pid") != os.getpid():
             return Gate("blocked", f"{exp_id} is already running in process {own['pid']}", EXIT_BLOCKED)
         ledger.finish(exp_id, "interrupted", EXIT_INTERRUPTED, reason=f"process {own.get('pid')} ended without recording an outcome")
         own = ledger.get(exp_id)
-    if own and own["state"] == "completed" and own.get("fingerprint") == fp and not rerun:
-        return Gate("done", f"{exp_id} already completed under this fingerprint at {own.get('finished_at')}", EXIT_OK)
+    note = ""
+    if own and own["state"] == "completed":
+        if own.get("fingerprint") != fps[exp_id]:
+            note = f"; {exp_id}'s own result is outdated ({'; '.join(stale_reasons(own.get('fingerprint'), fps[exp_id]))})"
+        elif rerun:
+            note = "; rerun requested"
+        else:
+            return Gate("done", f"{exp_id} already completed under its current fingerprint at {own.get('finished_at')}", EXIT_OK)
     for req in requires(plan, exp_id):
-        r = ledger.get(req)
-        if r is None:
-            return Gate("blocked", f"{exp_id} requires {req}, which has not run", EXIT_BLOCKED)
-        if r["state"] != "completed":
-            return Gate("blocked", f"{exp_id} requires {req}, which is {r['state']}"
-                        + (f" ({', '.join(r['failed_checks'][:3])})" if r.get("failed_checks") else ""), EXIT_BLOCKED)
-        old = r.get("fingerprint") or {}
-        stale = [k for k in ("code_sha256", "data") if old.get(k) != fp.get(k)]
-        if stale:
-            return Gate("blocked", f"{exp_id} requires {req}, which completed under other {' and '.join(stale)}; rerun it first",
-                        EXIT_BLOCKED)
-    return Gate("run", "every requirement is completed under the current code and data", EXIT_OK)
+        problem = requirement_problem(ledger, req, fps)
+        if problem:
+            return Gate("blocked", f"{exp_id} requires {problem}{note}", EXIT_BLOCKED)
+    return Gate("run", f"every requirement is completed under its current fingerprint{note}", EXIT_OK)

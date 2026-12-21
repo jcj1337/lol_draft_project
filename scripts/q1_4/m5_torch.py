@@ -70,6 +70,15 @@ class DevicePass:
         self.y = put(problem.y, torch.float64)
         self.timing = {"calls": 0, "upload": 0.0, "compute": 0.0, "download": 0.0}
 
+    def with_penalty(self, penalty) -> "DevicePass":
+        """This pass with another penalty vector, sharing the games already on the device, so that fits of
+        different specs on one setup hold one copy of the games there; timing restarts."""
+        import copy
+        other = copy.copy(self)
+        other.penalty = np.asarray(penalty, dtype=np.float64)
+        other.timing = {"calls": 0, "upload": 0.0, "compute": 0.0, "download": 0.0}
+        return other
+
     def _sync(self) -> None:
         if self.device.type == "cuda":
             self.torch.cuda.synchronize(self.device)

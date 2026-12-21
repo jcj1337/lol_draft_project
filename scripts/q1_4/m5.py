@@ -85,6 +85,7 @@ from scripts.q1_4 import logistic as q14
 from scripts.q1_4 import m5_guard, m5_torch, pooled, report, tune
 from scripts.q1_4 import spectral as sp
 from src import dataset, logistic, lowrank, splits
+from src.evaluation import logit, sigmoid
 from src.logistic import GROUP_BLOCK, GROUPS
 from src.splits import SUBSAMPLE_KEYS
 
@@ -128,14 +129,22 @@ class Config(NamedTuple):
     eT: int = 0
 
 
-def check_config(cfg: Config, scale: str = "full") -> Config:
-    """cfg if it is a legal configuration at this scale ("full" or "pilot"), else ValueError."""
+def _half_step(v) -> bool:
+    return isinstance(v, float) and v * 2 == int(v * 2) and v != int(v)
+
+
+def check_config(cfg: Config, scale: str = "full", beyond_grid: bool = False) -> Config:
+    """cfg if it is a legal configuration at this scale ("full" or "pilot"), else ValueError. beyond_grid lets M52's eT
+    leave TAU_GRID by D-069's edge rule or the half step of the factor-2 refinement (D-094, D-132): any multiple of 1/2
+    within EXPONENT_RANGE."""
     if scale not in TAU_GRID:
         raise ValueError(f"unknown scale {scale!r}; expected one of {sorted(TAU_GRID)}")
     if cfg.family not in FAMILIES:
         raise ValueError(f"unknown family {cfg.family!r}; expected one of {sorted(FAMILIES)}")
     for name in ("k", "eF", "eS", "eR", "eT"):
         v = getattr(cfg, name)
+        if name == "eT" and beyond_grid and _half_step(v):
+            continue
         if isinstance(v, bool) or not isinstance(v, (int, np.integer)):
             raise ValueError(f"{name} must be an int, got {v!r}")
     for name in ("eF", "eS", "eR", "eT"):
@@ -145,7 +154,7 @@ def check_config(cfg: Config, scale: str = "full") -> Config:
         raise ValueError(f"{cfg.family} needs k in {KS}, got {cfg.k}")
     if cfg.family == "M52" and cfg.k != 0:
         raise ValueError(f"M52 has no rank cap and needs k == 0, got {cfg.k}")
-    if cfg.family == "M52" and cfg.eT not in TAU_GRID[scale]:
+    if cfg.family == "M52" and not beyond_grid and cfg.eT not in TAU_GRID[scale]:
         raise ValueError(f"M52 at scale {scale} needs eT in {TAU_GRID[scale]}, got {cfg.eT}")
     if cfg.family == "M51" and (cfg.eR, cfg.eT) != (0, 0):
         raise ValueError("M51 has no residual: eR and eT must be 0")
@@ -156,9 +165,13 @@ def check_config(cfg: Config, scale: str = "full") -> Config:
     return cfg
 
 
+def _exponent(v) -> str:
+    return f"{v:+.1f}" if _half_step(v) else f"{int(v):+d}"
+
+
 def config_key(cfg: Config) -> str:
-    """"M51_k8_F+0_S+0", "M52_R+0_T-2_S+0" or "M52F_k8_F+0_R+0_S+0"."""
-    return "_".join([cfg.family, *(f"k{cfg.k}" if f == "k" else f"{f}{getattr(cfg, FIELD[f]):+d}" for f in KEY_FIELDS[cfg.family])])
+    """"M51_k8_F+0_S+0", "M52_R+0_T-2_S+0" or "M52F_k8_F+0_R+0_S+0"; a half-step eT reads "T-2.5"."""
+    return "_".join([cfg.family, *(f"k{cfg.k}" if f == "k" else f"{f}{_exponent(getattr(cfg, FIELD[f]))}" for f in KEY_FIELDS[cfg.family])])
 
 
 def parse_key(key: str) -> Config:
@@ -168,10 +181,11 @@ def parse_key(key: str) -> Config:
         raise ValueError(f"not a configuration key: {key!r}")
     values = {}
     for field, token in zip(KEY_FIELDS[family], tokens):
-        m = re.fullmatch(r"k(\d+)" if field == "k" else re.escape(field) + r"([+-]\d+)", token)
+        pattern = r"k(\d+)" if field == "k" else re.escape(field) + (r"([+-]\d+(?:\.5)?)" if field == "T" else r"([+-]\d+)")
+        m = re.fullmatch(pattern, token)
         if m is None:
             raise ValueError(f"not a configuration key: {key!r}")
-        values[FIELD[field]] = int(m.group(1))
+        values[FIELD[field]] = float(m.group(1)) if "." in m.group(1) else int(m.group(1))
     return Config(family, **values)
 
 
@@ -441,21 +455,27 @@ def fit_key(cfg_key: str, kind: str, rule: float | None) -> str:
 
 def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info: dict, rule: float | None = None,
         data_pass=None, store: tune.Store | None = None, checkpoint_every: int = 0, max_passes: int = TIGHT_PASSES,
-        phi_ref: np.ndarray | None = None, log=None) -> tuple[np.ndarray, dict]:
+        phi_ref: np.ndarray | None = None, log=None, probe: float | None = None) -> tuple[np.ndarray, dict]:
     """One preconditioned L-BFGS fit, to the tight stop when rule is None, else until OD-18's rule triggers.
     The diagonal scaling uses the factors of phi_ref (default phi0). With a store, a finished fit of the
     same key and fingerprint is returned as stored, and a new fit is saved there; with checkpoint_every as
     well, phi is saved every checkpoint_every iterations, and a saved checkpoint with the same fingerprint
-    resumes the fit."""
+    resumes the fit. probe, with rule None, is D-123's adoption test: the tight fit keeps the iterate at which
+    OD-18's rule with threshold probe first triggers and records, under early_stop_probe, its F and validation
+    gaps to the tight end against D-064's limits (tune.TARGET_GAP, tune.TARGET_VALIDATION)."""
     if start_info["games_sha"] != s.games_sha:
         raise ValueError(f"start {start_info['kind']} was fitted on games {start_info['games_sha'][:12]}..., not this "
                          f"setup's {s.games_sha[:12]}... (§7.7 rule 1)")
+    if probe is not None and rule is not None:
+        raise ValueError("the early-stop probe runs on a tight fit (rule None)")
     key = fit_key(cfg_key, start_info["kind"], rule)
     n = len(s.base.data.train.y)
     data_pass = data_pass or lowrank.cpu_pass(train_problem(s, spec), s.base.threads)
-    fp = fingerprint(s, {"result": "fit", "spec_sha256": spec_sha(spec), "start": start_info, "rule": rule,
-                         "max_passes": max_passes, "phi_ref_sha256": None if phi_ref is None else vector_sha(phi_ref)},
-                     device_of(data_pass))
+    unit = {"result": "fit", "spec_sha256": spec_sha(spec), "start": start_info, "rule": rule, "max_passes": max_passes,
+            "phi_ref_sha256": None if phi_ref is None else vector_sha(phi_ref)}
+    if probe is not None:
+        unit["probe"] = probe
+    fp = fingerprint(s, unit, device_of(data_pass))
     if store is not None and (hit := reuse(store, key, fp, log)) is not None:
         return hit
     phi_ref = phi0 if phi_ref is None else phi_ref
@@ -464,15 +484,19 @@ def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info
         resumed = None
     done = resumed[0] if resumed else {"iteration": 0, "passes": 0.0, "seconds": 0.0}
     trace = Trace(spec, data_pass, n)
+    hit = {"probe": (resumed[0].get("probe_hit") if resumed else None)}
 
     def save(tr: Trace) -> None:
         it = len(tr.trace) - 1
         put_partial(store, key, {"key": key, "iteration": done["iteration"] + it, "passes": done["passes"] + tr.passes,
                                  "seconds": done["seconds"] + tr.seconds, "f": tr.trace[-1]["f"],
-                                 "start_info": start_info, "fingerprint": fp}, tr.phi)
+                                 "start_info": start_info, "fingerprint": fp, "probe_hit": hit["probe"]}, tr.phi)
 
     def stop(tr: Trace) -> bool:
         it = len(tr.trace) - 1
+        if probe is not None and hit["probe"] is None and tune.triggered(tr.trace, n, probe):
+            hit["probe"] = {"iteration": done["iteration"] + it, "passes": done["passes"] + tr.passes, "f": tr.trace[-1]["f"],
+                            "validation": validate(s, spec, tr.phi)}
         if store is not None and checkpoint_every and it > 0 and it % checkpoint_every == 0:
             save(tr)
         if WATCHDOG is not None:
@@ -501,6 +525,8 @@ def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info
                    "maps_seconds_per_pass": run["maps_seconds_per_pass"], "f": last["f"], "f_per_game": last["f"] / n,
                    "grad_norm": last["grad_norm"], "validation": validate(s, spec, phi), "trace": tune.compact(run["trace"]),
                    "diagnostics": diagnostics(s, spec, phi, data_pass), "resumed": resumed is not None})
+    if probe is not None:
+        record["early_stop_probe"] = probe_verdict(probe, hit["probe"], record, n)
     if resumed is not None:
         record["resumed_from_iteration"] = done["iteration"]
         phi, record = confirm(s, spec, cfg_key, phi, record, data_pass)
@@ -509,6 +535,20 @@ def fit(s: Setup, spec: lowrank.Spec, cfg_key: str, phi0: np.ndarray, start_info
         store.put(record, phi)
         drop_partial(store, key)
     return phi, record
+
+
+def probe_verdict(rule: float, trigger: dict | None, record: dict, n: int) -> dict:
+    """D-064's adoption test on one tight fit (D-123): where OD-18's rule would have stopped it, (F - F*) / N at most
+    tune.TARGET_GAP and |validation - validation*| at most tune.TARGET_VALIDATION. A rule that never triggered before
+    the tight stop would have stopped at the same point, so it passes with zero gaps."""
+    if trigger is None:
+        return {"rule": rule, "triggered": False, "iteration": None, "f_gap_per_game": 0.0, "validation_gap": 0.0,
+                "passed": True, "fraction_of_passes": 1.0}
+    f_gap, v_gap = (trigger["f"] - record["f"]) / n, abs(trigger["validation"] - record["validation"])
+    return {"rule": rule, "triggered": True, "iteration": trigger["iteration"], "passes": trigger["passes"],
+            "fraction_of_passes": trigger["passes"] / record["passes"] if record["passes"] else None, "f_gap_per_game": f_gap,
+            "validation_gap": v_gap, "f_limit": tune.TARGET_GAP, "validation_limit": tune.TARGET_VALIDATION,
+            "passed": bool(f_gap <= tune.TARGET_GAP and v_gap <= tune.TARGET_VALIDATION)}
 
 
 def _poll(*_) -> bool:
@@ -601,29 +641,43 @@ def adam(trace: Trace, s: Setup, spec: lowrank.Spec, phi0: np.ndarray, lr: float
     return phi, {"message": f"{epochs} epochs of {per_epoch} batches", "status": 0, "iterations": step, "evaluations": step}
 
 
-def residual_tau2(counts: counting.Counts, L: np.ndarray, prior: float = q14.EB_PRIOR) -> np.ndarray:
+def exact_prediction(counts: counting.Counts, L: np.ndarray, prior: float = q14.EB_PRIOR) -> np.ndarray:
+    """(25, K, K) predicted wins of every pooled cell with L added to each game's strength log-odds: sum_p n_p
+    sigmoid(logit e_p + L), with e_p the cell's expectation from patch p's counting strengths (pooled._sums) and L
+    read from x's team as in residual_tau2. Its first-order expansion in L is E + L D, the linear prediction (D-111)."""
+    S = counting.strength(counts.strength_n, counts.strength_w, prior)
+    out = np.empty(counts.pair_n.shape[:1] + counts.pair_n.shape[2:])
+    for g, (a, b, enemy) in enumerate(GROUPS):
+        e = counting.expected(S[:, a, :, None], S[:, b, None, :], enemy)
+        out[g] = (counts.pair_n[g] * sigmoid(logit(e) + L[g][None])).sum(0)
+    return out
+
+
+def residual_tau2(counts: counting.Counts, L: np.ndarray, prior: float = q14.EB_PRIOR, exact: bool = False) -> np.ndarray:
     """Each group's between-cell variance of pooled win rates around the strength expectation plus L's
     one-step prediction L D / N, by the method of moments over pooled cells with at least MIN_TAU_GAMES
     games (§5.4). L is (25, K, K) full tables (lanes full antisymmetric), read at the pooled cell (x in role
-    a, y in role b) from x's team. With L = 0 this is pooled.tau2."""
+    a, y in role b) from x's team. With L = 0 this is pooled.tau2. exact replaces E + L D by exact_prediction,
+    D-111's alternative."""
     N, W, E, D = pooled._sums(counts, prior)
+    pred = exact_prediction(counts, L, prior) if exact else E + L * D
     out = np.full(len(GROUPS), counting.TAU_FLOOR)
     for g in range(len(GROUPS)):
         ok = N[g] >= counting.MIN_TAU_GAMES
         if ok.any():
             n = N[g][ok]
             q = W[g][ok] / n
-            d2 = (q - E[g][ok] / n - L[g][ok] * D[g][ok] / n) ** 2 - q * (1 - q) / n
+            d2 = (q - pred[g][ok] / n) ** 2 - q * (1 - q) / n
             out[g] = max(float(np.sum(n * d2) / n.sum()), counting.TAU_FLOOR)
     return out
 
 
-def residual_eb(counts_a, counts_b, L_a, L_b, L_a_in, L_b_in, prior: float = q14.EB_PRIOR) -> dict:
+def residual_eb(counts_a, counts_b, L_a, L_b, L_a_in, L_b_in, prior: float = q14.EB_PRIOR, exact: bool = False) -> dict:
     """§5.4's bracket on the residual variance. Cross-fitted: each half's residuals against the other half's
     L; in-sample: against its own. mu_eb = 1 / (16 tau2_cross) sets the residual penalty; share is the part
-    of the pooled between-cell variance the shared structure holds."""
-    cross = (residual_tau2(counts_b, L_a, prior) + residual_tau2(counts_a, L_b, prior)) / 2
-    inside = (residual_tau2(counts_a, L_a_in, prior) + residual_tau2(counts_b, L_b_in, prior)) / 2
+    of the pooled between-cell variance the shared structure holds. exact uses exact_prediction (D-111)."""
+    cross = (residual_tau2(counts_b, L_a, prior, exact) + residual_tau2(counts_a, L_b, prior, exact)) / 2
+    inside = (residual_tau2(counts_a, L_a_in, prior, exact) + residual_tau2(counts_b, L_b_in, prior, exact)) / 2
     pooled_ = (pooled.tau2(counts_a, prior) + pooled.tau2(counts_b, prior)) / 2
     return {"tau2_cross": cross, "tau2_in": inside, "tau2_pooled": pooled_, "mu_eb": 1 / (16 * cross),
             "mu_in": 1 / (16 * inside), "share": 1 - cross / pooled_}
@@ -676,23 +730,25 @@ def ensure(cx: Context, s: Setup, spec: lowrank.Spec, cfg_key: str, start: tuple
     return phi, r
 
 
-def lr3_limit_spec(sub: Setup, theta3: np.ndarray) -> lowrank.Spec:
-    """H-C with mu = the selected LR3's group lambda and tau twice each centred table's largest singular
-    value plus 1, so tau lies above every singular value of theta3's tables."""
-    lam = np.array([2.0 ** SELECTED[BLOCK_CLASS[b]] for b in GROUP_BLOCK]) * np.asarray(sub.base.pen["group_lambda"])
+def lr3_limit_spec(sub: Setup, theta3: np.ndarray, exps: dict = SELECTED) -> lowrank.Spec:
+    """H-C with mu = the group lambda of LR3 at exps (default the selected) and tau twice each centred table's largest
+    singular value plus 1, so tau lies above every singular value of theta3's tables."""
+    lam = np.array([2.0 ** exps[BLOCK_CLASS[b]] for b in GROUP_BLOCK]) * np.asarray(sub.base.pen["group_lambda"])
     probe = lowrank.make_spec(sub.base.layout, "convex", 0, sub.seen, 1.0, np.ones(len(GROUPS)), lam)
     top = np.array([np.linalg.svd(lowrank.centre(probe, g, sp.table(sub.base.layout, theta3, g)), compute_uv=False)[0]
                     for g in range(len(GROUPS))])
-    return probe._replace(strength_lambda=2.0 ** SELECTED["S"] * sub.base.pen["strength_lambda"], gamma=(2 * top + 1) * lam)
+    return probe._replace(strength_lambda=2.0 ** exps["S"] * sub.base.pen["strength_lambda"], gamma=(2 * top + 1) * lam)
 
 
-def gpu_compare(problem: logistic.Problem, cases: dict, threads: int = 1) -> dict:
+def gpu_compare(problem: logistic.Problem, cases: dict, threads: int = 1, gpu=None) -> dict:
     """CPU against GPU passes at each theta of cases {name: theta}, and two GPU passes against each other. The
     gradient is judged by C2.1's criteria (D-120): each component within m5_torch.gradient_bound, the summation
     bound of its own terms, and the difference's norm within GPU_NORM_RELATIVE of the gradient's. §9.4's
     per-component ratio (1e-10 |g| + 1e-14) is kept as gradient_ratio, a diagnostic: it fails at stationary
-    points for any reordering of the sum, the CPU against itself included (C2.5)."""
-    cpu, gpu = lowrank.cpu_pass(problem, threads), m5_torch.DevicePass(problem, "cuda")
+    points for any reordering of the sum, the CPU against itself included (C2.5). gpu, if given, is a DevicePass on
+    problem's games, reused instead of a second copy of the games on the device."""
+    cpu = lowrank.cpu_pass(problem, threads)
+    gpu = m5_torch.DevicePass(problem, "cuda") if gpu is None else gpu.with_penalty(problem.penalty)
     out = {}
     for name, theta in cases.items():
         f_c, g_c = cpu(theta)
@@ -1040,6 +1096,17 @@ def c2_dir(args) -> Path:
     return args.out / ("m5_smoke" if args.smoke else "m5") / "c2"
 
 
+def d_stages() -> tuple[str, ...]:
+    from scripts.q1_4 import m5_d
+    return m5_d.STAGES
+
+
+def out_dir(args) -> Path:
+    """c2/ for checkpoint C2's stages, d/ for checkpoint D's (scripts.q1_4.m5_d)."""
+    from scripts.q1_4 import m5_d
+    return m5_d.d_dir(args) if set(args.stages.split(",")) <= set(d_stages()) else c2_dir(args)
+
+
 def preflight(args) -> dict:
     """The devices the run will use, after the checks that must pass before any data is read: a smoke run's
     subsample is at most SMOKE_GAMES, and CUDA requested but unavailable stops the run unless
@@ -1212,17 +1279,22 @@ def main(argv=None) -> None:
     ap.add_argument("--experiment", help="the plan's experiment id this run carries out")
     ap.add_argument("--rerun", action="store_true", help="run an experiment the ledger already records as completed")
     args = ap.parse_args(argv)
-    c2 = c2_dir(args)
+    c2 = out_dir(args)
     if args.report:
+        if set(args.stages.split(",")) <= set(d_stages()):
+            ap.error("checkpoint D's records are rendered by python -m scripts.q1_4.m5_report")
         md = render(json.loads((c2 / f"{args.name}.json").read_text(encoding="utf-8")))
         (c2 / f"{args.name}.md").write_text(md, encoding="utf-8")
         print(f"wrote {c2 / f'{args.name}.md'}")
         return
     if os.environ.get("OPENBLAS_NUM_THREADS") != "1":
         ap.error("set OPENBLAS_NUM_THREADS=1 first: OpenBLAS thread buffers would count against the memory hard check")
-    unknown = sorted(set(args.stages.split(",")) - set(STAGES))
+    asked = set(args.stages.split(","))
+    unknown = sorted(asked - set(STAGES) - set(d_stages()))
     if unknown:
-        ap.error(f"unknown stages {unknown}; this code implements {list(STAGES)}")
+        ap.error(f"unknown stages {unknown}; this code implements {list(STAGES)} (C2) and {list(d_stages())} (D)")
+    if asked & set(STAGES) and asked & set(d_stages()):
+        ap.error("a run is either checkpoint C2's stages or checkpoint D's, not both")
     pre = preflight(args)
     if (args.plan is None) != (args.experiment is None):
         ap.error("--plan and --experiment go together")
@@ -1237,13 +1309,29 @@ def main(argv=None) -> None:
         plan = m5_guard.load_plan(args.plan)
         if plan.get("draft"):
             ap.error(f"{args.plan} is a draft plan; it runs only after its review removes \"draft\" (D-122)")
-        planned = ap.parse_args(m5_guard.entry(plan, exp_id)["args"])
+        planned_args = m5_guard.entry(plan, exp_id)["args"]
+        if "--device" not in planned_args:
+            ap.error(f"experiment {exp_id} in {args.plan} does not name its --device; a plan selects the hardware explicitly")
+        if "--allow-cpu-fallback" in planned_args and "cuda" in planned_args:
+            ap.error(f"experiment {exp_id} asks for CUDA with --allow-cpu-fallback; a plan's GPU experiment may not fall back")
+        planned = ap.parse_args(planned_args)
         differ = sorted(k for k in vars(args) if k not in ("plan", "experiment", "rerun") and getattr(args, k) != getattr(planned, k))
         if differ:
             ap.error(f"the arguments differ from experiment {exp_id}'s entry in {args.plan} in {differ}")
+        needed_code = set(FILES) | (set(m5_d_files()) if set(args.stages.split(",")) <= set(d_stages()) else set())
+        missing = sorted(needed_code - set(plan.get("code", [])))
+        if missing:
+            ap.error(f"{args.plan} must list every file that computes this experiment's results under \"code\"; missing {missing}")
+        def resolved(x) -> str:
+            return str((m5_guard.REPO / Path(x)).resolve())
+        needed_data = {resolved(x) for x in (args.root / "manifest.json", q14.SELECTION, splits_manifest())}
+        missing = sorted(needed_data - {resolved(x) for x in plan.get("data", [])})
+        if missing:
+            ap.error(f"{args.plan} must list the dataset manifests this run reads under \"data\"; missing {missing}")
         ledger = m5_guard.Ledger(Path(plan["ledger"]))
-        fp = m5_guard.fingerprint(plan, exp_id, code_sha(), [args.root / "manifest.json", q14.SELECTION, splits_manifest()])
-        g = m5_guard.gate(ledger, plan, exp_id, fp, rerun=args.rerun)
+        fps = m5_guard.plan_fingerprints(plan)
+        fp = fps[exp_id]
+        g = m5_guard.gate(ledger, plan, exp_id, fps, rerun=args.rerun)
         log(f"gate {exp_id}: {g.action}: {g.reason}")
         if g.action != "run":
             sys.exit(g.exit_code)
@@ -1257,7 +1345,11 @@ def main(argv=None) -> None:
         log(f"start: stages {args.stages}, smoke {args.smoke}, threads {args.threads}, {pre}, policy {policy.name}")
         data = q14.load(args.root, json.loads(q14.SELECTION.read_text(encoding="utf-8")))
         reference = json.loads(q14.REFERENCE.read_text(encoding="utf-8"))["primary"]["families"][q14.SP]["tau2"]
-        r = run(args, data, reference, log)
+        if set(args.stages.split(",")) <= set(d_stages()):
+            from scripts.q1_4 import m5_d
+            r = m5_d.run(args, data, reference, log, {k: v for k, v in pre.items() if k != "subsample_games"})
+        else:
+            r = run(args, data, reference, log)
         r["run"]["seconds_with_load"] = round(time.time() - t0, 1)
         r["experiment"] = {"plan": str(args.plan), "id": exp_id} if ledger is not None else None
         _write(c2 / f"{args.name}.json", r)
@@ -1266,7 +1358,9 @@ def main(argv=None) -> None:
         log(f"wrote {c2 / f'{args.name}.json'}; hard checks failed: {failed or 'none'}. Markdown: python -m scripts.q1_4.m5 "
             f"--report --name {args.name}")
         if ledger is not None:
-            ledger.finish(exp_id, "failed" if failed else "completed", code, failed, extra={"record": str(c2 / f"{args.name}.json")})
+            ledger.finish(exp_id, "failed" if failed else "completed", code, failed,
+                          extra={"record": str(c2 / f"{args.name}.json"), "device_requested": args.device,
+                                 "device_actual": r.get("device_actual"), "cpu_fallback": r.get("cpu_fallback")})
     except (m5_guard.Interrupt, KeyboardInterrupt) as e:
         reason = str(e) or "Ctrl+C"
         log(f"interrupted: {reason}. Rerun the same command to resume from the last checkpoint.")
@@ -1293,6 +1387,11 @@ def main(argv=None) -> None:
 
 def splits_manifest() -> Path:
     return Path("outputs/q1_3/splits.json")
+
+
+def m5_d_files() -> tuple[str, ...]:
+    from scripts.q1_4 import m5_d
+    return m5_d.FILES
 
 
 if __name__ == "__main__":

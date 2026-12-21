@@ -1,11 +1,81 @@
 {
  "name": "c2",
- "description": "Checkpoint C2's real runs (Q1.4_M5 C2.13) under D-122's gates, for reproduction. Unlike the C2 run, bench and full_fit require equivalence: C2 ran them as separate invocations after equivalence failed a check, which this plan does not allow (D-116). The GPU runs require their CPU counterparts.",
+ "description": "Checkpoint C2's real runs (Q1.4_M5 C2.13) under D-122's gates, for reproduction. Unlike the C2 run, bench and full_fit require equivalence: C2 ran them as separate invocations after equivalence failed a check, which this plan does not allow (D-116). The GPU runs require their CPU counterparts. Entries name their device explicitly and the plan lists its code and data (D-131).",
  "ledger": "outputs/q1_4/m5/ledger/c2",
  "experiments": [
-  {"id": "equivalence", "module": "scripts.q1_4.m5", "args": ["--stages", "equivalence", "--threads", "6", "--name", "m5_equivalence"]},
-  {"id": "bench_full_fit", "module": "scripts.q1_4.m5", "args": ["--stages", "bench,full_fit", "--threads", "6", "--name", "m5"]},
-  {"id": "gpu_equivalence", "module": "scripts.q1_4.m5", "args": ["--stages", "equivalence", "--device", "cuda", "--threads", "6", "--name", "m5_gpu_equivalence"]},
-  {"id": "gpu_bench", "module": "scripts.q1_4.m5", "args": ["--stages", "bench", "--device", "cuda", "--threads", "6", "--name", "m5_gpu"]}
+  {
+   "id": "equivalence",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "equivalence",
+    "--threads",
+    "6",
+    "--name",
+    "m5_equivalence",
+    "--device",
+    "cpu"
+   ]
+  },
+  {
+   "id": "bench_full_fit",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "bench,full_fit",
+    "--threads",
+    "6",
+    "--name",
+    "m5",
+    "--device",
+    "cpu"
+   ]
+  },
+  {
+   "id": "gpu_equivalence",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "equivalence",
+    "--device",
+    "cuda",
+    "--threads",
+    "6",
+    "--name",
+    "m5_gpu_equivalence"
+   ]
+  },
+  {
+   "id": "gpu_bench",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "bench",
+    "--device",
+    "cuda",
+    "--threads",
+    "6",
+    "--name",
+    "m5_gpu"
+   ]
+  }
+ ],
+ "code": [
+  "scripts/q1_4/m5.py",
+  "scripts/q1_4/m5_torch.py",
+  "src/lowrank.py",
+  "src/logistic.py",
+  "scripts/q1_4/spectral.py",
+  "scripts/q1_4/tune.py",
+  "scripts/q1_4/logistic.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_3/counting.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/q1_3/benchmark.json",
+  "outputs/q1_4/tuning.json"
  ]
 }

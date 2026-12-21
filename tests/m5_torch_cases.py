@@ -79,5 +79,61 @@ class CudaDevice(Agreement, unittest.TestCase):
     device = "cuda"
 
 
+class Penalties:
+    device = "cpu"
+
+    def test_with_penalty_equals_a_new_pass_and_shares_the_games(self):
+        pr = problem(logistic.MODELS["LR3"], True, 7)
+        theta = np.random.default_rng(8).normal(0.0, 0.5, pr.layout.size)
+        dp = m5_torch.DevicePass(pr, self.device)
+        other = np.random.default_rng(9).uniform(0.1, 3.0, pr.layout.size)
+        shared = dp.with_penalty(other)
+        f1, g1 = shared(theta)
+        f2, g2 = m5_torch.DevicePass(pr._replace(penalty=other), self.device)(theta)
+        self.assertEqual(f1, f2)
+        np.testing.assert_array_equal(g1, g2)
+        self.assertEqual(shared.champ.data_ptr(), dp.champ.data_ptr(), "the games are not copied")
+        self.assertEqual(dp(theta)[0], m5_torch.DevicePass(pr, self.device)(theta)[0], "the original keeps its penalty")
+
+
+@unittest.skipIf(torch is None, "torch is not installed")
+class CpuPenalties(Penalties, unittest.TestCase):
+    pass
+
+
+@unittest.skipUnless(torch is not None and torch.cuda.is_available(), "CUDA unavailable")
+class CudaPenalties(Penalties, unittest.TestCase):
+    device = "cuda"
+
+
+@unittest.skipUnless(torch is not None and torch.cuda.is_available(), "CUDA unavailable")
+class CudaStudy(unittest.TestCase):
+    """A checkpoint D fit on CUDA (scripts/q1_4/m5_d.Study) on synthetic games: its record says cuda, and its final checks
+    (CPU rescoring within 1e-12, D-120's bound at the final point, bit-identical GPU passes, D-119's certificate) pass."""
+
+    def test_a_gpu_fit_passes_its_cpu_verification(self):
+        import tempfile
+        import types
+        from pathlib import Path
+        from scripts.q1_4 import m5, m5_d, tune
+        from tests.test_m5 import shared
+        _, s, ref = shared()
+        with tempfile.TemporaryDirectory() as tmp:
+            cx = types.SimpleNamespace(log=lambda *_: None, hard=[])
+            sc = m5_d.Scope("t", s, ref, tune.Store(Path(tmp)), "full", {})
+            st = m5_d.Study(cx, sc, gpu=True)
+            fam = m5_d.Family("M51", "spectral", st.m51_start, None, 0.0)
+            cfg = m5.Config("M51", k=2)
+            phi, r = st.final(fam, cfg)
+            self.assertEqual(r["device"], "cuda")
+            out = st.verify(cfg, phi, r, "gpu fit", certify=True, allow_cap=True)
+            st.release()
+        self.assertIn("cpu_rescore", out)
+        self.assertLessEqual(out["cpu_rescore"]["relative"], 1e-12)
+        failed = [c["check"] for c in out["checks"] if not c["ok"]]
+        self.assertEqual(failed, [])
+        self.assertEqual(cx.hard, out["checks"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,71 @@
+{
+ "name": "d_pilot",
+ "draft": true,
+ "description": "The first two experiments of plans/d.json verbatim (the smoke run and the 500k pilot), with the same ledger, code and data, so their completed records count for D2 (the plan's name does not enter a fingerprint). Draft until approved.",
+ "ledger": "outputs/q1_4/m5/ledger/d",
+ "code": [
+  "scripts/q1_4/m5.py",
+  "scripts/q1_4/m5_torch.py",
+  "src/lowrank.py",
+  "src/logistic.py",
+  "scripts/q1_4/spectral.py",
+  "scripts/q1_4/tune.py",
+  "scripts/q1_4/logistic.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_3/counting.py",
+  "scripts/q1_4/m5_d.py",
+  "scripts/q1_4/m5_eval.py",
+  "scripts/q1_4/m5_m53.py",
+  "scripts/q1_4/m5_residuals.py",
+  "scripts/q1_4/svd.py",
+  "scripts/q1_4/evaluate.py",
+  "scripts/q1_4/m5_pilot.py",
+  "scripts/q1_3/benchmark.py",
+  "src/evaluation.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/q1_3/benchmark.json",
+  "outputs/q1_4/tuning.json",
+  "outputs/q1_4/full_run.json",
+  "outputs/q1_4/m5/svd.json",
+  "outputs/q1_4/m5/artifacts/weighted_blocks.npz"
+ ],
+ "experiments": [
+  {
+   "id": "d0_smoke",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--smoke",
+    "--stages",
+    "pilot,m51_sweep,m51_select,m51_seeds,halves_m51,residual_diagnostic,hc_path,hf,halves_hybrid,evaluate,m53",
+    "--name",
+    "d0_smoke",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.1,
+   "purpose": "every D stage on the 3,000-game smoke subsample (pilot on 1,500), on the GPU: code paths, records, gates; never a result"
+  },
+  {
+   "id": "d1_pilot_500k",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "pilot",
+    "--name",
+    "d1_pilot_500k",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.3,
+   "purpose": "the approved 500k reduced-data pilot (D-086, \u00a77.7, D-124): LR3 tuned on the pilot's games, M5.1 sweep, selection, seeds, half-fold M5.1, D-111's residual diagnostic, H-C path at kappa_tau in {1, 1/2, 1/4, 1/8}, M5.2F with seeds, half-fold hybrids, and the pilot's evaluation; SUBSAMPLE_KEYS[0]; an end-to-end rehearsal of D"
+  }
+ ]
+}
