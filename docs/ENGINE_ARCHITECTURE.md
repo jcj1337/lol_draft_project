@@ -1,6 +1,6 @@
-# Drafting engine: preliminary architecture
+# Drafting engine: architecture
 
-*Design proposal, 2026-12-21, for your review. Nothing here is built. Labels follow [`CLAUDE.md`](../CLAUDE.md): established numbers were measured in this project, and the design itself is proposed. Timings come from `python -m scripts.q1_4.m5_replan --part engine` on the selected full-scale LR3, one CPU thread, 200 runs each, with other programs open ([record](../outputs/q1_4/m5/replan/engine.json)).*
+*Accepted for the prototype on 2026-12-21 (D-146). The model artifact and the value model exist, in [`src/engine/`](../src/engine/). Everything from the draft state upward is still a design. Labels follow [`CLAUDE.md`](../CLAUDE.md): established numbers were measured in this project, and the design itself is proposed. Timings come from `python -m scripts.q1_4.m5_replan --part engine` on the selected full-scale LR3, one CPU thread, 200 runs each, with other programs open ([record](../outputs/q1_4/m5/replan/engine.json)).*
 
 ## Summary
 
@@ -41,16 +41,36 @@ The engine reads the artifact and `src/engine/` only. The training code can chan
 
 ## 2. Interfaces
 
-The value model is the one boundary that must stay stable.
+The value model is the one boundary that must stay stable. [`src/engine/value.py`](../src/engine/value.py) implements it as `PairwiseModel`, which serves every additive pairwise model we have.
 
 ```python
 class ValueModel(Protocol):
     version: str
-    def log_odds(self, draft: Draft) -> float: ...                        # for blue; open slots allowed
-    def candidates(self, draft: Draft, slot: Slot) -> np.ndarray: ...     # change in log-odds for every champion
-    def terms(self, draft: Draft) -> list[Term]: ...                      # contributions that sum to log_odds
-    def support(self, draft: Draft, slot: Slot) -> np.ndarray: ...        # games behind each candidate, and its variance
+    def log_odds(self, draft: Draft) -> float: ...                             # for blue; open slots allowed
+    def candidates(self, draft: Draft, slot: int | str) -> np.ndarray: ...     # change in blue's log-odds, every champion
+    def terms(self, draft: Draft) -> list[Term]: ...                           # contributions that sum to log_odds
+    def support(self, draft: Draft, slot: int | str) -> Support: ...           # games behind each candidate, and its error
 ```
+
+To load the selected model and score a draft, run this from the project root:
+
+```python
+from src.engine import artifact, value
+
+model = value.PairwiseModel(artifact.load_selected())
+draft = model.draft({"blue mid": "Vex", "red mid": "Yasuo"}, patch="16.23", server="EUW1")
+model.probability(draft)               # blue's win probability with eight slots open
+model.candidates(draft, "blue adc")    # one number per champion code, NaN for Vex and Yasuo
+model.support(draft, "blue adc")       # role games, fewest pair games, pairs never played, standard error
+model.terms(draft)                     # baseline, two strengths, one pair, with the games behind each
+```
+
+What the caller must know:
+
+- **Every score is for blue.** For a red slot, the best candidate has the most negative score.
+- **The value model does not rank or filter.** It scores a champion with 12 games in the role like any other. The support floor of §8 belongs to the recommendation layer.
+- **Bad input raises `ValueError`:** an unknown champion, slot, server or patch, and a champion picked twice.
+- **An unplayed pair still has a value** (§6). `support()` counts it under `unseen_pairs`, and its term has `games` 0.
 
 | Function | Built from | First version |
 |---|---|---|
@@ -68,19 +88,26 @@ class ValueModel(Protocol):
 
 ## 3. The artifact
 
-A folder per version, `outputs/models/<version>/`, git-ignored like other weights, with its manifest committed.
+One folder per version, `outputs/models/<version>/`. [`src/engine/artifact.py`](../src/engine/artifact.py) writes and reads it. Git ignores the weights and keeps the manifests, the test vectors and `outputs/models/index.json`, which names the version the engine loads and the one it falls back to.
 
 | File | Content | Size |
 |---|---|---|
 | `strength.f32` | (5 patches, 5 roles, 173 champions) | 17 KB |
-| `pairs.f32` | (25 role pairs, 173, 173), equal to `L + R` for a hybrid | 3.0 MB |
-| `support.u32` | Training games per cell, for uncertainty and the support floor | 3.0 MB |
+| `pairs.f32` | (25 role pairs, 173, 173), equal to `L + R` for a hybrid. A lane is stored as the full antisymmetric matrix. | 3.0 MB |
+| `support.u32` | Training games behind each pair cell | 3.0 MB |
+| `strength_support.u32` | Training games behind each strength. Divided by its role's total, it is the pick frequency. | 17 KB |
 | `shared.f32` | `L` alone, for M5.2F only | 3.0 MB |
-| `manifest.json` | Version, model kind, side offsets, calibration slope, champion, role and patch tables, pick frequencies, dataset and selection hashes, code commit, configuration, validation metrics, file hashes | small |
+| `vectors.json` | 200 drafts with the log-odds the training code gave them. A second implementation, such as one in a browser, can check itself against them. | 17 KB |
+| `manifest.json` | Version, model kind, champion, role, patch and server tables, side-and-server baseline, calibration slope, penalties, dataset and training hashes, code commit, configuration, validation metrics, and the SHA-256 of every file and of the manifest itself | small |
 
 - **Export is parity-checked.** 10,000 validation drafts must give the training code's probability within 10⁻⁶.
+- **Loading refuses a damaged folder.** `load()` checks every hash and shape, that all values are finite, and that lane tables are antisymmetric.
+- **A version is never overwritten.** Its name ends in a hash of the coefficients and the slope. Saving the same content again returns the existing folder, and other content under the same name raises an error.
+- **Calibration is a number beside the tables.** The slope multiplies strengths and pairs, never the baseline.
 - **Tables are stored in the pick-weighted gauge** (`logistic.gauge_fix`). It changes no forecast, and §6 and §7 depend on it.
 - **Strengths are separate from pair tables.** Strength is 4,325 numbers per patch set. Pair tables are pooled across patches and change more slowly (hypothesis). A later update could refresh strengths alone.
+
+To rebuild the artifacts, run the `t_export` stage of [`plans/t.json`](../scripts/q1_4/plans/t.json).
 
 ## 4. Incremental scoring
 
@@ -128,7 +155,7 @@ The terms add up exactly to the log-odds. Near even odds, 0.04 log-odds is about
 
 *Example (established, [Q1.4 R5](research/Q1.4.md#the-briefs-worked-example-now-with-real-coefficients)).* Blue has Camille, Kha'Zix, Vex, Lucian and Nami against Riven, Sylas, Yasuo, Caitlyn and Sona on EUW, patch 16.19. LR3 gives blue 51.2%. The largest terms for blue are Lucian's strength (−0.108), Vex's strength (+0.086), red's Sylas with Yasuo (−0.081) and Vex against Yasuo (+0.071). The engine could say: "Vex is strong this patch and does well into Yasuo. Lucian is weak this patch, and Sylas with Yasuo is a strong pair for them."
 
-**Rules.** Show the few largest terms and one line for the rest, so the parts always add up. Show games of support. Never call a residual a mechanic. Show the shared and specific parts of a pair only if they pass the stability rule in [`Q1.4_M5T.md`](research/Q1.4_M5T.md) §5.1.
+**Rules.** Show the few largest terms and one line for the rest, so the parts always add up. Show games of support. Label a pair with no games as an estimate from the two champions, not as a record of the pair: the gauge puts each champion's average pair effect into its strength, and an unplayed pair gives that average back. Never call a residual a mechanic. Show the shared and specific parts of a pair only if they pass the stability rule in [`Q1.4_M5T.md`](research/Q1.4_M5T.md) §5.1.
 
 ## 7. Partial drafts
 
@@ -213,13 +240,13 @@ Advice calibration is the check I care about most. Rankings pick the largest of 
 
 Each step ends in something you can run.
 
-1. `src/engine/artifact.py`: export and load LR3, with the parity check.
-2. `src/engine/draft.py` and `value.py`: state, scoring and terms.
+1. `src/engine/artifact.py`: export and load, with the parity check. **Done.**
+2. `src/engine/value.py`: scoring, terms and support. **Done.** `src/engine/draft.py`: bans, open slots, legality and undo.
 3. `src/engine/recommend.py` and `explain.py`, with a small command-line view.
 4. The hidden-slot and advice-calibration tests on validation, which decide what the page may claim.
 5. `app/`: the local page.
-6. Swap in M5.2F's artifact if it is selected.
+6. Swap in another artifact by changing `outputs/models/index.json`.
 
-`tests/test_layout.py` would then also check that `src/engine/` and `app/` import neither `legacy/` nor `scripts/`.
+[`tests/test_engine_artifact.py`](../tests/test_engine_artifact.py) checks that `src/engine/` imports nothing outside itself, numpy and the standard library.
 
 **Effort (speculative).** About 3 to 5 hours of my working time for steps 1 to 5, none of it waiting on the GPU. The only anchor is checkpoint D1, a larger piece of code that took about 1.5 hours to write and test. Your play-testing and design changes come on top, and I cannot estimate them.
