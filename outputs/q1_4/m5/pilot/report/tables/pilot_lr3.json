@@ -1,0 +1,52 @@
+{
+ "name": "pilot_lr3",
+ "source": "pilot record `stages/d1_pilot_500k/pilot.json`, key `lr3`",
+ "columns": [
+  {
+   "key": "quantity",
+   "header": "Quantity"
+  },
+  {
+   "key": "value",
+   "header": "Value (10 significant digits)"
+  }
+ ],
+ "rows": [
+  {
+   "quantity": "selected LR3",
+   "value": "LR3_S+3_L-1_X-1_A-1_tight"
+  },
+  {
+   "quantity": "penalty exponents of 2 (S, L, X, A)",
+   "value": "S +3, L -1, X -1, A -1"
+  },
+  {
+   "quantity": "configurations tried, LR1",
+   "value": 6
+  },
+  {
+   "quantity": "configurations tried, LR3",
+   "value": 13
+  },
+  {
+   "quantity": "validation log loss (nats)",
+   "value": 0.6878530234837068
+  },
+  {
+   "quantity": "training objective per game (nats)",
+   "value": 0.6820397126455112
+  },
+  {
+   "quantity": "early-stop rule",
+   "value": 1e-09
+  },
+  {
+   "quantity": "restart check passed",
+   "value": true
+  },
+  {
+   "quantity": "training games",
+   "value": 500000
+  }
+ ]
+}

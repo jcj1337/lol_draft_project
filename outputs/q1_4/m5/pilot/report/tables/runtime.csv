@@ -1,0 +1,4 @@
+family,device,scale,fits,passes,seconds
+M5.1,cuda,pilot,21,4988.0,600.3827194996411
+M5.2,cuda,pilot,16,771.0,182.74732639978174
+M5.2F,cuda,pilot,9,1279.0,226.16458050120855

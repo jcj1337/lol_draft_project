@@ -10,9 +10,12 @@ import contextlib
 import io
 import json
 import os
+import runpy
+import sys
 import tempfile
 import types
 import unittest
+import warnings
 from pathlib import Path
 from unittest import mock
 
@@ -371,7 +374,7 @@ class PlanFiles(unittest.TestCase):
     def test_the_plan_is_a_draft_and_the_runner_refuses_it(self):
         from scripts.q1_4 import m5_queue
         self.assertTrue(self.d["draft"])
-        self.assertTrue(self.pilot["draft"])
+        self.assertNotIn("draft", self.pilot, "the pilot plan was approved on 2026-12-20 (D-133)")
         with quiet():
             self.assertEqual(m5_queue.run(REPO / "scripts/q1_4/plans/d.json"), 2)
 
@@ -490,6 +493,22 @@ class Plans(unittest.TestCase):
         self.assertTrue(any(f.get("resumed") for f in r["stages"]["m51_sweep"]["fits"]), "one sweep fit resumed from its checkpoint")
         self.assertEqual([h["check"] for h in r["hard"] if not h["ok"]], [])
         self.assertEqual(self.main(a, plan, "sweep"), 0, "completed and current: not repeated")
+
+    def test_a_d_run_started_with_python_m_stops_at_the_pause_file(self):
+        a = self.args("module")
+        plan = self.plan("module", [("x", a)])
+        with contextlib.ExitStack() as stack:
+            for p in self.patches:
+                stack.enter_context(p)
+            stack.enter_context(quiet())
+            stack.enter_context(contextlib.redirect_stderr(io.StringIO()))
+            stack.enter_context(mock.patch.object(sys, "argv", ["m5", *a, "--plan", str(plan), "--experiment", "x"]))
+            stack.enter_context(mock.patch.object(m5.m5_guard.Watchdog, "violation", lambda dog, force=False: "pause requested (test)"))
+            stack.enter_context(warnings.catch_warnings())
+            warnings.simplefilter("ignore", RuntimeWarning)
+            with self.assertRaises(SystemExit) as e:
+                runpy.run_module("scripts.q1_4.m5", run_name="__main__")
+        self.assertEqual(e.exception.code, m5.m5_guard.EXIT_INTERRUPTED, "the D stage's fits poll the watchdog that main() set")
 
     def test_a_replayed_fit_that_is_missing_stops_the_stage_instead_of_being_refitted(self):
         a, b = self.args("lost_a"), self.args("lost_b", stages="m51_select")

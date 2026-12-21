@@ -1,0 +1,400 @@
+{
+ "name": "fits",
+ "source": "the fit summaries of every stage record",
+ "columns": [
+  {
+   "key": "scope",
+   "header": "Scope"
+  },
+  {
+   "key": "family",
+   "header": "Family"
+  },
+  {
+   "key": "key",
+   "header": "Key"
+  },
+  {
+   "key": "device",
+   "header": "Device"
+  },
+  {
+   "key": "passes",
+   "header": "Passes"
+  },
+  {
+   "key": "seconds",
+   "header": "Seconds"
+  }
+ ],
+ "rows": [
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k1_F+3_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 106.0,
+   "seconds": 11.198409900302067
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k2_F+3_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 102.0,
+   "seconds": 10.78944460011553
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k4_F+3_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 137.0,
+   "seconds": 14.719215399876703
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k8_F+3_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 147.0,
+   "seconds": 16.524633599910885
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+3_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 148.0,
+   "seconds": 17.617445299518295
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k32_F+3_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 153.0,
+   "seconds": 20.21970259997761
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k32_F+1_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 218.0,
+   "seconds": 28.934547999640927
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k32_F+5_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 79.0,
+   "seconds": 10.37844710011268
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k32_F-1_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 1091.0,
+   "seconds": 144.84326859976863
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+1_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 196.0,
+   "seconds": 23.272659299895167
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+5_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 73.0,
+   "seconds": 8.593274400220253
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F-1_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 912.0,
+   "seconds": 108.55329129996244
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+2_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 180.0,
+   "seconds": 21.36264030035818
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+0_S+0_spectral_tight",
+   "device": "cuda",
+   "passes": 309.0,
+   "seconds": 36.644243900082074
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+2_S+2_spectral_tight",
+   "device": "cuda",
+   "passes": 140.0,
+   "seconds": 16.540381499682553
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+2_S-2_spectral_tight",
+   "device": "cuda",
+   "passes": 208.0,
+   "seconds": 24.61859830020694
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R+0_S+2_from_m51_tight",
+   "device": "cuda",
+   "passes": 241.0,
+   "seconds": 44.72521860030247
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R-1_S+2_from_m51_early",
+   "device": "cuda",
+   "passes": 74.0,
+   "seconds": 13.320472499995958
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R+1_S+2_from_m51_early",
+   "device": "cuda",
+   "passes": 65.0,
+   "seconds": 11.668855700059794
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R+2_S+2_from_m51_early",
+   "device": "cuda",
+   "passes": 60.0,
+   "seconds": 10.622234400245361
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+0_T+0_S+0_path_tight",
+   "device": "cuda",
+   "passes": 117.0,
+   "seconds": 28.611582299985457
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+0_T-1_S+0_path_early",
+   "device": "cuda",
+   "passes": 3.0,
+   "seconds": 0.6398802999756299
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+0_T-2_S+0_path_early",
+   "device": "cuda",
+   "passes": 27.0,
+   "seconds": 6.407703300006688
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+0_T-3_S+0_path_early",
+   "device": "cuda",
+   "passes": 47.0,
+   "seconds": 11.38127109972993
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R-1_T+0_S+0_path_early",
+   "device": "cuda",
+   "passes": 75.0,
+   "seconds": 17.979575800010934
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R-1_T-1_S+0_path_early",
+   "device": "cuda",
+   "passes": 12.0,
+   "seconds": 2.7878310999367386
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R-1_T-2_S+0_path_early",
+   "device": "cuda",
+   "passes": 32.0,
+   "seconds": 7.663899899926037
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R-1_T-3_S+0_path_early",
+   "device": "cuda",
+   "passes": 56.0,
+   "seconds": 13.73161959979916
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+1_T+0_S+0_path_early",
+   "device": "cuda",
+   "passes": 66.0,
+   "seconds": 15.73351780010853
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+1_T-1_S+0_path_early",
+   "device": "cuda",
+   "passes": 13.0,
+   "seconds": 2.927930500009097
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+1_T-2_S+0_path_early",
+   "device": "cuda",
+   "passes": 22.0,
+   "seconds": 5.194450200069696
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+1_T-3_S+0_path_tight",
+   "device": "cuda",
+   "passes": 48.0,
+   "seconds": 11.448927900230046
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+1_T-4_S+0_path_early",
+   "device": "cuda",
+   "passes": 63.0,
+   "seconds": 15.10391199978767
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "key": "M52_R+1_T-2.5_S+0_path_early",
+   "device": "cuda",
+   "passes": 32.0,
+   "seconds": 7.5538884999696165
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+2_S+2_random1_tight",
+   "device": "cuda",
+   "passes": 203.0,
+   "seconds": 24.104217899905052
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+2_S+2_random2_tight",
+   "device": "cuda",
+   "passes": 210.0,
+   "seconds": 24.923154199845158
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "key": "M51_k16_F+2_S+2_random3_tight",
+   "device": "cuda",
+   "passes": 194.0,
+   "seconds": 22.992184600327164
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R+0_S+2_random1_tight",
+   "device": "cuda",
+   "passes": 261.0,
+   "seconds": 48.235592099954374
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R+0_S+2_random2_tight",
+   "device": "cuda",
+   "passes": 210.0,
+   "seconds": 38.314484099682886
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R+0_S+2_random3_tight",
+   "device": "cuda",
+   "passes": 181.0,
+   "seconds": 33.20643500011647
+  },
+  {
+   "scope": "pilot_A",
+   "family": "M5.1",
+   "key": "M51_k16_F+2_S+2_spectral_tight",
+   "device": "cuda",
+   "passes": 79.0,
+   "seconds": 5.859957400010899
+  },
+  {
+   "scope": "pilot_B",
+   "family": "M5.1",
+   "key": "M51_k16_F+2_S+2_spectral_tight",
+   "device": "cuda",
+   "passes": 103.0,
+   "seconds": 7.693001299921889
+  },
+  {
+   "scope": "pilot_A",
+   "family": "M5.2",
+   "key": "M52_R+1_T-3_S+0_path_tight",
+   "device": "cuda",
+   "passes": 79.0,
+   "seconds": 17.968422600300983
+  },
+  {
+   "scope": "pilot_A",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R+0_S+2_from_m51_tight",
+   "device": "cuda",
+   "passes": 116.0,
+   "seconds": 16.321568400249816
+  },
+  {
+   "scope": "pilot_B",
+   "family": "M5.2",
+   "key": "M52_R+1_T-3_S+0_path_tight",
+   "device": "cuda",
+   "passes": 79.0,
+   "seconds": 17.61291349993553
+  },
+  {
+   "scope": "pilot_B",
+   "family": "M5.2F",
+   "key": "M52F_k16_F+2_R+0_S+2_from_m51_tight",
+   "device": "cuda",
+   "passes": 71.0,
+   "seconds": 9.749719700601418
+  }
+ ]
+}

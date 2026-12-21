@@ -1335,7 +1335,11 @@ def main(argv=None) -> None:
         log(f"gate {exp_id}: {g.action}: {g.reason}")
         if g.action != "run":
             sys.exit(g.exit_code)
-    m5_guard.preflight(policy)
+    try:
+        m5_guard.preflight(policy)
+    except m5_guard.ResourceError as e:
+        log(e.message)
+        raise
     if ledger is not None:
         ledger.begin(exp_id, fp, list(argv if argv is not None else sys.argv[1:]))
     global WATCHDOG
@@ -1395,4 +1399,7 @@ def m5_d_files() -> tuple[str, ...]:
 
 
 if __name__ == "__main__":
-    main()
+    # python -m loads this file as __main__, and m5_d imports it again as scripts.q1_4.m5. Run that copy, so the
+    # WATCHDOG main() sets is the one m5_d's fits poll.
+    import importlib
+    importlib.import_module("scripts.q1_4.m5").main()

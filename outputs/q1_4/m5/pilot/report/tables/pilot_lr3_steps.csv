@@ -1,0 +1,14 @@
+family,step,outcome,validation,gain,threshold,margin
+LR3,LR1 kappa_S: grid,chose S +2 of 5,0.6896733311517566,,,1e-06
+LR3,LR1 kappa_S: better neighbour,chose S +4 of 2,0.6897800432926249,,,1e-06
+LR3,LR1 kappa_S: after the factor-2 step,chose S +3 of 6,0.6896675077487465,,,1e-06
+LR3,LR3 kappa_I: grid,"chose S +3, L +0, X +0, A +0 of 4",0.6880188583301521,,,1e-06
+LR3,LR3 kappa_I: better neighbour,"chose S +3, L -2, X -2, A -2 of 2",0.6881773649283406,,,1e-06
+LR3,LR3 kappa_I: after the factor-2 step,"chose S +3, L -1, X -1, A -1 of 5",0.6878530234837068,,,1e-06
+LR3,LR3 kappa_S: grid,"chose S +3, L -1, X -1, A -1 of 3",0.6878530234837068,,,1e-06
+LR3,LR3 kappa_L: x2 or x1/2,"chose S +3, L +0, X -1, A -1 of 2",0.6878864155237812,,,1e-06
+LR3,LR3 kappa_L,"S +3, L +0, X -1, A -1 over S +3, L -1, X -1, A -1: not adopted",,-3.33920400743537e-05,1e-05,1e-06
+LR3,LR3 kappa_X: x2 or x1/2,"chose S +3, L -1, X -2, A -1 of 2",0.6879058360353966,,,1e-06
+LR3,LR3 kappa_X,"S +3, L -1, X -2, A -1 over S +3, L -1, X -1, A -1: not adopted",,-5.281255168976262e-05,1e-05,1e-06
+LR3,LR3 kappa_A: x2 or x1/2,"chose S +3, L -1, X -1, A -2 of 2",0.687867177255286,,,1e-06
+LR3,LR3 kappa_A,"S +3, L -1, X -1, A -2 over S +3, L -1, X -1, A -1: not adopted",,-1.4153771579206165e-05,1e-05,1e-06

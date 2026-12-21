@@ -1,0 +1,3 @@
+hypothesis,readout,rule,status,estimate.value,estimate.se,estimate.low,estimate.high,estimate.inflation,estimate.n
+H1.3 (500k part),refuted,point at least epsilon with the interval above zero; refuted if the whole interval is below epsilon,validation readout of a model tuned on these games; the verdict is stage 1.5's test look,-5.2319853808720805e-05,3.49283968623971e-05,-0.00012077825369674093,1.6138546079299327e-05,0.9936005058859089,1146704
+H1.8 at 500k,refuted,lower bound at least epsilon; refuted if the upper bound is below epsilon,validation readout of a model tuned on these games; the verdict is stage 1.5's test look,-4.681321226553316e-05,4.132134358471823e-05,-0.00012780155748438608,3.4175132953319765e-05,0.994436880240874,1146704

@@ -1,0 +1,88 @@
+record,in,check,value,expected,ok
+d1_pilot_500k,run record,arrays whose SHA-256 differs from the P0 manifest,[],[],True
+d1_pilot_500k,run record,selection mask SHA-256 equals the Q1.2 selection manifest,e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091,e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091,True
+d1_pilot_500k,run record,test-fold games among the rows read for blue_win,0,0,True
+d1_pilot_500k,run record,"tau2 at m = 50 against the Q1.3 benchmark's, largest relative difference",0.0,below 1e-12,True
+d1_pilot_500k,run record,fits ran on the requested device (no CPU fallback),cuda,cuda,True
+d1_pilot_500k,run record,pilot LR3 LR3_S+3_L-1_X-1_A-1_tight: restart check passed,True,True,True
+d1_pilot_500k,run record,pilot LR3 LR3_S+3_L-1_X-1_A-1_tight: not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot] selected M5.1 (spectral start): not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot] selected M5.1 (spectral start): restart check moved validation loss less than 1e-09,8.021050490469861e-11,below 1e-09,True
+d1_pilot_500k,run record,"[pilot] selected M5.1 (spectral start): GPU fit's F rescored on the CPU, relative difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.1 (spectral start): GPU against CPU pass, largest relative F difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.1 (spectral start): GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.03046924074975738,at most 1,True
+d1_pilot_500k,run record,"[pilot] selected M5.1 (spectral start): GPU against CPU pass, norm of the gradient difference over the gradient's",6.2364415226405e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot] selected M5.1 (spectral start): two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,"[pilot] selected M5.1 (spectral start): on-support stationarity, Newton decrements over |F|",8.256087362632848e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.1 (spectral start): off-support optimality, decrements of entering directions over |F|",0.0,at most 1e-12,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.1: not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.1: restart check moved validation loss less than 1e-09,3.00622859938926e-11,below 1e-09,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.1: GPU fit's F rescored on the CPU, relative difference",1.6968550119379723e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.1: GPU against CPU pass, largest relative F difference",1.6999329993117366e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.1: GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.030486961089869785,at most 1,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.1: GPU against CPU pass, norm of the gradient difference over the gradient's",5.655992680554075e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.1: two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.1: not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.1: restart check moved validation loss less than 1e-09,1.0630085700569225e-10,below 1e-09,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.1: GPU fit's F rescored on the CPU, relative difference",1.6953989034400154e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.1: GPU against CPU pass, largest relative F difference",1.6967461292730033e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.1: GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.03046097550828923,at most 1,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.1: GPU against CPU pass, norm of the gradient difference over the gradient's",5.653360807124465e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.1: two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,[pilot] selected M5.2 (H-C): not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot] selected M5.2 (H-C): restart check moved validation loss less than 1e-09,1.2597589638119189e-11,below 1e-09,True
+d1_pilot_500k,run record,"[pilot] selected M5.2 (H-C): GPU fit's F rescored on the CPU, relative difference",1.705477398531059e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.2 (H-C): GPU against CPU pass, largest relative F difference",1.715090743711039e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.2 (H-C): GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.030449762679801064,at most 1,True
+d1_pilot_500k,run record,"[pilot] selected M5.2 (H-C): GPU against CPU pass, norm of the gradient difference over the gradient's",6.387619436666644e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot] selected M5.2 (H-C): two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,"[pilot] selected M5.2 (H-C): on-support stationarity, Newton decrements over |F|",2.962883980274705e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.2 (H-C): off-support optimality, decrements of entering directions over |F|",0.0,at most 1e-12,True
+d1_pilot_500k,run record,[pilot] selected M5.2 (H-C): groups that bind the rank cap,[],[],True
+d1_pilot_500k,run record,"[pilot] H-C at tau above every singular value against LR3, relative F difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,[pilot] selected M5.2F (random1 start): not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot] selected M5.2F (random1 start): restart check moved validation loss less than 1e-09,1.6895151944140707e-11,below 1e-09,True
+d1_pilot_500k,run record,"[pilot] selected M5.2F (random1 start): GPU fit's F rescored on the CPU, relative difference",1.706355248906084e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.2F (random1 start): GPU against CPU pass, largest relative F difference",1.7172225134115233e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.2F (random1 start): GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.030463113692705827,at most 1,True
+d1_pilot_500k,run record,"[pilot] selected M5.2F (random1 start): GPU against CPU pass, norm of the gradient difference over the gradient's",6.656285076349665e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot] selected M5.2F (random1 start): two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,"[pilot] selected M5.2F (random1 start): on-support stationarity, Newton decrements over |F|",5.46400382638573e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot] selected M5.2F (random1 start): off-support optimality, decrements of entering directions over |F|",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"M5.2F at R = 0 against M5.1 at its selected fit, relative F difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,M5.2F's fit from M5.1 has F at most M5.1's (relative excess),-0.005364695673993836,at most 1e-12,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.2: not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.2: restart check moved validation loss less than 1e-09,2.54116283571193e-10,below 1e-09,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.2: GPU fit's F rescored on the CPU, relative difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.2: GPU against CPU pass, largest relative F difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.2: GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.030705432997644427,at most 1,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.2: GPU against CPU pass, norm of the gradient difference over the gradient's",5.9224064422843e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.2: two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.2F: not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.2F: restart check moved validation loss less than 1e-09,1.1608058958501033e-10,below 1e-09,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.2F: GPU fit's F rescored on the CPU, relative difference",1.7075062010144172e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.2F: GPU against CPU pass, largest relative F difference",1.7180821263966635e-16,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.2F: GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.030719305254151827,at most 1,True
+d1_pilot_500k,run record,"[pilot_A] half-fold M5.2F: GPU against CPU pass, norm of the gradient difference over the gradient's",5.957552504486419e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot_A] half-fold M5.2F: two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.2: not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.2: restart check moved validation loss less than 1e-09,4.061662117749165e-11,below 1e-09,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.2: GPU fit's F rescored on the CPU, relative difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.2: GPU against CPU pass, largest relative F difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.2: GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.03048301351702761,at most 1,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.2: GPU against CPU pass, norm of the gradient difference over the gradient's",5.889606933736831e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.2: two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.2F: not ended by the pass cap,0,not 1,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.2F: restart check moved validation loss less than 1e-09,1.413409389527942e-10,below 1e-09,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.2F: GPU fit's F rescored on the CPU, relative difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.2F: GPU against CPU pass, largest relative F difference",0.0,at most 1e-12,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.2F: GPU against CPU pass, largest gradient difference over its summation bound 2 gamma_n sum|r z| + 64 u n + 2 u |g|",0.030758284189437816,at most 1,True
+d1_pilot_500k,run record,"[pilot_B] half-fold M5.2F: GPU against CPU pass, norm of the gradient difference over the gradient's",6.085199011412474e-16,at most 1e-12,True
+d1_pilot_500k,run record,[pilot_B] half-fold M5.2F: two GPU passes bit-identical at every theta,True,True,True
+d1_pilot_500k,run record,[pilot] M5.1: rescored validation loss equals its fit record,0.0,at most 1e-12,True
+d1_pilot_500k,run record,[pilot] M5.2: rescored validation loss equals its fit record,0.0,at most 1e-12,True
+d1_pilot_500k,run record,[pilot] M5.2F: rescored validation loss equals its fit record,0.0,at most 1e-12,True
+d1_pilot_500k,run record,"peak private commit under 4,600 MB (gpu policy, D-121)",3088,"under 4,600",True
+d1_pilot_500k,run record,"peak private working set under 2,600 MB, sampled (gpu policy, D-121)",1457,"under 2,600",True
+d1_pilot_500k,run record,"peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",251,"under 3,000",True
+d1_pilot_500k,run record,"peak shared GPU memory under 256 MB, sampled (gpu policy, D-121)",78,under 256,True

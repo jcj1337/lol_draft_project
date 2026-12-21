@@ -1,0 +1,153 @@
+{
+ "name": "pilot_lr3_steps",
+ "source": "pilot record `stages/d1_pilot_500k/pilot.json`, key `lr3.steps`",
+ "columns": [
+  {
+   "key": "family",
+   "header": "Family"
+  },
+  {
+   "key": "step",
+   "header": "Step"
+  },
+  {
+   "key": "outcome",
+   "header": "Outcome"
+  },
+  {
+   "key": "validation",
+   "header": "Validation of the choice (nats)"
+  },
+  {
+   "key": "gain",
+   "header": "Gain (10\u207b\u00b3 nats)"
+  },
+  {
+   "key": "threshold",
+   "header": "Threshold (10\u207b\u00b3 nats)"
+  },
+  {
+   "key": "margin",
+   "header": "Decision margin (nats)"
+  }
+ ],
+ "rows": [
+  {
+   "family": "LR3",
+   "step": "LR1 kappa_S: grid",
+   "margin": 1e-06,
+   "validation": 0.6896733311517566,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +2 of 5"
+  },
+  {
+   "family": "LR3",
+   "step": "LR1 kappa_S: better neighbour",
+   "margin": 1e-06,
+   "validation": 0.6897800432926249,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +4 of 2"
+  },
+  {
+   "family": "LR3",
+   "step": "LR1 kappa_S: after the factor-2 step",
+   "margin": 1e-06,
+   "validation": 0.6896675077487465,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +3 of 6"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_I: grid",
+   "margin": 1e-06,
+   "validation": 0.6880188583301521,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +3, L +0, X +0, A +0 of 4"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_I: better neighbour",
+   "margin": 1e-06,
+   "validation": 0.6881773649283406,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +3, L -2, X -2, A -2 of 2"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_I: after the factor-2 step",
+   "margin": 1e-06,
+   "validation": 0.6878530234837068,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +3, L -1, X -1, A -1 of 5"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_S: grid",
+   "margin": 1e-06,
+   "validation": 0.6878530234837068,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +3, L -1, X -1, A -1 of 3"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_L: x2 or x1/2",
+   "margin": 1e-06,
+   "validation": 0.6878864155237812,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +3, L +0, X -1, A -1 of 2"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_L",
+   "margin": 1e-06,
+   "validation": "",
+   "gain": -3.33920400743537e-05,
+   "threshold": 1e-05,
+   "outcome": "S +3, L +0, X -1, A -1 over S +3, L -1, X -1, A -1: not adopted"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_X: x2 or x1/2",
+   "margin": 1e-06,
+   "validation": 0.6879058360353966,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +3, L -1, X -2, A -1 of 2"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_X",
+   "margin": 1e-06,
+   "validation": "",
+   "gain": -5.281255168976262e-05,
+   "threshold": 1e-05,
+   "outcome": "S +3, L -1, X -2, A -1 over S +3, L -1, X -1, A -1: not adopted"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_A: x2 or x1/2",
+   "margin": 1e-06,
+   "validation": 0.687867177255286,
+   "gain": "",
+   "threshold": "",
+   "outcome": "chose S +3, L -1, X -1, A -2 of 2"
+  },
+  {
+   "family": "LR3",
+   "step": "LR3 kappa_A",
+   "margin": 1e-06,
+   "validation": "",
+   "gain": -1.4153771579206165e-05,
+   "threshold": 1e-05,
+   "outcome": "S +3, L -1, X -1, A -2 over S +3, L -1, X -1, A -1: not adopted"
+  }
+ ]
+}

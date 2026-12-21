@@ -1,0 +1,315 @@
+2026-12-20T21:19:38 [peak 987 MB] gate d1_pilot_500k: run: every requirement is completed under its current fingerprint
+2026-12-20T21:19:38 [peak 987 MB] start: stages pilot, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-20T21:19:50 [peak 1571 MB] checkpoint D: 8,013,207 training games; stages ['pilot']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-20T21:19:52 [peak 1625 MB] fit LR1_S+4_early from counting
+2026-12-20T21:19:55 [peak 1756 MB]   LR1_S+4_early: 27 passes, 3 s, val 0.6897800433, `callback` raised `StopIteration`.
+2026-12-20T21:19:55 [peak 1756 MB] fit LR1_S+2_early from LR1_S+4_early
+2026-12-20T21:19:58 [peak 1756 MB]   LR1_S+2_early: 31 passes, 3 s, val 0.6896733312, `callback` raised `StopIteration`.
+2026-12-20T21:19:58 [peak 1756 MB] fit LR1_S+0_early from LR1_S+2_early
+2026-12-20T21:20:03 [peak 1757 MB]   LR1_S+0_early: 42 passes, 4 s, val 0.6899881559, `callback` raised `StopIteration`.
+2026-12-20T21:20:03 [peak 1757 MB] fit LR1_S-2_early from LR1_S+0_early
+2026-12-20T21:20:09 [peak 1757 MB]   LR1_S-2_early: 57 passes, 6 s, val 0.6905676072, `callback` raised `StopIteration`.
+2026-12-20T21:20:09 [peak 1757 MB] fit LR1_S-4_early from LR1_S-2_early
+2026-12-20T21:20:17 [peak 1757 MB]   LR1_S-4_early: 77 passes, 8 s, val 0.6912468970, `callback` raised `StopIteration`.
+2026-12-20T21:20:17 [peak 1757 MB] decide LR1 kappa_S: grid: LR1_S+2 (margin 1.0e-06)
+2026-12-20T21:20:17 [peak 1757 MB] decide LR1 kappa_S: better neighbour: LR1_S+4 (margin 1.0e-06)
+2026-12-20T21:20:17 [peak 1757 MB] fit LR1_S+3_early from LR1_S+2_early
+2026-12-20T21:20:20 [peak 1757 MB]   LR1_S+3_early: 26 passes, 2 s, val 0.6896675077, `callback` raised `StopIteration`.
+2026-12-20T21:20:20 [peak 1757 MB] decide LR1 kappa_S: after the factor-2 step: LR1_S+3 (margin 1.0e-06)
+2026-12-20T21:20:20 [peak 1757 MB] fit LR3_S+3_L+4_X+4_A+4_early from counting
+2026-12-20T21:20:27 [peak 1863 MB]   LR3_S+3_L+4_X+4_A+4_early: 35 passes, 7 s, val 0.6893862555, `callback` raised `StopIteration`.
+2026-12-20T21:20:27 [peak 1863 MB] fit LR3_S+3_L+2_X+2_A+2_early from LR3_S+3_L+4_X+4_A+4_early
+2026-12-20T21:20:33 [peak 1864 MB]   LR3_S+3_L+2_X+2_A+2_early: 26 passes, 5 s, val 0.6888366475, `callback` raised `StopIteration`.
+2026-12-20T21:20:33 [peak 1864 MB] fit LR3_S+3_L+0_X+0_A+0_early from LR3_S+3_L+2_X+2_A+2_early
+2026-12-20T21:20:40 [peak 1864 MB]   LR3_S+3_L+0_X+0_A+0_early: 34 passes, 7 s, val 0.6880188583, `callback` raised `StopIteration`.
+2026-12-20T21:20:40 [peak 1864 MB] fit LR3_S+3_L-2_X-2_A-2_early from LR3_S+3_L+0_X+0_A+0_early
+2026-12-20T21:20:49 [peak 1866 MB]   LR3_S+3_L-2_X-2_A-2_early: 44 passes, 8 s, val 0.6881773649, `callback` raised `StopIteration`.
+2026-12-20T21:20:49 [peak 1866 MB] decide LR3 kappa_I: grid: LR3_S+3_L+0_X+0_A+0 (margin 1.0e-06)
+2026-12-20T21:20:49 [peak 1866 MB] decide LR3 kappa_I: better neighbour: LR3_S+3_L-2_X-2_A-2 (margin 1.0e-06)
+2026-12-20T21:20:49 [peak 1866 MB] fit LR3_S+3_L-1_X-1_A-1_early from LR3_S+3_L-2_X-2_A-2_early
+2026-12-20T21:20:56 [peak 1866 MB]   LR3_S+3_L-1_X-1_A-1_early: 37 passes, 7 s, val 0.6878530199, `callback` raised `StopIteration`.
+2026-12-20T21:20:56 [peak 1866 MB] decide LR3 kappa_I: after the factor-2 step: LR3_S+3_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-20T21:20:56 [peak 1866 MB] fit LR3_S+5_L-1_X-1_A-1_early from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:21:03 [peak 1867 MB]   LR3_S+5_L-1_X-1_A-1_early: 34 passes, 7 s, val 0.6880163147, `callback` raised `StopIteration`.
+2026-12-20T21:21:03 [peak 1867 MB] fit LR3_S+1_L-1_X-1_A-1_early from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:21:14 [peak 1867 MB]   LR3_S+1_L-1_X-1_A-1_early: 53 passes, 10 s, val 0.6880078389, `callback` raised `StopIteration`.
+2026-12-20T21:21:14 [peak 1867 MB] decide LR3 kappa_S: grid: LR3_S+3_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-20T21:21:14 [peak 1867 MB] fit LR3_S+3_L+0_X-1_A-1_early from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:21:21 [peak 1867 MB]   LR3_S+3_L+0_X-1_A-1_early: 32 passes, 6 s, val 0.6878864155, `callback` raised `StopIteration`.
+2026-12-20T21:21:21 [peak 1867 MB] fit LR3_S+3_L-2_X-1_A-1_early from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:21:28 [peak 1868 MB]   LR3_S+3_L-2_X-1_A-1_early: 35 passes, 7 s, val 0.6881114942, `callback` raised `StopIteration`.
+2026-12-20T21:21:28 [peak 1868 MB] decide LR3 kappa_L: x2 or x1/2: LR3_S+3_L+0_X-1_A-1 (margin 1.0e-06)
+2026-12-20T21:21:28 [peak 1868 MB] adopt LR3 kappa_L: LR3_S+3_L+0_X-1_A-1 gains -3.34e-05, adopted False
+2026-12-20T21:21:28 [peak 1868 MB] fit LR3_S+3_L-1_X+0_A-1_early from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:21:35 [peak 1869 MB]   LR3_S+3_L-1_X+0_A-1_early: 33 passes, 6 s, val 0.6879147401, `callback` raised `StopIteration`.
+2026-12-20T21:21:35 [peak 1869 MB] fit LR3_S+3_L-1_X-2_A-1_early from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:21:42 [peak 1869 MB]   LR3_S+3_L-1_X-2_A-1_early: 37 passes, 7 s, val 0.6879058360, `callback` raised `StopIteration`.
+2026-12-20T21:21:42 [peak 1869 MB] decide LR3 kappa_X: x2 or x1/2: LR3_S+3_L-1_X-2_A-1 (margin 1.0e-06)
+2026-12-20T21:21:42 [peak 1869 MB] adopt LR3 kappa_X: LR3_S+3_L-1_X-2_A-1 gains -5.28e-05, adopted False
+2026-12-20T21:21:43 [peak 1869 MB] fit LR3_S+3_L-1_X-1_A+0_early from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:21:48 [peak 1869 MB]   LR3_S+3_L-1_X-1_A+0_early: 29 passes, 6 s, val 0.6879234167, `callback` raised `StopIteration`.
+2026-12-20T21:21:49 [peak 1869 MB] fit LR3_S+3_L-1_X-1_A-2_early from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:21:55 [peak 1869 MB]   LR3_S+3_L-1_X-1_A-2_early: 32 passes, 6 s, val 0.6878671773, `callback` raised `StopIteration`.
+2026-12-20T21:21:55 [peak 1869 MB] decide LR3 kappa_A: x2 or x1/2: LR3_S+3_L-1_X-1_A-2 (margin 1.0e-06)
+2026-12-20T21:21:55 [peak 1869 MB] adopt LR3 kappa_A: LR3_S+3_L-1_X-1_A-2 gains -1.42e-05, adopted False
+2026-12-20T21:21:55 [peak 1869 MB] fit LR3_S+3_L-1_X-1_A-1_tight from LR3_S+3_L-1_X-1_A-1_early
+2026-12-20T21:22:00 [peak 1869 MB]   LR3_S+3_L-1_X-1_A-1_tight: 20 more passes, 4 s, val 0.6878530235, early error 3.59e-09
+2026-12-20T21:22:00 [peak 1869 MB] restart check of LR3_S+3_L-1_X-1_A-1_tight
+2026-12-20T21:22:01 [peak 1869 MB]   validation moved 1.07e-11, ok True
+2026-12-20T21:22:20 [peak 2620 MB] [pilot] fit M51_k8_F+3_S+0_spectral_tight on cuda: 140 iterations, 16.7 s, F/N 0.6858171702, validation 0.6893704726
+2026-12-20T21:22:20 [peak 2620 MB] [pilot] M51: early-stop probe on M51_k8_F+3_S+0 failed (F gap 2.0e-10, validation gap 1.1e-07); tuning fits tight
+2026-12-20T21:22:32 [peak 2620 MB] [pilot] fit M51_k1_F+3_S+0_spectral_tight on cuda: 101 iterations, 11.4 s, F/N 0.6858387296, validation 0.6894703639
+2026-12-20T21:22:44 [peak 2620 MB] [pilot] fit M51_k2_F+3_S+0_spectral_tight on cuda: 96 iterations, 11.0 s, F/N 0.6858174637, validation 0.6893719129
+2026-12-20T21:23:00 [peak 2620 MB] [pilot] fit M51_k4_F+3_S+0_spectral_tight on cuda: 129 iterations, 15.0 s, F/N 0.6858171702, validation 0.6893704739
+2026-12-20T21:23:19 [peak 2623 MB] [pilot] fit M51_k16_F+3_S+0_spectral_tight on cuda: 140 iterations, 18.3 s, F/N 0.6858171702, validation 0.6893704726
+2026-12-20T21:23:41 [peak 2623 MB] [pilot] fit M51_k32_F+3_S+0_spectral_tight on cuda: 143 iterations, 21.3 s, F/N 0.6858171702, validation 0.6893704721
+2026-12-20T21:23:41 [peak 2623 MB] pilot m51_sweep done in 100 s
+2026-12-20T21:23:41 [peak 2623 MB] [pilot] decide M5.1 k: best: M51_k32_F+3_S+0 (margin 1.1e-06)
+2026-12-20T21:23:41 [peak 2623 MB] [pilot] decide M5.1 k: second best: M51_k16_F+3_S+0 (margin 1.1e-06)
+2026-12-20T21:24:13 [peak 2623 MB] [pilot] fit M51_k32_F+1_S+0_spectral_tight on cuda: 211 iterations, 30.3 s, F/N 0.6813766488, validation 0.6887572700
+2026-12-20T21:24:24 [peak 2623 MB] [pilot] fit M51_k32_F+5_S+0_spectral_tight on cuda: 71 iterations, 10.8 s, F/N 0.6859816384, validation 0.6899881385
+2026-12-20T21:24:24 [peak 2623 MB] [pilot] decide M5.1 kappa_F at k = 32: grid: M51_k32_F+1_S+0 (margin 1.1e-06)
+2026-12-20T21:26:52 [peak 2628 MB] [pilot] fit M51_k32_F-1_S+0_spectral_tight on cuda: 1048 iterations, 146.1 s, F/N 0.6630957527, validation 0.7033415563
+2026-12-20T21:26:52 [peak 2628 MB] [pilot] decide M5.1 kappa_F at k = 32: grid: M51_k32_F+1_S+0 (margin 1.1e-06)
+2026-12-20T21:27:17 [peak 2628 MB] [pilot] fit M51_k16_F+1_S+0_spectral_tight on cuda: 186 iterations, 23.3 s, F/N 0.6813785074, validation 0.6887563944
+2026-12-20T21:27:26 [peak 2628 MB] [pilot] fit M51_k16_F+5_S+0_spectral_tight on cuda: 67 iterations, 8.6 s, F/N 0.6859816384, validation 0.6899881386
+2026-12-20T21:27:26 [peak 2628 MB] [pilot] decide M5.1 kappa_F at k = 16: grid: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-20T21:29:16 [peak 2628 MB] [pilot] fit M51_k16_F-1_S+0_spectral_tight on cuda: 884 iterations, 109.2 s, F/N 0.6663003229, validation 0.7001775629
+2026-12-20T21:29:16 [peak 2628 MB] [pilot] decide M5.1 kappa_F at k = 16: grid: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-20T21:29:16 [peak 2628 MB] [pilot] decide M5.1: the better of the two k: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-20T21:29:39 [peak 2628 MB] [pilot] fit M51_k16_F+2_S+0_spectral_tight on cuda: 169 iterations, 21.4 s, F/N 0.6846996953, validation 0.6882292704
+2026-12-20T21:30:16 [peak 2628 MB] [pilot] fit M51_k16_F+0_S+0_spectral_tight on cuda: 294 iterations, 36.7 s, F/N 0.6750297847, validation 0.6928334795
+2026-12-20T21:30:16 [peak 2628 MB] [pilot] decide M5.1 kappa_F x2 or x1/2: M51_k16_F+2_S+0 (margin 1.1e-06)
+2026-12-20T21:30:16 [peak 2628 MB] [pilot] adopt M5.1 kappa_F x2 or x1/2: M51_k16_F+2_S+0 gains 5.27e-04, adopted True
+2026-12-20T21:30:34 [peak 2628 MB] [pilot] fit M51_k16_F+2_S+2_spectral_tight on cuda: 129 iterations, 16.6 s, F/N 0.6859252971, validation 0.6879053433
+2026-12-20T21:30:59 [peak 2628 MB] [pilot] fit M51_k16_F+2_S-2_spectral_tight on cuda: 197 iterations, 24.8 s, F/N 0.6837333111, validation 0.6888115201
+2026-12-20T21:30:59 [peak 2628 MB] [pilot] decide M5.1 kappa_S x4 or x1/4: M51_k16_F+2_S+2 (margin 1.1e-06)
+2026-12-20T21:30:59 [peak 2628 MB] [pilot] adopt M5.1 kappa_S x4 or x1/4: M51_k16_F+2_S+2 gains 3.24e-04, adopted True
+2026-12-20T21:30:59 [peak 2628 MB] pilot m51_select done in 438 s
+2026-12-20T21:31:01 [peak 2628 MB] [pilot] restart check of M51_k16_F+2_S+2_spectral_tight: validation moved 8.02e-11 over 1 round(s), ok True
+2026-12-20T21:31:27 [peak 2628 MB] [pilot] fit M51_k16_F+2_S+2_random1_tight on cuda: 190 iterations, 25.1 s, F/N 0.6859252971, validation 0.6879053433
+2026-12-20T21:31:30 [peak 2628 MB] [pilot] restart check of M51_k16_F+2_S+2_random1_tight: validation moved 1.99e-10 over 1 round(s), ok True
+2026-12-20T21:31:56 [peak 2628 MB] [pilot] fit M51_k16_F+2_S+2_random2_tight on cuda: 197 iterations, 25.0 s, F/N 0.6859252971, validation 0.6879053430
+2026-12-20T21:31:59 [peak 2628 MB] [pilot] restart check of M51_k16_F+2_S+2_random2_tight: validation moved 2.24e-10 over 1 round(s), ok True
+2026-12-20T21:32:23 [peak 2628 MB] [pilot] fit M51_k16_F+2_S+2_random3_tight on cuda: 184 iterations, 23.1 s, F/N 0.6859252971, validation 0.6879053433
+2026-12-20T21:32:26 [peak 2628 MB] [pilot] restart check of M51_k16_F+2_S+2_random3_tight: validation moved 1.30e-10 over 1 round(s), ok True
+2026-12-20T21:32:32 [peak 2663 MB] pilot m51_seeds done in 92 s
+2026-12-20T21:32:40 [peak 2926 MB] LR3 lr3_pilot_A_LR3_S+3_L-1_X-1_A-1_tight: 48 passes, 6.5 s, restart ok [True]
+2026-12-20T21:32:47 [peak 2926 MB] [pilot_A] fit M51_k16_F+2_S+2_spectral_tight on cuda: 73 iterations, 5.9 s, F/N 0.6862985681, validation 0.6901149240
+2026-12-20T21:32:49 [peak 2926 MB] [pilot_A] restart check of M51_k16_F+2_S+2_spectral_tight: validation moved 3.01e-11 over 1 round(s), ok True
+2026-12-20T21:32:57 [peak 2948 MB] LR3 lr3_pilot_B_LR3_S+3_L-1_X-1_A-1_tight: 45 passes, 6.1 s, restart ok [True]
+2026-12-20T21:33:06 [peak 2948 MB] [pilot_B] fit M51_k16_F+2_S+2_spectral_tight on cuda: 98 iterations, 7.8 s, F/N 0.6864210767, validation 0.6903263859
+2026-12-20T21:33:07 [peak 2948 MB] [pilot_B] restart check of M51_k16_F+2_S+2_spectral_tight: validation moved 1.06e-10 over 1 round(s), ok True
+2026-12-20T21:33:07 [peak 2948 MB] pilot halves_m51 done in 35 s
+2026-12-20T21:33:09 [peak 2948 MB] residual diagnostic: largest relative change of mu^EB 0.000; linear prediction adopted; median share 0.000 (refuted)
+2026-12-20T21:33:09 [peak 2948 MB] pilot residual_diagnostic done in 2 s
+2026-12-20T21:33:39 [peak 3084 MB] [pilot] fit M52_R+0_T+0_S+0_path_tight on cuda: 110 iterations, 29.1 s, F/N 0.6812777842, validation 0.6881726509
+2026-12-20T21:33:39 [peak 3084 MB] [pilot] M52: early-stop probe on M52_R+0_T+0_S+0 passed (F gap 1.1e-10, validation gap 3.2e-08); tuning fits early
+2026-12-20T21:33:41 [peak 3084 MB] [pilot] fit M52_R+0_T-1_S+0_path_early on cuda: 1 iterations, 0.7 s, F/N 0.6812777842, validation 0.6881726508
+2026-12-20T21:33:48 [peak 3084 MB] [pilot] fit M52_R+0_T-2_S+0_path_early on cuda: 24 iterations, 6.6 s, F/N 0.6812267678, validation 0.6880274565
+2026-12-20T21:34:01 [peak 3084 MB] [pilot] fit M52_R+0_T-3_S+0_path_early on cuda: 45 iterations, 11.5 s, F/N 0.6801953201, validation 0.6879285105
+2026-12-20T21:34:20 [peak 3084 MB] [pilot] fit M52_R-1_T+0_S+0_path_early on cuda: 69 iterations, 18.3 s, F/N 0.6782127403, validation 0.6880535286
+2026-12-20T21:34:24 [peak 3084 MB] [pilot] fit M52_R-1_T-1_S+0_path_early on cuda: 10 iterations, 2.8 s, F/N 0.6782127402, validation 0.6880535245
+2026-12-20T21:34:32 [peak 3084 MB] [pilot] fit M52_R-1_T-2_S+0_path_early on cuda: 29 iterations, 7.8 s, F/N 0.6781372451, validation 0.6879493680
+2026-12-20T21:34:47 [peak 3084 MB] [pilot] fit M52_R-1_T-3_S+0_path_early on cuda: 53 iterations, 13.9 s, F/N 0.6765755451, validation 0.6888121205
+2026-12-20T21:35:04 [peak 3084 MB] [pilot] fit M52_R+1_T+0_S+0_path_early on cuda: 59 iterations, 16.3 s, F/N 0.6832687648, validation 0.6886058285
+2026-12-20T21:35:08 [peak 3084 MB] [pilot] fit M52_R+1_T-1_S+0_path_early on cuda: 10 iterations, 3.0 s, F/N 0.6832687647, validation 0.6886058195
+2026-12-20T21:35:15 [peak 3084 MB] [pilot] fit M52_R+1_T-2_S+0_path_early on cuda: 20 iterations, 5.4 s, F/N 0.6832543784, validation 0.6885002419
+2026-12-20T21:35:25 [peak 3084 MB] [pilot] fit M52_R+1_T-3_S+0_path_early on cuda: 37 iterations, 9.7 s, F/N 0.6825966849, validation 0.6878998643
+2026-12-20T21:35:25 [peak 3084 MB] [pilot] decide M5.2 kappa_R by kappa_tau: grid: M52_R+1_T-3_S+0 (margin 1.0e-06)
+2026-12-20T21:35:42 [peak 3084 MB] [pilot] fit M52_R+1_T-4_S+0_path_early on cuda: 57 iterations, 15.3 s, F/N 0.6793772210, validation 0.6888092127
+2026-12-20T21:35:42 [peak 3084 MB] [pilot] decide M5.2 kappa_tau: edge rule: M52_R+1_T-3_S+0 (margin 1.0e-06)
+2026-12-20T21:35:42 [peak 3084 MB] [pilot] decide M5.2 kappa_tau: better neighbour: M52_R+1_T-2_S+0 (margin 1.0e-06)
+2026-12-20T21:35:50 [peak 3084 MB] [pilot] fit M52_R+1_T-2.5_S+0_path_early on cuda: 28 iterations, 7.6 s, F/N 0.6830855442, validation 0.6881813515
+2026-12-20T21:35:50 [peak 3084 MB] [pilot] adopt M5.2 kappa_tau: half step: M52_R+1_T-2.5_S+0 gains -2.81e-04, adopted False
+2026-12-20T21:35:50 [peak 3084 MB] M52_R+1_T-3_S+0_path_early: reused, fingerprint matches
+2026-12-20T21:35:50 [peak 3084 MB] [pilot] fit M52_R+1_T-3_S+0_path_early on cuda: 37 iterations, 9.7 s, F/N 0.6825966849, validation 0.6878998643
+2026-12-20T21:36:02 [peak 3084 MB] [pilot] fit M52_R+1_T-3_S+0_path_tight on cuda: 43 iterations, 11.4 s, F/N 0.6825966848, validation 0.6878998367
+2026-12-20T21:36:04 [peak 3084 MB] [pilot] restart check of M52_R+1_T-3_S+0_path_tight: validation moved 1.26e-11 over 1 round(s), ok True
+2026-12-20T21:36:07 [peak 3084 MB] pilot hc_path done in 178 s
+2026-12-20T21:36:53 [peak 3084 MB] [pilot] fit M52F_k16_F+2_R+0_S+2_from_m51_tight on cuda: 230 iterations, 44.5 s, F/N 0.6822455166, validation 0.6875460793
+2026-12-20T21:36:53 [peak 3084 MB] [pilot] M52F: early-stop probe on M52F_k16_F+2_R+0_S+2 passed (F gap 1.0e-09, validation gap 9.6e-08); tuning fits early
+2026-12-20T21:37:08 [peak 3084 MB] [pilot] fit M52F_k16_F+2_R-1_S+2_from_m51_early on cuda: 68 iterations, 13.3 s, F/N 0.6793317884, validation 0.6876466885
+2026-12-20T21:37:20 [peak 3084 MB] [pilot] fit M52F_k16_F+2_R+1_S+2_from_m51_early on cuda: 60 iterations, 11.7 s, F/N 0.6839700041, validation 0.6876416592
+2026-12-20T21:37:32 [peak 3084 MB] [pilot] fit M52F_k16_F+2_R+2_S+2_from_m51_early on cuda: 53 iterations, 10.7 s, F/N 0.6849163878, validation 0.6877504673
+2026-12-20T21:37:32 [peak 3084 MB] [pilot] decide M5.2F kappa_R: grid: M52F_k16_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-20T21:37:35 [peak 3084 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+2_from_m51_tight: validation moved 3.83e-12 over 1 round(s), ok True
+2026-12-20T21:38:24 [peak 3084 MB] [pilot] fit M52F_k16_F+2_R+0_S+2_random1_tight on cuda: 248 iterations, 48.0 s, F/N 0.6822455166, validation 0.6875460793
+2026-12-20T21:38:30 [peak 3084 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+2_random1_tight: validation moved 1.69e-11 over 1 round(s), ok True
+2026-12-20T21:39:10 [peak 3084 MB] [pilot] fit M52F_k16_F+2_R+0_S+2_random2_tight on cuda: 199 iterations, 39.0 s, F/N 0.6822455166, validation 0.6875460790
+2026-12-20T21:39:20 [peak 3084 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+2_random2_tight: validation moved 4.64e-10 over 1 round(s), ok True
+2026-12-20T21:39:55 [peak 3084 MB] [pilot] fit M52F_k16_F+2_R+0_S+2_random3_tight on cuda: 173 iterations, 33.7 s, F/N 0.6822455166, validation 0.6875460793
+2026-12-20T21:39:58 [peak 3084 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+2_random3_tight: validation moved 6.96e-11 over 1 round(s), ok True
+2026-12-20T21:40:01 [peak 3084 MB] pilot hf done in 234 s
+2026-12-20T21:40:20 [peak 3084 MB] [pilot_A] fit M52_R+1_T-3_S+0_path_tight on cuda: 75 iterations, 17.9 s, F/N 0.6820158448, validation 0.6900926026
+2026-12-20T21:40:22 [peak 3084 MB] [pilot_A] restart check of M52_R+1_T-3_S+0_path_tight: validation moved 2.54e-10 over 1 round(s), ok True
+2026-12-20T21:40:40 [peak 3084 MB] [pilot_A] fit M52F_k16_F+2_R+0_S+2_from_m51_tight on cuda: 109 iterations, 16.7 s, F/N 0.6820175319, validation 0.6893484065
+2026-12-20T21:40:43 [peak 3084 MB] [pilot_A] restart check of M52F_k16_F+2_R+0_S+2_from_m51_tight: validation moved 1.16e-10 over 1 round(s), ok True
+2026-12-20T21:41:03 [peak 3084 MB] [pilot_B] fit M52_R+1_T-3_S+0_path_tight on cuda: 76 iterations, 18.0 s, F/N 0.6818001073, validation 0.6901805022
+2026-12-20T21:41:05 [peak 3084 MB] [pilot_B] restart check of M52_R+1_T-3_S+0_path_tight: validation moved 4.06e-11 over 1 round(s), ok True
+2026-12-20T21:41:15 [peak 3084 MB] [pilot_B] fit M52F_k16_F+2_R+0_S+2_from_m51_tight on cuda: 65 iterations, 9.9 s, F/N 0.6819264239, validation 0.6894231476
+2026-12-20T21:41:17 [peak 3084 MB] [pilot_B] restart check of M52F_k16_F+2_R+0_S+2_from_m51_tight: validation moved 1.41e-10 over 1 round(s), ok True
+2026-12-20T21:41:18 [peak 3084 MB] pilot halves_hybrid done in 77 s
+2026-12-20T21:43:23 [peak 3084 MB] stage pilot done in 1414 s
+2026-12-20T21:43:24 [peak 3084 MB] wrote outputs\q1_4\m5\d\d1_pilot_500k.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name d1_pilot_500k
+2026-12-20T22:04:26 [peak 987 MB] gate d1_pilot_500k: run: every requirement is completed under its current fingerprint; d1_pilot_500k's own result is outdated (code changed; upstream d0_smoke changed)
+2026-12-20T22:04:26 [peak 987 MB] start: stages pilot, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-20T22:04:38 [peak 1584 MB] checkpoint D: 8,013,207 training games; stages ['pilot']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-20T22:04:40 [peak 1654 MB] decide LR1 kappa_S: grid: LR1_S+2 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] decide LR1 kappa_S: better neighbour: LR1_S+4 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] decide LR1 kappa_S: after the factor-2 step: LR1_S+3 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] decide LR3 kappa_I: grid: LR3_S+3_L+0_X+0_A+0 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] decide LR3 kappa_I: better neighbour: LR3_S+3_L-2_X-2_A-2 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] decide LR3 kappa_I: after the factor-2 step: LR3_S+3_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] decide LR3 kappa_S: grid: LR3_S+3_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] decide LR3 kappa_L: x2 or x1/2: LR3_S+3_L+0_X-1_A-1 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] adopt LR3 kappa_L: LR3_S+3_L+0_X-1_A-1 gains -3.34e-05, adopted False
+2026-12-20T22:04:40 [peak 1654 MB] decide LR3 kappa_X: x2 or x1/2: LR3_S+3_L-1_X-2_A-1 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] adopt LR3 kappa_X: LR3_S+3_L-1_X-2_A-1 gains -5.28e-05, adopted False
+2026-12-20T22:04:40 [peak 1654 MB] decide LR3 kappa_A: x2 or x1/2: LR3_S+3_L-1_X-1_A-2 (margin 1.0e-06)
+2026-12-20T22:04:40 [peak 1654 MB] adopt LR3 kappa_A: LR3_S+3_L-1_X-1_A-2 gains -1.42e-05, adopted False
+2026-12-20T22:04:42 [peak 1901 MB] M51_k8_F+3_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:04:59 [peak 2622 MB] [pilot] fit M51_k8_F+3_S+0_spectral_tight on cuda: 140 iterations, 16.5 s, F/N 0.6858171702, validation 0.6893704726
+2026-12-20T22:04:59 [peak 2622 MB] [pilot] M51: early-stop probe on M51_k8_F+3_S+0 failed (F gap 2.0e-10, validation gap 1.1e-07); tuning fits tight
+2026-12-20T22:04:59 [peak 2622 MB] M51_k1_F+3_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:05:11 [peak 2622 MB] [pilot] fit M51_k1_F+3_S+0_spectral_tight on cuda: 101 iterations, 11.2 s, F/N 0.6858387296, validation 0.6894703639
+2026-12-20T22:05:11 [peak 2622 MB] M51_k2_F+3_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:05:23 [peak 2622 MB] [pilot] fit M51_k2_F+3_S+0_spectral_tight on cuda: 96 iterations, 10.8 s, F/N 0.6858174637, validation 0.6893719129
+2026-12-20T22:05:23 [peak 2622 MB] M51_k4_F+3_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:05:38 [peak 2622 MB] [pilot] fit M51_k4_F+3_S+0_spectral_tight on cuda: 129 iterations, 14.7 s, F/N 0.6858171702, validation 0.6893704739
+2026-12-20T22:05:38 [peak 2622 MB] M51_k16_F+3_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:05:57 [peak 2625 MB] [pilot] fit M51_k16_F+3_S+0_spectral_tight on cuda: 140 iterations, 17.6 s, F/N 0.6858171702, validation 0.6893704726
+2026-12-20T22:05:57 [peak 2625 MB] M51_k32_F+3_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:06:18 [peak 2625 MB] [pilot] fit M51_k32_F+3_S+0_spectral_tight on cuda: 143 iterations, 20.2 s, F/N 0.6858171702, validation 0.6893704721
+2026-12-20T22:06:18 [peak 2625 MB] pilot m51_sweep done in 97 s
+2026-12-20T22:06:18 [peak 2625 MB] [pilot] decide M5.1 k: best: M51_k32_F+3_S+0 (margin 1.1e-06)
+2026-12-20T22:06:18 [peak 2625 MB] [pilot] decide M5.1 k: second best: M51_k16_F+3_S+0 (margin 1.1e-06)
+2026-12-20T22:06:18 [peak 2625 MB] M51_k32_F+1_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:06:48 [peak 2625 MB] [pilot] fit M51_k32_F+1_S+0_spectral_tight on cuda: 211 iterations, 28.9 s, F/N 0.6813766488, validation 0.6887572700
+2026-12-20T22:06:48 [peak 2625 MB] M51_k32_F+5_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:06:59 [peak 2625 MB] [pilot] fit M51_k32_F+5_S+0_spectral_tight on cuda: 71 iterations, 10.4 s, F/N 0.6859816384, validation 0.6899881385
+2026-12-20T22:06:59 [peak 2625 MB] [pilot] decide M5.1 kappa_F at k = 32: grid: M51_k32_F+1_S+0 (margin 1.1e-06)
+2026-12-20T22:06:59 [peak 2625 MB] M51_k32_F-1_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:09:26 [peak 2630 MB] [pilot] fit M51_k32_F-1_S+0_spectral_tight on cuda: 1048 iterations, 144.8 s, F/N 0.6630957527, validation 0.7033415563
+2026-12-20T22:09:26 [peak 2630 MB] [pilot] decide M5.1 kappa_F at k = 32: grid: M51_k32_F+1_S+0 (margin 1.1e-06)
+2026-12-20T22:09:26 [peak 2630 MB] M51_k16_F+1_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:09:50 [peak 2630 MB] [pilot] fit M51_k16_F+1_S+0_spectral_tight on cuda: 186 iterations, 23.3 s, F/N 0.6813785074, validation 0.6887563944
+2026-12-20T22:09:50 [peak 2630 MB] M51_k16_F+5_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:09:59 [peak 2630 MB] [pilot] fit M51_k16_F+5_S+0_spectral_tight on cuda: 67 iterations, 8.6 s, F/N 0.6859816384, validation 0.6899881386
+2026-12-20T22:09:59 [peak 2630 MB] [pilot] decide M5.1 kappa_F at k = 16: grid: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-20T22:09:59 [peak 2630 MB] M51_k16_F-1_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:11:49 [peak 2630 MB] [pilot] fit M51_k16_F-1_S+0_spectral_tight on cuda: 884 iterations, 108.6 s, F/N 0.6663003229, validation 0.7001775629
+2026-12-20T22:11:49 [peak 2630 MB] [pilot] decide M5.1 kappa_F at k = 16: grid: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-20T22:11:49 [peak 2630 MB] [pilot] decide M5.1: the better of the two k: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-20T22:11:49 [peak 2630 MB] M51_k16_F+2_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:12:11 [peak 2630 MB] [pilot] fit M51_k16_F+2_S+0_spectral_tight on cuda: 169 iterations, 21.4 s, F/N 0.6846996953, validation 0.6882292704
+2026-12-20T22:12:11 [peak 2630 MB] M51_k16_F+0_S+0_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:12:49 [peak 2630 MB] [pilot] fit M51_k16_F+0_S+0_spectral_tight on cuda: 294 iterations, 36.6 s, F/N 0.6750297847, validation 0.6928334795
+2026-12-20T22:12:49 [peak 2630 MB] [pilot] decide M5.1 kappa_F x2 or x1/2: M51_k16_F+2_S+0 (margin 1.1e-06)
+2026-12-20T22:12:49 [peak 2630 MB] [pilot] adopt M5.1 kappa_F x2 or x1/2: M51_k16_F+2_S+0 gains 5.27e-04, adopted True
+2026-12-20T22:12:49 [peak 2630 MB] M51_k16_F+2_S+2_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:13:06 [peak 2630 MB] [pilot] fit M51_k16_F+2_S+2_spectral_tight on cuda: 129 iterations, 16.5 s, F/N 0.6859252971, validation 0.6879053433
+2026-12-20T22:13:06 [peak 2630 MB] M51_k16_F+2_S-2_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:13:32 [peak 2630 MB] [pilot] fit M51_k16_F+2_S-2_spectral_tight on cuda: 197 iterations, 24.6 s, F/N 0.6837333111, validation 0.6888115201
+2026-12-20T22:13:32 [peak 2630 MB] [pilot] decide M5.1 kappa_S x4 or x1/4: M51_k16_F+2_S+2 (margin 1.1e-06)
+2026-12-20T22:13:32 [peak 2630 MB] [pilot] adopt M5.1 kappa_S x4 or x1/4: M51_k16_F+2_S+2 gains 3.24e-04, adopted True
+2026-12-20T22:13:32 [peak 2630 MB] pilot m51_select done in 434 s
+2026-12-20T22:13:34 [peak 2630 MB] [pilot] restart check of M51_k16_F+2_S+2_spectral_tight: validation moved 8.02e-11 over 1 round(s), ok True
+2026-12-20T22:13:34 [peak 2630 MB] M51_k16_F+2_S+2_random1_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:13:58 [peak 2630 MB] [pilot] fit M51_k16_F+2_S+2_random1_tight on cuda: 190 iterations, 24.1 s, F/N 0.6859252971, validation 0.6879053433
+2026-12-20T22:14:01 [peak 2630 MB] [pilot] restart check of M51_k16_F+2_S+2_random1_tight: validation moved 1.99e-10 over 1 round(s), ok True
+2026-12-20T22:14:01 [peak 2630 MB] M51_k16_F+2_S+2_random2_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:14:27 [peak 2630 MB] [pilot] fit M51_k16_F+2_S+2_random2_tight on cuda: 197 iterations, 24.9 s, F/N 0.6859252971, validation 0.6879053430
+2026-12-20T22:14:30 [peak 2630 MB] [pilot] restart check of M51_k16_F+2_S+2_random2_tight: validation moved 2.24e-10 over 1 round(s), ok True
+2026-12-20T22:14:31 [peak 2630 MB] M51_k16_F+2_S+2_random3_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:14:54 [peak 2630 MB] [pilot] fit M51_k16_F+2_S+2_random3_tight on cuda: 184 iterations, 23.0 s, F/N 0.6859252971, validation 0.6879053433
+2026-12-20T22:14:57 [peak 2630 MB] [pilot] restart check of M51_k16_F+2_S+2_random3_tight: validation moved 1.30e-10 over 1 round(s), ok True
+2026-12-20T22:15:03 [peak 2667 MB] pilot m51_seeds done in 91 s
+2026-12-20T22:15:03 [peak 2728 MB] lr3_pilot_A_LR3_S+3_L-1_X-1_A-1_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:15:10 [peak 2926 MB] LR3 lr3_pilot_A_LR3_S+3_L-1_X-1_A-1_tight: 48 passes, 6.1 s, restart ok [True]
+2026-12-20T22:15:11 [peak 2926 MB] M51_k16_F+2_S+2_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:15:17 [peak 2926 MB] [pilot_A] fit M51_k16_F+2_S+2_spectral_tight on cuda: 73 iterations, 5.9 s, F/N 0.6862985681, validation 0.6901149240
+2026-12-20T22:15:19 [peak 2926 MB] [pilot_A] restart check of M51_k16_F+2_S+2_spectral_tight: validation moved 3.01e-11 over 1 round(s), ok True
+2026-12-20T22:15:20 [peak 2926 MB] lr3_pilot_B_LR3_S+3_L-1_X-1_A-1_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:15:27 [peak 2975 MB] LR3 lr3_pilot_B_LR3_S+3_L-1_X-1_A-1_tight: 45 passes, 5.8 s, restart ok [True]
+2026-12-20T22:15:27 [peak 2975 MB] M51_k16_F+2_S+2_spectral_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:15:36 [peak 2975 MB] [pilot_B] fit M51_k16_F+2_S+2_spectral_tight on cuda: 98 iterations, 7.7 s, F/N 0.6864210767, validation 0.6903263859
+2026-12-20T22:15:37 [peak 2975 MB] [pilot_B] restart check of M51_k16_F+2_S+2_spectral_tight: validation moved 1.06e-10 over 1 round(s), ok True
+2026-12-20T22:15:37 [peak 2975 MB] pilot halves_m51 done in 34 s
+2026-12-20T22:15:39 [peak 2975 MB] residual diagnostic: largest relative change of mu^EB 0.000; linear prediction adopted; median share 0.000 (refuted)
+2026-12-20T22:15:39 [peak 2975 MB] pilot residual_diagnostic done in 2 s
+2026-12-20T22:15:39 [peak 2975 MB] M52_R+0_T+0_S+0_path_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:16:09 [peak 3088 MB] [pilot] fit M52_R+0_T+0_S+0_path_tight on cuda: 110 iterations, 28.6 s, F/N 0.6812777842, validation 0.6881726509
+2026-12-20T22:16:09 [peak 3088 MB] [pilot] M52: early-stop probe on M52_R+0_T+0_S+0 passed (F gap 1.1e-10, validation gap 3.2e-08); tuning fits early
+2026-12-20T22:16:09 [peak 3088 MB] M52_R+0_T-1_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:16:10 [peak 3088 MB] [pilot] fit M52_R+0_T-1_S+0_path_early on cuda: 1 iterations, 0.6 s, F/N 0.6812777842, validation 0.6881726508
+2026-12-20T22:16:10 [peak 3088 MB] M52_R+0_T-2_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:16:17 [peak 3088 MB] [pilot] fit M52_R+0_T-2_S+0_path_early on cuda: 24 iterations, 6.4 s, F/N 0.6812267678, validation 0.6880274565
+2026-12-20T22:16:18 [peak 3088 MB] M52_R+0_T-3_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:16:30 [peak 3088 MB] [pilot] fit M52_R+0_T-3_S+0_path_early on cuda: 45 iterations, 11.4 s, F/N 0.6801953201, validation 0.6879285105
+2026-12-20T22:16:30 [peak 3088 MB] M52_R-1_T+0_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:16:49 [peak 3088 MB] [pilot] fit M52_R-1_T+0_S+0_path_early on cuda: 69 iterations, 18.0 s, F/N 0.6782127403, validation 0.6880535286
+2026-12-20T22:16:49 [peak 3088 MB] M52_R-1_T-1_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:16:53 [peak 3088 MB] [pilot] fit M52_R-1_T-1_S+0_path_early on cuda: 10 iterations, 2.8 s, F/N 0.6782127402, validation 0.6880535245
+2026-12-20T22:16:53 [peak 3088 MB] M52_R-1_T-2_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:17:01 [peak 3088 MB] [pilot] fit M52_R-1_T-2_S+0_path_early on cuda: 29 iterations, 7.7 s, F/N 0.6781372451, validation 0.6879493680
+2026-12-20T22:17:01 [peak 3088 MB] M52_R-1_T-3_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:17:16 [peak 3088 MB] [pilot] fit M52_R-1_T-3_S+0_path_early on cuda: 53 iterations, 13.7 s, F/N 0.6765755451, validation 0.6888121205
+2026-12-20T22:17:16 [peak 3088 MB] M52_R+1_T+0_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:17:33 [peak 3088 MB] [pilot] fit M52_R+1_T+0_S+0_path_early on cuda: 59 iterations, 15.7 s, F/N 0.6832687648, validation 0.6886058285
+2026-12-20T22:17:33 [peak 3088 MB] M52_R+1_T-1_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:17:36 [peak 3088 MB] [pilot] fit M52_R+1_T-1_S+0_path_early on cuda: 10 iterations, 2.9 s, F/N 0.6832687647, validation 0.6886058195
+2026-12-20T22:17:36 [peak 3088 MB] M52_R+1_T-2_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:17:42 [peak 3088 MB] [pilot] fit M52_R+1_T-2_S+0_path_early on cuda: 20 iterations, 5.2 s, F/N 0.6832543784, validation 0.6885002419
+2026-12-20T22:17:43 [peak 3088 MB] M52_R+1_T-3_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:17:53 [peak 3088 MB] [pilot] fit M52_R+1_T-3_S+0_path_early on cuda: 37 iterations, 9.6 s, F/N 0.6825966849, validation 0.6878998643
+2026-12-20T22:17:53 [peak 3088 MB] [pilot] decide M5.2 kappa_R by kappa_tau: grid: M52_R+1_T-3_S+0 (margin 1.0e-06)
+2026-12-20T22:17:53 [peak 3088 MB] M52_R+1_T-4_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:18:09 [peak 3088 MB] [pilot] fit M52_R+1_T-4_S+0_path_early on cuda: 57 iterations, 15.1 s, F/N 0.6793772210, validation 0.6888092127
+2026-12-20T22:18:09 [peak 3088 MB] [pilot] decide M5.2 kappa_tau: edge rule: M52_R+1_T-3_S+0 (margin 1.0e-06)
+2026-12-20T22:18:09 [peak 3088 MB] [pilot] decide M5.2 kappa_tau: better neighbour: M52_R+1_T-2_S+0 (margin 1.0e-06)
+2026-12-20T22:18:09 [peak 3088 MB] M52_R+1_T-2.5_S+0_path_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:18:18 [peak 3088 MB] [pilot] fit M52_R+1_T-2.5_S+0_path_early on cuda: 28 iterations, 7.6 s, F/N 0.6830855442, validation 0.6881813515
+2026-12-20T22:18:18 [peak 3088 MB] [pilot] adopt M5.2 kappa_tau: half step: M52_R+1_T-2.5_S+0 gains -2.81e-04, adopted False
+2026-12-20T22:18:18 [peak 3088 MB] M52_R+1_T-3_S+0_path_early: reused, fingerprint matches
+2026-12-20T22:18:18 [peak 3088 MB] [pilot] fit M52_R+1_T-3_S+0_path_early on cuda: 37 iterations, 9.6 s, F/N 0.6825966849, validation 0.6878998643
+2026-12-20T22:18:18 [peak 3088 MB] M52_R+1_T-3_S+0_path_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:18:30 [peak 3088 MB] [pilot] fit M52_R+1_T-3_S+0_path_tight on cuda: 43 iterations, 11.4 s, F/N 0.6825966848, validation 0.6878998367
+2026-12-20T22:18:31 [peak 3088 MB] [pilot] restart check of M52_R+1_T-3_S+0_path_tight: validation moved 1.26e-11 over 1 round(s), ok True
+2026-12-20T22:18:35 [peak 3088 MB] pilot hc_path done in 176 s
+2026-12-20T22:18:35 [peak 3088 MB] M52F_k16_F+2_R+0_S+2_from_m51_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:19:21 [peak 3088 MB] [pilot] fit M52F_k16_F+2_R+0_S+2_from_m51_tight on cuda: 230 iterations, 44.7 s, F/N 0.6822455166, validation 0.6875460793
+2026-12-20T22:19:21 [peak 3088 MB] [pilot] M52F: early-stop probe on M52F_k16_F+2_R+0_S+2 passed (F gap 1.0e-09, validation gap 9.6e-08); tuning fits early
+2026-12-20T22:19:21 [peak 3088 MB] M52F_k16_F+2_R-1_S+2_from_m51_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:19:35 [peak 3088 MB] [pilot] fit M52F_k16_F+2_R-1_S+2_from_m51_early on cuda: 68 iterations, 13.3 s, F/N 0.6793317884, validation 0.6876466885
+2026-12-20T22:19:36 [peak 3088 MB] M52F_k16_F+2_R+1_S+2_from_m51_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:19:48 [peak 3088 MB] [pilot] fit M52F_k16_F+2_R+1_S+2_from_m51_early on cuda: 60 iterations, 11.7 s, F/N 0.6839700041, validation 0.6876416592
+2026-12-20T22:19:48 [peak 3088 MB] M52F_k16_F+2_R+2_S+2_from_m51_early: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:19:59 [peak 3088 MB] [pilot] fit M52F_k16_F+2_R+2_S+2_from_m51_early on cuda: 53 iterations, 10.6 s, F/N 0.6849163878, validation 0.6877504673
+2026-12-20T22:19:59 [peak 3088 MB] [pilot] decide M5.2F kappa_R: grid: M52F_k16_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-20T22:20:02 [peak 3088 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+2_from_m51_tight: validation moved 3.83e-12 over 1 round(s), ok True
+2026-12-20T22:20:03 [peak 3088 MB] M52F_k16_F+2_R+0_S+2_random1_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:20:52 [peak 3088 MB] [pilot] fit M52F_k16_F+2_R+0_S+2_random1_tight on cuda: 248 iterations, 48.2 s, F/N 0.6822455166, validation 0.6875460793
+2026-12-20T22:20:58 [peak 3088 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+2_random1_tight: validation moved 1.69e-11 over 1 round(s), ok True
+2026-12-20T22:20:58 [peak 3088 MB] M52F_k16_F+2_R+0_S+2_random2_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:21:37 [peak 3088 MB] [pilot] fit M52F_k16_F+2_R+0_S+2_random2_tight on cuda: 199 iterations, 38.3 s, F/N 0.6822455166, validation 0.6875460790
+2026-12-20T22:21:48 [peak 3088 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+2_random2_tight: validation moved 4.64e-10 over 1 round(s), ok True
+2026-12-20T22:21:48 [peak 3088 MB] M52F_k16_F+2_R+0_S+2_random3_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:22:22 [peak 3088 MB] [pilot] fit M52F_k16_F+2_R+0_S+2_random3_tight on cuda: 173 iterations, 33.2 s, F/N 0.6822455166, validation 0.6875460793
+2026-12-20T22:22:26 [peak 3088 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+2_random3_tight: validation moved 6.96e-11 over 1 round(s), ok True
+2026-12-20T22:22:28 [peak 3088 MB] pilot hf done in 233 s
+2026-12-20T22:22:28 [peak 3088 MB] M52_R+1_T-3_S+0_path_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:22:47 [peak 3088 MB] [pilot_A] fit M52_R+1_T-3_S+0_path_tight on cuda: 75 iterations, 18.0 s, F/N 0.6820158448, validation 0.6900926026
+2026-12-20T22:22:50 [peak 3088 MB] [pilot_A] restart check of M52_R+1_T-3_S+0_path_tight: validation moved 2.54e-10 over 1 round(s), ok True
+2026-12-20T22:22:50 [peak 3088 MB] M52F_k16_F+2_R+0_S+2_from_m51_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:23:07 [peak 3088 MB] [pilot_A] fit M52F_k16_F+2_R+0_S+2_from_m51_tight on cuda: 109 iterations, 16.3 s, F/N 0.6820175319, validation 0.6893484065
+2026-12-20T22:23:09 [peak 3088 MB] [pilot_A] restart check of M52F_k16_F+2_R+0_S+2_from_m51_tight: validation moved 1.16e-10 over 1 round(s), ok True
+2026-12-20T22:23:11 [peak 3088 MB] M52_R+1_T-3_S+0_path_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:23:29 [peak 3088 MB] [pilot_B] fit M52_R+1_T-3_S+0_path_tight on cuda: 76 iterations, 17.6 s, F/N 0.6818001073, validation 0.6901805022
+2026-12-20T22:23:31 [peak 3088 MB] [pilot_B] restart check of M52_R+1_T-3_S+0_path_tight: validation moved 4.06e-11 over 1 round(s), ok True
+2026-12-20T22:23:31 [peak 3088 MB] M52F_k16_F+2_R+0_S+2_from_m51_tight: stored result not reused, its fingerprint differs in ['code_sha256']
+2026-12-20T22:23:42 [peak 3088 MB] [pilot_B] fit M52F_k16_F+2_R+0_S+2_from_m51_tight on cuda: 65 iterations, 9.7 s, F/N 0.6819264239, validation 0.6894231476
+2026-12-20T22:23:43 [peak 3088 MB] [pilot_B] restart check of M52F_k16_F+2_R+0_S+2_from_m51_tight: validation moved 1.41e-10 over 1 round(s), ok True
+2026-12-20T22:23:44 [peak 3088 MB] pilot halves_hybrid done in 76 s
+2026-12-20T22:25:45 [peak 3088 MB] stage pilot done in 1267 s
+2026-12-20T22:25:45 [peak 3088 MB] wrote outputs\q1_4\m5\d\d1_pilot_500k.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name d1_pilot_500k

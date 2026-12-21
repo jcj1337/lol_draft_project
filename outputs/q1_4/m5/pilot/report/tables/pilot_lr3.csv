@@ -1,0 +1,10 @@
+quantity,value
+selected LR3,LR3_S+3_L-1_X-1_A-1_tight
+"penalty exponents of 2 (S, L, X, A)","S +3, L -1, X -1, A -1"
+"configurations tried, LR1",6
+"configurations tried, LR3",13
+validation log loss (nats),0.6878530234837068
+training objective per game (nats),0.6820397126455112
+early-stop rule,1e-09
+restart check passed,True
+training games,500000

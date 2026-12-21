@@ -1,0 +1,77 @@
+{
+ "name": "early_stop_probes",
+ "source": "the m51_sweep, hc_path and hf records and the pilot record, key `probe`",
+ "columns": [
+  {
+   "key": "scope",
+   "header": "Scope"
+  },
+  {
+   "key": "family",
+   "header": "Family"
+  },
+  {
+   "key": "config",
+   "header": "Probe configuration"
+  },
+  {
+   "key": "triggered",
+   "header": "Rule triggered"
+  },
+  {
+   "key": "f_gap_per_game",
+   "header": "F gap per game (nats)"
+  },
+  {
+   "key": "validation_gap",
+   "header": "Validation gap (nats)"
+  },
+  {
+   "key": "passed",
+   "header": "Passed"
+  },
+  {
+   "key": "adopted_rule",
+   "header": "Adopted rule"
+  },
+  {
+   "key": "margin",
+   "header": "Decision margin (nats)"
+  }
+ ],
+ "rows": [
+  {
+   "scope": "pilot",
+   "family": "M5.1",
+   "config": "M51_k8_F+3_S+0",
+   "triggered": true,
+   "f_gap_per_game": 1.961248926818371e-10,
+   "validation_gap": 1.0984762666144121e-07,
+   "passed": false,
+   "adopted_rule": null,
+   "margin": 1.0984762666144121e-06
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2",
+   "config": "M52_R+0_T+0_S+0",
+   "triggered": true,
+   "f_gap_per_game": 1.1033902410417795e-10,
+   "validation_gap": 3.193403153023411e-08,
+   "passed": true,
+   "adopted_rule": 1e-09,
+   "margin": 1e-06
+  },
+  {
+   "scope": "pilot",
+   "family": "M5.2F",
+   "config": "M52F_k16_F+2_R+0_S+2",
+   "triggered": true,
+   "f_gap_per_game": 1.0437961900606752e-09,
+   "validation_gap": 9.627690167324232e-08,
+   "passed": true,
+   "adopted_rule": 1e-09,
+   "margin": 1e-06
+  }
+ ]
+}

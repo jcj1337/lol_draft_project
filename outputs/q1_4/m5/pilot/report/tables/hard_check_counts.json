@@ -1,0 +1,46 @@
+{
+ "name": "hard_check_counts",
+ "source": "the run records' `hard`, `skipped_stages` and `run.code`, with the stage records' `hard`",
+ "columns": [
+  {
+   "key": "record",
+   "header": "Record name"
+  },
+  {
+   "key": "run_record",
+   "header": "Run record found"
+  },
+  {
+   "key": "checks",
+   "header": "Hard checks"
+  },
+  {
+   "key": "failed",
+   "header": "Failed"
+  },
+  {
+   "key": "skipped_stages",
+   "header": "Skipped stages"
+  },
+  {
+   "key": "git_head",
+   "header": "Git head"
+  },
+  {
+   "key": "git_dirty",
+   "header": "Uncommitted changes"
+  }
+ ],
+ "rows": [
+  {
+   "record": "d1_pilot_500k",
+   "run_record": true,
+   "checks": 87,
+   "failed": 0,
+   "skipped_stages": [],
+   "seconds": 1277.2,
+   "git_head": "b06b707667fc088539ac22e82f93e8dbb7e74ece",
+   "git_dirty": true
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+family,selected,configurations,start,validation
+LR3,LR3_S+3_L-1_X-1_A-1_tight,13,counting solution,0.6878530234837068
+M5.1,M51_k16_F+2_S+2,16,spectral,0.6879053433375154
+M5.2,M52_R+1_T-3_S+0,14,path from LR3,0.6878998366959722
+M5.2F,M52F_k16_F+2_R+0_S+2,4,random1,0.6875460792595441

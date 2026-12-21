@@ -1,0 +1,12 @@
+stage,record,finished_at,device_requested,device_actual,cpu_fallback,smoke,experiment,file
+pilot,d1_pilot_500k,2026-12-20T22:25:45,cuda,cuda,False,False,d1_pilot_500k,stages/d1_pilot_500k/pilot.json
+m51_sweep,,,,,,,,
+m51_select,,,,,,,,
+m51_seeds,,,,,,,,
+halves_m51,,,,,,,,
+residual_diagnostic,,,,,,,,
+hc_path,,,,,,,,
+hf,,,,,,,,
+halves_hybrid,,,,,,,,
+evaluate,,,,,,,,
+m53,,,,,,,,

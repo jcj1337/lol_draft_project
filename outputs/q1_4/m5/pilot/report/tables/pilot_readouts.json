@@ -1,0 +1,56 @@
+{
+ "name": "pilot_readouts",
+ "source": "pilot record `stages/d1_pilot_500k/pilot.json`, key `evaluate.readouts`",
+ "columns": [
+  {
+   "key": "hypothesis",
+   "header": "Hypothesis"
+  },
+  {
+   "key": "estimate",
+   "header": "Estimate (10\u207b\u00b3 nats) [95% CI]"
+  },
+  {
+   "key": "readout",
+   "header": "Validation readout"
+  },
+  {
+   "key": "rule",
+   "header": "Rule"
+  },
+  {
+   "key": "status",
+   "header": "Status"
+  }
+ ],
+ "rows": [
+  {
+   "hypothesis": "H1.3 (500k part)",
+   "estimate": {
+    "value": -5.2319853808720805e-05,
+    "se": 3.49283968623971e-05,
+    "low": -0.00012077825369674093,
+    "high": 1.6138546079299327e-05,
+    "inflation": 0.9936005058859089,
+    "n": 1146704
+   },
+   "readout": "refuted",
+   "rule": "point at least epsilon with the interval above zero; refuted if the whole interval is below epsilon",
+   "status": "validation readout of a model tuned on these games; the verdict is stage 1.5's test look"
+  },
+  {
+   "hypothesis": "H1.8 at 500k",
+   "estimate": {
+    "value": -4.681321226553316e-05,
+    "se": 4.132134358471823e-05,
+    "low": -0.00012780155748438608,
+    "high": 3.4175132953319765e-05,
+    "inflation": 0.994436880240874,
+    "n": 1146704
+   },
+   "readout": "refuted",
+   "rule": "lower bound at least epsilon; refuted if the upper bound is below epsilon",
+   "status": "validation readout of a model tuned on these games; the verdict is stage 1.5's test look"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "stage_seconds",
+ "source": "the stage records, key `seconds`",
+ "columns": [
+  {
+   "key": "stage",
+   "header": "Stage"
+  },
+  {
+   "key": "record",
+   "header": "Record name"
+  },
+  {
+   "key": "seconds",
+   "header": "Seconds"
+  }
+ ],
+ "rows": [
+  {
+   "stage": "pilot",
+   "record": "d1_pilot_500k",
+   "seconds": 1267.4
+  }
+ ]
+}

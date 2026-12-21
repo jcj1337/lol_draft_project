@@ -1,0 +1,2 @@
+record,seconds,seconds_with_load,peak_private_mb,peak_working_set_mb,watchdog_private_ws_mb,gpu_dedicated_mb,lowest_available_mb
+d1_pilot_500k,1277.2,1279.6,3088,1751,1457,251,5715

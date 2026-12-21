@@ -1,0 +1,81 @@
+{
+ "name": "records",
+ "source": "the stage folders and run records found",
+ "columns": [
+  {
+   "key": "stage",
+   "header": "Stage"
+  },
+  {
+   "key": "record",
+   "header": "Record name"
+  },
+  {
+   "key": "finished_at",
+   "header": "Finished at"
+  },
+  {
+   "key": "device_requested",
+   "header": "Device requested"
+  },
+  {
+   "key": "device_actual",
+   "header": "Device actual"
+  },
+  {
+   "key": "cpu_fallback",
+   "header": "CPU fallback"
+  },
+  {
+   "key": "smoke",
+   "header": "Smoke"
+  },
+  {
+   "key": "experiment",
+   "header": "Plan experiment"
+  }
+ ],
+ "rows": [
+  {
+   "stage": "pilot",
+   "record": "d1_pilot_500k",
+   "file": "stages/d1_pilot_500k/pilot.json",
+   "finished_at": "2026-12-20T22:25:45",
+   "device_requested": "cuda",
+   "device_actual": "cuda",
+   "cpu_fallback": false,
+   "smoke": false,
+   "experiment": "d1_pilot_500k"
+  },
+  {
+   "stage": "m51_sweep"
+  },
+  {
+   "stage": "m51_select"
+  },
+  {
+   "stage": "m51_seeds"
+  },
+  {
+   "stage": "halves_m51"
+  },
+  {
+   "stage": "residual_diagnostic"
+  },
+  {
+   "stage": "hc_path"
+  },
+  {
+   "stage": "hf"
+  },
+  {
+   "stage": "halves_hybrid"
+  },
+  {
+   "stage": "evaluate"
+  },
+  {
+   "stage": "m53"
+  }
+ ]
+}

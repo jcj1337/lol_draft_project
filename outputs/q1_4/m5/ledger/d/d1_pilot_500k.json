@@ -1,0 +1,92 @@
+{
+ "id": "d1_pilot_500k",
+ "state": "completed",
+ "fingerprint": {
+  "entry_sha256": "d226189e3cbce98d247ed9853e3b819e719f67559c75485b14f51b89d1d60729",
+  "code_sha256": "b75ec05e4147b8ef04244b5267686ef1ce1836fb5a6973d4df3c182b89360c3d",
+  "data": {
+   "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+   "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+   "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+   "outputs/q1_3/benchmark.json": "47ba85d26488f0e30b24d4f534cf15b19aa6647ef4a4b579c74a9189a400ee04",
+   "outputs/q1_4/tuning.json": "14cc8bd15c6bfbe54d13c0888503ba783590d60000f99182785d660a3158eab4",
+   "outputs/q1_4/full_run.json": "5bf02b4c271fd53e4bf7e0a508cb6ef2904c6569b3a96e1ad045ff25860822f3",
+   "outputs/q1_4/m5/svd.json": "f63fb8af5d06b9809a17f72a56b5221279e8b8810db3cd27057760f9525be291",
+   "outputs/q1_4/m5/artifacts/weighted_blocks.npz": "90fb322c4aee6640cbfb53067094711e25c48a7882cc1372ff4324cf1fa2911b"
+  },
+  "requires": {
+   "d0_smoke": "76d086ff5512407e3ddb93f3caf9a6e48276c462342d320ddba47b5ddc1804b1"
+  }
+ },
+ "pid": 11268,
+ "argv": [
+  "--stages",
+  "pilot",
+  "--name",
+  "d1_pilot_500k",
+  "--device",
+  "cuda",
+  "--threads",
+  "6",
+  "--plan",
+  "scripts\\q1_4\\plans\\d_pilot.json",
+  "--experiment",
+  "d1_pilot_500k"
+ ],
+ "started_at": "2026-12-20T22:04:26",
+ "finished_at": "2026-12-20T22:25:45",
+ "exit_code": 0,
+ "failed_checks": [],
+ "reason": null,
+ "history": [
+  {
+   "id": "d1_pilot_500k",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "d226189e3cbce98d247ed9853e3b819e719f67559c75485b14f51b89d1d60729",
+    "code_sha256": "495cda631a2e1b15f836f5258adf5f55be92731a7e33af21cb58bb5103e2e266",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/q1_3/benchmark.json": "47ba85d26488f0e30b24d4f534cf15b19aa6647ef4a4b579c74a9189a400ee04",
+     "outputs/q1_4/tuning.json": "14cc8bd15c6bfbe54d13c0888503ba783590d60000f99182785d660a3158eab4",
+     "outputs/q1_4/full_run.json": "5bf02b4c271fd53e4bf7e0a508cb6ef2904c6569b3a96e1ad045ff25860822f3",
+     "outputs/q1_4/m5/svd.json": "f63fb8af5d06b9809a17f72a56b5221279e8b8810db3cd27057760f9525be291",
+     "outputs/q1_4/m5/artifacts/weighted_blocks.npz": "90fb322c4aee6640cbfb53067094711e25c48a7882cc1372ff4324cf1fa2911b"
+    },
+    "requires": {
+     "d0_smoke": "d0dfd9cc1f81508a72e60d19ad94ac8bfbbbac72e1cd15266efa3487e15981b0"
+    }
+   },
+   "pid": 24268,
+   "argv": [
+    "--stages",
+    "pilot",
+    "--name",
+    "d1_pilot_500k",
+    "--device",
+    "cuda",
+    "--threads",
+    "6",
+    "--plan",
+    "scripts\\q1_4\\plans\\d_pilot.json",
+    "--experiment",
+    "d1_pilot_500k"
+   ],
+   "started_at": "2026-12-20T21:19:38",
+   "finished_at": "2026-12-20T21:43:24",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null,
+   "record": "outputs\\q1_4\\m5\\d\\d1_pilot_500k.json",
+   "device_requested": "cuda",
+   "device_actual": "cuda",
+   "cpu_fallback": false
+  }
+ ],
+ "record": "outputs\\q1_4\\m5\\d\\d1_pilot_500k.json",
+ "device_requested": "cuda",
+ "device_actual": "cuda",
+ "cpu_fallback": false
+}

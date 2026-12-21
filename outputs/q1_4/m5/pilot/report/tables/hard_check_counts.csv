@@ -1,0 +1,2 @@
+record,run_record,checks,failed,skipped_stages,git_head,git_dirty,seconds
+d1_pilot_500k,True,87,0,[],b06b707667fc088539ac22e82f93e8dbb7e74ece,True,1277.2

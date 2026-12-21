@@ -1,0 +1,56 @@
+{
+ "name": "runtime",
+ "source": "the fit summaries of every stage record",
+ "columns": [
+  {
+   "key": "family",
+   "header": "Family"
+  },
+  {
+   "key": "device",
+   "header": "Device"
+  },
+  {
+   "key": "scale",
+   "header": "Scale"
+  },
+  {
+   "key": "fits",
+   "header": "Fits"
+  },
+  {
+   "key": "passes",
+   "header": "Passes"
+  },
+  {
+   "key": "seconds",
+   "header": "Optimizer seconds"
+  }
+ ],
+ "rows": [
+  {
+   "family": "M5.1",
+   "device": "cuda",
+   "scale": "pilot",
+   "fits": 21,
+   "passes": 4988.0,
+   "seconds": 600.3827194996411
+  },
+  {
+   "family": "M5.2",
+   "device": "cuda",
+   "scale": "pilot",
+   "fits": 16,
+   "passes": 771.0,
+   "seconds": 182.74732639978174
+  },
+  {
+   "family": "M5.2F",
+   "device": "cuda",
+   "scale": "pilot",
+   "fits": 9,
+   "passes": 1279.0,
+   "seconds": 226.16458050120855
+  }
+ ]
+}

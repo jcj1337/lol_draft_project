@@ -1,0 +1,50 @@
+{
+ "name": "memory",
+ "source": "the run records, keys `run.seconds`, `run.memory` and `run.watchdog`",
+ "columns": [
+  {
+   "key": "record",
+   "header": "Record name"
+  },
+  {
+   "key": "seconds",
+   "header": "Run seconds"
+  },
+  {
+   "key": "seconds_with_load",
+   "header": "With loading"
+  },
+  {
+   "key": "peak_private_mb",
+   "header": "Peak private (MB)"
+  },
+  {
+   "key": "peak_working_set_mb",
+   "header": "Peak working set (MB)"
+  },
+  {
+   "key": "watchdog_private_ws_mb",
+   "header": "Sampled private working set (MB)"
+  },
+  {
+   "key": "gpu_dedicated_mb",
+   "header": "Sampled dedicated GPU (MB)"
+  },
+  {
+   "key": "lowest_available_mb",
+   "header": "Lowest available RAM (MB)"
+  }
+ ],
+ "rows": [
+  {
+   "record": "d1_pilot_500k",
+   "seconds": 1277.2,
+   "seconds_with_load": 1279.6,
+   "peak_private_mb": 3088,
+   "peak_working_set_mb": 1751,
+   "watchdog_private_ws_mb": 1457,
+   "gpu_dedicated_mb": 251,
+   "lowest_available_mb": 5715
+  }
+ ]
+}

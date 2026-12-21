@@ -1,7 +1,6 @@
 {
  "name": "d_pilot",
- "draft": true,
- "description": "The first two experiments of plans/d.json verbatim (the smoke run and the 500k pilot), with the same ledger, code and data, so their completed records count for D2 (the plan's name does not enter a fingerprint). Draft until approved.",
+ "description": "The first two experiments of plans/d.json verbatim (the smoke run and the 500k pilot), with the same ledger, code and data, so their completed records count for D2 (the plan's name does not enter a fingerprint). Approved for execution on 2026-12-20 (D-133); plans/d.json stays a draft until D2 is approved.",
  "ledger": "outputs/q1_4/m5/ledger/d",
  "code": [
   "scripts/q1_4/m5.py",

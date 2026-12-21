@@ -1,0 +1,86 @@
+{
+ "name": "rank_curve",
+ "source": "m51_sweep record (missing), key `curve`; pilot record `stages/d1_pilot_500k/pilot.json`, key `m51_sweep.curve`",
+ "columns": [
+  {
+   "key": "scope",
+   "header": "Scope"
+  },
+  {
+   "key": "k",
+   "header": "k"
+  },
+  {
+   "key": "mode",
+   "header": "Mode"
+  },
+  {
+   "key": "validation",
+   "header": "Validation log loss (nats)"
+  },
+  {
+   "key": "above_best",
+   "header": "Above the scope's best (10\u207b\u00b3 nats)"
+  },
+  {
+   "key": "f_per_game",
+   "header": "F per game (nats)"
+  }
+ ],
+ "rows": [
+  {
+   "scope": "pilot",
+   "k": 1,
+   "mode": "tight",
+   "validation": 0.68947036391495,
+   "f_per_game": 0.6858387296136983,
+   "key": "M51_k1_F+3_S+0_spectral_tight",
+   "above_best": 9.989176730862415e-05
+  },
+  {
+   "scope": "pilot",
+   "k": 2,
+   "mode": "tight",
+   "validation": 0.6893719129361859,
+   "f_per_game": 0.6858174636881642,
+   "key": "M51_k2_F+3_S+0_spectral_tight",
+   "above_best": 1.4407885445821833e-06
+  },
+  {
+   "scope": "pilot",
+   "k": 4,
+   "mode": "tight",
+   "validation": 0.6893704738926335,
+   "f_per_game": 0.6858171701540406,
+   "key": "M51_k4_F+3_S+0_spectral_tight",
+   "above_best": 1.74499215077617e-09
+  },
+  {
+   "scope": "pilot",
+   "k": 8,
+   "mode": "tight",
+   "validation": 0.6893704725976962,
+   "f_per_game": 0.6858171701540413,
+   "key": "M51_k8_F+3_S+0_spectral_tight",
+   "above_best": 4.5005488225058343e-10
+  },
+  {
+   "scope": "pilot",
+   "k": 16,
+   "mode": "tight",
+   "validation": 0.6893704725810424,
+   "f_per_game": 0.6858171701540415,
+   "key": "M51_k16_F+3_S+0_spectral_tight",
+   "above_best": 4.3340109279199623e-10
+  },
+  {
+   "scope": "pilot",
+   "k": 32,
+   "mode": "tight",
+   "validation": 0.6893704721476414,
+   "f_per_game": 0.6858171701540396,
+   "key": "M51_k32_F+3_S+0_spectral_tight",
+   "above_best": 0.0
+  }
+ ]
+}
