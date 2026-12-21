@@ -295,6 +295,12 @@ class Study:
     def spec(self, cfg: m5.Config) -> lowrank.Spec:
         return m5.spec_for(self.sc.s, cfg)
 
+    def check(self, cfg: m5.Config, beyond_grid: bool) -> m5.Config:
+        return m5.check_config(cfg, self.sc.scale, beyond_grid)
+
+    def lineage(self, name: str) -> str:
+        return LINEAGE[name]
+
     def key(self, cfg: m5.Config, lineage: str, rule) -> str:
         return m5.fit_key(m5.config_key(cfg), lineage, rule)
 
@@ -328,7 +334,7 @@ class Study:
             phi_ref=None) -> tuple[np.ndarray, dict]:
         """The fit of cfg in this lineage and mode: stored, or computed from start() (a thunk, so a replay computes
         no start) unless this study only replays."""
-        m5.check_config(cfg, self.sc.scale, beyond_grid)
+        self.check(cfg, beyond_grid)
         key = self.key(cfg, lineage, rule)
         if not self.compute:
             hit = self.stored(cfg, lineage, rule)
@@ -477,7 +483,7 @@ class Study:
         early. The probe fit is also its configuration's tight fit."""
         if name in self._families:
             return self._families[name]
-        draft = Family(name, LINEAGE[name], start, None, 0.0)
+        draft = Family(name, self.lineage(name), start, None, 0.0)
         _, r = self.fit(probe_cfg, draft.lineage, start(probe_cfg), None, probe=EARLY_RULE)
         p = r.get("early_stop_probe")
         if p is None:
@@ -1032,6 +1038,19 @@ RUNNERS = {"pilot": stage_pilot, "m51_sweep": full_stage(run_m51_sweep), "m51_se
            "m51_seeds": full_stage(run_m51_seeds), "halves_m51": full_stage(run_halves_m51),
            "residual_diagnostic": full_stage(run_residual), "hc_path": full_stage(run_hc), "hf": full_stage(run_hf),
            "halves_hybrid": full_stage(run_halves_hybrid), "evaluate": stage_evaluate, "m53": stage_m53}
+D_STAGES = tuple(RUNNERS)
+T_STAGES = ("t_gates", "t_penalty", "t_tune", "t_control", "t_halves", "t_evaluate", "t_residuals", "t_export", "t_crosscheck")
+
+
+def targeted_stage(name: str) -> Callable:
+    """A stage of the targeted study (scripts.q1_4.m5_t, D-137), imported when it runs."""
+    def runner(cx) -> dict:
+        from scripts.q1_4 import m5_t
+        return m5_t.RUNNERS[name](cx)
+    return runner
+
+
+RUNNERS.update({name: targeted_stage(name) for name in T_STAGES})
 STAGES = tuple(RUNNERS)
 
 
@@ -1047,13 +1066,24 @@ class Context:
 
 
 def d_dir(args) -> Path:
-    return args.out / ("m5_smoke" if args.smoke else "m5") / "d"
+    """d/ for checkpoint D's stages, t/ for the targeted study's."""
+    targeted = set(args.stages.split(",")) <= set(T_STAGES)
+    return args.out / ("m5_smoke" if args.smoke else "m5") / ("t" if targeted else "d")
 
 
 def run(args, data: q14.Data, reference_tau2, log, devices: dict) -> dict:
     """Every requested D stage in STAGES order on one context; a failed hard check stops the later stages."""
     from scripts.q1_3.splits import finish
     t0 = time.time()
+    asked = set(args.stages.split(","))
+    targeted = asked <= set(T_STAGES)
+    if not targeted and asked & set(T_STAGES):
+        raise SystemExit("a run is either checkpoint D's stages or the targeted study's, not both")
+    files = m5.FILES + FILES
+    if targeted:
+        from scripts.q1_4 import m5_t
+        m5_t.require_plan_code(args)
+        files += m5_t.FILES
     s = m5.make_setup(data, reference_tau2, args.threads)
     cx = Context(args, log, data, s, devices["device_actual"] == "cuda")
     if not args.allow_cpu_fallback:
@@ -1061,7 +1091,7 @@ def run(args, data: q14.Data, reference_tau2, log, devices: dict) -> dict:
     wanted = [st for st in STAGES if st in args.stages.split(",")]
     stage_dir = cx.root / "stages" / args.name
     stage_dir.mkdir(parents=True, exist_ok=True)
-    log(f"checkpoint D: {len(data.train.y):,} training games; stages {wanted}; devices {devices}")
+    log(f"{'targeted study' if targeted else 'checkpoint D'}: {len(data.train.y):,} training games; stages {wanted}; devices {devices}")
     results, skipped = {}, []
     try:
         for st in wanted:
@@ -1080,12 +1110,14 @@ def run(args, data: q14.Data, reference_tau2, log, devices: dict) -> dict:
                 study_.release()
     r = {"hard": cx.hard, "sources": data.sources, "name": args.name, "smoke": args.smoke, **devices, "threads": args.threads,
          "train_games": len(data.train.y), "validation_games": len(data.validation.y), "stages": results, "skipped_stages": skipped,
-         "checkpoint": "D"}
-    finish(r, t0, m5.FILES + FILES)
+         "checkpoint": "T" if targeted else "D"}
+    finish(r, t0, files)
     if cx.gpu:
         from scripts.q1_4 import m5_guard
         r["hard"] = [h for h in r["hard"] if not h["check"].startswith("peak private memory under")]
         r["hard"] += m5.policy_checks(m5_guard.GPU_POLICY, r["run"]["memory"], m5.WATCHDOG)
     if m5.WATCHDOG is not None:
+        m5.WATCHDOG.check_now("end of the run")
+        r["hard"] += m5.WATCHDOG.checks()
         r["run"]["watchdog"] = m5.WATCHDOG.summary()
     return r

@@ -73,7 +73,7 @@ class Report(unittest.TestCase):
         (tmp / "selection.json").write_text(json.dumps(selection))
         (tmp / "benchmark.json").write_text(json.dumps({"primary": {"families": {q14.SP: {"tau2": reference_tau2(data).tolist()}}}}))
         cls.out = tmp / "out"
-        argv = ["--smoke", "--stages", ",".join(m5_d.STAGES), "--root", str(arrays), "--out", str(cls.out), "--threads", "1",
+        argv = ["--smoke", "--stages", ",".join(m5_d.D_STAGES), "--root", str(arrays), "--out", str(cls.out), "--threads", "1",
                 "--name", "dsmoke"]
         with mock.patch.object(q14, "SELECTION", tmp / "selection.json"), mock.patch.object(q14, "REFERENCE", tmp / "benchmark.json"), \
                 mock.patch.dict(os.environ, {"OPENBLAS_NUM_THREADS": "1"}), contextlib.redirect_stdout(io.StringIO()):
@@ -82,7 +82,7 @@ class Report(unittest.TestCase):
             except SystemExit as e:
                 assert e.code == 0, f"the smoke pipeline exited {e.code}"
         cls.root = cls.out / "m5_smoke" / "d"
-        cls.records = {s: json.loads((cls.root / "stages" / "dsmoke" / f"{s}.json").read_text(encoding="utf-8")) for s in m5_d.STAGES}
+        cls.records = {s: json.loads((cls.root / "stages" / "dsmoke" / f"{s}.json").read_text(encoding="utf-8")) for s in m5_d.D_STAGES}
         cls.dest = tmp / "report"
         cls.code, cls.printed = quietly(m5_report.main, ["--out", str(cls.out), "--smoke", "--dest", str(cls.dest)])
         cls.md = (cls.dest / "report.md").read_text(encoding="utf-8")
@@ -108,7 +108,7 @@ class Report(unittest.TestCase):
         return code, printed, (dest / "report.md").read_text(encoding="utf-8")
 
     def test_stage_list_matches_the_pipeline(self):
-        self.assertEqual(m5_report.STAGES, m5_d.STAGES)
+        self.assertEqual(m5_report.STAGES, m5_d.D_STAGES)
 
     def test_every_section_heading_in_order(self):
         self.assertEqual(self.code, 0)

@@ -7,7 +7,9 @@ GPU memory, with a looser commit cap; a CPU process keeps the project's 1,500 MB
 preflight() refuses to start below the policy's available physical memory (exit 6). Watchdog.poll(), called at
 every optimizer iteration, samples at most every POLL_SECONDS and raises Interrupt when the pause file exists,
 when the machine's available memory falls below the run threshold, or when the process exceeds a cap; the fit
-saves a checkpoint first, so the run can resume.
+saves a checkpoint first, so the run can resume. A reading the policy needs and cannot get is a violation too (D-141):
+preflight() refuses to start and poll() interrupts after MISSING_TRIES attempts, so a broken sensor never passes for a
+healthy one. Windows is the only platform with these readings; elsewhere the policy is not enforced and the record says so.
 
 Plans, the ledger and gates (D-122). A plan (JSON) lists experiments in order, each with an id, the module and
 arguments of the command that runs it, and optionally "estimate_hours" and a "purpose". The plan's optional "code"
@@ -47,6 +49,8 @@ REPO = Path(__file__).resolve().parents[2]
 PAUSE_FILE = Path("outputs/q1_4/m5/PAUSE")
 POLL_SECONDS = 10.0
 GPU_POLL_SECONDS = 60.0
+MISSING_TRIES, MISSING_WAIT = 5, 1.0
+ENFORCED = os.name == "nt"
 STATES = ("running", "completed", "failed", "interrupted", "crashed")
 
 
@@ -172,9 +176,23 @@ def device_free_mb() -> int | None:
     return round(torch.cuda.mem_get_info(0)[0] / 2 ** 20)
 
 
-def preflight(policy: Policy, system=system_memory) -> dict:
-    """The machine's memory if it has at least policy.start_available_mb available, else ResourceError (exit 6)."""
+def cuda_active() -> bool:
+    """Whether this process holds a CUDA context, from which point its GPU counters must read."""
+    import sys
+    torch = sys.modules.get("torch")
+    return torch is not None and torch.cuda.is_available() and torch.cuda.is_initialized()
+
+
+def positive(reading: dict | None, key: str) -> bool:
+    return bool(reading) and isinstance(reading.get(key), (int, float)) and reading[key] > 0
+
+
+def preflight(policy: Policy, system=system_memory, enforced: bool = ENFORCED) -> dict:
+    """The machine's memory if it has at least policy.start_available_mb available, else ResourceError (exit 6). Where
+    the policy is enforced, a missing reading refuses the start as too little memory does."""
     s = system()
+    if enforced and not positive(s, "available_mb"):
+        raise ResourceError(f"the machine's available memory could not be read ({s}); the {policy.name} policy needs it to start")
     if s and s["available_mb"] < policy.start_available_mb:
         raise ResourceError(f"{s['available_mb']:,} MB of physical memory available; the {policy.name} policy needs "
                             f"{policy.start_available_mb:,} MB to start (D-121). Close other programs and retry.")
@@ -188,16 +206,32 @@ def pause_requested(path: Path | None = None) -> bool:
 class Watchdog:
     """poll() raises Interrupt at the first violation of the policy or when the pause file exists. Memory is sampled
     at most every POLL_SECONDS (GPU counters every GPU_POLL_SECONDS); the pause file is checked on every call.
-    The memory sources can be replaced, for tests."""
+    enforced makes a missing mandatory reading a violation: the machine's available memory, the process's commit and
+    private working set, and, once active() says the process holds a CUDA context, its dedicated GPU memory and the
+    device's free memory. The memory sources can be replaced, for tests."""
 
     def __init__(self, policy: Policy, pause_file: Path | None = None, process=process_memory, system=system_memory,
-                 gpu=gpu_process_memory, device=device_free_mb, clock=time.monotonic):
+                 gpu=gpu_process_memory, device=device_free_mb, clock=time.monotonic, active=cuda_active,
+                 enforced: bool = ENFORCED, wait=time.sleep):
         self.policy, self.pause_file = policy, Path(PAUSE_FILE if pause_file is None else pause_file)
         self.process, self.system, self.gpu, self.device, self.clock = process, system, gpu, device, clock
+        self.active, self.enforced, self.wait = active, enforced, wait
+        self.complete, self.complete_gpu, self.retries = 0, 0, 0
         self._last, self._last_gpu = None, None
         self.samples: list[dict] = []
         self.peak = {"private_working_set_mb": 0, "gpu_dedicated_mb": 0, "gpu_shared_mb": 0}
         self.lowest_available_mb = None
+
+    def _read(self, source, valid):
+        """source()'s reading, read again up to MISSING_TRIES times while valid(reading) is False."""
+        out = source()
+        for _ in range(MISSING_TRIES - 1 if self.enforced else 0):
+            if valid(out):
+                break
+            self.retries += 1
+            self.wait(MISSING_WAIT)
+            out = source()
+        return out
 
     def violation(self, force: bool = False) -> str | None:
         if pause_requested(self.pause_file):
@@ -206,7 +240,13 @@ class Watchdog:
         if not force and self._last is not None and now - self._last < POLL_SECONDS:
             return None
         self._last = now
-        p, s, pol = self.process(), self.system(), self.policy
+        pol = self.policy
+        process_keys = [k for k, cap in (("private_mb", pol.private_commit_mb), ("private_working_set_mb", pol.private_ws_mb)) if cap is not None]
+        p = self._read(self.process, lambda r: all(positive(r, k) for k in process_keys))
+        s = self._read(self.system, lambda r: positive(r, "available_mb"))
+        missing = [k for k in process_keys if not positive(p, k)] + ([] if positive(s, "available_mb") else ["available_mb"])
+        if self.enforced and missing:
+            return f"mandatory measurements missing after {MISSING_TRIES} tries: {', '.join(missing)} (D-141)"
         sample = {"t": round(now, 1), **p, **{f"system_{k}": v for k, v in s.items()}}
         if s:
             self.lowest_available_mb = s["available_mb"] if self.lowest_available_mb is None else min(self.lowest_available_mb, s["available_mb"])
@@ -220,8 +260,13 @@ class Watchdog:
                 return f"private working set {p['private_working_set_mb']:,} MB above the {pol.name} policy's {pol.private_ws_mb:,} MB"
         if pol.gpu_dedicated_mb is not None and (force or self._last_gpu is None or now - self._last_gpu >= GPU_POLL_SECONDS):
             self._last_gpu = now
-            g = self.gpu()
-            free = self.device()
+            due = bool(self.active())
+            g = self._read(self.gpu, lambda r: not due or positive(r, "dedicated_mb"))
+            free = self._read(self.device, lambda r: not due or r is not None)
+            missing = [k for k, ok in (("gpu dedicated_mb", positive(g, "dedicated_mb")), ("device_free_mb", free is not None)) if not ok]
+            if self.enforced and due and missing:
+                return f"mandatory measurements missing after {MISSING_TRIES} tries: {', '.join(missing)} (D-141)"
+            self.complete_gpu += due and not missing
             sample.update(gpu=g, device_free_mb=free)
             if g:
                 self.peak["gpu_dedicated_mb"] = max(self.peak["gpu_dedicated_mb"], g["dedicated_mb"])
@@ -232,6 +277,7 @@ class Watchdog:
                     return f"shared GPU memory {g['shared_mb']:,} MB above the policy's {pol.gpu_shared_mb:,} MB (VRAM spilled to RAM)"
             if free is not None and pol.device_free_mb is not None and free < pol.device_free_mb:
                 return f"{free:,} MB free on the GPU, below the policy's {pol.device_free_mb:,} MB (another program needs it)"
+        self.complete += not [k for k in process_keys if not positive(p, k)] and positive(s, "available_mb")
         self.samples.append(sample)
         del self.samples[:-50]
         return None
@@ -246,8 +292,21 @@ class Watchdog:
         if reason:
             raise Interrupt(f"{reason} ({where})")
 
+    def checks(self) -> list[dict]:
+        """Hard checks that the caps rest on real readings: at least one complete sample, and one of the GPU's when this
+        process used CUDA. Empty where the policy is not enforced."""
+        if not self.enforced:
+            return []
+        out = [{"check": f"watchdog: complete samples of every mandatory measurement ({self.policy.name} policy)", "value": self.complete,
+                "expected": "at least 1", "ok": self.complete >= 1}]
+        if self.policy.gpu_dedicated_mb is not None and self.active():
+            out.append({"check": "watchdog: complete GPU samples while CUDA was active", "value": self.complete_gpu,
+                        "expected": "at least 1", "ok": self.complete_gpu >= 1})
+        return out
+
     def summary(self) -> dict:
-        return {"policy": self.policy._asdict(), "peak": self.peak, "lowest_available_mb": self.lowest_available_mb,
+        return {"enforced": self.enforced, "complete_samples": self.complete, "complete_gpu_samples": self.complete_gpu,
+                "missing_reading_retries": self.retries, "policy": self.policy._asdict(), "peak": self.peak, "lowest_available_mb": self.lowest_available_mb,
                 "last": self.samples[-1] if self.samples else None}
 
 

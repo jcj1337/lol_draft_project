@@ -390,7 +390,7 @@ class PlanFiles(unittest.TestCase):
 
     def test_the_plan_covers_every_d_stage_and_the_code_and_data_they_read(self):
         stages = [s for e in self.d["experiments"][1:] for s in e["args"][e["args"].index("--stages") + 1].split(",")]
-        self.assertEqual(sorted(stages), sorted(m5_d.STAGES))
+        self.assertEqual(sorted(stages), sorted(m5_d.D_STAGES))
         self.assertTrue(set(m5.FILES) | set(m5_d.FILES) <= set(self.d["code"]))
         for f in ("data/arrays/manifest.json", "outputs/q1_2/selection.json", "outputs/q1_3/splits.json", "outputs/q1_4/tuning.json",
                   "outputs/q1_4/m5/artifacts/weighted_blocks.npz"):

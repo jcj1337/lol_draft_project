@@ -1,0 +1,219 @@
+{
+ "name": "t",
+ "description": "The targeted hybrid study, plan B of docs/research/Q1.4_M5T.md, approved for execution on 2026-12-21 (D-140). It replaces checkpoints D2 and D3 (D-137); plans/d.json stays a draft, as the record of the comprehensive plan. Every experiment requires every one listed before it unless it declares otherwise. estimate_hours are the brief's realistic GPU hours.",
+ "ledger": "outputs/q1_4/m5/ledger/t",
+ "code": [
+  "scripts/q1_4/m5.py",
+  "scripts/q1_4/m5_torch.py",
+  "src/lowrank.py",
+  "src/logistic.py",
+  "scripts/q1_4/spectral.py",
+  "scripts/q1_4/tune.py",
+  "scripts/q1_4/logistic.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_3/counting.py",
+  "scripts/q1_4/m5_d.py",
+  "scripts/q1_4/m5_eval.py",
+  "scripts/q1_4/m5_m53.py",
+  "scripts/q1_4/m5_residuals.py",
+  "scripts/q1_4/svd.py",
+  "scripts/q1_4/evaluate.py",
+  "scripts/q1_4/m5_pilot.py",
+  "scripts/q1_3/benchmark.py",
+  "src/evaluation.py",
+  "scripts/q1_4/m5_t.py",
+  "scripts/q1_4/m5_t_eval.py",
+  "src/engine/artifact.py",
+  "src/engine/value.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/q1_3/benchmark.json",
+  "outputs/q1_4/tuning.json",
+  "outputs/q1_4/full_run.json",
+  "outputs/q1_4/m5/svd.json",
+  "outputs/q1_4/m5/artifacts/weighted_blocks.npz",
+  "outputs/q1_4/m5/d/d1_pilot_500k.json"
+ ],
+ "experiments": [
+  {
+   "id": "t0_smoke",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--smoke",
+    "--stages",
+    "t_gates,t_penalty,t_tune,t_control,t_halves,t_evaluate,t_residuals,t_export,t_crosscheck",
+    "--name",
+    "t0_smoke",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.1,
+   "purpose": "every stage on the 3,000-game smoke subsample, on the GPU: code paths, records, gates; never a result"
+  },
+  {
+   "id": "t1_gates",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_gates",
+    "--name",
+    "t1_gates",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.3,
+   "purpose": "the solver gate and the control on the pilot's 500k games: the convex solver from LR3 against the stored factorized M5.2F at its own penalties (1e-8 nats per game), then the control, tuned"
+  },
+  {
+   "id": "t2_penalty",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_penalty",
+    "--name",
+    "t2_penalty",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.6,
+   "purpose": "two half-fold M5.1 fits at k = 16, kappa_F = 4, kappa_S = 1 with the whole fold's lambda, D-111's diagnostic and the cross-fitted residual penalty"
+  },
+  {
+   "id": "t3_tune",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_tune",
+    "--name",
+    "t3_tune",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 2.0,
+   "purpose": "M5T 3.4: the first full-scale hybrid (tight, with D-123's probe), the staged search, the tight final fit, D-119's certificate and CPU rescoring"
+  },
+  {
+   "id": "t4_control",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_control",
+    "--name",
+    "t4_control",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.5,
+   "purpose": "M5T 3.5: LR3 with the pooled ridge estimate at 1/4, 1/2 and 1 times and the hybrid's kappa_S"
+  },
+  {
+   "id": "t5_halves",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_halves",
+    "--name",
+    "t5_halves",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.3,
+   "purpose": "the selected hybrid on two half folds, for the stability of its shared and specific parts",
+   "independent_of": {
+    "t4_control": "the half-fold fits use the hybrid's selected penalties; nothing of the control is an input"
+   }
+  },
+  {
+   "id": "t6_evaluate",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_evaluate",
+    "--name",
+    "t6_evaluate",
+    "--device",
+    "cpu",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.4,
+   "purpose": "validation metrics, paired comparisons, strata, the gates and the rule of M5T 5.1; reads stored fits only; no test fold"
+  },
+  {
+   "id": "t7_residuals",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_residuals",
+    "--name",
+    "t7_residuals",
+    "--device",
+    "cpu",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.2,
+   "purpose": "shared and specific parts: stability, support, examples and disagreements; reads stored fits only",
+   "independent_of": {
+    "t6_evaluate": "the analysis reads the stored fits, none of the evaluation's numbers"
+   }
+  },
+  {
+   "id": "t8_export",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_export",
+    "--name",
+    "t8_export",
+    "--device",
+    "cpu",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.1,
+   "purpose": "artifacts of LR3 and the hybrid, read back by the engine and checked against the training code; the final choice of model",
+   "independent_of": {
+    "t7_residuals": "no number of the residual analysis enters an artifact or the rule"
+   }
+  },
+  {
+   "id": "t9_crosscheck",
+   "module": "scripts.q1_4.m5",
+   "args": [
+    "--stages",
+    "t_crosscheck",
+    "--name",
+    "t9_crosscheck",
+    "--device",
+    "cuda",
+    "--threads",
+    "6"
+   ],
+   "estimate_hours": 0.85,
+   "purpose": "the factorized form at the selected penalties, k = 32, from a random start, against the convex fit",
+   "independent_of": {
+    "t4_control": "compares two fits of the hybrid only",
+    "t5_halves": "compares two full-fold fits only",
+    "t6_evaluate": "reads no evaluation",
+    "t7_residuals": "reads no residual analysis",
+    "t8_export": "reads no artifact"
+   }
+  }
+ ]
+}

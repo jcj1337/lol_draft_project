@@ -268,6 +268,54 @@ class Watchdog(unittest.TestCase):
         self.assertEqual(e.exception.code, guard.EXIT_RESOURCES)
         guard.preflight(guard.CPU_POLICY, system=lambda: {"available_mb": 4000})
 
+    def test_a_missing_mandatory_measurement_interrupts_instead_of_passing(self):
+        good = {"private_mb": 500, "private_working_set_mb": 400}
+        cases = [("no process reading", guard.CPU_POLICY, {"process": lambda: {}}, "private_mb"),
+                 ("a counter call that failed and left zeros", guard.CPU_POLICY,
+                  {"process": lambda: {"private_mb": 0, "private_working_set_mb": 0}}, "private_mb"),
+                 ("no machine reading", guard.CPU_POLICY, {"system": lambda: {}}, "available_mb"),
+                 ("no GPU counters under an active context", guard.GPU_POLICY, {"gpu": lambda: None}, "gpu dedicated_mb"),
+                 ("a GPU counter that reads zero under an active context", guard.GPU_POLICY,
+                  {"gpu": lambda: {"dedicated_mb": 0, "shared_mb": 0}}, "gpu dedicated_mb"),
+                 ("no device reading", guard.GPU_POLICY, {"device": lambda: None}, "device_free_mb")]
+        for name, policy, sources, text in cases:
+            with self.subTest(name):
+                waits = []
+                dog = guard.Watchdog(policy, self.pause, **{"process": lambda: dict(good), "system": lambda: {"available_mb": 8000},
+                                                            "gpu": lambda: {"dedicated_mb": 900, "shared_mb": 0}, "device": lambda: 9000,
+                                                            **sources}, clock=lambda: 0.0, active=lambda: True, enforced=True,
+                                     wait=waits.append)
+                with self.assertRaises(guard.Interrupt) as e:
+                    dog.poll()
+                self.assertIn("mandatory measurements missing", str(e.exception))
+                self.assertIn(text, str(e.exception))
+                self.assertEqual(len(waits), guard.MISSING_TRIES - 1)
+
+    def test_a_reading_that_recovers_on_a_retry_passes_and_counts_as_complete(self):
+        readings = [None, None, {"dedicated_mb": 900, "shared_mb": 0}]
+        dog = guard.Watchdog(guard.GPU_POLICY, self.pause, process=lambda: {"private_mb": 500, "private_working_set_mb": 400},
+                             system=lambda: {"available_mb": 8000}, gpu=lambda: readings.pop(0), device=lambda: 9000,
+                             clock=lambda: 0.0, active=lambda: True, enforced=True, wait=lambda s: None)
+        dog.poll()
+        self.assertEqual((dog.complete, dog.complete_gpu, dog.retries), (1, 1, 2))
+        self.assertTrue(all(c["ok"] for c in dog.checks()))
+
+    def test_gpu_counters_are_not_due_before_the_process_holds_a_context(self):
+        dog = guard.Watchdog(guard.GPU_POLICY, self.pause, process=lambda: {"private_mb": 500, "private_working_set_mb": 400},
+                             system=lambda: {"available_mb": 8000}, gpu=lambda: None, device=lambda: None, clock=lambda: 0.0,
+                             active=lambda: False, enforced=True, wait=lambda s: None)
+        dog.poll()
+        self.assertEqual((dog.complete, dog.complete_gpu), (1, 0))
+
+    def test_a_watchdog_that_never_sampled_fails_its_own_check(self):
+        dog = guard.Watchdog(guard.CPU_POLICY, self.pause, enforced=True)
+        self.assertEqual([c["ok"] for c in dog.checks()], [False])
+
+    def test_preflight_refuses_a_missing_reading(self):
+        with self.assertRaises(guard.ResourceError) as e:
+            guard.preflight(guard.CPU_POLICY, system=lambda: {}, enforced=True)
+        self.assertEqual(e.exception.code, guard.EXIT_RESOURCES)
+
     @unittest.skipUnless(os.name == "nt", "Windows memory counters")
     def test_the_windows_counters_read(self):
         p, s = guard.process_memory(), guard.system_memory()

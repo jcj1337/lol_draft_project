@@ -18,7 +18,7 @@ records its outcome in the ledger and exits with m5_guard's codes. A result comp
 The runner prints each experiment's start time, its elapsed time when it ends, the total elapsed time and an ETA: the
 estimate_hours of the experiments not yet current, times the ratio of measured to estimated hours of those completed
 in this invocation (1 until one completes, clamped to [0.25, 4]). The same goes to <ledger>/queue_summary.json after
-every experiment. A plan marked "draft" cannot run (exit 2), and nothing starts while the pause file exists (exit 4).
+every experiment, and as one more line to <ledger>/progress.log. A plan marked "draft" cannot run (exit 2), and nothing starts while the pause file exists (exit 4).
 Exit code: 0 when every selected experiment is completed; otherwise the most severe of the children's codes and the
 gate's (4 interrupted > 5 crashed > 1 failed > 3 blocked > 6 resources).
 
@@ -55,6 +55,7 @@ from scripts.q1_4 import m5_guard as guard
 
 SEVERITY = (guard.EXIT_INTERRUPTED, guard.EXIT_CRASHED, guard.EXIT_FAILED, guard.EXIT_BLOCKED, guard.EXIT_RESOURCES)
 SUMMARY = "queue_summary"
+PROGRESS = "progress.log"
 RUNNER = "(runner)"
 RATIO_BOUNDS = (0.25, 4.0)
 SMI_QUERY = ("--query-compute-apps=pid,process_name,used_memory", "--format=csv,noheader,nounits")
@@ -153,7 +154,11 @@ def run(plan_path: Path, only=None, python: str = sys.executable, pause_file: Pa
         summary.update(updated_at=stamp(time.time()), elapsed_hours=round(elapsed / 3600, 4), eta_ratio=round(ratio, 4),
                        eta_hours=round(hours, 4), remaining=[e["id"] for e in remaining], unestimated=unestimated)
         ledger.put(SUMMARY, summary)
-        print(f"total elapsed {hms(elapsed)}; {eta_line(hours, len(remaining), unestimated)}; measured/estimated ratio {ratio:.2f}", flush=True)
+        line = f"total elapsed {hms(elapsed)}; {eta_line(hours, len(remaining), unestimated)}; measured/estimated ratio {ratio:.2f}"
+        print(line, flush=True)
+        with open(ledger.root / PROGRESS, "a", encoding="utf-8") as f:
+            f.write(f"{stamp(time.time())} {line}; next {remaining[0]['id'] if remaining else 'none'}; expected finish "
+                    f"{stamp(time.time() + 3600 * hours)}\n")
 
     progress()
     for e in selected:
