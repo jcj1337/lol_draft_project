@@ -1,0 +1,107 @@
+{
+ "id": "a2_bench",
+ "state": "completed",
+ "fingerprint": {
+  "entry_sha256": "8eb742dea2acab84c85797d55b7a1037a6dee3985c5af3220411c2429dfae742",
+  "code_sha256": "5b3d11d671b55a31d76a0cecc1b6ddda11a376d0340814551e572277f66fb81a",
+  "data": {
+   "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+   "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+   "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+   "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+   "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+   "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+  },
+  "requires": {
+   "a1_offsets": "12582b7b90033a2cc521c3b77be7871d2a9c7681a1c994f4d66647b0b2d0e6e4"
+  }
+ },
+ "pid": 17632,
+ "argv": [
+  "--stage",
+  "bench",
+  "--device",
+  "cuda",
+  "--plan",
+  "scripts\\q1_4\\plans\\m6a.json",
+  "--experiment",
+  "a2_bench"
+ ],
+ "started_at": "2026-12-21T11:46:54",
+ "finished_at": "2026-12-21T11:48:37",
+ "exit_code": 0,
+ "failed_checks": [],
+ "reason": null,
+ "history": [
+  {
+   "id": "a2_bench",
+   "state": "interrupted",
+   "fingerprint": {
+    "entry_sha256": "8eb742dea2acab84c85797d55b7a1037a6dee3985c5af3220411c2429dfae742",
+    "code_sha256": "101039963e625bcee6ca8168e47b116116d06e5b66b6cd0cfaf548b35a9b8ea3",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "e882cf352e547754614957c194848b4556550125b1e3730534b6ed0f74f29981"
+    }
+   },
+   "pid": 14060,
+   "argv": [
+    "--stage",
+    "bench",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a2_bench"
+   ],
+   "started_at": "2026-12-21T11:37:57",
+   "finished_at": "2026-12-21T11:38:27",
+   "exit_code": 4,
+   "failed_checks": [],
+   "reason": "private commit 4,821 MB above the gpu policy's 4,600 MB"
+  },
+  {
+   "id": "a2_bench",
+   "state": "interrupted",
+   "fingerprint": {
+    "entry_sha256": "8eb742dea2acab84c85797d55b7a1037a6dee3985c5af3220411c2429dfae742",
+    "code_sha256": "f5becf1d3e3bf0b10ed99dfd2ac13f5b0eb4da7b4644afdfee9990c28b74326f",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "cc413c49c91ff34f897d2c0ffa2a5bf537fb375e13abec9f3191a3ab2da0f6e6"
+    }
+   },
+   "pid": 17508,
+   "argv": [
+    "--stage",
+    "bench",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a2_bench"
+   ],
+   "started_at": "2026-12-21T11:41:00",
+   "finished_at": "2026-12-21T11:44:19",
+   "exit_code": 4,
+   "failed_checks": [],
+   "reason": "private commit 6,201 MB above the gpu policy's 4,600 MB (at the end of the stage)"
+  }
+ ]
+}

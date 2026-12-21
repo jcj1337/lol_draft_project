@@ -2,3 +2,12 @@
 2026-12-21T11:15:12 total elapsed 0:02:25; ETA 0.05 h for 1 experiment not yet current; measured/estimated ratio 1.00; next a1_offsets; expected finish 2026-12-21T11:18:12
 2026-12-21T11:35:30 total elapsed 0:00:00; ETA 0.05 h for 1 experiment not yet current; measured/estimated ratio 1.00; next a1_offsets; expected finish 2026-12-21T11:38:30
 2026-12-21T11:37:46 total elapsed 0:02:16; ETA 0.00 h for 0 experiments not yet current; measured/estimated ratio 0.76; next none; expected finish 2026-12-21T11:37:46
+2026-12-21T11:37:56 total elapsed 0:00:00; ETA 0.05 h for 1 experiment not yet current; measured/estimated ratio 1.00; next a2_bench; expected finish 2026-12-21T11:40:56
+2026-12-21T11:38:28 total elapsed 0:00:32; ETA 0.05 h for 1 experiment not yet current; measured/estimated ratio 1.00; next a2_bench; expected finish 2026-12-21T11:41:28
+2026-12-21T11:38:41 total elapsed 0:00:00; ETA 0.10 h for 2 experiments not yet current; measured/estimated ratio 1.00; next a1_offsets; expected finish 2026-12-21T11:44:41
+2026-12-21T11:40:59 total elapsed 0:02:18; ETA 0.04 h for 1 experiment not yet current; measured/estimated ratio 0.77; next a2_bench; expected finish 2026-12-21T11:43:17
+2026-12-21T11:44:20 total elapsed 0:05:39; ETA 0.04 h for 1 experiment not yet current; measured/estimated ratio 0.77; next a2_bench; expected finish 2026-12-21T11:46:38
+2026-12-21T11:44:38 total elapsed 0:00:00; ETA 0.05 h for 1 experiment not yet current; measured/estimated ratio 1.00; next a1_offsets; expected finish 2026-12-21T11:47:38
+2026-12-21T11:46:52 total elapsed 0:02:15; ETA 0.00 h for 0 experiments not yet current; measured/estimated ratio 0.75; next none; expected finish 2026-12-21T11:46:52
+2026-12-21T11:46:53 total elapsed 0:00:00; ETA 0.05 h for 1 experiment not yet current; measured/estimated ratio 1.00; next a2_bench; expected finish 2026-12-21T11:49:53
+2026-12-21T11:48:37 total elapsed 0:01:45; ETA 0.00 h for 0 experiments not yet current; measured/estimated ratio 0.58; next none; expected finish 2026-12-21T11:48:37

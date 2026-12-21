@@ -44,7 +44,7 @@ STAGES = ("offsets", "bench", "pilot", "evaluate", "latency")
 GPU_STAGES = ("bench", "pilot")
 GPU_BUDGET = 1800.0
 SMOKE_GAMES = 4_096
-BENCH_BATCHES, BENCH_BLOCKS, BENCH_GAMES = (2048, 4096, 8192, 16384), 5, 1 << 18
+BENCH_BATCHES, BENCH_BLOCKS, BENCH_GAMES = (2048, 4096, 8192, 16384), 5, 1 << 16
 THROUGHPUT_SHARE, PRECISION_GAIN = 0.8, 1.05
 NETWORK_FILES = ("src/transformer.py", "scripts/q1_4/m6_torch.py")
 FILES = (*NETWORK_FILES, "scripts/q1_4/m6.py", "scripts/q1_4/m6_eval.py")
@@ -91,28 +91,32 @@ def choose(speeds: dict[tuple[int, str], float]) -> dict:
 
 # The GPU stages.
 
-def stage_bench(out: Path, data: q14.Data, args, poll) -> dict:
-    """Blocks of training steps, one per configuration in turn, repeated BENCH_BLOCKS times after a warmup block of each."""
+def stage_bench(out: Path, data: q14.Data, args, poll, log) -> dict:
+    """Blocks of training steps, one per configuration in turn, repeated BENCH_BLOCKS times after a warmup block of each. torch's
+    cached memory goes back before each block, because Windows charges it to the process (D-150), and two untimed steps fill it again."""
     import torch
     offsets, tr = load_offsets(out), data.train
     rows = pick(data, SMOKE_GAMES if args.smoke else 4 * BENCH_GAMES)
     g = m6_torch.games(tr.champ[rows], tr.patch[rows], offsets.train[RESIDUAL][rows], tr.y[rows], "cuda")
     batches = (256, 1024) if args.smoke else BENCH_BATCHES
     sync = torch.cuda.synchronize
-    configs = [(b, p, "attention") for p in m6_torch.PRECISIONS for b in batches] + [(b, "bf16", "pairs") for b in batches]
+    configs = [(b, p, "attention") for p in m6_torch.PRECISIONS for b in batches] + [(b, "bf16", "pairs") for b in batches[-2:]]
     state = {}
     for key in configs:
         spec, s = Spec(mixer=key[2]), BASE._replace(batch=key[0], precision=key[1])
         params = m6_torch.tensors(transformer.init(spec, 1), "cuda")
         state[key] = (m6_torch.Network(spec, "cuda", key[1]), params, m6_torch.optimizer(params, s, "cuda"), s)
-    seconds, peak = {k: [] for k in configs}, {}
+    seconds, peak, reserved = {k: [] for k in configs}, {}, 0.0
     for block in range(BENCH_BLOCKS + 1):
         for key in configs:
             poll()
             net, params, opt, s = state[key]
             steps = max(2, min(BENCH_GAMES, len(rows)) // s.batch)
             order = m6_torch.epoch_order(len(rows), s, block, "cuda")
+            torch.cuda.empty_cache()
             torch.cuda.reset_peak_memory_stats()
+            for k in range(2):
+                m6_torch.train_step(net, params, opt, g, order[k * s.batch:(k + 1) * s.batch], 1e-4)
             sync()
             t0 = time.perf_counter()
             for k in range(steps):
@@ -123,12 +127,16 @@ def stage_bench(out: Path, data: q14.Data, args, poll) -> dict:
             if not np.isfinite(loss.item()):
                 raise FloatingPointError(f"benchmark {key}: loss {loss.item()}")
             peak[key] = torch.cuda.max_memory_allocated() / 2 ** 20
+            reserved = max(reserved, torch.cuda.max_memory_reserved() / 2 ** 20)
     table_rows = []
     for key in configs:
         rates = [1 / t for t in seconds[key]]
         table_rows.append({"batch": key[0], "precision": key[1], "mixer": key[2], "games_per_second": float(np.median(rates)), "low": min(rates), "high": max(rates),
                            "ms_per_step": 1e3 * key[0] / float(np.median(rates)), "peak_allocated_mb": peak[key]})
+        log(f"{key}: {table_rows[-1]['games_per_second']:,.0f} games/s, {peak[key]:.0f} MB")
     net, params, *_ = state[configs[0]]
+    state.clear()
+    torch.cuda.empty_cache()
     scoring = {}
     for n, label in ((173, "one slot's candidates"), (1730, "ten slots' candidates"), (min(m6_torch.EVAL_BATCH, len(rows)), "a validation batch")):
         times = []
@@ -140,7 +148,7 @@ def stage_bench(out: Path, data: q14.Data, args, poll) -> dict:
             times.append(1e3 * (time.perf_counter() - t0))
         scoring[label] = {"drafts": n, "median_ms": float(np.median(times[5:])), "p95_ms": float(np.quantile(times[5:], 0.95))}
     return {"choice": choose({(r["batch"], r["precision"]): r["games_per_second"] for r in table_rows if r["mixer"] == "attention"}), "rows": table_rows,
-            "blocks": BENCH_BLOCKS, "scoring": scoring, "reserved_mb": torch.cuda.max_memory_reserved() / 2 ** 20, "hard": []}
+            "blocks": BENCH_BLOCKS, "scoring": scoring, "reserved_mb": reserved, "hard": []}
 
 
 def slug(name: str) -> str:
@@ -270,7 +278,7 @@ def gpu_stage(out: Path, data: q14.Data, args, watchdog: m5_guard.Watchdog, log)
             with meter:
                 m6_torch.setup("cuda")
                 if args.stage == "bench":
-                    r = {**stage_bench(out, data, args, poll), "network_code": network_code(), "versions": m5_torch.versions()}
+                    r = {**stage_bench(out, data, args, poll, log), "network_code": network_code(), "versions": m5_torch.versions()}
                 else:
                     stopped = train_missing(out, data, args, poll, log)
                 watchdog.check_now("at the end of the stage")

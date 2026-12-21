@@ -28,7 +28,7 @@ from src.transformer import RELATION, ROLES, SIGN, SLOTS, Spec
 
 PRECISIONS = ("fp32", "tf32", "bf16")
 BETAS, WARMUP, CLIP = (0.9, 0.999), 0.05, 1.0
-EVAL_BATCH = 1 << 16
+EVAL_BATCH = 1 << 14
 SAVE_SECONDS, HEARTBEAT_SECONDS = 60.0, 5.0
 REPLACE_TRIES = 40
 
@@ -68,10 +68,12 @@ class Games(NamedTuple):
 
 
 def setup(device: str) -> None:
-    """Deterministic kernels, so a repeated fit gives the same bits on the same device. Call before the first CUDA use."""
+    """Deterministic kernels, so a repeated fit gives the same bits on the same device. Call before the first CUDA use. The mode also
+    fills new memory by default, which nothing here reads before writing and which costs 10% of a step."""
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     import torch
     torch.use_deterministic_algorithms(True)
+    torch.utils.deterministic.fill_uninitialized_memory = False
     if device == "cuda" and not torch.cuda.is_available():
         raise SystemExit("CUDA was asked for and is not available")
 
@@ -117,8 +119,9 @@ class Network:
                     q = {k: p[f"{layer}.{k}"] for k in ("norm1", "shift1", "qkv", "bias", "merge", "norm2", "shift2", "up", "up_shift", "down")}
                     h = (F.layer_norm(x, (s.dim,), q["norm1"], q["shift1"], transformer.EPS) @ q["qkv"]).view(n, SLOTS, 3, s.heads, width)
                     h = h.permute(2, 0, 3, 1, 4)
-                    bias = F.embedding(self.relation, q["bias"].T).permute(2, 0, 1)
-                    mixed = F.scaled_dot_product_attention(h[0], h[1], h[2], attn_mask=bias.to(h.dtype)[None])
+                    # Written out: torch's fused attention kernel takes 62% of a step here and is slower on ten tokens.
+                    a = h[0] @ h[1].transpose(-1, -2) / width ** 0.5 + F.embedding(self.relation, q["bias"].T).permute(2, 0, 1)
+                    mixed = torch.softmax(a, -1) @ h[2]
                     x = x + mixed.transpose(1, 2).reshape(n, SLOTS, s.dim) @ q["merge"]
                     z = F.layer_norm(x, (s.dim,), q["norm2"], q["shift2"], transformer.EPS) @ q["up"] + q["up_shift"]
                     x = x + F.gelu(z, approximate="tanh") @ q["down"]
@@ -185,7 +188,7 @@ def save(path: Path, state: dict) -> None:
 
 
 def fit(spec: Spec, s: Schedule, train: Games, validation: Games, device: str, poll: Callable[[], None] = lambda: None,
-        checkpoint: Path | None = None, fingerprint: str = "", evaluations: int = 8) -> tuple[dict, list[dict], dict]:
+        checkpoint: Path | None = None, fingerprint: str = "", evaluations: int = 4) -> tuple[dict, list[dict], dict]:
     """(parameters as numpy arrays, history, run). poll() is called before every step and may raise m5_guard.Interrupt. The
     fit then saves its state to checkpoint and lets the exception through, and the same call later resumes from it. Ctrl+C can fall
     inside a step, so it leaves the last periodic checkpoint. A checkpoint with another fingerprint is ignored. history has one row per evaluation, with the gain over the offset alone,

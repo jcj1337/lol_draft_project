@@ -1,6 +1,6 @@
 {
  "limit_seconds": 1800.0,
- "used_seconds": 34.3,
+ "used_seconds": 383.5,
  "sessions": [
   {
    "what": "CUDA tests",
@@ -24,6 +24,42 @@
    "what": "pilot (smoke)",
    "started": "2026-12-21T11:15:49",
    "seconds": 16.5,
+   "closed": true
+  },
+  {
+   "what": "bench",
+   "started": "2026-12-21T11:37:59",
+   "seconds": 27.8,
+   "closed": true
+  },
+  {
+   "what": "bench",
+   "started": "2026-12-21T11:41:02",
+   "seconds": 196.5,
+   "closed": true
+  },
+  {
+   "what": "bench",
+   "started": "2026-12-21T11:46:56",
+   "seconds": 100.6,
+   "closed": true
+  },
+  {
+   "what": "profile",
+   "started": "2026-12-21T11:48:58",
+   "seconds": 7.5,
+   "closed": true
+  },
+  {
+   "what": "profile",
+   "started": "2026-12-21T11:49:14",
+   "seconds": 10.6,
+   "closed": true
+  },
+  {
+   "what": "profile",
+   "started": "2026-12-21T11:49:43",
+   "seconds": 6.2,
    "closed": true
   }
  ]

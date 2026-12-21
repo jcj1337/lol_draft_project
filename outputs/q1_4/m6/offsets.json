@@ -341,7 +341,7 @@
   },
   {
    "check": "peak private commit under 1,500 MB (cpu policy, D-121)",
-   "value": 1265,
+   "value": 1264,
    "expected": "under 1,500",
    "ok": true
   },
@@ -356,10 +356,10 @@
   "stage": "offsets",
   "device": "cpu",
   "smoke": false,
-  "seconds": 134.7,
+  "seconds": 133.4,
   "memory": {
    "peak_working_set_mb": 1254,
-   "peak_private_mb": 1265
+   "peak_private_mb": 1264
   },
   "watchdog": {
    "enforced": true,
@@ -384,11 +384,11 @@
    "lowest_available_mb": null,
    "last": null
   },
-  "commit": "4ce197064e2aa892ceca3a8b3141ae591bc9c90d",
+  "commit": "1e8cb4a717ba84320c6116571602c617fdc68aed",
   "code": {
    "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
-   "scripts/q1_4/m6_torch.py": "d82adebee224f90ff33eab91dadf407ef3a351def6f9e87cb2f73770c80e5128",
-   "scripts/q1_4/m6.py": "79ffcbf910a39a455d975a7a0d3468ff61596598efa883ec91f44fb3474c6700",
+   "scripts/q1_4/m6_torch.py": "5c4c81963cd0f7056f6ddeca6239c9195f26a4579cd3ee8b7a4b1154fc9cbf45",
+   "scripts/q1_4/m6.py": "575752cdaeea9cf9082e980a56c5db30c68386df005bfb65db0a97cd53cbd2a3",
    "scripts/q1_4/m6_eval.py": "d07b6db7d02dbc68c7bae9a398f5e4efde3d518c78bc7cfbecd2764a7a719fd1"
   }
  }
