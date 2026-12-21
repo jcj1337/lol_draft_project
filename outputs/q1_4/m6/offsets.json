@@ -280,6 +280,11 @@
   "inflation": 1.0170048329284738,
   "n": 1146704
  },
+ "multiplier on the engine's gain over the halves": {
+  "training games": 3.3360039381962814,
+  "validation, half A": 1.1573144565830438,
+  "validation, half B": 1.1841726819795702
+ },
  "offsets_sha256": "b29212a3f19e7295f24e57b648afec97af5ff1c7666347f517c205fb5dea91ac",
  "composition": {
   "labels": 11,
@@ -341,7 +346,7 @@
   },
   {
    "check": "peak private commit under 1,500 MB (cpu policy, D-121)",
-   "value": 1266,
+   "value": 1264,
    "expected": "under 1,500",
    "ok": true
   },
@@ -356,10 +361,10 @@
   "stage": "offsets",
   "device": "cpu",
   "smoke": false,
-  "seconds": 133.6,
+  "seconds": 123.4,
   "memory": {
-   "peak_working_set_mb": 1255,
-   "peak_private_mb": 1266
+   "peak_working_set_mb": 1253,
+   "peak_private_mb": 1264
   },
   "watchdog": {
    "enforced": true,
@@ -384,12 +389,12 @@
    "lowest_available_mb": null,
    "last": null
   },
-  "commit": "3868ce699644b21570633aade623f3d302447ed2",
+  "commit": "d001bd3aa9811d57a1e4d66877581ec090d84342",
   "code": {
    "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
    "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
-   "scripts/q1_4/m6.py": "ccc541db1fd4c1735365ad62e868b77d4644c1e9ff95708f553cebcfd3e4eb3e",
-   "scripts/q1_4/m6_eval.py": "d07b6db7d02dbc68c7bae9a398f5e4efde3d518c78bc7cfbecd2764a7a719fd1"
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3"
   }
  }
 }

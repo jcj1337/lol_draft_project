@@ -1,0 +1,150 @@
+{
+ "id": "a3b_followup",
+ "state": "completed",
+ "fingerprint": {
+  "entry_sha256": "59d6413cdeff65647abd4f3f80bc8ef3ae06a7f64ac1176fc99daf53169751e9",
+  "code_sha256": "bde6c02200687a74aa76b810f70ef8f72294c1fe0279b0ce8a95064ad72e7806",
+  "data": {
+   "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+   "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+   "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+   "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+   "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+   "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+  },
+  "requires": {
+   "a1_offsets": "aec9d0d7e00530e889dd2e5b90ae7c2365c1b9dd3ffc983f5c1f0341f08dec16",
+   "a2_bench": "82eaa4a10ca59ff853452286fe69d20e43a5ef5d183aad45d183269389f39089",
+   "a3_pilot": "a661dbe758ff1601a09b75acc197a1fea2c74f532ead50e27046ab0d44da84e5"
+  }
+ },
+ "pid": 25984,
+ "argv": [
+  "--stage",
+  "followup",
+  "--device",
+  "cuda",
+  "--plan",
+  "scripts\\q1_4\\plans\\m6a.json",
+  "--experiment",
+  "a3b_followup"
+ ],
+ "started_at": "2026-12-21T13:26:16",
+ "finished_at": "2026-12-21T13:26:35",
+ "exit_code": 0,
+ "failed_checks": [],
+ "reason": null,
+ "history": [
+  {
+   "id": "a3b_followup",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "59d6413cdeff65647abd4f3f80bc8ef3ae06a7f64ac1176fc99daf53169751e9",
+    "code_sha256": "faee47f86167c5b40fc3b9f0121817400ed6395c53522dbb0d5fe8eb3fa42a6b",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "bc04cbf7c45ee7277981a51563e3f916cdf849ea4a9047a82060a6fd794bb1a6",
+     "a2_bench": "2e54594d955f50d6c0790969fea37b36568882b644906c42a42956c368c97809",
+     "a3_pilot": "0765d4f1de6f8de54be685b16176fb2365c727b37bc39b9537771d40afc639df"
+    }
+   },
+   "pid": 25380,
+   "argv": [
+    "--stage",
+    "followup",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a3b_followup"
+   ],
+   "started_at": "2026-12-21T12:25:32",
+   "finished_at": "2026-12-21T12:31:58",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null
+  },
+  {
+   "id": "a3b_followup",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "59d6413cdeff65647abd4f3f80bc8ef3ae06a7f64ac1176fc99daf53169751e9",
+    "code_sha256": "27151bc926afdb736fa13a4fd852496ba0a1c907c582f9ecbecf488057d37598",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "0b8d8422d7f172f12fd74b7007609db55c43afbee7341353b6ba331ee490fca4",
+     "a2_bench": "27f90ebfd67b8be8440f092dfd1e525a27b5204c5339894e23311e9b5b79e53f",
+     "a3_pilot": "10168163c0f7852ae5580b0b96c21ebb26e01548560b3590803b280d3e2b7318"
+    }
+   },
+   "pid": 14948,
+   "argv": [
+    "--stage",
+    "followup",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a3b_followup"
+   ],
+   "started_at": "2026-12-21T12:36:24",
+   "finished_at": "2026-12-21T12:36:44",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null
+  },
+  {
+   "id": "a3b_followup",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "59d6413cdeff65647abd4f3f80bc8ef3ae06a7f64ac1176fc99daf53169751e9",
+    "code_sha256": "cb9461778650bbcd6b29c05d4c64bb47999a9c5043edc10c3cbd3e8708536db2",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "1107a25a5f0db86d910663b4c69879b0d1875abcc52f0f109768c6bcb170c2c6",
+     "a2_bench": "2d559f6a690d18664887b372b0f62f691b92633ccb850d4c0e682b6651704bd8",
+     "a3_pilot": "f8a11480b95b10e3ef60752990f3b9ae2df14f98f04dd88de1ca66dd95540958"
+    }
+   },
+   "pid": 25956,
+   "argv": [
+    "--stage",
+    "followup",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a3b_followup"
+   ],
+   "started_at": "2026-12-21T13:00:40",
+   "finished_at": "2026-12-21T13:00:59",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null
+  }
+ ]
+}

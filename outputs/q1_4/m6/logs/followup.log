@@ -1,0 +1,17 @@
+2026-12-21T12:26:16 [peak 4094 MB] S2 2M, lr 0.001, decay 1: validation gain 7.771e-3, training gain 9.076e-3, 27 s
+2026-12-21T12:26:44 [peak 4094 MB] S2 2M, lr 0.003, decay 1: validation gain 7.525e-3, training gain 6.537e-3, 27 s
+2026-12-21T12:27:13 [peak 4094 MB] S2 2M, lr 0.001, decay 3: validation gain 7.499e-3, training gain 6.532e-3, 27 s
+2026-12-21T12:27:42 [peak 4094 MB] S2 2M, lr 0.003, decay 3: validation gain 5.867e-3, training gain 4.529e-3, 27 s
+2026-12-21T12:28:01 [peak 4233 MB] S2: S2 2M, lr 0.001, decay 1, development gain 7.673e-3
+2026-12-21T12:28:14 [peak 4317 MB] S2 500k: validation gain 0.214e-3, training gain 7.985e-3, 8 s
+2026-12-21T12:28:31 [peak 4317 MB] S2 1M: validation gain 2.984e-3, training gain 8.889e-3, 14 s
+2026-12-21T12:28:56 [peak 4352 MB] Q2 2M, lr 0.001, decay 1: validation gain 8.173e-3, training gain 11.386e-3, 18 s
+2026-12-21T12:29:14 [peak 4352 MB] Q2 2M, lr 0.003, decay 1: validation gain 9.099e-3, training gain 8.396e-3, 18 s
+2026-12-21T12:29:33 [peak 4352 MB] Q2 2M, lr 0.001, decay 3: validation gain 9.161e-3, training gain 8.655e-3, 18 s
+2026-12-21T12:29:52 [peak 4352 MB] Q2 2M, lr 0.003, decay 3: validation gain 8.452e-3, training gain 6.035e-3, 18 s
+2026-12-21T12:30:08 [peak 4352 MB] Q2: Q2 2M, lr 0.001, decay 3, development gain 9.046e-3
+2026-12-21T12:30:17 [peak 4352 MB] Q2 500k: validation gain 1.998e-3, training gain 12.883e-3, 5 s
+2026-12-21T12:30:27 [peak 4352 MB] Q2 1M: validation gain 6.835e-3, training gain 10.368e-3, 9 s
+2026-12-21T12:30:59 [peak 4352 MB] R2 2M, lr 0.001, decay 1: validation gain -0.082e-3, training gain 0.020e-3, 27 s
+2026-12-21T12:31:28 [peak 4352 MB] R2 2M, lr 0.003, decay 1: validation gain -0.038e-3, training gain 0.002e-3, 27 s
+2026-12-21T12:31:40 [peak 4352 MB] R2: R2 2M, lr 0.003, decay 1, development gain -0.071e-3

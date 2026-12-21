@@ -81,7 +81,7 @@ RUNS = {
     "R 1M, fp32": Run(RESIDUAL, "attention", 1_000_000, {"precision": "fp32"}),
 }
 BASE = Schedule(lr=1e-3, epochs=8, weight_decay=0.1)
-FOLLOWUP = {"S2": (STANDALONE, "attention", 4, True), "Q2": (STANDALONE, "pairs", 4, True), "R2": (RESIDUAL, "attention", 2, False)}
+FOLLOWUP = {"S4": (STANDALONE, "attention", 4, True), "SP4": (STANDALONE, "pairs", 4, True), "R4": (RESIDUAL, "attention", 2, False)}
 FOLLOWUP_GRID = ((1e-3, 1.0), (3e-3, 1.0), (1e-3, 3.0), (3e-3, 3.0))
 FOLLOWUP_EPOCHS, DEVELOPMENT_GAMES = 4, 500_000
 
@@ -315,21 +315,24 @@ def smoke_data(data: q14.Data) -> q14.Data:
 
 
 def gpu_stage(out: Path, data: q14.Data, args, watchdog: m5_guard.Watchdog, log) -> dict:
-    """The benchmark or the pilots. Work whose stored result is current is not repeated and takes no GPU time."""
+    """The benchmark, the pilots or the follow-up. Work whose stored result is current is not repeated and takes no GPU time. Its
+    record keeps, under "computed", the readings and hard checks of the run that did the work."""
+    record = out / f"{args.stage}.json"
+    before = json.loads(record.read_text(encoding="utf-8")) if record.exists() else None
+    computed = {"computed": before.get("computed", {**before["run"], "hard": before["hard"]})} if before else {}
     bench = json.loads((out / "bench.json").read_text(encoding="utf-8")) if (out / "bench.json").exists() else None
     if args.stage == "bench" and bench and bench["network_code"] == network_code():
-        return {**bench, "hard": []}
-    if args.stage == "followup" and (out / "followup.json").exists():
-        old = json.loads((out / "followup.json").read_text(encoding="utf-8"))
-        runs = {n: Run(**x["run"]) for n, x in old["runs"].items()}
-        if not old["stopped"] and all(f.stored() for f in planned(out, data, args.smoke, runs)):
-            return {**old, "hard": []}
+        return {**bench, **computed, "hard": []}
+    if args.stage == "followup" and before and not before["stopped"]:
+        if all(f.stored() for f in planned(out, data, args.smoke, {n: Run(**x["run"]) for n, x in before["runs"].items()})):
+            return {**before, **computed, "hard": []}
     meter, r, stopped = m6_torch.Meter(OUT / "gpu_budget.json", GPU_BUDGET, f"{args.stage}{' (smoke)' if args.smoke else ''}"), None, None
 
     def poll() -> None:
         watchdog.poll()
         meter.check()
-    if args.stage != "pilot" or not all(f.stored() for f in planned(out, data, args.smoke, RUNS)):
+    fresh = args.stage != "pilot" or not all(f.stored() for f in planned(out, data, args.smoke, RUNS))
+    if fresh:
         try:
             with meter:
                 m6_torch.setup("cuda")
@@ -349,7 +352,7 @@ def gpu_stage(out: Path, data: q14.Data, args, watchdog: m5_guard.Watchdog, log)
     if args.stage != "bench":
         runs = r.pop("runs") if r else RUNS
         r = {**(r or {}), "choice": bench["choice"], "runs": {f.name: x for f in planned(out, data, args.smoke, runs) if (x := f.stored())}, "stopped": stopped, "hard": []}
-    return {**r, "gpu_seconds": {"total": round(meter.used(), 1), "budget": GPU_BUDGET, "sessions": meter.sessions()}}
+    return {**r, **({} if fresh else computed), "gpu_seconds": {"total": round(meter.used(), 1), "budget": GPU_BUDGET, "sessions": meter.sessions()}}
 
 
 def execute(args, out: Path, policy: m5_guard.Policy) -> dict:

@@ -1029,31 +1029,131 @@
   },
   {
    "check": "peak private commit under 4,600 MB (gpu policy, D-121)",
-   "value": 4345,
+   "value": 875,
    "expected": "under 4,600",
    "ok": true
   },
   {
    "check": "peak private working set under 2,600 MB, sampled (gpu policy, D-121)",
-   "value": 2103,
+   "value": 0,
    "expected": "under 2,600",
    "ok": true
   },
   {
    "check": "peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",
-   "value": 1339,
+   "value": 0,
    "expected": "under 3,000",
    "ok": true
   },
   {
    "check": "peak shared GPU memory under 256 MB, sampled (gpu policy, D-121)",
-   "value": 76,
+   "value": 0,
    "expected": "under 256",
    "ok": true
   }
  ],
+ "computed": {
+  "stage": "pilot",
+  "device": "cuda",
+  "smoke": false,
+  "seconds": 923.7,
+  "memory": {
+   "peak_working_set_mb": 2334,
+   "peak_private_mb": 4345
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 83,
+   "complete_gpu_samples": 15,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "gpu",
+    "private_commit_mb": 4600,
+    "private_ws_mb": 2600,
+    "gpu_dedicated_mb": 3000,
+    "gpu_shared_mb": 256,
+    "device_free_mb": 2000,
+    "start_available_mb": 5000,
+    "run_available_mb": 3000
+   },
+   "peak": {
+    "private_working_set_mb": 2103,
+    "gpu_dedicated_mb": 1339,
+    "gpu_shared_mb": 76
+   },
+   "lowest_available_mb": 5498,
+   "last": {
+    "t": 317154.4,
+    "private_mb": 3822,
+    "peak_private_mb": 4226,
+    "working_set_mb": 1719,
+    "peak_working_set_mb": 2334,
+    "private_working_set_mb": 1418,
+    "system_available_mb": 6227,
+    "system_total_mb": 16253,
+    "system_commit_limit_mb": 26493,
+    "system_commit_mb": 16708,
+    "gpu": {
+     "dedicated_mb": 1339,
+     "shared_mb": 76
+    },
+    "device_free_mb": 10009
+   }
+  },
+  "commit": "3868ce699644b21570633aade623f3d302447ed2",
+  "code": {
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "ccc541db1fd4c1735365ad62e868b77d4644c1e9ff95708f553cebcfd3e4eb3e",
+   "scripts/q1_4/m6_eval.py": "d07b6db7d02dbc68c7bae9a398f5e4efde3d518c78bc7cfbecd2764a7a719fd1"
+  },
+  "hard": [
+   {
+    "check": "arrays whose SHA-256 differs from the P0 manifest",
+    "value": [],
+    "expected": [],
+    "ok": true
+   },
+   {
+    "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+    "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+    "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+    "ok": true
+   },
+   {
+    "check": "test-fold games among the rows read for blue_win",
+    "value": 0,
+    "expected": 0,
+    "ok": true
+   },
+   {
+    "check": "peak private commit under 4,600 MB (gpu policy, D-121)",
+    "value": 4345,
+    "expected": "under 4,600",
+    "ok": true
+   },
+   {
+    "check": "peak private working set under 2,600 MB, sampled (gpu policy, D-121)",
+    "value": 2103,
+    "expected": "under 2,600",
+    "ok": true
+   },
+   {
+    "check": "peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",
+    "value": 1339,
+    "expected": "under 3,000",
+    "ok": true
+   },
+   {
+    "check": "peak shared GPU memory under 256 MB, sampled (gpu policy, D-121)",
+    "value": 76,
+    "expected": "under 256",
+    "ok": true
+   }
+  ]
+ },
  "gpu_seconds": {
-  "total": 1309.0,
+  "total": 1688.3,
   "budget": 1800.0,
   "sessions": [
    {
@@ -1127,6 +1227,24 @@
     "started": "2026-12-21T11:54:24",
     "seconds": 879.8,
     "closed": true
+   },
+   {
+    "what": "followup (smoke)",
+    "started": "2026-12-21T12:20:41",
+    "seconds": 9.0,
+    "closed": true
+   },
+   {
+    "what": "followup",
+    "started": "2026-12-21T12:25:34",
+    "seconds": 365.7,
+    "closed": true
+   },
+   {
+    "what": "CUDA tests",
+    "started": "2026-12-21T13:23:17",
+    "seconds": 4.6,
+    "closed": true
    }
   ]
  },
@@ -1134,15 +1252,15 @@
   "stage": "pilot",
   "device": "cuda",
   "smoke": false,
-  "seconds": 923.7,
+  "seconds": 43.8,
   "memory": {
-   "peak_working_set_mb": 2334,
-   "peak_private_mb": 4345
+   "peak_working_set_mb": 932,
+   "peak_private_mb": 875
   },
   "watchdog": {
    "enforced": true,
-   "complete_samples": 83,
-   "complete_gpu_samples": 15,
+   "complete_samples": 0,
+   "complete_gpu_samples": 0,
    "missing_reading_retries": 0,
    "policy": {
     "name": "gpu",
@@ -1155,35 +1273,19 @@
     "run_available_mb": 3000
    },
    "peak": {
-    "private_working_set_mb": 2103,
-    "gpu_dedicated_mb": 1339,
-    "gpu_shared_mb": 76
+    "private_working_set_mb": 0,
+    "gpu_dedicated_mb": 0,
+    "gpu_shared_mb": 0
    },
-   "lowest_available_mb": 5498,
-   "last": {
-    "t": 317154.4,
-    "private_mb": 3822,
-    "peak_private_mb": 4226,
-    "working_set_mb": 1719,
-    "peak_working_set_mb": 2334,
-    "private_working_set_mb": 1418,
-    "system_available_mb": 6227,
-    "system_total_mb": 16253,
-    "system_commit_limit_mb": 26493,
-    "system_commit_mb": 16708,
-    "gpu": {
-     "dedicated_mb": 1339,
-     "shared_mb": 76
-    },
-    "device_free_mb": 10009
-   }
+   "lowest_available_mb": null,
+   "last": null
   },
-  "commit": "3868ce699644b21570633aade623f3d302447ed2",
+  "commit": "d001bd3aa9811d57a1e4d66877581ec090d84342",
   "code": {
    "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
    "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
-   "scripts/q1_4/m6.py": "ccc541db1fd4c1735365ad62e868b77d4644c1e9ff95708f553cebcfd3e4eb3e",
-   "scripts/q1_4/m6_eval.py": "d07b6db7d02dbc68c7bae9a398f5e4efde3d518c78bc7cfbecd2764a7a719fd1"
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3"
   }
  }
 }

@@ -43,3 +43,5 @@ outputs/models/**/*.u32
 outputs/q1_4/m6/fits/
 outputs/q1_4/m6/offsets.npz
 outputs/q1_4/m6/smoke/
+outputs/q1_4/m6/logs/queue.log
+outputs/q1_4/m6/logs/a45.log

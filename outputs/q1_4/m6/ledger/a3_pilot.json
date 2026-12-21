@@ -3,7 +3,7 @@
  "state": "completed",
  "fingerprint": {
   "entry_sha256": "ade6007cbea2a521c17ba03f37654050b198515c25ccb22a251ea54e57063a0d",
-  "code_sha256": "7550fac10d43acc1c08541d4b0eea6c3b16bf21d55d71f19ea9afd108afe86c7",
+  "code_sha256": "bde6c02200687a74aa76b810f70ef8f72294c1fe0279b0ce8a95064ad72e7806",
   "data": {
    "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
    "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
@@ -13,11 +13,11 @@
    "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
   },
   "requires": {
-   "a1_offsets": "956c065dd336043ebc08f4d7a368afcaf929c7fc3cea07385e54cfe47ad6f91d",
-   "a2_bench": "a4ece7ae6201ec8b44a4dbefab62d47f56e753d30c08dac93d8637d48ef88e1b"
+   "a1_offsets": "aec9d0d7e00530e889dd2e5b90ae7c2365c1b9dd3ffc983f5c1f0341f08dec16",
+   "a2_bench": "82eaa4a10ca59ff853452286fe69d20e43a5ef5d183aad45d183269389f39089"
   }
  },
- "pid": 21868,
+ "pid": 3376,
  "argv": [
   "--stage",
   "pilot",
@@ -28,10 +28,155 @@
   "--experiment",
   "a3_pilot"
  ],
- "started_at": "2026-12-21T11:54:01",
- "finished_at": "2026-12-21T12:09:25",
+ "started_at": "2026-12-21T13:25:31",
+ "finished_at": "2026-12-21T13:26:15",
  "exit_code": 0,
  "failed_checks": [],
  "reason": null,
- "history": []
+ "history": [
+  {
+   "id": "a3_pilot",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "ade6007cbea2a521c17ba03f37654050b198515c25ccb22a251ea54e57063a0d",
+    "code_sha256": "7550fac10d43acc1c08541d4b0eea6c3b16bf21d55d71f19ea9afd108afe86c7",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "956c065dd336043ebc08f4d7a368afcaf929c7fc3cea07385e54cfe47ad6f91d",
+     "a2_bench": "a4ece7ae6201ec8b44a4dbefab62d47f56e753d30c08dac93d8637d48ef88e1b"
+    }
+   },
+   "pid": 21868,
+   "argv": [
+    "--stage",
+    "pilot",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a3_pilot"
+   ],
+   "started_at": "2026-12-21T11:54:01",
+   "finished_at": "2026-12-21T12:09:25",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null
+  },
+  {
+   "id": "a3_pilot",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "ade6007cbea2a521c17ba03f37654050b198515c25ccb22a251ea54e57063a0d",
+    "code_sha256": "faee47f86167c5b40fc3b9f0121817400ed6395c53522dbb0d5fe8eb3fa42a6b",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "bc04cbf7c45ee7277981a51563e3f916cdf849ea4a9047a82060a6fd794bb1a6",
+     "a2_bench": "2e54594d955f50d6c0790969fea37b36568882b644906c42a42956c368c97809"
+    }
+   },
+   "pid": 26956,
+   "argv": [
+    "--stage",
+    "pilot",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a3_pilot"
+   ],
+   "started_at": "2026-12-21T12:24:47",
+   "finished_at": "2026-12-21T12:25:31",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null
+  },
+  {
+   "id": "a3_pilot",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "ade6007cbea2a521c17ba03f37654050b198515c25ccb22a251ea54e57063a0d",
+    "code_sha256": "27151bc926afdb736fa13a4fd852496ba0a1c907c582f9ecbecf488057d37598",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "0b8d8422d7f172f12fd74b7007609db55c43afbee7341353b6ba331ee490fca4",
+     "a2_bench": "27f90ebfd67b8be8440f092dfd1e525a27b5204c5339894e23311e9b5b79e53f"
+    }
+   },
+   "pid": 12864,
+   "argv": [
+    "--stage",
+    "pilot",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a3_pilot"
+   ],
+   "started_at": "2026-12-21T12:35:35",
+   "finished_at": "2026-12-21T12:36:23",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null
+  },
+  {
+   "id": "a3_pilot",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "ade6007cbea2a521c17ba03f37654050b198515c25ccb22a251ea54e57063a0d",
+    "code_sha256": "cb9461778650bbcd6b29c05d4c64bb47999a9c5043edc10c3cbd3e8708536db2",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "1107a25a5f0db86d910663b4c69879b0d1875abcc52f0f109768c6bcb170c2c6",
+     "a2_bench": "2d559f6a690d18664887b372b0f62f691b92633ccb850d4c0e682b6651704bd8"
+    }
+   },
+   "pid": 25932,
+   "argv": [
+    "--stage",
+    "pilot",
+    "--device",
+    "cuda",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a3_pilot"
+   ],
+   "started_at": "2026-12-21T12:59:54",
+   "finished_at": "2026-12-21T13:00:39",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null
+  }
+ ]
 }

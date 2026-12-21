@@ -12,6 +12,8 @@
   "scripts/q1_4/m5_t_split.py",
   "scripts/q1_4/m5_d.py",
   "scripts/q1_4/logistic.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_3/counting.py",
   "src/champion_labels.py",
   "src/evaluation.py",
   "src/logistic.py",

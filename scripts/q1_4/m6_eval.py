@@ -9,10 +9,11 @@ from typing import NamedTuple
 
 import numpy as np
 
+from scripts.q1_3 import counting
 from scripts.q1_3.benchmark import est, nll
 from scripts.q1_3.splits import check
 from scripts.q1_4 import logistic as q14
-from scripts.q1_4 import m5_d, m5_engine, m5_t_eval, tune
+from scripts.q1_4 import m5_d, m5_engine, m5_t_eval, pooled, tune
 from src import logistic, lowrank, splits, transformer
 from src.engine import artifact
 from src.evaluation import EPSILON, Stat, combine, mean, sigmoid, subset_mean
@@ -24,12 +25,15 @@ SAMPLE_GAMES, MATCHED_GAMES, FULL_GAMES = 2_000_000, 500_000, 8_013_207
 ENGINE_LOSS = 0.681337
 GROWTH = 1.5
 CURVES = {"R": ("R 500k", "R 1M", "R 2M"), "S": ("S 500k", "S 1M", "S 2M")}
-FAMILIES = ("S2", "Q2", "R2")
+FAMILIES = ("S4", "SP4", "R4")
 SEEDS = {"R 2M, both seeds": ("R 2M", "R 2M, seed 2")}
 CONTRASTS = (("R 1M", "P 1M"), ("R 2M", "P 2M"), ("R 2M, seed 2", "P 2M, seed 2"), ("R 2M, seed 2", "R 2M"), ("R 2M, in-sample offset", "R 2M"),
              ("R 2M, lr / 3", "R 2M"), ("R 2M, lr x 3", "R 2M"), ("R 2M, decay x 10", "R 2M"), ("S 2M, lr x 3", "S 2M"), ("S 2M, decay x 10", "S 2M"),
              ("R 1M, fp32", "R 1M"), ("S 500k, scaled", "M5.2F 500k, scaled"),
-             ("S2 500k, scaled", "M5.2F 500k, scaled"), ("Q2 500k, scaled", "M5.2F 500k, scaled"), ("S2 500k", "Q2 500k"), ("S2 1M", "Q2 1M"), ("S2 2M", "Q2 2M"))
+             ("S4 500k, scaled", "M5.2F 500k, scaled"), ("SP4 500k, scaled", "M5.2F 500k, scaled"), ("S4 500k", "SP4 500k"), ("S4 1M", "SP4 1M"), ("S4 2M", "SP4 2M"),
+             ("SP4 500k, scaled", "Pooled counting 500k"), ("SP4 1M, scaled", "Pooled counting 1M"), ("SP4 2M, scaled", "Pooled counting 2M"),
+             ("S4 2M, scaled", "Pooled counting 2M"), *((f"S4 {n}, scaled", f"SP4 {n}, scaled") for n in ("500k", "1M", "2M")), ("S4 2M, blended", "SP4 2M, blended"),
+             ("M5.2F 500k, scaled", "Pooled counting 500k"))
 
 
 def pick(data: q14.Data, games: int) -> np.ndarray:
@@ -93,6 +97,12 @@ def calibration(blocks: np.ndarray, base: np.ndarray, y: np.ndarray) -> dict:
             "blocks": dict(zip(m5_engine.BLOCKS, fitted(x.T)[1:]))}
 
 
+def added_part(blocks: np.ndarray, extra: np.ndarray, base: np.ndarray, y: np.ndarray) -> float:
+    """The multiplier the games put on the engine's gain over the halves, fitted beside a constant and an out-of-fold forecast."""
+    x = np.column_stack([np.ones(len(y)), blocks.sum(1, dtype=np.float64), extra.sum(1, dtype=np.float64)])
+    return m5_t_eval.scales(x, base, y)[2].value
+
+
 class Offsets(NamedTuple):
     """train: the fixed log-odds of every training game by kind. validation: those of the validation games for "engine", "mean of
     halves" and "baseline"."""
@@ -145,9 +155,11 @@ def stage_offsets(out: Path, data: q14.Data, args) -> dict:
     arrays = {RESIDUAL: (base + np.where(side_a, whole["B"], whole["A"])).astype(np.float32), IN_SAMPLE: (base + whole["engine"]).astype(np.float32),
               STANDALONE: base.astype(np.float32), **{f"v {k}": a for k, a in z.items()}}
     np.savez(out / "offsets.npz", **arrays)
-    del blocks, unseen, extra, whole, b, y, v, v_mean
+    extra_v = v["engine"] - v_mean
+    kept_optimism = {"training games": added_part(unseen, extra, b, y), **{f"validation, half {k}": added_part(v[k], extra_v, base_v, va.y) for k in "AB"}}
+    del blocks, unseen, extra, whole, b, y, v, v_mean, extra_v
     behind = est(mean(nll(z["mean of halves"], va.y) - nll(z["engine"], va.y)), data.player)
-    return {"engine": engine.manifest["version"], "calibration": rows, "engine - mean of halves": behind, "offsets_sha256": sha(arrays),
+    return {"engine": engine.manifest["version"], "calibration": rows, "engine - mean of halves": behind, "multiplier on the engine's gain over the halves": kept_optimism, "offsets_sha256": sha(arrays),
             "composition": composition(data, arrays[RESIDUAL].astype(np.float64), z, engine.manifest["champions"]), "hard": []}
 
 
@@ -311,6 +323,15 @@ def matched_m52f(data: q14.Data) -> np.ndarray:
     return draft_part(m["S"], m["T"], va.champ, va.patch).sum(1, dtype=np.float64)
 
 
+def matched_counting(data: q14.Data, games: int) -> np.ndarray:
+    """The pooled counting model (scripts/q1_4/pooled.py) on the nested subsample of this size, its prior chosen on validation. It is
+    the reference for what the same games teach a model that only counts."""
+    rows, tr, va = pick(data, games), data.train, data.validation
+    counts = counting.count(tr.champ[rows], tr.patch[rows], tr.platform[rows], tr.y[rows], data.shape)
+    model, _ = pooled.tune(counts, va.champ, va.patch, va.platform, va.y, q14.PRIORS)
+    return pooled.draft(model, va.champ, va.patch)
+
+
 def stage_evaluate(out: Path, data: q14.Data, args) -> dict:
     offsets, pilot = load_offsets(out), json.loads((out / "pilot.json").read_text(encoding="utf-8"))
     follow = json.loads((out / "followup.json").read_text(encoding="utf-8")) if (out / "followup.json").exists() else {"runs": {}, "development_gains": {}}
@@ -318,6 +339,8 @@ def stage_evaluate(out: Path, data: q14.Data, args) -> dict:
     runs = {**pilot["runs"], **{(f"{n.split()[0]} 2M" if n in chosen.values() else n): r for n, r in follow["runs"].items()}}
     y, player, thin = data.validation.y, data.player, thin_games(data.validation.champ)
     engine, halves, base = (offsets.validation[k] for k in ("engine", "mean of halves", "baseline"))
+    offsets.train.clear()
+    kept = {n for pair in CONTRASTS for n in pair} | {"engine", "engine, known parts scaled"}
     d, known, one, hard, results, gains = engine - base, halves - engine, np.ones(len(y)), [], {}, {}
     loss = {k: nll(z, y).astype(np.float32) for k, z in (("engine", with_constant(engine, y)), ("engine, known parts scaled", blended(engine, [known], y)))}
     if not args.smoke:
@@ -327,7 +350,7 @@ def stage_evaluate(out: Path, data: q14.Data, args) -> dict:
     def effect(name: str, part: str = "f") -> np.ndarray:
         """The network's effect on the validation games ("f") or on its projection sample ("t"), averaged over seeds."""
         return np.mean([np.load(out / "fits" / f"{runs[n]['slug']}.{part}.npy").astype(np.float64) for n in SEEDS.get(name, (name,))], axis=0)
-    curves = {**CURVES, **{f: (f"{f} 500k", f"{f} 1M", f"{f} 2M") for f in ("S2", "Q2")}}
+    curves = {**CURVES, **{f: (f"{f} 500k", f"{f} 1M", f"{f} 2M") for f in ("S4", "SP4")}}
     names = [*runs, *(k for k, members in SEEDS.items() if all(n in runs for n in members))]
     for name in names:
         f, residual = effect(name), runs[SEEDS.get(name, (name,))[0]]["run"]["offset"] != STANDALONE
@@ -351,17 +374,24 @@ def stage_evaluate(out: Path, data: q14.Data, args) -> dict:
         results[name] = row
         if any(name in c for c in curves.values()):
             gains[name] = gain
+        for k in loss.keys() - kept:
+            del loss[k]
     if not args.smoke:
         loss["M5.2F 500k, scaled"] = nll(blended(base, [matched_m52f(data)], y), y).astype(np.float32)
         results["M5.2F 500k, scaled"] = {"log_loss": float(loss["M5.2F 500k, scaled"].mean(dtype=np.float64)), "against engine": est(mean(loss["engine"] - loss["M5.2F 500k, scaled"]), player)}
+        for label, games in (("500k", 500_000), ("1M", 1_000_000), ("2M", 2_000_000)):
+            name = f"Pooled counting {label}"
+            loss[name] = nll(blended(base, [matched_counting(data, games)], y), y).astype(np.float32)
+            results[name] = {"log_loss": float(loss[name].mean(dtype=np.float64)), "against engine": est(mean(loss["engine"] - loss[name]), player)}
     rules = {}
     for family, curve in curves.items():
         if all(n in runs for n in curve) and not args.smoke:
             p = projection(gains[curve[1]], gains[curve[2]], float(np.log2(FULL_GAMES / runs[curve[2]]["train_games"])), player)
             m = results[curve[2]].get("multiplier")
             rules[family] = {"gains": [est(gains[n], player) for n in curve], **p, "multiplier": m, "proceeds": proceeds(p, m)}
-    rest = {n: beyond_pairs(data, engine, known, effect(n, "t"), effect(n)) for n in (*SEEDS, "S2 2M", "R2 2M") if n in names}
+    rest = {n: beyond_pairs(data, engine, known, effect(n, "t"), effect(n)) for n in (*SEEDS, "S4 2M", "R4 2M") if n in names}
     hard += [check(f"{n}: the pair projection converged", r["last_decrease"], "at most 1e-7 of the sum of squares per step", ok=r["converged"]) for n, r in rest.items()]
-    return {"engine_log_loss": float(loss["engine"].mean()), "engine, known parts scaled": est(mean(loss["engine"] - loss["engine, known parts scaled"]), player),
+    baseline_loss = float(nll(with_constant(base, y), y).mean())
+    return {"baseline_log_loss": baseline_loss, "engine_log_loss": float(loss["engine"].mean()), "engine, known parts scaled": est(mean(loss["engine"] - loss["engine, known parts scaled"]), player),
             "results": results, "rules": rules, "beyond pairs": rest, "stopped": pilot.get("stopped"), "chosen": chosen, "hard": hard,
             "paired": {f"{a} - {b}": est(mean(loss[b] - loss[a]), player) for a, b in CONTRASTS if a in loss and b in loss}}

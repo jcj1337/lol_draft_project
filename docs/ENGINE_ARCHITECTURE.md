@@ -84,7 +84,7 @@ What the caller must know:
 
 **Draft state.** Ten slots (side and role), each open or holding a champion, a set of bans, a patch and a server. It rejects duplicates and banned champions when they are entered, so no later layer checks again. The user assigns roles. Guessing enemy roles is a later problem.
 
-**Replacing the model.** Any additive pairwise model is a new artifact and needs no code. A future non-additive model, such as M6, implements the same four methods. `candidates` becomes a batch of 173 full evaluations, and `terms` returns an approximation that says so. The recommendation, API and frontend layers do not change.
+**Replacing the model.** Any additive pairwise model is a new artifact and needs no code. A non-additive model would implement the same four methods. `candidates` would become a batch of 173 full evaluations, and `terms` an approximation that says so. The recommendation, API and frontend layers would not change. M6 found no reason to build one ([`research/Q1.4_M6.md`](research/Q1.4_M6.md), checkpoint A, for review).
 
 ## 3. The artifact
 

@@ -1,0 +1,76 @@
+{
+ "id": "a5_latency",
+ "state": "completed",
+ "fingerprint": {
+  "entry_sha256": "9cc85b819fb6082bf80015b71c3891a89d47c1d04868c61f8a5dc53a2fc81ae9",
+  "code_sha256": "bde6c02200687a74aa76b810f70ef8f72294c1fe0279b0ce8a95064ad72e7806",
+  "data": {
+   "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+   "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+   "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+   "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+   "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+   "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+  },
+  "requires": {
+   "a1_offsets": "aec9d0d7e00530e889dd2e5b90ae7c2365c1b9dd3ffc983f5c1f0341f08dec16",
+   "a2_bench": "82eaa4a10ca59ff853452286fe69d20e43a5ef5d183aad45d183269389f39089",
+   "a3_pilot": "a661dbe758ff1601a09b75acc197a1fea2c74f532ead50e27046ab0d44da84e5",
+   "a3b_followup": "eca3c6f609700652fe9639d1ee4da3ad6b3a6de077fcb6ac5a8378b267021eb4",
+   "a4_evaluate": "e736d177a99199119fed27a41df76c4cdc584ad5250528d3301142c9d06fcaec"
+  }
+ },
+ "pid": 6980,
+ "argv": [
+  "--stage",
+  "latency",
+  "--plan",
+  "scripts\\q1_4\\plans\\m6a.json",
+  "--experiment",
+  "a5_latency"
+ ],
+ "started_at": "2026-12-21T13:42:55",
+ "finished_at": "2026-12-21T13:43:07",
+ "exit_code": 0,
+ "failed_checks": [],
+ "reason": null,
+ "history": [
+  {
+   "id": "a5_latency",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "9cc85b819fb6082bf80015b71c3891a89d47c1d04868c61f8a5dc53a2fc81ae9",
+    "code_sha256": "cb9461778650bbcd6b29c05d4c64bb47999a9c5043edc10c3cbd3e8708536db2",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {
+     "a1_offsets": "1107a25a5f0db86d910663b4c69879b0d1875abcc52f0f109768c6bcb170c2c6",
+     "a2_bench": "2d559f6a690d18664887b372b0f62f691b92633ccb850d4c0e682b6651704bd8",
+     "a3_pilot": "f8a11480b95b10e3ef60752990f3b9ae2df14f98f04dd88de1ca66dd95540958",
+     "a3b_followup": "f0b377e15413c45396ed22af1e08a993259652be53c053bbaa9c9403e3382684",
+     "a4_evaluate": "d20bec0d0a56b0a36952519a0ec29a94b2284d6b01777e3ca0aa5f4af38b6573"
+    }
+   },
+   "pid": 13352,
+   "argv": [
+    "--stage",
+    "latency",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a5_latency"
+   ],
+   "started_at": "2026-12-21T13:17:16",
+   "finished_at": "2026-12-21T13:17:28",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null
+  }
+ ]
+}

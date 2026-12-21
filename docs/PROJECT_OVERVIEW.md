@@ -118,6 +118,13 @@ M5T, the targeted hybrid study ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md), 
 
 The engine loads M5.2F without its residual part and with a constant on the baseline (D-153). [`scripts/q1_4/m5_engine.py`](../scripts/q1_4/m5_engine.py) explains the blue-side offset, builds that artifact from M5.2F's, checks it and names it in `outputs/models/index.json`. Its record and report are in `outputs/q1_4/m5/engine/`, and the write-up is [`research/Q1.4_engine_model.md`](research/Q1.4_engine_model.md).
 
+M6, the transformer study ([`research/Q1.4_M6.md`](research/Q1.4_M6.md), D-158), stands at checkpoint A. It has trained nothing at full scale and changes nothing in the engine:
+
+- [`src/transformer.py`](../src/transformer.py) holds the networks, their parameters and a numpy forward pass, without torch. One mixer is attention, the other is limited to pairs of champions.
+- [`scripts/q1_4/m6_torch.py`](../scripts/q1_4/m6_torch.py) is the torch pass and training loop, with checkpoints that resume to the same bits, and the meter that limits GPU time across processes.
+- [`scripts/q1_4/m6.py`](../scripts/q1_4/m6.py) lists every fit and runs the stages. [`scripts/q1_4/m6_eval.py`](../scripts/q1_4/m6_eval.py) holds the statistics, and [`scripts/q1_4/m6_report.py`](../scripts/q1_4/m6_report.py) renders the records in `outputs/q1_4/m6/`.
+- [`scripts/q1_4/plans/m6a.json`](../scripts/q1_4/plans/m6a.json) is its plan. The fits and offsets are git-ignored.
+
 The engine's first code is in [`src/engine/`](../src/engine/) and imports only numpy and the standard library. [`artifact.py`](../src/engine/artifact.py) saves, loads and checks a versioned value-model artifact. [`value.py`](../src/engine/value.py) answers questions from one: a draft's log-odds, every candidate for an open slot, the additive breakdown and the support counts. [`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md) describes both.
 
 The results are in [`research/Q1.4.md`](research/Q1.4.md) (final report). On the validation fold, LR3 improves on the side-and-server baseline by 11.05 × 10⁻³ nats, against 10.62 for the pooled control and 8.61 for `count_pairs`. Every model selected the empirical-Bayes strength penalty and half the empirical-Bayes interaction penalties. These are validation numbers from models tuned on the same games; stage 1.5 takes the frozen test-fold look. In M5T, M5.2F reaches 11.59 after calibration, against 11.07 for calibrated LR3 ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md), report).
@@ -172,6 +179,8 @@ py -3.13 -m venv .venv
 | Stage 1.4, M5T: the residual part's pieces and the League lookups, after the plan has run (15 seconds, 0.9 GB, fits nothing) | `$env:OPENBLAS_NUM_THREADS = "1"; .venv\Scripts\python -m scripts.q1_4.m5_t_split` |
 | Stage 1.4, M5T: the report and figures from the records (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.m5_t_report` |
 | Stage 1.4: the blue-side offset and the engine's model, after the M5T plan (2 minutes, 1.2 GB, no model fit; `--report` rewrites the report in seconds) | `$env:OPENBLAS_NUM_THREADS = "1"; .venv\Scripts\python -m scripts.q1_4.m5_engine` |
+| Stage 1.4, M6 checkpoint A: every stage in order; stored fits are reused and take no GPU time (about 25 minutes on the CPU, and 28 on the GPU from scratch) | `$env:OPENBLAS_NUM_THREADS = "1"; $env:PYTHONHASHSEED = "0"; .venv\Scripts\python -m scripts.q1_4.m5_queue --plan scripts/q1_4/plans/m6a.json` |
+| Stage 1.4, M6: the report and figure from the records (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.m6 --stage report` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
 
@@ -190,6 +199,7 @@ py -3.13 -m venv .venv
 | `scripts/p0/` | Build, verify and audit the P0 arrays, and print one game. The P0 manifest records the hash of `build.py`. |
 | `scripts/q1_2/` | Write the Q1 selection manifest. |
 | `scripts/q1_3/` | Write the split manifest and coverage report, run the synthetic validations, and the counting benchmark with its exact leave-ten-players-out evaluation (§4). |
+| `src/transformer.py` | M6's draft networks in numpy (§5). |
 | `src/logistic.py`, `src/lowrank.py`, `scripts/q1_4/` | Stage 1.4's models: the LR encoding and objective, the pooled control, the benchmark, tuning, evaluation and reports, M5.0's diagnostics, and M5's low-rank and hybrid models with their harness (§5). |
 | `scripts/feasibility_audit/` | The read-only extraction and the analyses behind the feasibility study. |
 | `tests/` | Unit and integration tests on synthetic data, local-only checks against the real data, and the check that active code never imports `legacy/` ([`CI.md`](CI.md)). |
@@ -198,7 +208,7 @@ py -3.13 -m venv .venv
 | `data/collector/` | The fixed dataset `drafts.sqlite` (read-only), the collector log and old CSV exports. Git-ignored. |
 | `data/arrays/` | The P0 arrays and their manifest. Git-ignored. |
 | `docs/` | The product vision, the roadmap, the engine architecture, this overview, the frozen feasibility study, the CI guide, and `research/`, which holds one brief and report per stage. |
-| `.github/workflows/ci.yml`, `requirements-ci.txt` | Continuous integration and the packages it installs. |
+| `.github/workflows/ci.yml`, `requirements-ci.txt`, `requirements-ci-torch.txt` | Continuous integration and the packages its two jobs install. |
 | `.claude/skills/verify-lol-draft/` | Drives the command-line tools end to end against scratch data. |
 | `legacy/` | Archived v1 and v2 models and the retired collector ([`legacy/README.md`](../legacy/README.md)). Active code never imports it. |
 
