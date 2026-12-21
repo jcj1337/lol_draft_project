@@ -539,12 +539,17 @@ class Study:
             problem = m5.train_problem(self.sc.s, spec)
             f_cpu = lowrank.objective(spec, lowrank.cpu_pass(problem, self.sc.s.base.threads), phi)[0]
             rel = abs(f_cpu - r["f"]) / abs(f_cpu)
-            gpu = self._device or m5_torch.DevicePass(problem, "cuda")
-            cmp = m5.gpu_compare(problem, {"final": lowrank.theta(spec, phi)}, self.sc.s.base.threads, gpu=gpu)
+            created = self._device is None
+            if created:
+                self._device = m5_torch.DevicePass(problem, "cuda")
+            cmp = m5.gpu_compare(problem, {"final": lowrank.theta(spec, phi)}, self.sc.s.base.threads, gpu=self._device)
             out["cpu_rescore"] = {"f_cpu": f_cpu, "f_gpu": r["f"], "relative": rel, "gpu_compare": cmp}
             checks.append(check(f"{name}: GPU fit's F rescored on the CPU, relative difference", rel, f"at most {m5.GPU_F_TOLERANCE:g}",
                                 ok=rel <= m5.GPU_F_TOLERANCE))
             checks += [{**c, "check": f"{name}: {c['check']}"} for c in m5.gpu_checks(cmp)]
+            if created or certify:
+                # The certificate runs on the CPU. Windows charges GPU memory, torch's cache included, to the process's commit.
+                self.release()
         if certify:
             cert = lowrank.certify(spec, phi, m5.train_problem(self.sc.s, spec), self.sc.s.base.threads, poll=m5._poll)
             out["certify"] = m5.certificate_summary(cert)

@@ -9,13 +9,14 @@ import os
 import tempfile
 import types
 import unittest
+import weakref
 from pathlib import Path
 from unittest import mock
 
 import numpy as np
 
 from scripts.q1_4 import logistic as q14
-from scripts.q1_4 import m5, m5_d, m5_guard, m5_t, m5_t_eval, tune
+from scripts.q1_4 import m5, m5_d, m5_guard, m5_t, m5_t_eval, m5_torch, tune
 from src import logistic, lowrank
 from src.engine import artifact, value
 from src.evaluation import calibration, sigmoid
@@ -107,17 +108,40 @@ class CrossCap(unittest.TestCase):
                 check(bad)
 
 
-class VerifyOrder(unittest.TestCase):
-    def test_a_replayed_gpu_fit_uploads_its_games_before_the_cpu_rescoring(self):
+class VerifyMemory(unittest.TestCase):
+    """Windows charges GPU memory to the process, so no device copy or cached block may outlive its use (D-121)."""
+
+    def certified(self, held: bool) -> list[tuple[bool, int]]:
+        """(whether the device copy was alive, how often the cache had been emptied) when the certificate ran, for a study
+        that already holds its games on the device (a fresh fit) or does not (a replay)."""
         _, s, ref = shared()
+        s = s._replace(mu_eb=np.ones(len(GROUPS)))
         cx = types.SimpleNamespace(log=lambda *_: None, gpu=True, hard=[], scopes={})
-        st = m5_t.HybridStudy(cx, m5_d.Scope("full", s._replace(mu_eb=np.ones(len(GROUPS))), ref, None, "full", {}), True, compute=False)
-        calls = []
-        with mock.patch.object(m5_d.Study, "data_pass", lambda self, spec: calls.append("upload")), \
-                mock.patch.object(m5_d.Study, "verify", lambda self, *a: calls.append(("rescore", *a[2:])) or {}):
-            st.verify(hybrid(), None, {"device": "cuda"}, "x", certify=True, allow_cap=False)
-            st.verify(hybrid(), None, {"device": "cpu"}, "y", certify=False, allow_cap=True, hard=False)
-        self.assertEqual(calls, ["upload", ("rescore", {"device": "cuda"}, "x", True, False, True), ("rescore", {"device": "cpu"}, "y", False, True, False)])
+        st = m5_t.HybridStudy(cx, m5_d.Scope("full", s, ref, None, "full", {}), True, compute=False)
+        cfg, copies, emptied, seen = hybrid(), [], [], []
+
+        class Device:
+            torch = types.SimpleNamespace(cuda=types.SimpleNamespace(empty_cache=lambda: emptied.append(1)))
+
+            def __init__(self, *_):
+                copies.append(weakref.ref(self))
+        phi = m5.spectral_start(st.spec(cfg), ref)[0]
+        f = lowrank.objective(st.spec(cfg), lowrank.cpu_pass(m5.train_problem(s, st.spec(cfg)), 1), phi)[0]
+        record, real = {"device": "cuda", "f": f, "status": 0, "restart": {"ok": True, "validation_change": 0.0}}, lowrank.certify
+        with mock.patch.object(m5_torch, "DevicePass", Device), mock.patch.object(m5, "gpu_compare", lambda *a, **k: {}), \
+                mock.patch.object(m5, "gpu_checks", lambda c: []), \
+                mock.patch.object(lowrank, "certify", lambda *a, **k: seen.append((copies[0]() is not None, len(emptied))) or real(*a, **k)):
+            if held:
+                st._device = Device()
+            st.verify(cfg, phi, record, "x", certify=True, allow_cap=False)
+        self.assertEqual(len(copies), 1, "one copy of the games")
+        return seen
+
+    def test_a_fresh_fit_releases_its_copy_before_the_certificate(self):
+        self.assertEqual(self.certified(held=True), [(False, 1)])
+
+    def test_a_replay_releases_the_copy_it_made_before_the_certificate(self):
+        self.assertEqual(self.certified(held=False), [(False, 1)])
 
 
 class Scales(unittest.TestCase):
@@ -401,7 +425,6 @@ class EndToEnd(unittest.TestCase):
 
     def test_one_half_fold_is_in_memory_at_a_time(self):
         import gc
-        import weakref
         cx = types.SimpleNamespace(scopes={})
         alive, seen = [], []
 
