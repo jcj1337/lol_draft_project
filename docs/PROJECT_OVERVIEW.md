@@ -116,6 +116,8 @@ M5T, the targeted hybrid study ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md), 
 - [`scripts/q1_4/m5_t_split.py`](../scripts/q1_4/m5_t_split.py) takes the residual part apart and looks up the League examples, from stored fits, the exported model and the validation fold.
 - [`scripts/q1_4/m5_t_report.py`](../scripts/q1_4/m5_t_report.py) writes `outputs/q1_4/m5/t/report.md` and the figures from the records, and reads no data.
 
+The engine loads M5.2F without its residual part and with a constant on the baseline (D-153). [`scripts/q1_4/m5_engine.py`](../scripts/q1_4/m5_engine.py) explains the blue-side offset, builds that artifact from M5.2F's, checks it and names it in `outputs/models/index.json`. Its record and report are in `outputs/q1_4/m5/engine/`, and the write-up is [`research/Q1.4_engine_model.md`](research/Q1.4_engine_model.md).
+
 The engine's first code is in [`src/engine/`](../src/engine/) and imports only numpy and the standard library. [`artifact.py`](../src/engine/artifact.py) saves, loads and checks a versioned value-model artifact. [`value.py`](../src/engine/value.py) answers questions from one: a draft's log-odds, every candidate for an open slot, the additive breakdown and the support counts. [`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md) describes both.
 
 The results are in [`research/Q1.4.md`](research/Q1.4.md) (final report). On the validation fold, LR3 improves on the side-and-server baseline by 11.05 × 10⁻³ nats, against 10.62 for the pooled control and 8.61 for `count_pairs`. Every model selected the empirical-Bayes strength penalty and half the empirical-Bayes interaction penalties. These are validation numbers from models tuned on the same games; stage 1.5 takes the frozen test-fold look. In M5T, M5.2F reaches 11.59 after calibration, against 11.07 for calibrated LR3 ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md), report).
@@ -169,6 +171,7 @@ py -3.13 -m venv .venv
 | Stage 1.4, M5T: the whole targeted study, resumable, with `--status`, `--pause` and `--gpu-check` as in checkpoint D | `$env:OPENBLAS_NUM_THREADS = "1"; .venv\Scripts\python -m scripts.q1_4.m5_queue --plan scripts/q1_4/plans/t.json --resume` |
 | Stage 1.4, M5T: the residual part's pieces and the League lookups, after the plan has run (15 seconds, 0.9 GB, fits nothing) | `$env:OPENBLAS_NUM_THREADS = "1"; .venv\Scripts\python -m scripts.q1_4.m5_t_split` |
 | Stage 1.4, M5T: the report and figures from the records (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.m5_t_report` |
+| Stage 1.4: the blue-side offset and the engine's model, after the M5T plan (2 minutes, 1.2 GB, no model fit; `--report` rewrites the report in seconds) | `$env:OPENBLAS_NUM_THREADS = "1"; .venv\Scripts\python -m scripts.q1_4.m5_engine` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
 

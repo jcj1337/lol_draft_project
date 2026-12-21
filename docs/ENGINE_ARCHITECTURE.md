@@ -4,7 +4,7 @@
 
 ## Summary
 
-1. Every pairwise model we have (LR3, M5.1, M5.2 and M5.2F) exports to the same artifact: one strength table and 25 pair tables, 752,550 numbers, 3 MB. The engine changes model by changing a version string. It loads M5.2F today, with LR3 as the fallback (D-148).
+1. Every pairwise model we have (LR3, M5.1, M5.2 and M5.2F) exports to the same artifact: one strength table and 25 pair tables, 752,550 numbers, 3 MB. The engine changes model by changing a version string. It loads `m52f-shared-1619-1623-0bdbd875` today, M5.2F without its residual part and with a baseline constant, with LR3 as the fallback (D-153). That model is provisional until the acceptance look (OD-58).
 2. Scoring all 173 champions for a slot takes 0.03 ms. Speed does not limit the design, and the whole engine could later run in a browser with no server.
 3. A partial draft has a simple first answer. Score the visible picks in the gauge we already use, where an average open slot contributes almost nothing.
 4. Predicting a partial draft and advising a pick are different problems. The first can be tested on our data. The second needs assumptions about players that the data cannot check.
@@ -93,21 +93,21 @@ One folder per version, `outputs/models/<version>/`. [`src/engine/artifact.py`](
 | File | Content | Size |
 |---|---|---|
 | `strength.f32` | (5 patches, 5 roles, 173 champions) | 17 KB |
-| `pairs.f32` | (25 role pairs, 173, 173), equal to `L + R` for a hybrid. A lane is stored as the full antisymmetric matrix. | 3.0 MB |
+| `pairs.f32` | (25 role pairs, 173, 173), equal to `L + R` for a hybrid, and to `L` alone for the engine's model. A lane is stored as the full antisymmetric matrix. | 3.0 MB |
 | `support.u32` | Training games behind each pair cell | 3.0 MB |
 | `strength_support.u32` | Training games behind each strength. Divided by its role's total, it is the pick frequency. | 17 KB |
-| `shared.f32` | `L` alone, for M5.2F only | 3.0 MB |
+| `shared.f32` | `L` alone, in the original M5.2F artifact only | 3.0 MB |
 | `vectors.json` | 200 drafts with the log-odds the training code gave them, and no players or results. A second implementation, such as one in a browser, can check itself against them. | 15 KB |
 | `manifest.json` | Version, model kind, champion, role, patch and server tables, side-and-server baseline, calibration slope, penalties, dataset and training hashes, code commit, configuration, validation metrics, and the SHA-256 of every file and of the manifest itself | 25 KB |
 
 - **Export is parity-checked.** 10,000 validation drafts must give the training code's probability within 10⁻⁶.
 - **Loading refuses a damaged folder.** `load()` checks every hash and shape, that all values are finite, and that lane tables are antisymmetric.
 - **A version is never overwritten.** Its name ends in a hash of the coefficients and the slope. Saving the same content again returns the existing folder, and other content under the same name raises an error.
-- **Calibration is a number beside the tables.** The slope multiplies strengths and pairs, never the baseline.
+- **Calibration is two numbers beside the tables.** The slope multiplies strengths and pairs, never the baseline. The engine's model has slope 1. Its constant, 0.0150, is already added to `baseline.log_odds_by_server`, so a reader needs no extra step. The manifest also keeps the constant and the empirical values. The constant turns "blue's win rate over average drafts" into "blue's win rate for even drafts" ([why](research/Q1.4_engine_model.md#1-the-blue-side-offset)).
 - **Tables are stored in the pick-weighted gauge** (`logistic.gauge_fix`). It changes no forecast, and §6 and §7 depend on it.
 - **Strengths are separate from pair tables.** Strength is 4,325 numbers per patch set. Pair tables are pooled across patches and change more slowly (hypothesis). A later update could refresh strengths alone.
 
-To rebuild the artifacts, run the `t_export` stage of [`plans/t.json`](../scripts/q1_4/plans/t.json).
+To rebuild the artifacts, run the `t_export` stage of [`plans/t.json`](../scripts/q1_4/plans/t.json), then `python -m scripts.q1_4.m5_engine`. The order matters, because both write `index.json` and the second names the engine's model.
 
 ## 4. Incremental scoring
 
@@ -180,13 +180,13 @@ $$P(\text{win} \mid V) = \sum_{c_O} \pi(c_O \mid V)\;\sigma\big(\eta(V, c_O)\big
 
 $$\eta(V, c_O) = \eta_V + \sum_{j \in O} \Delta_j(c_j) + \sum_{j<k \in O} \pm T_{jk}[c_j, c_k]$$
 
-**The gauge gives a good baseline.** `gauge_fix` makes two averages zero (established, [Q1.4 §4.1](research/Q1.4.md#41-identifiability-what-a-coefficient-means)). A champion's pair terms average to zero over the partners it actually met. A role's strengths average to zero over that role's pick rates. So `η_V`, the visible terms alone, is a first-order estimate of the average log-odds. Three errors remain, measured here on the full-scale LR3 (`--part gauge`), over champions with at least 10,000 games in the role:
+**The gauge gives a good baseline.** `gauge_fix` makes two averages zero (established, [Q1.4 §4.1](research/Q1.4.md#41-identifiability-what-a-coefficient-means)). A champion's pair terms average to zero over the partners it actually met. A role's strengths average to zero over that role's pick rates. So `η_V`, the visible terms alone, is a first-order estimate of the average log-odds. Those averages pool both sides, and the sides differ a little: over a whole draft the open slots are worth −0.016 to blue, 80% of it in top against top ([measured](research/Q1.4_engine_model.md#12-the-average-contributions)). The engine's constant corrects complete drafts, so an empty draft is forecast 0.38 points too high for blue. A single early top pick can be 1 to 2 points off, because the sides meet different opponents ([details](research/Q1.4_engine_model.md#5-what-this-means-for-phase-2)). Three more errors remain, measured here on the full-scale LR3 (`--part gauge`), over champions with at least 10,000 games in the role:
 
 - **Partners are not picked at random.** The champions met beside a visible pick differ from the role's average. Their mean strength is at most 0.033 log-odds from zero, about 0.8 points of win probability, and typically under 0.009.
 - **Several visible picks.** The averages are zero given one visible pick. Given several, people may choose differently, for example to counter. The size of this error is unknown (hypothesis: small).
 - **Curvature.** The average of `σ` is not `σ` of the average. The draft part of the log-odds has a standard deviation of 0.316 over validation games. Even with that much spread still open, at a 60% forecast the correction is about 0.24 points (arithmetic, `½ σ″ × 0.1`).
 
-A completion method must keep the same care. If it fills open slots from plain role pick rates and ignores who is visible, a champion's average pair term can be off by up to 0.099 log-odds, about 2.5 points. The worst table is ADC with support, where partners are chosen together. So level 1 below needs `π` to depend on the visible picks, at least within the bot lane.
+A completion method must keep the same care. If it fills open slots from plain role pick rates and ignores who is visible, a champion's average pair term can be off by up to 0.099 log-odds, about 2.5 points. The worst table is ADC with support, where partners are chosen together. So level 1 below needs `π` to depend on the visible picks, at least within the bot lane. It also needs `π` to depend on the side for top against top, where red's picks answer blue's more often than the reverse.
 
 ### 7.3 Approaches
 
@@ -200,7 +200,7 @@ A completion method must keep the same care. If it fills open slots from plain r
 
 **Expected or worst case?** Use the expected value for ranking, because solo-queue opponents choose from their own pools and seldom play the best counter. Show level 2 beside it. A pure worst case would rank champions by their single worst matchup, which usually will not appear.
 
-**The test for levels 0 and 1.** Take validation games, hide slots, forecast, and score log loss and calibration by number of visible picks. Level 1 replaces level 0 only if its paired gain has a lower bound above zero. The weak point is which slots to hide. The real order is unknown, so the test uses several masking patterns and reports each.
+**The test for levels 0 and 1.** Take validation games, hide slots, forecast, and score log loss and calibration by number of visible picks. Level 1 replaces level 0 only if its paired gain has a lower bound above zero. The weak point is which slots to hide. The real order is unknown, so the test uses several masking patterns and reports each. It also compares the baseline constant as it is with one applied only once both top laners are visible.
 
 ### 7.4 Bans
 
@@ -214,7 +214,7 @@ If the player enters a champion they plan to play, that gain includes its matchu
 
 | Missing | What it blocks |
 |---|---|
-| Pick order | Whether a pick was a counter or was countered. Any turn-by-turn search. |
+| Pick order | Whether a given pick was a counter or was countered. Any turn-by-turn search. How often each side meets its bad matchups is known on average, and it differs in top lane ([`Q1.4_engine_model.md`](research/Q1.4_engine_model.md#14-where-reds-advantage-comes-from)). |
 | Who can play what | The value of `c` for this player. The pool filter is the honest substitute. |
 | Why a pick was made | Separating the champion's effect from its player's (confounding by skill, comfort and duo queue) |
 | Which player banned what | Ban advice stays at team level |

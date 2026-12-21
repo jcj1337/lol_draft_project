@@ -108,6 +108,7 @@ class Offset(unittest.TestCase):
         r = m5_engine.by_code(self.p, ["a", "b", "no games"], self.base, self.x.sum(1), self.y, self.player, 0.0)
         self.assertEqual([row["games"] for row in r["rows"]], np.bincount(self.p).tolist())
         self.assertLess(r["spread"]["one constant"]["p"], 1e-6, "0 is the wrong constant here")
+        self.assertEqual([s["df"] for s in r["spread"].values()], [1, 2], "the constant is fitted on these games, the predictions are not")
 
     def test_independent_picks_give_no_reaction_and_side_preferences_are_kept_apart(self):
         rng, n = np.random.default_rng(5), 60_000
@@ -117,6 +118,23 @@ class Offset(unittest.TestCase):
         t = self.T[MID][c[:, 2], c[:, 7]]
         self.assertGreater(abs(t.mean()), 0.01, "the sides pick different champions, so the average matchup is not even")
         self.assertLess(abs(u.mean()), 4 * u.std() / np.sqrt(n))
+
+
+class LaneAnswers(unittest.TestCase):
+    def test_red_s_answers_are_counted_from_its_side(self):
+        T = np.zeros((len(GROUPS), K, K))
+        T[0, 1, 2], T[0, 2, 1] = 0.3, -0.3
+        rows = [(2, 1)] * 6 + [(1, 2)] * 2 + [(2, 3)] * 2 + [(3, 2)] * 2
+        c = np.array([[blue, 5, 6, 7, 8, red, 9, 10, 11, 12] for blue, red in rows])
+        r = m5_engine.lane_answers(T, c, [f"c{i}" for i in range(K)])
+        self.assertEqual((r["lanes"][0]["red_better"], r["lanes"][0]["blue_better"]), (6 / 12, 2 / 12))
+        self.assertAlmostEqual(r["lanes"][0]["asymmetry"], ((6 - 2) ** 2 / 8 + 0) / 2, msg="{1, 2} is 6 to 2, {2, 3} is 2 to 2")
+        self.assertEqual(len(r["top_answers"]), 1, "one matchup favours red on balance")
+        a = r["top_answers"][0]
+        self.assertEqual((a["champion"], a["into"], a["red_games"], a["blue_games"]), ("c1", "c2", 6, 2))
+        self.assertAlmostEqual(a["red_rate"], 6 / 8, msg="blue had c2 in eight games")
+        self.assertAlmostEqual(a["blue_rate"], 2 / 4, msg="red had c2 in four games")
+        self.assertAlmostEqual(a["average_contribution"], 0.3 * (2 - 6) / 12)
 
 
 class Candidate(unittest.TestCase):

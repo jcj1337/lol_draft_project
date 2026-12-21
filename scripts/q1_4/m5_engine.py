@@ -69,6 +69,7 @@ PAIRED = ((CANDIDATE, ORIGINAL), (SHARED, ORIGINAL), (CANDIDATE, SHARED), (CANDI
           (CANDIDATE, ORIGINAL_A), (CANDIDATE, FALLBACK_A), (CANDIDATE_B, CANDIDATE), (CANDIDATE_B, ORIGINAL), (CANDIDATE_B, FALLBACK))
 RECORDED = {ORIGINAL: "M5.2F (calibrated)", FALLBACK: "LR3 (calibrated)"}
 REPRODUCTION_LIMIT = 1e-8
+TOP, ANSWERS, EXPOSED_GAMES, LISTED = 0, 10, 5_000, 12
 
 
 # Draft contributions.
@@ -148,7 +149,9 @@ def constant(offset: np.ndarray, target: np.ndarray) -> Stat:
 
 def explained(base: np.ndarray, x: np.ndarray, y: np.ndarray, player: np.ndarray) -> dict:
     """The chain empirical rate, baseline, forecast, corrected forecast; each part's contribution in log-odds and in
-    probability; and the offset that the contributions predict without an outcome beside the one that the outcomes give."""
+    probability, whose intervals take the coefficients as given; and the offset that undoes the average draft beside the one
+    that the outcomes give. Those two differ by these games' win rate minus their mean baseline whatever the drafts are, so
+    their agreement checks the sample and not the explanation."""
     d = x.sum(1)
     b = blocks(x)
     in_points = b * per_log_odds(base, d)[:, None]
@@ -175,10 +178,40 @@ def by_code(codes: np.ndarray, names: list, base: np.ndarray, d: np.ndarray, y: 
         rows.append({"name": name, "games": int(m.sum()), "blue_win_rate": float(y[m].mean()), "mean_baseline": float(sigmoid(base[m]).mean()),
                      "mean_forecast": float(sigmoid(base[m] + d[m]).mean()), "mean_draft": est(mean(d[m]), player[m]),
                      "offset": est(fit, player[m]), "predicted": est(predicted, player[m]), "left": fit.value - a})
-    df = len(rows) - 1
-    q = {k: float(sum(((r["offset"]["value"] - centre(r)) / r["offset"]["se"]) ** 2 for r in rows))
-         for k, centre in (("one constant", lambda r: a), ("each group's own prediction", lambda r: r["predicted"]["value"]))}
-    return {"rows": rows, "spread": {k: {"chi2": v, "df": df, "p": float(chi2.sf(v, df))} for k, v in q.items()} if df else None}
+    spread = {}
+    for k, centre, df in (("one constant", lambda r: a, len(rows) - 1), ("each group's own prediction", lambda r: r["predicted"]["value"], len(rows))):
+        q = float(sum(((r["offset"]["value"] - centre(r)) / r["offset"]["se"]) ** 2 for r in rows))
+        spread[k] = {"chi2": q, "df": df, "p": float(chi2.sf(q, df))}
+    return {"rows": rows, "spread": spread}
+
+
+def lane_answers(T: np.ndarray, champ: np.ndarray, names: list[str]) -> dict:
+    """Who gets the better lane matchup, from the picks alone. Per lane, how often it is red's, and how far the pairings are from
+    side-symmetric: the mean over pairs {x, y} of (n_xy - n_yx)^2 / (n_xy + n_yx), 1 if either side is as likely to have x. For the top lane, the matchups
+    that add most to red's side, with how often each side brings the better champion into the worse one, and each champion's
+    average matchup by the side that plays it. Exploratory: added after the first run showed the top lane."""
+    K, lanes = T.shape[1], []
+    for g in range(ROLES):
+        t = T[g][champ[:, g], champ[:, ROLES + g]]
+        N = np.bincount(champ[:, g].astype(np.intp) * K + champ[:, ROLES + g], minlength=K * K).reshape(K, K).astype(np.float64)
+        met = np.triu(N + N.T, 1) > 0
+        lanes.append({"lane": artifact.ROLES[g], "asymmetry": float(((N - N.T)[met] ** 2 / (N + N.T)[met]).mean()), "red_better": float((t < 0).mean()), "blue_better": float((t > 0).mean()),
+                      "red_better_by_0.1": float((t < -0.1).mean()), "blue_better_by_0.1": float((t > 0.1).mean())})
+    N, t = np.bincount(champ[:, TOP].astype(np.intp) * K + champ[:, ROLES + TOP], minlength=K * K).reshape(K, K).astype(np.float64), T[TOP]
+    red_answers, blue_answers = N / np.maximum(N.sum(1, keepdims=True), 1), N.T / np.maximum(N.T.sum(1, keepdims=True), 1)
+    added = np.triu(t * (N - N.T) / N.sum(), 1)
+    answers = []
+    for flat in np.argsort(added, axis=None, kind="stable")[:ANSWERS]:
+        x, y = (int(i) for i in np.unravel_index(flat, added.shape))
+        if added[x, y] < 0:
+            x, y = (x, y) if t[x, y] > 0 else (y, x)
+            answers.append({"champion": names[x], "into": names[y], "effect": float(t[x, y]), "red_rate": float(red_answers[y, x]), "blue_rate": float(blue_answers[y, x]),
+                            "red_games": int(N[y, x]), "blue_games": int(N[x, y]), "average_contribution": float(min(added[x, y], added[y, x]))})
+    on_blue, on_red = (red_answers * t).sum(1), (blue_answers * t).sum(1)
+    often = np.flatnonzero(np.minimum(N.sum(1), N.sum(0)) >= EXPOSED_GAMES)
+    exposed = [{"champion": names[i], "games": int(N[i].sum() + N[:, i].sum()), "on_blue": float(on_blue[i]), "on_red": float(on_red[i])}
+               for i in often[np.argsort(on_blue[often] - on_red[often], kind="stable")]]
+    return {"lanes": lanes, "top_answers": answers, "top_exposure": exposed}
 
 
 def multipliers(base: np.ndarray, x: np.ndarray, y: np.ndarray, player: np.ndarray) -> dict:
@@ -326,6 +359,7 @@ def run(out: Path) -> dict:
         if name == "shared":
             draft, a_all = x.sum(1), offset[name]["offset"]["fitted"]["value"]
             offset[name].update(multipliers=multipliers(base, x, y, player), enemy=sources_of_enemy_part(tables[name][1], va.champ.astype(np.intp), stratum, x, player),
+                                lane_answers=lane_answers(tables[name][1], va.champ, [c["name"] for c in man["champions"]]),
                                 roles={r: est(mean(x[:, k]), player) for k, r in enumerate(artifact.ROLES)},
                                 servers=by_code(va.platform, man["servers"], base, draft, y, player, a_all),
                                 patches=by_code(va.patch, man["patches"], base, draft, y, player, a_all))
@@ -439,13 +473,21 @@ def report(r: dict) -> str:
         out += [f"**{name}**", "", table(["Part", "Log-odds", "Win probability, points", "SD over games, log-odds", "Training games", "Half-fold fits A / B"],
                                          [[BLOCK_NAMES.get(b, "Total"), ci(p[b]["log_odds"]), ci(p[b]["probability"], 100, 3), f"{p[b]['sd_log_odds']:.3f}", e, h] for b, e, h in zip((*BLOCKS, "total"), extra, half)]), ""]
     out += [f"With a linear sigmoid the total would be {100 * main['total_if_the_sigmoid_were_linear']:+.3f} points.", "", "### The offset, predicted and fitted (log-odds)", "",
-            table(["Model", "Fitted on outcomes", "Predicted from the drafts alone", "Fitted - predicted"], [[k, *(ci(o[k]["offset"][q]) for q in ("fitted", "predicted", "difference"))] for k in ("shared", "M5.2F, slope applied", "LR3, slope applied")]),
+            table(["Model", "Fitted on outcomes", "Undoes the average draft", "Fitted - that (win rate against baseline)"], [[k, *(ci(o[k]["offset"][q]) for q in ("fitted", "predicted", "difference"))] for k in ("shared", "M5.2F, slope applied", "LR3, slope applied")]),
             "", f"Fitted on the {t['games']:,} training games instead: {t['offset']:+.4f}.", "", "### Multiplier of each part, fitted together", "",
             table(["Part", "Multiplier"], [[BLOCK_NAMES.get(k, k), ci(v, 1, 3)] for k, v in main["multipliers"].items()]), "",
             "### Enemy pairs: the teams' picks depending on each other, against side preferences", ""]
     e = main["enemy"]
     out += [table(["Table", "Average contribution, log-odds", "Of it, from dependent picks"], [[x["table"], ci(x["total"]), ci(x["reaction"])] for x in e["tables"]] + [["All enemy tables", ci(e["total"]), ci(e["reaction"])]]), "",
             f"From side preferences: {ci(e['side preferences'])}. Strata are server and patch.", "",
+            "### Who gets the better lane matchup, from the picks alone (exploratory, added after the first run)", "",
+            table(["Lane", "Asymmetry of the pairings, 1 if none", "Red's matchup is better", "Blue's is better", "Red's by over 0.1 log-odds", "Blue's by over 0.1"],
+                  [[x["lane"], f"{x['asymmetry']:.2f}", *(f"{100 * x[k]:.2f}%" for k in ("red_better", "blue_better", "red_better_by_0.1", "blue_better_by_0.1"))] for x in main["lane_answers"]["lanes"]]), "",
+            table(["Top lane", "Effect, log-odds", "Red brings it into blue's", "Blue brings it into red's", "Games", "Average contribution"],
+                  [[f"{x['champion']} into {x['into']}", f"{x['effect']:+.3f}", f"{100 * x['red_rate']:.2f}%", f"{100 * x['blue_rate']:.2f}%", f"{x['red_games']:,} and {x['blue_games']:,}", f"{x['average_contribution']:+.5f}"]
+                   for x in main["lane_answers"]["top_answers"]]), "",
+            f"A champion's average top-lane matchup by the side that plays it, log-odds for its own team, champions with at least {EXPOSED_GAMES:,} validation games on each side, the {LISTED} with the largest gaps:", "",
+            table(["Champion", "Games", "On blue", "On red", "Blue - red"], [[x["champion"], x["games"], f"{x['on_blue']:+.3f}", f"{x['on_red']:+.3f}", f"{x['on_blue'] - x['on_red']:+.3f}"] for x in main["lane_answers"]["top_exposure"][:LISTED]]), "",
             table(["Strength by role, blue - red", "Log-odds"], [[k, ci(v)] for k, v in main["roles"].items()]), "",
             "Average ally pair sum: " + ", ".join(f"{k} {ci(v)}" for k, v in main["ally_by_team"].items()) + ".", "",
             "Share of an omitted blue advantage that the draft part could have absorbed in training: " + ", ".join(f"{BLOCK_NAMES.get(k, k)} {100 * v:.2f}%" for k, v in o["absorbed share"].items()) + ".", ""]
