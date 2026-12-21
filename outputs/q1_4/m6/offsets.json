@@ -1,0 +1,395 @@
+{
+ "engine": "m52f-shared-1619-1623-0bdbd875",
+ "calibration": {
+  "engine on its own training games": {
+   "games": 2000000,
+   "log_loss": 0.6769872124895834,
+   "constant": {
+    "value": 0.0037708922965692462,
+    "se": 0.0014398413635623036
+   },
+   "slope": {
+    "value": 1.1921687119967086,
+    "se": 0.004765118695058526
+   },
+   "blocks": {
+    "strength": {
+     "value": 1.0232411322551516,
+     "se": 0.006835253509958167
+    },
+    "ally": {
+     "value": 1.418283736741467,
+     "se": 0.012776886493195274
+    },
+    "lane": {
+     "value": 1.2399807054946153,
+     "se": 0.010410388734828368
+    },
+    "cross_role": {
+     "value": 1.3767140742953687,
+     "se": 0.010016929026315518
+    }
+   }
+  },
+  "out of fold, training games": {
+   "games": 2000000,
+   "log_loss": 0.6823693927061724,
+   "constant": {
+    "value": -0.00015736360963762553,
+    "se": 0.001431442476729216
+   },
+   "slope": {
+    "value": 0.9911841902320819,
+    "se": 0.004880387858097858
+   },
+   "blocks": {
+    "strength": {
+     "value": 0.9500437616161245,
+     "se": 0.006768214425947914
+    },
+    "ally": {
+     "value": 1.1070896284370817,
+     "se": 0.0143159773621884
+    },
+    "lane": {
+     "value": 1.053509510949721,
+     "se": 0.010973401990549686
+    },
+    "cross_role": {
+     "value": 0.9726195559795594,
+     "se": 0.010772399312015247
+    }
+   }
+  },
+  "out of fold plus the engine's gain over the halves, training games": {
+   "games": 2000000,
+   "log_loss": 0.6805412169099375,
+   "constant": {
+    "value": 0.0007205126235782888,
+    "se": 0.0014339834913477257
+   },
+   "slope": {
+    "value": 0.999902146769867,
+    "se": 0.004560852635229055
+   },
+   "blocks": {
+    "strength": {
+     "value": 0.9468544750629004,
+     "se": 0.006695439129175864
+    },
+    "ally": {
+     "value": 1.1199936817550311,
+     "se": 0.012150653072927241
+    },
+    "lane": {
+     "value": 1.0360467005545122,
+     "se": 0.010020020320803265
+    },
+    "cross_role": {
+     "value": 1.0027792157676279,
+     "se": 0.009368270962467421
+    }
+   }
+  },
+  "engine, validation": {
+   "games": 1146704,
+   "log_loss": 0.6813318259974995,
+   "constant": {
+    "value": -1.0682276589738179e-05,
+    "se": 0.001892548083500575
+   },
+   "slope": {
+    "value": 0.9993499235233319,
+    "se": 0.0062112941750173305
+   },
+   "blocks": {
+    "strength": {
+     "value": 0.966145794302319,
+     "se": 0.008987863604103426
+    },
+    "ally": {
+     "value": 1.0724318778907527,
+     "se": 0.016683070421038948
+    },
+    "lane": {
+     "value": 1.0665990006001347,
+     "se": 0.013650241092746592
+    },
+    "cross_role": {
+     "value": 0.9660351914655811,
+     "se": 0.013081154599372757
+    }
+   }
+  },
+  "half A, validation": {
+   "games": 1146704,
+   "log_loss": 0.6824883173487503,
+   "constant": {
+    "value": -0.0009614964433804974,
+    "se": 0.0018903182676738269
+   },
+   "slope": {
+    "value": 0.9865142773495527,
+    "se": 0.00644962680458542
+   },
+   "blocks": {
+    "strength": {
+     "value": 0.946274018033509,
+     "se": 0.00895522918555475
+    },
+    "ally": {
+     "value": 1.0810610816949078,
+     "se": 0.018624485302492645
+    },
+    "lane": {
+     "value": 1.0688772331145795,
+     "se": 0.014448413775893528
+    },
+    "cross_role": {
+     "value": 0.9565956843864151,
+     "se": 0.014267597476527227
+    }
+   }
+  },
+  "half B, validation": {
+   "games": 1146704,
+   "log_loss": 0.6825460043933873,
+   "constant": {
+    "value": -0.0009573680650151949,
+    "se": 0.0018902491313892958
+   },
+   "slope": {
+    "value": 0.9853723533695952,
+    "se": 0.00645605530280711
+   },
+   "blocks": {
+    "strength": {
+     "value": 0.9387894307697561,
+     "se": 0.008925335068357031
+    },
+    "ally": {
+     "value": 1.116289167075191,
+     "se": 0.019171338857373012
+    },
+    "lane": {
+     "value": 1.0657071501088533,
+     "se": 0.014520024462226205
+    },
+    "cross_role": {
+     "value": 0.9587911734337383,
+     "se": 0.014194041638742237
+    }
+   }
+  },
+  "half A plus the engine's gain over the halves, validation": {
+   "games": 1146704,
+   "log_loss": 0.6821070506267731,
+   "constant": {
+    "value": -0.0010634735281358932,
+    "se": 0.0018909915933565948
+   },
+   "slope": {
+    "value": 0.9349251577296681,
+    "se": 0.00599416657136588
+   },
+   "blocks": {
+    "strength": {
+     "value": 0.9365344929304024,
+     "se": 0.008850079572275092
+    },
+    "ally": {
+     "value": 0.9697850255539002,
+     "se": 0.01577295604515957
+    },
+    "lane": {
+     "value": 0.9977937164440968,
+     "se": 0.013178481660474408
+    },
+    "cross_role": {
+     "value": 0.8570909440252855,
+     "se": 0.012347043809796707
+    }
+   }
+  },
+  "half B plus the engine's gain over the halves, validation": {
+   "games": 1146704,
+   "log_loss": 0.6821455341090351,
+   "constant": {
+    "value": -0.001038447175208856,
+    "se": 0.0018909594643030058
+   },
+   "slope": {
+    "value": 0.9352355611954094,
+    "se": 0.0060032112963514
+   },
+   "blocks": {
+    "strength": {
+     "value": 0.9291443599118292,
+     "se": 0.008819972544712453
+    },
+    "ally": {
+     "value": 1.0007036578719075,
+     "se": 0.01618608552639309
+    },
+    "lane": {
+     "value": 0.9932392731478,
+     "se": 0.013219561698845918
+    },
+    "cross_role": {
+     "value": 0.8608941177872839,
+     "se": 0.012307933828388325
+    }
+   }
+  },
+  "mean of the halves, validation": {
+   "games": 1146704,
+   "log_loss": 0.6817197835264873,
+   "constant": {
+    "value": 0.0002672049113704873,
+    "se": 0.0018920719418614135
+   },
+   "slope": {
+    "value": 1.0653378436973415,
+    "se": 0.006719803715488597
+   },
+   "blocks": {
+    "strength": {
+     "value": 0.97745447776847,
+     "se": 0.00910003755598625
+    },
+    "ally": {
+     "value": 1.2393375464756495,
+     "se": 0.02009364291054178
+    },
+    "lane": {
+     "value": 1.160029224214375,
+     "se": 0.01508898834989877
+    },
+    "cross_role": {
+     "value": 1.1229344025340227,
+     "se": 0.015427251922661095
+    }
+   }
+  }
+ },
+ "engine - mean of halves": {
+  "value": 0.0003879575289878085,
+  "se": 2.5681190157671304e-05,
+  "low": 0.00033762332119864825,
+  "high": 0.00043829173677696875,
+  "inflation": 1.0170048329284738,
+  "n": 1146704
+ },
+ "offsets_sha256": "b29212a3f19e7295f24e57b648afec97af5ff1c7666347f517c205fb5dea91ac",
+ "composition": {
+  "labels": 11,
+  "ridge": 100.0,
+  "unlabelled": [
+   "Locke"
+  ],
+  "indicators": {
+   "coefficients": 55,
+   "gain": {
+    "value": 4.6216148745329726e-05,
+    "se": 1.4888589494085358e-05,
+    "low": 1.7035049556321007e-05,
+    "high": 7.539724793433845e-05,
+    "inflation": 1.0182578186583924,
+    "n": 1146704
+   },
+   "rms_f": 0.03219106648055022
+  },
+  "counts and squares": {
+   "coefficients": 22,
+   "gain": {
+    "value": 3.6810603977137036e-05,
+    "se": 1.4038629909360826e-05,
+    "low": 9.295394962503022e-06,
+    "high": 6.432581299177105e-05,
+    "inflation": 1.0111832056116974,
+    "n": 1146704
+   },
+   "rms_f": 0.030416026269678403
+  },
+  "beyond pairs": {
+   "value": 9.405544768192678e-06,
+   "se": 4.938520651382264e-06,
+   "low": -2.7377784542384494e-07,
+   "high": 1.9084867381809202e-05,
+   "inflation": 1.0130382150574766,
+   "n": 1146704
+  }
+ },
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "peak private commit under 1,500 MB (cpu policy, D-121)",
+   "value": 1265,
+   "expected": "under 1,500",
+   "ok": true
+  },
+  {
+   "check": "peak private working set under 1,200 MB, sampled (cpu policy, D-121)",
+   "value": null,
+   "expected": "under 1,200",
+   "ok": true
+  }
+ ],
+ "run": {
+  "stage": "offsets",
+  "device": "cpu",
+  "smoke": false,
+  "seconds": 134.7,
+  "memory": {
+   "peak_working_set_mb": 1254,
+   "peak_private_mb": 1265
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 0,
+   "complete_gpu_samples": 0,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "cpu",
+    "private_commit_mb": 1500,
+    "private_ws_mb": 1200,
+    "gpu_dedicated_mb": null,
+    "gpu_shared_mb": null,
+    "device_free_mb": null,
+    "start_available_mb": 3000,
+    "run_available_mb": 2000
+   },
+   "peak": {
+    "private_working_set_mb": 0,
+    "gpu_dedicated_mb": 0,
+    "gpu_shared_mb": 0
+   },
+   "lowest_available_mb": null,
+   "last": null
+  },
+  "commit": "4ce197064e2aa892ceca3a8b3141ae591bc9c90d",
+  "code": {
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "d82adebee224f90ff33eab91dadf407ef3a351def6f9e87cb2f73770c80e5128",
+   "scripts/q1_4/m6.py": "79ffcbf910a39a455d975a7a0d3468ff61596598efa883ec91f44fb3474c6700",
+   "scripts/q1_4/m6_eval.py": "d07b6db7d02dbc68c7bae9a398f5e4efde3d518c78bc7cfbecd2764a7a719fd1"
+  }
+ }
+}

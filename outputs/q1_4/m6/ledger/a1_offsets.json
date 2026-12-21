@@ -1,0 +1,66 @@
+{
+ "id": "a1_offsets",
+ "state": "completed",
+ "fingerprint": {
+  "entry_sha256": "29b441c6c2c4c10161883793d2d67a40941ed569df034712cbc8019d4607decb",
+  "code_sha256": "101039963e625bcee6ca8168e47b116116d06e5b66b6cd0cfaf548b35a9b8ea3",
+  "data": {
+   "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+   "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+   "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+   "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+   "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+   "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+  },
+  "requires": {}
+ },
+ "pid": 11528,
+ "argv": [
+  "--stage",
+  "offsets",
+  "--plan",
+  "scripts\\q1_4\\plans\\m6a.json",
+  "--experiment",
+  "a1_offsets"
+ ],
+ "started_at": "2026-12-21T11:35:31",
+ "finished_at": "2026-12-21T11:37:46",
+ "exit_code": 0,
+ "failed_checks": [],
+ "reason": null,
+ "history": [
+  {
+   "id": "a1_offsets",
+   "state": "failed",
+   "fingerprint": {
+    "entry_sha256": "29b441c6c2c4c10161883793d2d67a40941ed569df034712cbc8019d4607decb",
+    "code_sha256": "6255d040cdb42dd9b241fc1c7bfeeefb7eb5b49e7c5d3edb4f862d84dd53a179",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+     "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+     "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a"
+    },
+    "requires": {}
+   },
+   "pid": 19616,
+   "argv": [
+    "--stage",
+    "offsets",
+    "--plan",
+    "scripts\\q1_4\\plans\\m6a.json",
+    "--experiment",
+    "a1_offsets"
+   ],
+   "started_at": "2026-12-21T11:12:48",
+   "finished_at": "2026-12-21T11:15:12",
+   "exit_code": 1,
+   "failed_checks": [
+    "peak private commit under 1,500 MB (cpu policy, D-121)"
+   ],
+   "reason": null
+  }
+ ]
+}

@@ -19,7 +19,7 @@ from src.evaluation import EPSILON, Stat, combine, mean, sigmoid, subset_mean
 from src.logistic import GROUPS, Layout
 
 RESIDUAL, IN_SAMPLE, STANDALONE = "out of fold", "in sample", "baseline"
-CHUNK = 1 << 18
+CHUNK, NEWTON_CHUNK = 1 << 18, 1 << 16
 SAMPLE_GAMES, MATCHED_GAMES, FULL_GAMES = 2_000_000, 500_000, 8_013_207
 ENGINE_LOSS = 0.681337
 GROWTH = 1.5
@@ -191,8 +191,8 @@ def ridge_newton(features, offset: np.ndarray, y: np.ndarray, ridge: float, step
     beta = np.zeros(features(slice(0, 1)).shape[1])
     for _ in range(steps):
         g, h = -ridge * beta, ridge * np.eye(len(beta))
-        for lo in range(0, len(y), CHUNK):
-            part = slice(lo, lo + CHUNK)
+        for lo in range(0, len(y), NEWTON_CHUNK):
+            part = slice(lo, lo + NEWTON_CHUNK)
             x = features(part).astype(np.float64)
             q = sigmoid(offset[part] + x @ beta)
             g += x.T @ (y[part] - q)
@@ -209,10 +209,10 @@ def composition(data: q14.Data, offset: np.ndarray, z: dict, champions: list[dic
     flags, unlabelled = champion_flags(champions)
     tr, va, reduce = data.train, data.validation, pair_counts(len(LABELS))
     maps = {"indicators": np.eye(len(reduce)), "counts and squares": reduce}
-    x_v, losses, out = composition_features(va.champ, flags).astype(np.float64), {}, {"labels": len(LABELS), "ridge": PROBE_RIDGE, "unlabelled": unlabelled}
+    x_v, losses, out = composition_features(va.champ, flags), {}, {"labels": len(LABELS), "ridge": PROBE_RIDGE, "unlabelled": unlabelled}
     for name, m in maps.items():
         beta = ridge_newton(lambda part: composition_features(tr.champ[part], flags) @ m, offset, tr.y, PROBE_RIDGE)
-        f = x_v @ m @ beta
+        f = x_v @ (m @ beta)
         losses[name] = nll(z["engine"] + f, va.y)
         out[name] = {"coefficients": m.shape[1], "gain": est(mean(nll(z["engine"], va.y) - losses[name]), data.player), "rms_f": float(np.sqrt(np.mean(f * f)))}
     out["beyond pairs"] = est(mean(losses["counts and squares"] - losses["indicators"]), data.player)
@@ -221,11 +221,13 @@ def composition(data: q14.Data, offset: np.ndarray, z: dict, champions: list[dic
 
 # What a network adds beyond strengths and pairs (§6).
 
-def pair_projection(layout: Layout, champ: np.ndarray, patch: np.ndarray, f: np.ndarray, ridge: float = 1.0, tolerance: float = 1e-6,
-                    steps: int = 500, threads: int = 6) -> tuple[np.ndarray, dict]:
+def pair_projection(layout: Layout, champ: np.ndarray, patch: np.ndarray, f: np.ndarray, ridge: float = 1.0, tolerance: float = 1e-7,
+                    steps: int = 200, threads: int = 6) -> tuple[np.ndarray, dict]:
     """(theta, record): the strengths and pair tables whose sum is closest to f in squared error over these drafts, by conjugate
     gradients. It reads no outcome. f minus this fit is nearly uncorrelated, over such drafts, with every sum of strengths and pair
-    effects, so an error in the engine's pairs cannot pass for an effect beyond pairs."""
+    effects, so an error in the engine's pairs cannot pass for an effect beyond pairs. It stops when a step lowers the squared error by
+    less than tolerance times f's own sum of squares. The gradient's norm is no guide here: it shrinks slowly along directions that
+    move strength between a champion and its pairs without changing any forecast."""
     blocks = logistic.MODELS["LR3"]
     segments = logistic._segments(layout, blocks)
 
@@ -241,17 +243,17 @@ def pair_projection(layout: Layout, champ: np.ndarray, patch: np.ndarray, f: np.
     zero, f = np.zeros(len(patch)), np.asarray(f, dtype=np.float64)
     scale = logistic.column_counts(layout, champ, patch, threads) + ridge
     theta, r = np.zeros(layout.size), back(f)
-    first = np.sqrt(r @ (r / scale))
     p = s = r / scale
-    rs, taken = r @ s, 0
-    while np.sqrt(rs) > tolerance * first and taken < steps:
+    rs, total, taken, drop = r @ s, f @ f, 0, np.inf
+    while drop > tolerance * total and taken < steps:
         q = back(logistic.logits(layout, blocks, p, champ, patch, zero, threads)) + ridge * p
         a = rs / (p @ q)
         theta, r = theta + a * p, r - a * q
+        drop, taken = a * rs, taken + 1
         s = r / scale
         rs, old = r @ s, rs
-        p, taken = s + rs / old * p, taken + 1
-    return theta, {"iterations": taken, "relative_residual": float(np.sqrt(rs) / first) if first else 0.0, "converged": bool(np.sqrt(rs) <= tolerance * first)}
+        p = s + rs / old * p
+    return theta, {"iterations": taken, "last_decrease": float(drop / total), "converged": bool(drop <= tolerance * total)}
 
 
 def beyond_pairs(data: q14.Data, engine: np.ndarray, known: np.ndarray, f_train: np.ndarray, f: np.ndarray) -> dict:
@@ -351,7 +353,7 @@ def stage_evaluate(out: Path, data: q14.Data, args) -> dict:
             m = results[curve[2]].get("multiplier")
             rules[family] = {"gains": [est(gains[n], player) for n in curve], **p, "multiplier": m, "proceeds": proceeds(p, m)}
     rest = {n: beyond_pairs(data, engine, known, effect(n, "t"), effect(n)) for n in (*SEEDS, "S 2M") if n in names}
-    hard += [check(f"{n}: the pair projection converged", r["relative_residual"], "at most 1e-6", ok=r["converged"]) for n, r in rest.items()]
+    hard += [check(f"{n}: the pair projection converged", r["last_decrease"], "at most 1e-7 of the sum of squares per step", ok=r["converged"]) for n, r in rest.items()]
     return {"engine_log_loss": float(loss["engine"].mean()), "engine, known parts scaled": est(mean(loss["engine"] - loss["engine, known parts scaled"]), player),
             "results": results, "rules": rules, "beyond pairs": rest, "stopped": pilot.get("stopped"), "hard": hard,
             "paired": {f"{a} - {b}": est(mean(loss[b] - loss[a]), player) for a, b in CONTRASTS if a in loss and b in loss}}

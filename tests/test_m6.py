@@ -147,7 +147,7 @@ class BeyondPairs(unittest.TestCase):
         self.triple = 0.3 * s[:, 0] * s[:, 1] * s[:, 2]
 
     def rest(self, f: np.ndarray) -> np.ndarray:
-        theta, record = m6_eval.pair_projection(self.LAYOUT, self.champ, self.patch, f, ridge=1e-3, threads=1)
+        theta, record = m6_eval.pair_projection(self.LAYOUT, self.champ, self.patch, f, ridge=1e-3, tolerance=1e-12, threads=1)
         self.assertTrue(record["converged"])
         return f - logistic.logits(self.LAYOUT, logistic.MODELS["LR3"], theta, self.champ, self.patch, np.zeros(len(f)))
 

@@ -1,0 +1,26 @@
+{
+ "plan": "scripts\\q1_4\\plans\\m6a.json",
+ "runner_pid": 9344,
+ "started_at": "2026-12-21T11:35:30",
+ "finished_at": "2026-12-21T11:37:46",
+ "exit_code": 0,
+ "experiments": [
+  {
+   "id": "a1_offsets",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T11:35:30",
+   "finished_at": "2026-12-21T11:37:46",
+   "elapsed_hours": 0.0378
+  }
+ ],
+ "updated_at": "2026-12-21T11:37:46",
+ "elapsed_hours": 0.0378,
+ "eta_ratio": 0.7562,
+ "eta_hours": 0.0,
+ "remaining": [],
+ "unestimated": 0
+}
