@@ -1,0 +1,127 @@
+{
+ "plan": "scripts\\q1_4\\plans\\t.json",
+ "runner_pid": 2304,
+ "started_at": "2026-12-21T02:55:56",
+ "finished_at": "2026-12-21T05:24:13",
+ "exit_code": 4,
+ "experiments": [
+  {
+   "id": "t0_smoke",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:55:56",
+   "finished_at": "2026-12-21T02:58:53",
+   "elapsed_hours": 0.049
+  },
+  {
+   "id": "t1_gates",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:58:53",
+   "finished_at": "2026-12-21T02:59:28",
+   "elapsed_hours": 0.0097
+  },
+  {
+   "id": "t2_penalty",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:59:28",
+   "finished_at": "2026-12-21T03:11:54",
+   "elapsed_hours": 0.2073
+  },
+  {
+   "id": "t3_tune",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T03:11:54",
+   "finished_at": "2026-12-21T04:47:28",
+   "elapsed_hours": 1.5929
+  },
+  {
+   "id": "t4_control",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T04:47:28",
+   "finished_at": "2026-12-21T05:06:44",
+   "elapsed_hours": 0.3211
+  },
+  {
+   "id": "t5_halves",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:06:44",
+   "finished_at": "2026-12-21T05:17:43",
+   "elapsed_hours": 0.1831
+  },
+  {
+   "id": "t6_evaluate",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:17:43",
+   "finished_at": "2026-12-21T05:20:30",
+   "elapsed_hours": 0.0463
+  },
+  {
+   "id": "t7_residuals",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:20:30",
+   "finished_at": "2026-12-21T05:21:23",
+   "elapsed_hours": 0.0145
+  },
+  {
+   "id": "t8_export",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:21:23",
+   "finished_at": "2026-12-21T05:21:58",
+   "elapsed_hours": 0.01
+  },
+  {
+   "id": "t9_crosscheck",
+   "action": "ran",
+   "exit_code": 4,
+   "state": "interrupted",
+   "reason": "pause requested (outputs\\q1_4\\m5\\PAUSE exists)",
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:21:58",
+   "finished_at": "2026-12-21T05:24:13",
+   "elapsed_hours": 0.0375
+  }
+ ],
+ "updated_at": "2026-12-21T05:24:13",
+ "elapsed_hours": 2.4715,
+ "eta_ratio": 0.5409,
+ "eta_hours": 0.4597,
+ "remaining": [
+  "t9_crosscheck"
+ ],
+ "unestimated": 0
+}

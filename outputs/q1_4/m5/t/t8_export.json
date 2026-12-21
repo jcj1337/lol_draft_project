@@ -1,0 +1,1194 @@
+{
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "tau2 at m = 50 against the Q1.3 benchmark's, largest relative difference",
+   "value": 0.0,
+   "expected": "below 1e-12",
+   "ok": true
+  },
+  {
+   "check": "fits ran on the requested device (no CPU fallback)",
+   "value": "cpu",
+   "expected": "cpu",
+   "ok": true
+  },
+  {
+   "check": "selected full-fold LR3 present with matching SHA-256",
+   "value": "LR3_S+0_L-1_X-1_A-1_tight",
+   "expected": "LR3_S+0_L-1_X-1_A-1_tight",
+   "ok": true
+  },
+  {
+   "check": "selected full-fold LR3 at the selected penalties",
+   "value": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "expected": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "ok": true
+  },
+  {
+   "check": "tuning.json's dataset manifests equal this load's",
+   "value": {
+    "p0": {
+     "built_at": "2026-12-15T14:06:36+00:00",
+     "limit": null,
+     "n_games": 11615690,
+     "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+     "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+     "arrays": {
+      "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+      "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+      "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+      "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+      "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+      "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+      "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+     }
+    },
+    "selection": {
+     "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+     "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+     "selected": 11450376
+    },
+    "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+   },
+   "expected": {
+    "p0": {
+     "built_at": "2026-12-15T14:06:36+00:00",
+     "limit": null,
+     "n_games": 11615690,
+     "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+     "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+     "arrays": {
+      "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+      "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+      "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+      "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+      "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+      "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+      "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+     }
+    },
+    "selection": {
+     "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+     "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+     "selected": 11450376
+    },
+    "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+   },
+   "ok": true
+  },
+  {
+   "check": "tuning.json train games equal this setup's",
+   "value": 8013207,
+   "expected": 8013207,
+   "ok": true
+  },
+  {
+   "check": "LR3 provenance: objective recomputed on this setup's training games against its record, relative difference",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "LR3 provenance: gradient norm recomputed against its record, relative difference",
+   "value": 0.0,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "LR3 provenance: validation loss recomputed against its record",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "the evaluation describes the models exported",
+   "value": {
+    "M5.2F": "M52F_k0_F+2_R+0_S+0",
+    "control": "M52_R-1_T+8_S+0",
+    "LR3": "LR3_S+0_L-1_X-1_A-1_tight"
+   },
+   "expected": {
+    "M5.2F": "M52F_k0_F+2_R+0_S+0",
+    "control": "M52_R-1_T+8_S+0",
+    "LR3": "LR3_S+0_L-1_X-1_A-1_tight"
+   },
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: largest probability difference from the training code on 10,000 drafts",
+   "value": 8.965865827548214e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: team-swap antisymmetry of the draft part",
+   "value": 4.440892098500626e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: size in MB",
+   "value": 6.058551,
+   "expected": "at most 20",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: all candidates for a slot, 95th percentile in ms on one thread",
+   "value": 0.03130000550299883,
+   "expected": "at most 5",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: incremental scores against full rescoring",
+   "value": 2.220446049250313e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: terms add up to the log-odds",
+   "value": 1.1102230246251565e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: one draft against the batch path",
+   "value": 0.0,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: an empty draft gives the server's baseline",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: its own test vectors",
+   "value": 6.631739379869828e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "artifact lr3-1619-1623-aeafc9cd: an unplayed pair is reported as unseen, with 0 games",
+   "value": [
+    1,
+    0
+   ],
+   "expected": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: largest probability difference from the training code on 10,000 drafts",
+   "value": 9.419123703224841e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: team-swap antisymmetry of the draft part",
+   "value": 4.440892098500626e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: size in MB",
+   "value": 6.058527,
+   "expected": "at most 20",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: all candidates for a slot, 95th percentile in ms on one thread",
+   "value": 0.03420997236389666,
+   "expected": "at most 5",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: incremental scores against full rescoring",
+   "value": 2.220446049250313e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: terms add up to the log-odds",
+   "value": 1.1102230246251565e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: one draft against the batch path",
+   "value": 0.0,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: an empty draft gives the server's baseline",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: its own test vectors",
+   "value": 6.652467354761882e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "artifact control-1619-1623-d6391a6c: an unplayed pair is reported as unseen, with 0 games",
+   "value": [
+    1,
+    0
+   ],
+   "expected": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: largest probability difference from the training code on 10,000 drafts",
+   "value": 9.157090696820802e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: team-swap antisymmetry of the draft part",
+   "value": 4.440892098500626e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: size in MB",
+   "value": 9.053062,
+   "expected": "at most 20",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: all candidates for a slot, 95th percentile in ms on one thread",
+   "value": 0.04500499344430863,
+   "expected": "at most 5",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: incremental scores against full rescoring",
+   "value": 2.220446049250313e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: terms add up to the log-odds",
+   "value": 1.1102230246251565e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: one draft against the batch path",
+   "value": 0.0,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: an empty draft gives the server's baseline",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: its own test vectors",
+   "value": 6.617885239812438e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "artifact m52f-1619-1623-5700af57: an unplayed pair is reported as unseen, with 0 games",
+   "value": [
+    1,
+    0
+   ],
+   "expected": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "the choice of model stands after the artifact and speed gates",
+   "value": "M5.2F",
+   "expected": "M5.2F",
+   "ok": true
+  },
+  {
+   "check": "peak private memory under 1,500 MB",
+   "value": 867,
+   "expected": "under 1,500",
+   "ok": true
+  },
+  {
+   "check": "watchdog: complete samples of every mandatory measurement (cpu policy)",
+   "value": 3,
+   "expected": "at least 1",
+   "ok": true
+  }
+ ],
+ "sources": {
+  "p0": {
+   "built_at": "2026-12-15T14:06:36+00:00",
+   "limit": null,
+   "n_games": 11615690,
+   "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+   "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+   "arrays": {
+    "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+    "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+    "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+    "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+    "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+    "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+    "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+   }
+  },
+  "selection": {
+   "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "selected": 11450376
+  },
+  "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+ },
+ "name": "t8_export",
+ "smoke": false,
+ "device_requested": "cpu",
+ "device_actual": "cpu",
+ "full_fit_device_requested": "cpu",
+ "full_fit_device_actual": "cpu",
+ "cpu_fallback": false,
+ "threads": 2,
+ "train_games": 8013207,
+ "validation_games": 1146704,
+ "stages": {
+  "t_export": {
+   "artifacts": {
+    "LR3": {
+     "version": "lr3-1619-1623-aeafc9cd",
+     "folder": "outputs\\models\\lr3-1619-1623-aeafc9cd",
+     "parity": 8.965865827548214e-09,
+     "swap": 4.440892098500626e-16,
+     "worst": {
+      "incremental": 2.220446049250313e-16,
+      "terms": 1.1102230246251565e-16,
+      "single": 0.0,
+      "baseline": 0.0
+     },
+     "size_mb": 6.058551,
+     "load_ms": 35.93790001468733,
+     "speed": {
+      "candidates": {
+       "median_ms": 0.025249988539144397,
+       "p95_ms": 0.03130000550299883,
+       "max_ms": 0.052099989261478186,
+       "runs": 500
+      },
+      "log_odds": {
+       "median_ms": 0.01639995025470853,
+       "p95_ms": 0.019319972489029152,
+       "max_ms": 0.0342000275850296,
+       "runs": 500
+      },
+      "terms": {
+       "median_ms": 0.05569998756982386,
+       "p95_ms": 0.06589998083654791,
+       "max_ms": 0.11089997133240104,
+       "runs": 500
+      },
+      "all ten slots": {
+       "median_ms": 0.22635000641457736,
+       "p95_ms": 0.263790029566735,
+       "max_ms": 0.41859998600557446,
+       "runs": 500
+      }
+     },
+     "arrays_in_memory_mb": 9.0306,
+     "unplayed_pair": {
+      "table": "top lane",
+      "pair": [
+       "Annie",
+       "Sivir"
+      ],
+      "value": -0.019774576649069786,
+      "unseen_pairs": 1,
+      "fewest_pair_games": 0,
+      "se": 0.16378493019181764
+     },
+     "checks": [
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: largest probability difference from the training code on 10,000 drafts",
+       "value": 8.965865827548214e-09,
+       "expected": "at most 1e-06",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: team-swap antisymmetry of the draft part",
+       "value": 4.440892098500626e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: size in MB",
+       "value": 6.058551,
+       "expected": "at most 20",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: all candidates for a slot, 95th percentile in ms on one thread",
+       "value": 0.03130000550299883,
+       "expected": "at most 5",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: incremental scores against full rescoring",
+       "value": 2.220446049250313e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: terms add up to the log-odds",
+       "value": 1.1102230246251565e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: one draft against the batch path",
+       "value": 0.0,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: an empty draft gives the server's baseline",
+       "value": 0.0,
+       "expected": "at most 1e-12",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: its own test vectors",
+       "value": 6.631739379869828e-09,
+       "expected": "at most 1e-06",
+       "ok": true
+      },
+      {
+       "check": "artifact lr3-1619-1623-aeafc9cd: an unplayed pair is reported as unseen, with 0 games",
+       "value": [
+        1,
+        0
+       ],
+       "expected": [
+        1,
+        0
+       ],
+       "ok": true
+      }
+     ],
+     "passed": true
+    },
+    "control": {
+     "version": "control-1619-1623-d6391a6c",
+     "folder": "outputs\\models\\control-1619-1623-d6391a6c",
+     "parity": 9.419123703224841e-09,
+     "swap": 4.440892098500626e-16,
+     "worst": {
+      "incremental": 2.220446049250313e-16,
+      "terms": 1.1102230246251565e-16,
+      "single": 0.0,
+      "baseline": 0.0
+     },
+     "size_mb": 6.058527,
+     "load_ms": 40.4460999998264,
+     "speed": {
+      "candidates": {
+       "median_ms": 0.02549999044276774,
+       "p95_ms": 0.03420997236389666,
+       "max_ms": 0.0591999851167202,
+       "runs": 500
+      },
+      "log_odds": {
+       "median_ms": 0.01650000922381878,
+       "p95_ms": 0.02169999061152339,
+       "max_ms": 0.03779999678954482,
+       "runs": 500
+      },
+      "terms": {
+       "median_ms": 0.05560001591220498,
+       "p95_ms": 0.06942000472918151,
+       "max_ms": 0.18690002616494894,
+       "runs": 500
+      },
+      "all ten slots": {
+       "median_ms": 0.22819999139755964,
+       "p95_ms": 0.28208499425090844,
+       "max_ms": 0.41099998634308577,
+       "runs": 500
+      }
+     },
+     "arrays_in_memory_mb": 9.0306,
+     "unplayed_pair": {
+      "table": "top lane",
+      "pair": [
+       "Annie",
+       "Sivir"
+      ],
+      "value": -0.02054532617330551,
+      "unseen_pairs": 1,
+      "fewest_pair_games": 0,
+      "se": 0.16420751714456103
+     },
+     "checks": [
+      {
+       "check": "artifact control-1619-1623-d6391a6c: largest probability difference from the training code on 10,000 drafts",
+       "value": 9.419123703224841e-09,
+       "expected": "at most 1e-06",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: team-swap antisymmetry of the draft part",
+       "value": 4.440892098500626e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: size in MB",
+       "value": 6.058527,
+       "expected": "at most 20",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: all candidates for a slot, 95th percentile in ms on one thread",
+       "value": 0.03420997236389666,
+       "expected": "at most 5",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: incremental scores against full rescoring",
+       "value": 2.220446049250313e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: terms add up to the log-odds",
+       "value": 1.1102230246251565e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: one draft against the batch path",
+       "value": 0.0,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: an empty draft gives the server's baseline",
+       "value": 0.0,
+       "expected": "at most 1e-12",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: its own test vectors",
+       "value": 6.652467354761882e-09,
+       "expected": "at most 1e-06",
+       "ok": true
+      },
+      {
+       "check": "artifact control-1619-1623-d6391a6c: an unplayed pair is reported as unseen, with 0 games",
+       "value": [
+        1,
+        0
+       ],
+       "expected": [
+        1,
+        0
+       ],
+       "ok": true
+      }
+     ],
+     "passed": true
+    },
+    "M5.2F": {
+     "version": "m52f-1619-1623-5700af57",
+     "folder": "outputs\\models\\m52f-1619-1623-5700af57",
+     "parity": 9.157090696820802e-09,
+     "swap": 4.440892098500626e-16,
+     "worst": {
+      "incremental": 2.220446049250313e-16,
+      "terms": 1.1102230246251565e-16,
+      "single": 0.0,
+      "baseline": 0.0
+     },
+     "size_mb": 9.053062,
+     "load_ms": 48.5259999986738,
+     "speed": {
+      "candidates": {
+       "median_ms": 0.02540001878514886,
+       "p95_ms": 0.04500499344430863,
+       "max_ms": 0.06809999467805028,
+       "runs": 500
+      },
+      "log_odds": {
+       "median_ms": 0.016499951016157866,
+       "p95_ms": 0.031105004018172618,
+       "max_ms": 0.03940000897273421,
+       "runs": 500
+      },
+      "terms": {
+       "median_ms": 0.06650001159869134,
+       "p95_ms": 0.12911499361507595,
+       "max_ms": 0.14479999663308263,
+       "runs": 500
+      },
+      "all ten slots": {
+       "median_ms": 0.22605000413022935,
+       "p95_ms": 0.3950299840653315,
+       "max_ms": 0.8488000021316111,
+       "runs": 500
+      }
+     },
+     "arrays_in_memory_mb": 15.0164,
+     "unplayed_pair": {
+      "table": "top lane",
+      "pair": [
+       "Annie",
+       "Sivir"
+      ],
+      "value": -0.016774199903011322,
+      "unseen_pairs": 1,
+      "fewest_pair_games": 0,
+      "se": 0.12331945728680883
+     },
+     "checks": [
+      {
+       "check": "artifact m52f-1619-1623-5700af57: largest probability difference from the training code on 10,000 drafts",
+       "value": 9.157090696820802e-09,
+       "expected": "at most 1e-06",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: team-swap antisymmetry of the draft part",
+       "value": 4.440892098500626e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: size in MB",
+       "value": 9.053062,
+       "expected": "at most 20",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: all candidates for a slot, 95th percentile in ms on one thread",
+       "value": 0.04500499344430863,
+       "expected": "at most 5",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: incremental scores against full rescoring",
+       "value": 2.220446049250313e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: terms add up to the log-odds",
+       "value": 1.1102230246251565e-16,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: one draft against the batch path",
+       "value": 0.0,
+       "expected": "at most 1e-09",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: an empty draft gives the server's baseline",
+       "value": 0.0,
+       "expected": "at most 1e-12",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: its own test vectors",
+       "value": 6.617885239812438e-09,
+       "expected": "at most 1e-06",
+       "ok": true
+      },
+      {
+       "check": "artifact m52f-1619-1623-5700af57: an unplayed pair is reported as unseen, with 0 games",
+       "value": [
+        1,
+        0
+       ],
+       "expected": [
+        1,
+        0
+       ],
+       "ok": true
+      }
+     ],
+     "passed": true
+    }
+   },
+   "versions": {
+    "LR3": "lr3-1619-1623-aeafc9cd",
+    "control": "control-1619-1623-d6391a6c",
+    "M5.2F": "m52f-1619-1623-5700af57"
+   },
+   "decision": {
+    "selected": "M5.2F",
+    "why": "the only challenger with a reason (prediction, thin pairs, usable structure)",
+    "challengers": {
+     "M5.2F": "eligible",
+     "control": "no reason to replace LR3"
+    },
+    "reasons": {
+     "M5.2F": [
+      "prediction",
+      "thin pairs",
+      "usable structure"
+     ],
+     "control": []
+    },
+    "usable_structure": true,
+    "delta": 0.0001,
+    "not_worse": {
+     "M5.2F - LR3": true,
+     "control - LR3": true,
+     "M5.2F - control": true
+    }
+   },
+   "index": "outputs\\models\\index.json",
+   "seconds": 22.5,
+   "hard": [
+    {
+     "check": "selected full-fold LR3 present with matching SHA-256",
+     "value": "LR3_S+0_L-1_X-1_A-1_tight",
+     "expected": "LR3_S+0_L-1_X-1_A-1_tight",
+     "ok": true
+    },
+    {
+     "check": "selected full-fold LR3 at the selected penalties",
+     "value": {
+      "S": 0,
+      "L": -1,
+      "X": -1,
+      "A": -1
+     },
+     "expected": {
+      "S": 0,
+      "L": -1,
+      "X": -1,
+      "A": -1
+     },
+     "ok": true
+    },
+    {
+     "check": "tuning.json's dataset manifests equal this load's",
+     "value": {
+      "p0": {
+       "built_at": "2026-12-15T14:06:36+00:00",
+       "limit": null,
+       "n_games": 11615690,
+       "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+       "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+       "arrays": {
+        "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+        "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+        "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+        "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+        "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+        "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+        "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+       }
+      },
+      "selection": {
+       "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+       "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+       "selected": 11450376
+      },
+      "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+     },
+     "expected": {
+      "p0": {
+       "built_at": "2026-12-15T14:06:36+00:00",
+       "limit": null,
+       "n_games": 11615690,
+       "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+       "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+       "arrays": {
+        "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+        "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+        "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+        "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+        "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+        "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+        "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+       }
+      },
+      "selection": {
+       "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+       "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+       "selected": 11450376
+      },
+      "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+     },
+     "ok": true
+    },
+    {
+     "check": "tuning.json train games equal this setup's",
+     "value": 8013207,
+     "expected": 8013207,
+     "ok": true
+    },
+    {
+     "check": "LR3 provenance: objective recomputed on this setup's training games against its record, relative difference",
+     "value": 0.0,
+     "expected": "at most 1e-12",
+     "ok": true
+    },
+    {
+     "check": "LR3 provenance: gradient norm recomputed against its record, relative difference",
+     "value": 0.0,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "LR3 provenance: validation loss recomputed against its record",
+     "value": 0.0,
+     "expected": "at most 1e-12",
+     "ok": true
+    },
+    {
+     "check": "the evaluation describes the models exported",
+     "value": {
+      "M5.2F": "M52F_k0_F+2_R+0_S+0",
+      "control": "M52_R-1_T+8_S+0",
+      "LR3": "LR3_S+0_L-1_X-1_A-1_tight"
+     },
+     "expected": {
+      "M5.2F": "M52F_k0_F+2_R+0_S+0",
+      "control": "M52_R-1_T+8_S+0",
+      "LR3": "LR3_S+0_L-1_X-1_A-1_tight"
+     },
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: largest probability difference from the training code on 10,000 drafts",
+     "value": 8.965865827548214e-09,
+     "expected": "at most 1e-06",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: team-swap antisymmetry of the draft part",
+     "value": 4.440892098500626e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: size in MB",
+     "value": 6.058551,
+     "expected": "at most 20",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: all candidates for a slot, 95th percentile in ms on one thread",
+     "value": 0.03130000550299883,
+     "expected": "at most 5",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: incremental scores against full rescoring",
+     "value": 2.220446049250313e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: terms add up to the log-odds",
+     "value": 1.1102230246251565e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: one draft against the batch path",
+     "value": 0.0,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: an empty draft gives the server's baseline",
+     "value": 0.0,
+     "expected": "at most 1e-12",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: its own test vectors",
+     "value": 6.631739379869828e-09,
+     "expected": "at most 1e-06",
+     "ok": true
+    },
+    {
+     "check": "artifact lr3-1619-1623-aeafc9cd: an unplayed pair is reported as unseen, with 0 games",
+     "value": [
+      1,
+      0
+     ],
+     "expected": [
+      1,
+      0
+     ],
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: largest probability difference from the training code on 10,000 drafts",
+     "value": 9.419123703224841e-09,
+     "expected": "at most 1e-06",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: team-swap antisymmetry of the draft part",
+     "value": 4.440892098500626e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: size in MB",
+     "value": 6.058527,
+     "expected": "at most 20",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: all candidates for a slot, 95th percentile in ms on one thread",
+     "value": 0.03420997236389666,
+     "expected": "at most 5",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: incremental scores against full rescoring",
+     "value": 2.220446049250313e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: terms add up to the log-odds",
+     "value": 1.1102230246251565e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: one draft against the batch path",
+     "value": 0.0,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: an empty draft gives the server's baseline",
+     "value": 0.0,
+     "expected": "at most 1e-12",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: its own test vectors",
+     "value": 6.652467354761882e-09,
+     "expected": "at most 1e-06",
+     "ok": true
+    },
+    {
+     "check": "artifact control-1619-1623-d6391a6c: an unplayed pair is reported as unseen, with 0 games",
+     "value": [
+      1,
+      0
+     ],
+     "expected": [
+      1,
+      0
+     ],
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: largest probability difference from the training code on 10,000 drafts",
+     "value": 9.157090696820802e-09,
+     "expected": "at most 1e-06",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: team-swap antisymmetry of the draft part",
+     "value": 4.440892098500626e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: size in MB",
+     "value": 9.053062,
+     "expected": "at most 20",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: all candidates for a slot, 95th percentile in ms on one thread",
+     "value": 0.04500499344430863,
+     "expected": "at most 5",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: incremental scores against full rescoring",
+     "value": 2.220446049250313e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: terms add up to the log-odds",
+     "value": 1.1102230246251565e-16,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: one draft against the batch path",
+     "value": 0.0,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: an empty draft gives the server's baseline",
+     "value": 0.0,
+     "expected": "at most 1e-12",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: its own test vectors",
+     "value": 6.617885239812438e-09,
+     "expected": "at most 1e-06",
+     "ok": true
+    },
+    {
+     "check": "artifact m52f-1619-1623-5700af57: an unplayed pair is reported as unseen, with 0 games",
+     "value": [
+      1,
+      0
+     ],
+     "expected": [
+      1,
+      0
+     ],
+     "ok": true
+    },
+    {
+     "check": "the choice of model stands after the artifact and speed gates",
+     "value": "M5.2F",
+     "expected": "M5.2F",
+     "ok": true
+    }
+   ],
+   "finished_at": "2026-12-21T05:21:58"
+  }
+ },
+ "skipped_stages": [],
+ "checkpoint": "T",
+ "run": {
+  "seconds": 32.6,
+  "memory": {
+   "peak_working_set_mb": 910,
+   "peak_private_mb": 867
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "62d795980b96b65be2f8e3f17a7c2a7a76e00cbe",
+   "git_dirty": true,
+   "files": {
+    "scripts/q1_4/m5.py": "1f989fcd34be1580255944f30b35168fe2f607d20a02dbae2c1832cb0b63daec",
+    "scripts/q1_4/m5_torch.py": "acb0a8da56e918d212dd05b637c49a11efecc9ca1b887eb9ca1658918ab4b760",
+    "src/lowrank.py": "1868072f80a3c29c8ee1e8a540d4563a5722ac2f294ac10b121f5ad0709d851b",
+    "src/logistic.py": "8d9f1731c43f3083cd9b1be78175184fdb5895a35c57e9942920affee0453a24",
+    "scripts/q1_4/spectral.py": "e211265f6bafb3fb7969a1d0614e573848a470a26828492f00f6ae83537ab744",
+    "scripts/q1_4/tune.py": "897682632b2fa226277a38c4dcb5d2bea6f53aa0ad78a380865fb03c2b09255c",
+    "scripts/q1_4/logistic.py": "91928005a54d14181a9548c7ad423146f6d79881d4d971154e777961fc0ea984",
+    "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",
+    "scripts/q1_3/counting.py": "caa52ef1e625987247b0e0b8da26b03767b4b1285d0e64ca6465e5ff2b95e89c",
+    "scripts/q1_4/m5_d.py": "44951ac2f9f2624ebf138070120a030640ab15766417b9736ecd6509ebccb16d",
+    "scripts/q1_4/m5_eval.py": "6845c7266efb93592f5fd3fad6d10b06fba237b1a43c4cbd3fcfe497e9514cfe",
+    "scripts/q1_4/m5_m53.py": "d989d24ab39ef9aeff8206cf9b26ec31afcf572ef52a953dcb47d4f3a6f2419a",
+    "scripts/q1_4/m5_residuals.py": "d1a0e884eb5cf2f7bb205f615924324240d610ff23aa0fdf2a29d60e8d6502d2",
+    "scripts/q1_4/svd.py": "dc986a6d58acf7f746612cb3a08711b3e52f06d84090b7fe64b50219be252dd0",
+    "scripts/q1_4/evaluate.py": "fb5e4145153cc3e244a26481e95e9f9589c4c7d6ad239740b82dd26533ffc77e",
+    "scripts/q1_4/m5_pilot.py": "f87cc8666032239ea23d49a6ea6a6be2b2040e18bddb6eb87dab42bb78b8cc86",
+    "scripts/q1_3/benchmark.py": "959f9eea1feb4de40a39d4ed3ee98590e1456ff1894f729316a44e6f2e56189c",
+    "src/evaluation.py": "0db60c2f8058ace81fdb753741daaa57719b67a2915e2860aea1f4f20cadbc1f",
+    "scripts/q1_4/m5_t.py": "4ba5e536f1136a1b77c0e2d0ee64ed28afc7f27271533cac13c291ebb5eb9250",
+    "scripts/q1_4/m5_t_eval.py": "0edced82bca2531fe293a265efc493c6dc30e0884684cf23b38b258f58674a06",
+    "src/engine/artifact.py": "f938c41e73d3e9ffba78471732a0fe9ca3b57b64f59b1e6a7b456448168b5012",
+    "src/engine/value.py": "dbc5c897746eac59356edf57372b28ac208a0d6de73329ff8a7793084575c996"
+   }
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 3,
+   "complete_gpu_samples": 0,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "cpu",
+    "private_commit_mb": 1500,
+    "private_ws_mb": 1200,
+    "gpu_dedicated_mb": null,
+    "gpu_shared_mb": null,
+    "device_free_mb": null,
+    "start_available_mb": 3000,
+    "run_available_mb": 2000
+   },
+   "peak": {
+    "private_working_set_mb": 434,
+    "gpu_dedicated_mb": 0,
+    "gpu_shared_mb": 0
+   },
+   "lowest_available_mb": 7553,
+   "last": {
+    "t": 292729.0,
+    "private_mb": 475,
+    "peak_private_mb": 867,
+    "working_set_mb": 463,
+    "peak_working_set_mb": 910,
+    "private_working_set_mb": 434,
+    "system_available_mb": 7553,
+    "system_total_mb": 16253,
+    "system_commit_limit_mb": 26493,
+    "system_commit_mb": 13181
+   }
+  },
+  "seconds_with_load": 35.0
+ },
+ "experiment": {
+  "plan": "scripts\\q1_4\\plans\\t.json",
+  "id": "t8_export"
+ }
+}

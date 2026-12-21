@@ -1,0 +1,875 @@
+total elapsed 0:00:00; ETA 0.40 h for 2 experiments not yet current; measured/estimated ratio 1.00
+[t0_smoke] started 2026-12-21T02:44:25: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --smoke --stages t_gates,t_penalty,t_tune,t_control,t_halves,t_evaluate,t_residuals,t_export,t_crosscheck --name t0_smoke --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t0_smoke
+2026-12-21T02:44:28 [peak 987 MB] gate t0_smoke: run: every requirement is completed under its current fingerprint
+2026-12-21T02:44:28 [peak 987 MB] start: stages t_gates,t_penalty,t_tune,t_control,t_halves,t_evaluate,t_residuals,t_export,t_crosscheck, smoke True, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 3000}, policy gpu
+2026-12-21T02:44:41 [peak 1585 MB] targeted study: 8,013,207 training games; stages ['t_gates', 't_penalty', 't_tune', 't_control', 't_halves', 't_evaluate', 't_residuals', 't_export', 't_crosscheck']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T02:44:41 [peak 1585 MB] [watchdog] active, enforced True; sample {'t': 283291.8, 'private_mb': 1563, 'peak_private_mb': 1585, 'working_set_mb': 1024, 'peak_working_set_mb': 1416, 'private_working_set_mb': 855, 'system_available_mb': 6209, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14935, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T02:44:45 [peak 1972 MB] LR3 lr3_smoke_pilot_LR3_S+0_L-1_X-1_A-1_tight: 14 passes, 0.8 s, restart ok [True]
+2026-12-21T02:44:48 [peak 2658 MB] [pilot] fit M52F_k16_F+2_R+0_S+0_from_m51_tight on cuda: 8 iterations, 1.2 s, F/N 0.6188892188, validation 0.7115755469
+2026-12-21T02:44:49 [peak 2658 MB] [pilot] restart check of M52F_k16_F+2_R+0_S+0_from_m51_tight: validation moved 4.61e-13 over 1 round(s), ok True
+2026-12-21T02:44:51 [peak 2658 MB] [pilot] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 8 iterations, 1.6 s, F/N 0.6188892188, validation 0.7115755468
+2026-12-21T02:44:51 [peak 2658 MB] [progress] pilot: 1 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:44:53 [peak 2658 MB] [pilot] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 9.99e-16 over 1 round(s), ok True
+2026-12-21T02:44:55 [peak 2658 MB] solver gate: gap 0.00e+00 per game, convex 10 passes against 10, largest probability difference 9.75e-09
+2026-12-21T02:44:56 [peak 2658 MB] [pilot_control] fit M52_R-1_T+8_S+0_from_lr3_tight on cuda: 1 iterations, 0.5 s, F/N 0.6188221733, validation 0.7115731640
+2026-12-21T02:44:56 [peak 2658 MB] [progress] pilot_control: 2 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:44:56 [peak 2658 MB] [pilot_control] M52: early-stop probe on M52_R-1_T+8_S+0 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:44:58 [peak 2658 MB] [pilot_control] fit M52_R-2_T+8_S+0_from_lr3_early on cuda: 8 iterations, 1.6 s, F/N 0.6186881483, validation 0.7115684063
+2026-12-21T02:44:58 [peak 2658 MB] [progress] pilot_control: 3 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:45:01 [peak 2658 MB] [pilot_control] fit M52_R+0_T+8_S+0_from_lr3_early on cuda: 8 iterations, 1.6 s, F/N 0.6188892188, validation 0.7115755468
+2026-12-21T02:45:01 [peak 2658 MB] [progress] pilot_control: 4 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:45:01 [peak 2658 MB] [pilot_control] decide control kappa_R: grid: M52_R-2_T+8_S+0 (margin 1.0e-06)
+2026-12-21T02:45:03 [peak 2658 MB] [pilot_control] fit M52_R-3_T+8_S+0_from_lr3_early on cuda: 9 iterations, 1.6 s, F/N 0.6184203617, validation 0.7115589226
+2026-12-21T02:45:03 [peak 2658 MB] [progress] pilot_control: 5 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:45:03 [peak 2658 MB] [pilot_control] decide control kappa_R: grid: M52_R-3_T+8_S+0 (margin 1.0e-06)
+2026-12-21T02:45:06 [peak 2658 MB] [pilot_control] fit M52_R-4_T+8_S+0_from_lr3_early on cuda: 10 iterations, 1.9 s, F/N 0.6178858398, validation 0.7115400811
+2026-12-21T02:45:06 [peak 2658 MB] [progress] pilot_control: 6 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:45:06 [peak 2658 MB] [pilot_control] decide control kappa_R: grid: M52_R-4_T+8_S+0 (margin 1.0e-06)
+2026-12-21T02:45:08 [peak 2658 MB] [pilot_control] fit M52_R-5_T+8_S+0_from_lr3_early on cuda: 11 iterations, 2.0 s, F/N 0.6168209800, validation 0.7115028986
+2026-12-21T02:45:08 [peak 2658 MB] [progress] pilot_control: 7 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:45:08 [peak 2658 MB] [pilot_control] decide control kappa_R: grid: M52_R-5_T+8_S+0 (margin 1.0e-06)
+2026-12-21T02:45:08 [peak 2658 MB] M52_R-5_T+8_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:45:08 [peak 2658 MB] [pilot_control] fit M52_R-5_T+8_S+0_from_lr3_early on cuda: 11 iterations, 2.0 s, F/N 0.6168209800, validation 0.7115028986
+2026-12-21T02:45:08 [peak 2658 MB] [progress] pilot_control: 8 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:45:10 [peak 2658 MB] [pilot_control] fit M52_R-5_T+8_S+0_from_lr3_tight on cuda: 1 iterations, 0.5 s, F/N 0.6168209800, validation 0.7115028987
+2026-12-21T02:45:10 [peak 2658 MB] [progress] pilot_control: 9 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:45:11 [peak 2658 MB] [pilot_control] restart check of M52_R-5_T+8_S+0_from_lr3_tight: validation moved 3.44e-12 over 1 round(s), ok True
+2026-12-21T02:45:14 [peak 2658 MB] 500k M5.2F - LR3: -0.002 [-0.002, -0.002] x 1e-3
+2026-12-21T02:45:14 [peak 2658 MB] 500k control - LR3: +0.070 [+0.068, +0.073] x 1e-3
+2026-12-21T02:45:14 [peak 2658 MB] 500k M5.2F - control: -0.073 [-0.075, -0.070] x 1e-3
+2026-12-21T02:45:14 [peak 2658 MB] stage t_gates done in 33 s
+2026-12-21T02:45:14 [peak 2658 MB] [watchdog] active, enforced True; sample {'t': 283325.1, 'private_mb': 2273, 'peak_private_mb': 2658, 'working_set_mb': 1590, 'peak_working_set_mb': 1912, 'private_working_set_mb': 1410, 'system_available_mb': 5841, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15386, 'gpu': {'dedicated_mb': 111, 'shared_mb': 78}, 'device_free_mb': 11237}
+2026-12-21T02:45:18 [peak 2658 MB] LR3 lr3_smoke_LR3_S+0_L-1_X-1_A-1_tight: 18 passes, 1.0 s, restart ok [True]
+2026-12-21T02:45:20 [peak 2658 MB] LR3 lr3_full_A_LR3_S+0_L-1_X-1_A-1_tight: 13 passes, 0.7 s, restart ok [True]
+2026-12-21T02:45:21 [peak 2658 MB] [full_A] fit M51_k16_F+2_S+0_spectral_tight on cuda: 8 iterations, 0.6 s, F/N 0.6217070129, validation 0.7090786030
+2026-12-21T02:45:21 [peak 2658 MB] [progress] full_A: 10 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:22 [peak 2658 MB] [full_A] restart check of M51_k16_F+2_S+0_spectral_tight: validation moved 9.86e-11 over 1 round(s), ok True
+2026-12-21T02:45:24 [peak 2736 MB] LR3 lr3_full_B_LR3_S+0_L-1_X-1_A-1_tight: 13 passes, 0.7 s, restart ok [True]
+2026-12-21T02:45:25 [peak 2736 MB] [full_B] fit M51_k16_F+2_S+0_spectral_tight on cuda: 8 iterations, 0.6 s, F/N 0.6264111829, validation 0.7073440984
+2026-12-21T02:45:25 [peak 2736 MB] [progress] full_B: 11 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:26 [peak 2736 MB] [full_B] restart check of M51_k16_F+2_S+0_spectral_tight: validation moved 1.57e-11 over 1 round(s), ok True
+2026-12-21T02:45:28 [peak 2736 MB] residual diagnostic: largest relative change of mu^EB 0.000; linear prediction adopted; median share 0.000 (refuted)
+2026-12-21T02:45:28 [peak 2736 MB] stage t_penalty done in 13 s
+2026-12-21T02:45:28 [peak 2736 MB] [watchdog] active, enforced True; sample {'t': 283338.4, 'private_mb': 2311, 'peak_private_mb': 2736, 'working_set_mb': 1590, 'peak_working_set_mb': 2021, 'private_working_set_mb': 1410, 'system_available_mb': 5860, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15403, 'gpu': {'dedicated_mb': 111, 'shared_mb': 78}, 'device_free_mb': 11237}
+2026-12-21T02:45:30 [peak 2736 MB] [full] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 8 iterations, 1.5 s, F/N 0.6339021546, validation 0.7110487356
+2026-12-21T02:45:30 [peak 2736 MB] [progress] full: 12 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:30 [peak 2736 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:45:30 [peak 2736 MB] MILESTONE first full-scale hybrid M52F_k0_F+2_R+0_S+0: validation 0.71104874, LR3 0.71104628, difference -0.0025 x 1e-3 (uncalibrated, untuned)
+2026-12-21T02:45:31 [peak 2736 MB] [full] fit M52F_k0_F+2_R-1_S+0_from_lr3_early on cuda: 1 iterations, 0.5 s, F/N 0.6338303550, validation 0.7110462788
+2026-12-21T02:45:31 [peak 2736 MB] [progress] full: 13 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:34 [peak 2736 MB] [full] fit M52F_k0_F+2_R+1_S+0_from_lr3_early on cuda: 10 iterations, 1.9 s, F/N 0.6339380641, validation 0.7110499663
+2026-12-21T02:45:34 [peak 2736 MB] [progress] full: 14 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:34 [peak 2736 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R-1_S+0 (margin 1.0e-06)
+2026-12-21T02:45:34 [peak 2736 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R-1_S+0 gains 2.46e-06, adopted False
+2026-12-21T02:45:37 [peak 2736 MB] [full] fit M52F_k0_F+1_R+0_S+0_from_lr3_early on cuda: 8 iterations, 1.7 s, F/N 0.6339021546, validation 0.7110487356
+2026-12-21T02:45:37 [peak 2736 MB] [progress] full: 15 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:39 [peak 2736 MB] [full] fit M52F_k0_F+3_R+0_S+0_from_lr3_early on cuda: 8 iterations, 1.5 s, F/N 0.6339021546, validation 0.7110487356
+2026-12-21T02:45:39 [peak 2736 MB] [progress] full: 16 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:39 [peak 2736 MB] M52F_k0_F+1_R+0_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:45:39 [peak 2736 MB] [full] fit M52F_k0_F+1_R+0_S+0_from_lr3_early on cuda: 8 iterations, 1.7 s, F/N 0.6339021546, validation 0.7110487356
+2026-12-21T02:45:39 [peak 2736 MB] [progress] full: 17 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:40 [peak 2736 MB] [full] fit M52F_k0_F+1_R+0_S+0_from_lr3_tight on cuda: 1 iterations, 0.5 s, F/N 0.6339021546, validation 0.7110487360
+2026-12-21T02:45:40 [peak 2736 MB] [progress] full: 18 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:40 [peak 2736 MB] M52F_k0_F+3_R+0_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:45:40 [peak 2736 MB] [full] fit M52F_k0_F+3_R+0_S+0_from_lr3_early on cuda: 8 iterations, 1.5 s, F/N 0.6339021546, validation 0.7110487356
+2026-12-21T02:45:40 [peak 2736 MB] [progress] full: 19 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:42 [peak 2736 MB] [full] fit M52F_k0_F+3_R+0_S+0_from_lr3_tight on cuda: 1 iterations, 0.5 s, F/N 0.6339021546, validation 0.7110487360
+2026-12-21T02:45:42 [peak 2736 MB] [progress] full: 20 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:42 [peak 2736 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+1_R+0_S+0 (margin 1.0e-06)
+2026-12-21T02:45:42 [peak 2736 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+1_R+0_S+0 gains -4.32e-10, adopted False
+2026-12-21T02:45:47 [peak 2736 MB] [full] fit M52F_k0_F+2_R+0_S-2_from_lr3_early on cuda: 23 iterations, 4.5 s, F/N 0.5723524253, validation 0.7616874264
+2026-12-21T02:45:47 [peak 2736 MB] [progress] full: 21 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:50 [peak 2736 MB] [full] fit M52F_k0_F+2_R+0_S+2_from_lr3_early on cuda: 10 iterations, 2.1 s, F/N 0.6709084700, validation 0.6956668431
+2026-12-21T02:45:50 [peak 2736 MB] [progress] full: 22 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:50 [peak 2736 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-21T02:45:50 [peak 2736 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S+2 gains 1.54e-02, adopted True
+2026-12-21T02:45:52 [peak 2736 MB] [full] fit M52F_k0_F+2_R+0_S+4_from_lr3_early on cuda: 7 iterations, 1.6 s, F/N 0.6862960967, validation 0.6933493243
+2026-12-21T02:45:52 [peak 2736 MB] [progress] full: 23 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:52 [peak 2736 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+4 gains 2.32e-03, adopted True
+2026-12-21T02:45:54 [peak 2736 MB] [full] fit M52F_k0_F+2_R+0_S+6_from_lr3_early on cuda: 6 iterations, 1.4 s, F/N 0.6910392355, validation 0.6932754899
+2026-12-21T02:45:54 [peak 2736 MB] [progress] full: 24 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:54 [peak 2736 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+6 gains 7.38e-05, adopted True
+2026-12-21T02:45:56 [peak 2736 MB] [full] fit M52F_k0_F+2_R+0_S+8_from_lr3_early on cuda: 5 iterations, 1.4 s, F/N 0.6923042969, validation 0.6933168617
+2026-12-21T02:45:56 [peak 2736 MB] [progress] full: 25 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:45:56 [peak 2736 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+8 gains -4.14e-05, adopted False
+2026-12-21T02:45:58 [peak 2736 MB] [full] fit M52F_k0_F+2_R-1_S+6_from_lr3_early on cuda: 6 iterations, 1.4 s, F/N 0.6909477204, validation 0.6932735131
+2026-12-21T02:45:58 [peak 2736 MB] [progress] full: 26 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:46:01 [peak 2736 MB] [full] fit M52F_k0_F+2_R+1_S+6_from_lr3_early on cuda: 6 iterations, 1.4 s, F/N 0.6910850087, validation 0.6932764818
+2026-12-21T02:46:01 [peak 2736 MB] [progress] full: 27 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:46:01 [peak 2736 MB] [full] decide M5.2F kappa_R recheck: neighbours: M52F_k0_F+2_R-1_S+6 (margin 1.0e-06)
+2026-12-21T02:46:01 [peak 2736 MB] [full] adopt M5.2F kappa_R recheck: M52F_k0_F+2_R-1_S+6 gains 1.98e-06, adopted False
+2026-12-21T02:46:01 [peak 2736 MB] M52F_k0_F+2_R+0_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:46:01 [peak 2736 MB] [full] fit M52F_k0_F+2_R+0_S+6_from_lr3_early on cuda: 6 iterations, 1.4 s, F/N 0.6910392355, validation 0.6932754899
+2026-12-21T02:46:01 [peak 2736 MB] [progress] full: 28 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:46:02 [peak 2736 MB] [full] fit M52F_k0_F+2_R+0_S+6_from_lr3_tight on cuda: 0 iterations, 0.2 s, F/N 0.6910392355, validation 0.6932754899
+2026-12-21T02:46:02 [peak 2736 MB] [progress] full: 29 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:46:02 [peak 2736 MB] [full] restart check of M52F_k0_F+2_R+0_S+6_from_lr3_tight: validation moved 2.22e-14 over 1 round(s), ok True
+2026-12-21T02:46:02 [peak 2736 MB] MILESTONE tuned hybrid M52F_k0_F+2_R+0_S+6: validation 0.69327549, difference to LR3 +17.7708 x 1e-3 (uncalibrated)
+2026-12-21T02:46:03 [peak 2736 MB] stage t_tune done in 35 s
+2026-12-21T02:46:03 [peak 2736 MB] [watchdog] active, enforced True; sample {'t': 283373.8, 'private_mb': 2300, 'peak_private_mb': 2736, 'working_set_mb': 1598, 'peak_working_set_mb': 2021, 'private_working_set_mb': 1417, 'system_available_mb': 5807, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15462, 'gpu': {'dedicated_mb': 131, 'shared_mb': 78}, 'device_free_mb': 11217}
+2026-12-21T02:46:06 [peak 2736 MB] [control] fit M52_R-1_T+8_S+6_from_lr3_tight on cuda: 8 iterations, 1.8 s, F/N 0.6853257213, validation 0.6936301652
+2026-12-21T02:46:06 [peak 2736 MB] [progress] control: 30 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:06 [peak 2736 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+6 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:46:09 [peak 2736 MB] [control] fit M52_R-2_T+8_S+6_from_lr3_early on cuda: 9 iterations, 2.2 s, F/N 0.6812021676, validation 0.6947274606
+2026-12-21T02:46:09 [peak 2736 MB] [progress] control: 31 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:11 [peak 2736 MB] [control] fit M52_R+0_T+8_S+6_from_lr3_early on cuda: 7 iterations, 1.6 s, F/N 0.6878966061, validation 0.6932282913
+2026-12-21T02:46:11 [peak 2736 MB] [progress] control: 32 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:11 [peak 2736 MB] [control] decide control kappa_R: grid: M52_R+0_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:46:15 [peak 2736 MB] [control] fit M52_R+1_T+8_S+6_from_lr3_early on cuda: 7 iterations, 2.7 s, F/N 0.6894006066, validation 0.6931523469
+2026-12-21T02:46:15 [peak 2736 MB] [progress] control: 33 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:15 [peak 2736 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:46:17 [peak 2736 MB] [control] fit M52_R+2_T+8_S+6_from_lr3_early on cuda: 6 iterations, 1.5 s, F/N 0.6902315115, validation 0.6931793069
+2026-12-21T02:46:17 [peak 2736 MB] [progress] control: 34 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:17 [peak 2736 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:46:17 [peak 2736 MB] M52_R+1_T+8_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:46:17 [peak 2736 MB] [control] fit M52_R+1_T+8_S+6_from_lr3_early on cuda: 7 iterations, 2.7 s, F/N 0.6894006066, validation 0.6931523469
+2026-12-21T02:46:17 [peak 2736 MB] [progress] control: 35 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:20 [peak 2736 MB] [control] fit M52_R+1_T+8_S+6_from_lr3_tight on cuda: 1 iterations, 2.0 s, F/N 0.6894006066, validation 0.6931523469
+2026-12-21T02:46:20 [peak 2736 MB] [progress] control: 36 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:22 [peak 2736 MB] [control] restart check of M52_R+1_T+8_S+6_from_lr3_tight: validation moved 0.00e+00 over 1 round(s), ok True
+2026-12-21T02:46:23 [peak 2736 MB] stage t_control done in 20 s
+2026-12-21T02:46:23 [peak 2736 MB] [watchdog] active, enforced True; sample {'t': 283393.3, 'private_mb': 2295, 'peak_private_mb': 2736, 'working_set_mb': 1592, 'peak_working_set_mb': 2021, 'private_working_set_mb': 1412, 'system_available_mb': 5822, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15374, 'gpu': {'dedicated_mb': 111, 'shared_mb': 78}, 'device_free_mb': 11237}
+2026-12-21T02:46:23 [peak 2736 MB] lr3_full_A_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:46:25 [peak 2736 MB] [full_A] fit M52F_k0_F+2_R+0_S+6_from_lr3_tight on cuda: 5 iterations, 1.3 s, F/N 0.6907498544, validation 0.6935127550
+2026-12-21T02:46:25 [peak 2736 MB] [progress] full_A: 37 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:26 [peak 2736 MB] [full_A] restart check of M52F_k0_F+2_R+0_S+6_from_lr3_tight: validation moved 4.30e-14 over 1 round(s), ok True
+2026-12-21T02:46:27 [peak 2736 MB] lr3_full_B_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:46:29 [peak 2776 MB] [full_B] fit M52F_k0_F+2_R+0_S+6_from_lr3_tight on cuda: 5 iterations, 1.2 s, F/N 0.6913039160, validation 0.6931750896
+2026-12-21T02:46:29 [peak 2776 MB] [progress] full_B: 38 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:46:30 [peak 2776 MB] [full_B] restart check of M52F_k0_F+2_R+0_S+6_from_lr3_tight: validation moved 3.01e-14 over 1 round(s), ok True
+2026-12-21T02:46:31 [peak 2776 MB] stage t_halves done in 8 s
+2026-12-21T02:46:31 [peak 2776 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:46:31 [peak 2776 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R-1_S+0 (margin 1.0e-06)
+2026-12-21T02:46:31 [peak 2776 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R-1_S+0 gains 2.46e-06, adopted False
+2026-12-21T02:46:31 [peak 2776 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+1_R+0_S+0 (margin 1.0e-06)
+2026-12-21T02:46:31 [peak 2776 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+1_R+0_S+0 gains -4.32e-10, adopted False
+2026-12-21T02:46:31 [peak 2776 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-21T02:46:31 [peak 2776 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S+2 gains 1.54e-02, adopted True
+2026-12-21T02:46:31 [peak 2776 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+4 gains 2.32e-03, adopted True
+2026-12-21T02:46:31 [peak 2776 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+6 gains 7.38e-05, adopted True
+2026-12-21T02:46:31 [peak 2776 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+8 gains -4.14e-05, adopted False
+2026-12-21T02:46:31 [peak 2776 MB] [full] decide M5.2F kappa_R recheck: neighbours: M52F_k0_F+2_R-1_S+6 (margin 1.0e-06)
+2026-12-21T02:46:31 [peak 2776 MB] [full] adopt M5.2F kappa_R recheck: M52F_k0_F+2_R-1_S+6 gains 1.98e-06, adopted False
+2026-12-21T02:46:31 [peak 2776 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+6 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:46:31 [peak 2776 MB] [control] decide control kappa_R: grid: M52_R+0_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:46:31 [peak 2776 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:46:31 [peak 2776 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:48:12 [peak 2776 MB] lr3_full_A_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:48:13 [peak 2776 MB] lr3_full_B_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:48:14 [peak 2776 MB] calibrated M5.2F - LR3: -0.011 [-0.020, -0.002] x 1e-3
+2026-12-21T02:48:14 [peak 2776 MB] calibrated control - LR3: +0.097 [+0.064, +0.131] x 1e-3
+2026-12-21T02:48:14 [peak 2776 MB] calibrated M5.2F - control: -0.108 [-0.139, -0.077] x 1e-3
+2026-12-21T02:48:14 [peak 2776 MB] MILESTONE rule of §5.1 before the artifact gates: LR3 (no challenger passed every gate with a reason to replace the incumbent)
+2026-12-21T02:48:21 [peak 2776 MB] stage t_evaluate done in 111 s
+2026-12-21T02:48:24 [peak 2776 MB] stage t_residuals done in 3 s
+2026-12-21T02:48:25 [peak 2776 MB] artifact lr3-1619-1623-4f2a6fba: parity 7.4e-10, 6.1 MB, candidates 0.026 ms, passed True
+2026-12-21T02:48:27 [peak 2776 MB] artifact m52f-1619-1623-6177ebcc: parity 5.6e-10, 9.1 MB, candidates 0.028 ms, passed True
+2026-12-21T02:48:27 [peak 2776 MB] MILESTONE exported: the engine loads lr3-1619-1623-4f2a6fba, fallback lr3-1619-1623-4f2a6fba
+2026-12-21T02:48:27 [peak 2776 MB] stage t_export done in 3 s
+2026-12-21T02:48:27 [peak 2776 MB] [watchdog] active, enforced True; sample {'t': 283517.4, 'private_mb': 2322, 'peak_private_mb': 2776, 'working_set_mb': 1640, 'peak_working_set_mb': 2021, 'private_working_set_mb': 1459, 'system_available_mb': 5856, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15319, 'gpu': {'dedicated_mb': 111, 'shared_mb': 78}, 'device_free_mb': 11237}
+2026-12-21T02:48:29 [peak 2777 MB] [full] fit M52F_k32_F+2_R+0_S+6_random1_tight on cuda: 6 iterations, 1.1 s, F/N 0.6910392355, validation 0.6932754899
+2026-12-21T02:48:29 [peak 2777 MB] [progress] full: 39 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:48:29 [peak 2777 MB] [full] restart check of M52F_k32_F+2_R+0_S+6_random1_tight: validation moved 2.61e-14 over 1 round(s), ok True
+2026-12-21T02:48:31 [peak 2777 MB] stage t_crosscheck done in 4 s
+2026-12-21T02:48:31 [peak 2777 MB] wrote outputs\q1_4\m5_smoke\t\t0_smoke.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t0_smoke
+[t0_smoke] ended 2026-12-21T02:48:31 after 0:04:06: exit 0; ledger state completed
+total elapsed 0:04:06; ETA 0.21 h for 1 experiment not yet current; measured/estimated ratio 0.68
+[t1_gates] started 2026-12-21T02:48:31: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_gates --name t1_gates --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t1_gates
+2026-12-21T02:48:34 [peak 986 MB] gate t1_gates: run: every requirement is completed under its current fingerprint
+2026-12-21T02:48:34 [peak 986 MB] start: stages t_gates, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-21T02:48:46 [peak 1572 MB] targeted study: 8,013,207 training games; stages ['t_gates']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T02:48:46 [peak 1572 MB] [watchdog] active, enforced True; sample {'t': 283536.6, 'private_mb': 1562, 'peak_private_mb': 1572, 'working_set_mb': 1024, 'peak_working_set_mb': 1416, 'private_working_set_mb': 855, 'system_available_mb': 6507, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14535, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T02:48:49 [peak 1913 MB] decide LR1 kappa_S: grid: LR1_S+2 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] decide LR1 kappa_S: better neighbour: LR1_S+4 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] decide LR1 kappa_S: after the factor-2 step: LR1_S+3 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] decide LR3 kappa_I: grid: LR3_S+3_L+0_X+0_A+0 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] decide LR3 kappa_I: better neighbour: LR3_S+3_L-2_X-2_A-2 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] decide LR3 kappa_I: after the factor-2 step: LR3_S+3_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] decide LR3 kappa_S: grid: LR3_S+3_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] decide LR3 kappa_L: x2 or x1/2: LR3_S+3_L+0_X-1_A-1 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] adopt LR3 kappa_L: LR3_S+3_L+0_X-1_A-1 gains -3.34e-05, adopted False
+2026-12-21T02:48:49 [peak 1913 MB] decide LR3 kappa_X: x2 or x1/2: LR3_S+3_L-1_X-2_A-1 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] adopt LR3 kappa_X: LR3_S+3_L-1_X-2_A-1 gains -5.28e-05, adopted False
+2026-12-21T02:48:49 [peak 1913 MB] decide LR3 kappa_A: x2 or x1/2: LR3_S+3_L-1_X-1_A-2 (margin 1.0e-06)
+2026-12-21T02:48:49 [peak 1913 MB] adopt LR3 kappa_A: LR3_S+3_L-1_X-1_A-2 gains -1.42e-05, adopted False
+2026-12-21T02:48:49 [peak 1913 MB] [pilot] M51: early-stop probe on M51_k8_F+3_S+0 failed (F gap 2.0e-10, validation gap 1.1e-07); tuning fits tight
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1 k: best: M51_k32_F+3_S+0 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1 k: second best: M51_k16_F+3_S+0 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1 kappa_F at k = 32: grid: M51_k32_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1 kappa_F at k = 32: grid: M51_k32_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1 kappa_F at k = 16: grid: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1 kappa_F at k = 16: grid: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1: the better of the two k: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1 kappa_F x2 or x1/2: M51_k16_F+2_S+0 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] adopt M5.1 kappa_F x2 or x1/2: M51_k16_F+2_S+0 gains 5.27e-04, adopted True
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] decide M5.1 kappa_S x4 or x1/4: M51_k16_F+2_S+2 (margin 1.1e-06)
+2026-12-21T02:48:50 [peak 1913 MB] [pilot] adopt M5.1 kappa_S x4 or x1/4: M51_k16_F+2_S+2 gains 3.24e-04, adopted True
+2026-12-21T02:48:50 [peak 1913 MB] lr3_pilot_A_LR3_S+3_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:48:51 [peak 1997 MB] lr3_pilot_B_LR3_S+3_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:48:52 [peak 1997 MB] residual diagnostic: largest relative change of mu^EB 0.000; linear prediction adopted; median share 0.000 (refuted)
+2026-12-21T02:48:52 [peak 1997 MB] [pilot] M52F: early-stop probe on M52F_k16_F+2_R+0_S+2 passed (F gap 1.0e-09, validation gap 9.6e-08); tuning fits early
+2026-12-21T02:48:53 [peak 1997 MB] [pilot] decide M5.2F kappa_R: grid: M52F_k16_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-21T02:49:15 [peak 2790 MB] [pilot] fit M52F_k0_F+2_R+0_S+2_from_lr3_tight on cuda: 75 iterations, 19.3 s, F/N 0.6822455166, validation 0.6875460791
+2026-12-21T02:49:15 [peak 2790 MB] [progress] pilot: 1 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:49:17 [peak 2813 MB] [pilot] restart check of M52F_k0_F+2_R+0_S+2_from_lr3_tight: validation moved 1.33e-10 over 1 round(s), ok True
+2026-12-21T02:49:20 [peak 2813 MB] solver gate: gap 4.19e-15 per game, convex 80 passes against 261, largest probability difference 1.37e-07
+2026-12-21T02:49:43 [peak 2912 MB] [pilot_control] fit M52_R-1_T+8_S+2_from_lr3_tight on cuda: 81 iterations, 21.5 s, F/N 0.6774519053, validation 0.6877665591
+2026-12-21T02:49:43 [peak 2912 MB] [progress] pilot_control: 2 fits asked for in this process, 0.01 h in fits
+2026-12-21T02:49:43 [peak 2912 MB] [pilot_control] M52: early-stop probe on M52_R-1_T+8_S+2 passed (F gap 7.4e-11, validation gap 1.5e-08); tuning fits early
+2026-12-21T02:50:00 [peak 2912 MB] [pilot_control] fit M52_R-2_T+8_S+2_from_lr3_early on cuda: 57 iterations, 15.3 s, F/N 0.6719861657, validation 0.6887635316
+2026-12-21T02:50:00 [peak 2912 MB] [progress] pilot_control: 3 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:50:11 [peak 2912 MB] [pilot_control] fit M52_R+0_T+8_S+2_from_lr3_early on cuda: 40 iterations, 10.6 s, F/N 0.6812511306, validation 0.6876997310
+2026-12-21T02:50:11 [peak 2912 MB] [progress] pilot_control: 4 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:50:11 [peak 2912 MB] [pilot_control] decide control kappa_R: grid: M52_R+0_T+8_S+2 (margin 1.0e-06)
+2026-12-21T02:50:22 [peak 2912 MB] [pilot_control] fit M52_R+1_T+8_S+2_from_lr3_early on cuda: 38 iterations, 10.4 s, F/N 0.6837429374, validation 0.6880864561
+2026-12-21T02:50:22 [peak 2912 MB] [progress] pilot_control: 5 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:50:22 [peak 2912 MB] [pilot_control] decide control kappa_R: grid: M52_R+0_T+8_S+2 (margin 1.0e-06)
+2026-12-21T02:50:23 [peak 2912 MB] M52_R+0_T+8_S+2_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:50:23 [peak 2912 MB] [pilot_control] fit M52_R+0_T+8_S+2_from_lr3_early on cuda: 40 iterations, 10.6 s, F/N 0.6812511306, validation 0.6876997310
+2026-12-21T02:50:23 [peak 2912 MB] [progress] pilot_control: 6 fits asked for in this process, 0.02 h in fits
+2026-12-21T02:50:32 [peak 2912 MB] [pilot_control] fit M52_R+0_T+8_S+2_from_lr3_tight on cuda: 30 iterations, 8.3 s, F/N 0.6812511306, validation 0.6876997300
+2026-12-21T02:50:32 [peak 2912 MB] [progress] pilot_control: 7 fits asked for in this process, 0.03 h in fits
+2026-12-21T02:50:35 [peak 2912 MB] [pilot_control] restart check of M52_R+0_T+8_S+2_from_lr3_tight: validation moved 6.19e-12 over 1 round(s), ok True
+2026-12-21T02:50:39 [peak 2912 MB] 500k M5.2F - LR3: +0.307 [+0.261, +0.353] x 1e-3
+2026-12-21T02:50:39 [peak 2912 MB] 500k control - LR3: +0.153 [+0.103, +0.203] x 1e-3
+2026-12-21T02:50:39 [peak 2912 MB] 500k M5.2F - control: +0.154 [+0.121, +0.186] x 1e-3
+2026-12-21T02:50:39 [peak 2912 MB] stage t_gates done in 113 s
+2026-12-21T02:50:39 [peak 2912 MB] wrote outputs\q1_4\m5\t\t1_gates.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t1_gates
+[t1_gates] ended 2026-12-21T02:50:39 after 0:02:08: exit 0; ledger state completed
+total elapsed 0:06:14; ETA 0.00 h for 0 experiments not yet current; measured/estimated ratio 0.26
+{
+ "exit_code": 0,
+ "experiments": [
+  {
+   "id": "t0_smoke",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:44:25",
+   "finished_at": "2026-12-21T02:48:31",
+   "elapsed_hours": 0.0684
+  },
+  {
+   "id": "t1_gates",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:48:31",
+   "finished_at": "2026-12-21T02:50:39",
+   "elapsed_hours": 0.0356
+  }
+ ]
+}
+total elapsed 0:00:00; ETA 2.60 h for 2 experiments not yet current; measured/estimated ratio 1.00
+[t2_penalty] started 2026-12-21T02:50:57: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_penalty --name t2_penalty --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t2_penalty
+2026-12-21T02:51:00 [peak 987 MB] gate t2_penalty: run: every requirement is completed under its current fingerprint
+2026-12-21T02:51:00 [peak 987 MB] start: stages t_penalty, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-21T02:51:13 [peak 1571 MB] targeted study: 8,013,207 training games; stages ['t_penalty']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T02:51:14 [peak 1571 MB] [watchdog] active, enforced True; sample {'t': 283684.2, 'private_mb': 1563, 'peak_private_mb': 1571, 'working_set_mb': 1024, 'peak_working_set_mb': 1417, 'private_working_set_mb': 854, 'system_available_mb': 6685, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14473, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T02:55:15 [peak 3354 MB] M51_k16_F+2_S+0_spectral_tight: interrupted at iteration 263; checkpoint saved
+2026-12-21T02:55:15 [peak 3354 MB] interrupted: pause requested (outputs\q1_4\m5\PAUSE exists). Rerun the same command to resume from the last checkpoint.
+[t2_penalty] ended 2026-12-21T02:55:16 after 0:04:18: exit 4; ledger state interrupted; pause requested (outputs\q1_4\m5\PAUSE exists)
+total elapsed 0:04:18; ETA 2.60 h for 2 experiments not yet current; measured/estimated ratio 1.00
+{
+ "exit_code": 4,
+ "experiments": [
+  {
+   "id": "t2_penalty",
+   "action": "ran",
+   "exit_code": 4,
+   "state": "interrupted",
+   "reason": "pause requested (outputs\\q1_4\\m5\\PAUSE exists)",
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:50:57",
+   "finished_at": "2026-12-21T02:55:16",
+   "elapsed_hours": 0.0717
+  }
+ ]
+}
+deleted outputs\q1_4\m5\PAUSE
+total elapsed 0:00:00; ETA 5.35 h for 10 experiments not yet current; measured/estimated ratio 1.00
+[t0_smoke] started 2026-12-21T02:55:56: every requirement is completed under its current fingerprint; t0_smoke's own result is outdated (code changed)
+    -m scripts.q1_4.m5 --smoke --stages t_gates,t_penalty,t_tune,t_control,t_halves,t_evaluate,t_residuals,t_export,t_crosscheck --name t0_smoke --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t0_smoke
+2026-12-21T02:55:59 [peak 987 MB] gate t0_smoke: run: every requirement is completed under its current fingerprint; t0_smoke's own result is outdated (code changed)
+2026-12-21T02:55:59 [peak 987 MB] start: stages t_gates,t_penalty,t_tune,t_control,t_halves,t_evaluate,t_residuals,t_export,t_crosscheck, smoke True, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 3000}, policy gpu
+2026-12-21T02:56:14 [peak 1573 MB] targeted study: 8,013,207 training games; stages ['t_gates', 't_penalty', 't_tune', 't_control', 't_halves', 't_evaluate', 't_residuals', 't_export', 't_crosscheck']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T02:56:14 [peak 1573 MB] [watchdog] active, enforced True; sample {'t': 283984.2, 'private_mb': 1563, 'peak_private_mb': 1573, 'working_set_mb': 1024, 'peak_working_set_mb': 1416, 'private_working_set_mb': 854, 'system_available_mb': 6552, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14674, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T02:56:16 [peak 1891 MB] lr3_smoke_pilot_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:56:19 [peak 2519 MB] solver gate: gap 0.00e+00 per game, convex 10 passes against 10, largest probability difference 9.75e-09
+2026-12-21T02:56:20 [peak 2519 MB] M52_R-1_T+8_S+0_from_lr3_tight: reused, fingerprint matches
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] fit M52_R-1_T+8_S+0_from_lr3_tight on cuda: 1 iterations, 0.5 s, F/N 0.6188221733, validation 0.7115731640
+2026-12-21T02:56:20 [peak 2519 MB] [progress] pilot_control: 1 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] M52: early-stop probe on M52_R-1_T+8_S+0 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:56:20 [peak 2519 MB] M52_R-2_T+8_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] fit M52_R-2_T+8_S+0_from_lr3_early on cuda: 8 iterations, 1.6 s, F/N 0.6186881483, validation 0.7115684063
+2026-12-21T02:56:20 [peak 2519 MB] [progress] pilot_control: 2 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:20 [peak 2519 MB] M52_R+0_T+8_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] fit M52_R+0_T+8_S+0_from_lr3_early on cuda: 8 iterations, 1.6 s, F/N 0.6188892188, validation 0.7115755468
+2026-12-21T02:56:20 [peak 2519 MB] [progress] pilot_control: 3 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] decide control kappa_R: grid: M52_R-2_T+8_S+0 (margin 1.0e-06)
+2026-12-21T02:56:20 [peak 2519 MB] M52_R-3_T+8_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] fit M52_R-3_T+8_S+0_from_lr3_early on cuda: 9 iterations, 1.6 s, F/N 0.6184203617, validation 0.7115589226
+2026-12-21T02:56:20 [peak 2519 MB] [progress] pilot_control: 4 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] decide control kappa_R: grid: M52_R-3_T+8_S+0 (margin 1.0e-06)
+2026-12-21T02:56:20 [peak 2519 MB] M52_R-4_T+8_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] fit M52_R-4_T+8_S+0_from_lr3_early on cuda: 10 iterations, 1.9 s, F/N 0.6178858398, validation 0.7115400811
+2026-12-21T02:56:20 [peak 2519 MB] [progress] pilot_control: 5 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] decide control kappa_R: grid: M52_R-4_T+8_S+0 (margin 1.0e-06)
+2026-12-21T02:56:20 [peak 2519 MB] [pilot_control] decide control kappa_R: grid: M52_R-5_T+8_S+0 (margin 1.0e-06)
+2026-12-21T02:56:25 [peak 2527 MB] 500k M5.2F - LR3: -0.002 [-0.002, -0.002] x 1e-3
+2026-12-21T02:56:25 [peak 2527 MB] 500k control - LR3: +0.070 [+0.068, +0.073] x 1e-3
+2026-12-21T02:56:25 [peak 2527 MB] 500k M5.2F - control: -0.073 [-0.075, -0.070] x 1e-3
+2026-12-21T02:56:25 [peak 2527 MB] stage t_gates done in 11 s
+2026-12-21T02:56:25 [peak 2527 MB] [watchdog] active, enforced True; sample {'t': 283995.4, 'private_mb': 2267, 'peak_private_mb': 2527, 'working_set_mb': 1592, 'peak_working_set_mb': 1831, 'private_working_set_mb': 1413, 'system_available_mb': 5944, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15391, 'gpu': {'dedicated_mb': 111, 'shared_mb': 78}, 'device_free_mb': 11237}
+2026-12-21T02:56:26 [peak 2589 MB] lr3_smoke_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:56:27 [peak 2589 MB] lr3_full_A_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:56:27 [peak 2589 MB] lr3_full_B_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:56:29 [peak 2589 MB] residual diagnostic: largest relative change of mu^EB 0.000; linear prediction adopted; median share 0.000 (refuted)
+2026-12-21T02:56:29 [peak 2589 MB] stage t_penalty done in 5 s
+2026-12-21T02:56:29 [peak 2589 MB] [watchdog] active, enforced True; sample {'t': 284000.1, 'private_mb': 2357, 'peak_private_mb': 2589, 'working_set_mb': 1661, 'peak_working_set_mb': 1905, 'private_working_set_mb': 1482, 'system_available_mb': 5872, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15488, 'gpu': {'dedicated_mb': 131, 'shared_mb': 78}, 'device_free_mb': 11217}
+2026-12-21T02:56:30 [peak 2589 MB] M52F_k0_F+2_R+0_S+0_from_lr3_tight: reused, fingerprint matches
+2026-12-21T02:56:30 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 8 iterations, 1.5 s, F/N 0.6339021546, validation 0.7110487356
+2026-12-21T02:56:30 [peak 2589 MB] [progress] full: 6 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:30 [peak 2589 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:56:30 [peak 2589 MB] MILESTONE first full-scale hybrid M52F_k0_F+2_R+0_S+0: validation 0.71104874, LR3 0.71104628, difference -0.0025 x 1e-3 (uncalibrated, untuned)
+2026-12-21T02:56:30 [peak 2589 MB] M52F_k0_F+2_R-1_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:30 [peak 2589 MB] [full] fit M52F_k0_F+2_R-1_S+0_from_lr3_early on cuda: 1 iterations, 0.5 s, F/N 0.6338303550, validation 0.7110462788
+2026-12-21T02:56:30 [peak 2589 MB] [progress] full: 7 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:30 [peak 2589 MB] M52F_k0_F+2_R+1_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:30 [peak 2589 MB] [full] fit M52F_k0_F+2_R+1_S+0_from_lr3_early on cuda: 10 iterations, 1.9 s, F/N 0.6339380641, validation 0.7110499663
+2026-12-21T02:56:30 [peak 2589 MB] [progress] full: 8 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:30 [peak 2589 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R-1_S+0 (margin 1.0e-06)
+2026-12-21T02:56:30 [peak 2589 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R-1_S+0 gains 2.46e-06, adopted False
+2026-12-21T02:56:30 [peak 2589 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+1_R+0_S+0 (margin 1.0e-06)
+2026-12-21T02:56:30 [peak 2589 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+1_R+0_S+0 gains -4.32e-10, adopted False
+2026-12-21T02:56:30 [peak 2589 MB] M52F_k0_F+2_R+0_S-2_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:30 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S-2_from_lr3_early on cuda: 23 iterations, 4.5 s, F/N 0.5723524253, validation 0.7616874264
+2026-12-21T02:56:30 [peak 2589 MB] [progress] full: 9 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:30 [peak 2589 MB] M52F_k0_F+2_R+0_S+2_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:30 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S+2_from_lr3_early on cuda: 10 iterations, 2.1 s, F/N 0.6709084700, validation 0.6956668431
+2026-12-21T02:56:30 [peak 2589 MB] [progress] full: 10 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:30 [peak 2589 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-21T02:56:30 [peak 2589 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S+2 gains 1.54e-02, adopted True
+2026-12-21T02:56:30 [peak 2589 MB] M52F_k0_F+2_R+0_S+4_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:30 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S+4_from_lr3_early on cuda: 7 iterations, 1.6 s, F/N 0.6862960967, validation 0.6933493243
+2026-12-21T02:56:30 [peak 2589 MB] [progress] full: 11 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:30 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+4 gains 2.32e-03, adopted True
+2026-12-21T02:56:30 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+6 gains 7.38e-05, adopted True
+2026-12-21T02:56:30 [peak 2589 MB] M52F_k0_F+2_R+0_S+8_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:30 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S+8_from_lr3_early on cuda: 5 iterations, 1.4 s, F/N 0.6923042969, validation 0.6933168617
+2026-12-21T02:56:30 [peak 2589 MB] [progress] full: 12 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:30 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+8 gains -4.14e-05, adopted False
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R-1_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R-1_S+6_from_lr3_early on cuda: 6 iterations, 1.4 s, F/N 0.6909477204, validation 0.6932735131
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 13 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R+1_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R+1_S+6_from_lr3_early on cuda: 6 iterations, 1.4 s, F/N 0.6910850087, validation 0.6932764818
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 14 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] [full] decide M5.2F kappa_R recheck: neighbours: M52F_k0_F+2_R-1_S+6 (margin 1.0e-06)
+2026-12-21T02:56:31 [peak 2589 MB] [full] adopt M5.2F kappa_R recheck: M52F_k0_F+2_R-1_S+6 gains 1.98e-06, adopted False
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R+0_S+0_from_lr3_tight: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 8 iterations, 1.5 s, F/N 0.6339021546, validation 0.7110487356
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 15 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R-1_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R-1_S+0_from_lr3_early on cuda: 1 iterations, 0.5 s, F/N 0.6338303550, validation 0.7110462788
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 16 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R+1_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R+1_S+0_from_lr3_early on cuda: 10 iterations, 1.9 s, F/N 0.6339380641, validation 0.7110499663
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 17 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R-1_S+0 (margin 1.0e-06)
+2026-12-21T02:56:31 [peak 2589 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R-1_S+0 gains 2.46e-06, adopted False
+2026-12-21T02:56:31 [peak 2589 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+1_R+0_S+0 (margin 1.0e-06)
+2026-12-21T02:56:31 [peak 2589 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+1_R+0_S+0 gains -4.32e-10, adopted False
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R+0_S-2_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S-2_from_lr3_early on cuda: 23 iterations, 4.5 s, F/N 0.5723524253, validation 0.7616874264
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 18 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R+0_S+2_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S+2_from_lr3_early on cuda: 10 iterations, 2.1 s, F/N 0.6709084700, validation 0.6956668431
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 19 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-21T02:56:31 [peak 2589 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S+2 gains 1.54e-02, adopted True
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R+0_S+4_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S+4_from_lr3_early on cuda: 7 iterations, 1.6 s, F/N 0.6862960967, validation 0.6933493243
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 20 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+4 gains 2.32e-03, adopted True
+2026-12-21T02:56:31 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+6 gains 7.38e-05, adopted True
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R+0_S+8_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R+0_S+8_from_lr3_early on cuda: 5 iterations, 1.4 s, F/N 0.6923042969, validation 0.6933168617
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 21 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+8 gains -4.14e-05, adopted False
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R-1_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R-1_S+6_from_lr3_early on cuda: 6 iterations, 1.4 s, F/N 0.6909477204, validation 0.6932735131
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 22 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] M52F_k0_F+2_R+1_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:31 [peak 2589 MB] [full] fit M52F_k0_F+2_R+1_S+6_from_lr3_early on cuda: 6 iterations, 1.4 s, F/N 0.6910850087, validation 0.6932764818
+2026-12-21T02:56:31 [peak 2589 MB] [progress] full: 23 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:31 [peak 2589 MB] [full] decide M5.2F kappa_R recheck: neighbours: M52F_k0_F+2_R-1_S+6 (margin 1.0e-06)
+2026-12-21T02:56:31 [peak 2589 MB] [full] adopt M5.2F kappa_R recheck: M52F_k0_F+2_R-1_S+6 gains 1.98e-06, adopted False
+2026-12-21T02:56:31 [peak 2589 MB] MILESTONE tuned hybrid M52F_k0_F+2_R+0_S+6: validation 0.69327549, difference to LR3 +17.7708 x 1e-3 (uncalibrated)
+2026-12-21T02:56:32 [peak 2589 MB] stage t_tune done in 3 s
+2026-12-21T02:56:32 [peak 2589 MB] [watchdog] active, enforced True; sample {'t': 284002.9, 'private_mb': 2294, 'peak_private_mb': 2589, 'working_set_mb': 1599, 'peak_working_set_mb': 1905, 'private_working_set_mb': 1420, 'system_available_mb': 5925, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15429, 'gpu': {'dedicated_mb': 131, 'shared_mb': 78}, 'device_free_mb': 11217}
+2026-12-21T02:56:33 [peak 2589 MB] M52_R-1_T+8_S+6_from_lr3_tight: reused, fingerprint matches
+2026-12-21T02:56:33 [peak 2589 MB] [control] fit M52_R-1_T+8_S+6_from_lr3_tight on cuda: 8 iterations, 1.8 s, F/N 0.6853257213, validation 0.6936301652
+2026-12-21T02:56:33 [peak 2589 MB] [progress] control: 24 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:33 [peak 2589 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+6 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:56:33 [peak 2589 MB] M52_R-2_T+8_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:33 [peak 2589 MB] [control] fit M52_R-2_T+8_S+6_from_lr3_early on cuda: 9 iterations, 2.2 s, F/N 0.6812021676, validation 0.6947274606
+2026-12-21T02:56:33 [peak 2589 MB] [progress] control: 25 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:33 [peak 2589 MB] M52_R+0_T+8_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:33 [peak 2589 MB] [control] fit M52_R+0_T+8_S+6_from_lr3_early on cuda: 7 iterations, 1.6 s, F/N 0.6878966061, validation 0.6932282913
+2026-12-21T02:56:33 [peak 2589 MB] [progress] control: 26 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:33 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+0_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:56:33 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:56:33 [peak 2589 MB] M52_R+2_T+8_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:33 [peak 2589 MB] [control] fit M52_R+2_T+8_S+6_from_lr3_early on cuda: 6 iterations, 1.5 s, F/N 0.6902315115, validation 0.6931793069
+2026-12-21T02:56:33 [peak 2589 MB] [progress] control: 27 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:33 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:56:33 [peak 2589 MB] M52_R-1_T+8_S+6_from_lr3_tight: reused, fingerprint matches
+2026-12-21T02:56:33 [peak 2589 MB] [control] fit M52_R-1_T+8_S+6_from_lr3_tight on cuda: 8 iterations, 1.8 s, F/N 0.6853257213, validation 0.6936301652
+2026-12-21T02:56:33 [peak 2589 MB] [progress] control: 28 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:33 [peak 2589 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+6 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:56:33 [peak 2589 MB] M52_R-2_T+8_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:33 [peak 2589 MB] [control] fit M52_R-2_T+8_S+6_from_lr3_early on cuda: 9 iterations, 2.2 s, F/N 0.6812021676, validation 0.6947274606
+2026-12-21T02:56:33 [peak 2589 MB] [progress] control: 29 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:33 [peak 2589 MB] M52_R+0_T+8_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:33 [peak 2589 MB] [control] fit M52_R+0_T+8_S+6_from_lr3_early on cuda: 7 iterations, 1.6 s, F/N 0.6878966061, validation 0.6932282913
+2026-12-21T02:56:33 [peak 2589 MB] [progress] control: 30 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:33 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+0_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:56:33 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:56:33 [peak 2589 MB] M52_R+2_T+8_S+6_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:56:33 [peak 2589 MB] [control] fit M52_R+2_T+8_S+6_from_lr3_early on cuda: 6 iterations, 1.5 s, F/N 0.6902315115, validation 0.6931793069
+2026-12-21T02:56:33 [peak 2589 MB] [progress] control: 31 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:56:33 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:56:34 [peak 2589 MB] stage t_control done in 1 s
+2026-12-21T02:56:34 [peak 2589 MB] [watchdog] active, enforced True; sample {'t': 284004.2, 'private_mb': 2308, 'peak_private_mb': 2589, 'working_set_mb': 1594, 'peak_working_set_mb': 1905, 'private_working_set_mb': 1414, 'system_available_mb': 5919, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15459, 'gpu': {'dedicated_mb': 111, 'shared_mb': 78}, 'device_free_mb': 11237}
+2026-12-21T02:56:34 [peak 2589 MB] lr3_full_A_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:56:35 [peak 2589 MB] lr3_full_B_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:56:35 [peak 2589 MB] stage t_halves done in 1 s
+2026-12-21T02:56:35 [peak 2589 MB] [watchdog] active, enforced True; sample {'t': 284005.5, 'private_mb': 2328, 'peak_private_mb': 2589, 'working_set_mb': 1594, 'peak_working_set_mb': 1905, 'private_working_set_mb': 1415, 'system_available_mb': 5924, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15468, 'gpu': {'dedicated_mb': 131, 'shared_mb': 78}, 'device_free_mb': 11217}
+2026-12-21T02:56:35 [peak 2589 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:56:35 [peak 2589 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R-1_S+0 (margin 1.0e-06)
+2026-12-21T02:56:35 [peak 2589 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R-1_S+0 gains 2.46e-06, adopted False
+2026-12-21T02:56:35 [peak 2589 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+1_R+0_S+0 (margin 1.0e-06)
+2026-12-21T02:56:35 [peak 2589 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+1_R+0_S+0 gains -4.32e-10, adopted False
+2026-12-21T02:56:35 [peak 2589 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-21T02:56:35 [peak 2589 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S+2 gains 1.54e-02, adopted True
+2026-12-21T02:56:35 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+4 gains 2.32e-03, adopted True
+2026-12-21T02:56:35 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+6 gains 7.38e-05, adopted True
+2026-12-21T02:56:35 [peak 2589 MB] [full] adopt M5.2F kappa_S: edge: M52F_k0_F+2_R+0_S+8 gains -4.14e-05, adopted False
+2026-12-21T02:56:35 [peak 2589 MB] [full] decide M5.2F kappa_R recheck: neighbours: M52F_k0_F+2_R-1_S+6 (margin 1.0e-06)
+2026-12-21T02:56:35 [peak 2589 MB] [full] adopt M5.2F kappa_R recheck: M52F_k0_F+2_R-1_S+6 gains 1.98e-06, adopted False
+2026-12-21T02:56:35 [peak 2589 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+6 passed (F gap 0.0e+00, validation gap 0.0e+00); tuning fits early
+2026-12-21T02:56:35 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+0_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:56:35 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:56:35 [peak 2589 MB] [control] decide control kappa_R: grid: M52_R+1_T+8_S+6 (margin 1.0e-06)
+2026-12-21T02:58:33 [peak 2672 MB] lr3_full_A_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:58:34 [peak 2672 MB] lr3_full_B_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:58:35 [peak 2672 MB] calibrated M5.2F - LR3: -0.011 [-0.020, -0.002] x 1e-3
+2026-12-21T02:58:35 [peak 2672 MB] calibrated control - LR3: +0.097 [+0.064, +0.131] x 1e-3
+2026-12-21T02:58:35 [peak 2672 MB] calibrated M5.2F - control: -0.108 [-0.139, -0.077] x 1e-3
+2026-12-21T02:58:35 [peak 2672 MB] MILESTONE rule of §5.1 before the artifact gates: LR3 (no challenger passed every gate with a reason to replace the incumbent)
+2026-12-21T02:58:43 [peak 2672 MB] stage t_evaluate done in 128 s
+2026-12-21T02:58:43 [peak 2672 MB] [watchdog] active, enforced True; sample {'t': 284133.7, 'private_mb': 2337, 'peak_private_mb': 2672, 'working_set_mb': 1642, 'peak_working_set_mb': 1976, 'private_working_set_mb': 1462, 'system_available_mb': 5955, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15280, 'gpu': {'dedicated_mb': 131, 'shared_mb': 78}, 'device_free_mb': 11217}
+2026-12-21T02:58:46 [peak 2672 MB] stage t_residuals done in 3 s
+2026-12-21T02:58:46 [peak 2672 MB] [watchdog] active, enforced True; sample {'t': 284137.0, 'private_mb': 2337, 'peak_private_mb': 2672, 'working_set_mb': 1642, 'peak_working_set_mb': 1976, 'private_working_set_mb': 1462, 'system_available_mb': 5971, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15259, 'gpu': {'dedicated_mb': 131, 'shared_mb': 78}, 'device_free_mb': 11217}
+2026-12-21T02:58:47 [peak 2672 MB] artifact lr3-1619-1623-4f2a6fba: parity 7.4e-10, 6.1 MB, candidates 0.030 ms, passed True
+2026-12-21T02:58:48 [peak 2672 MB] artifact control-1619-1623-360cf052: parity 1.3e-09, 6.1 MB, candidates 0.030 ms, passed True
+2026-12-21T02:58:50 [peak 2672 MB] artifact m52f-1619-1623-6177ebcc: parity 5.6e-10, 9.1 MB, candidates 0.029 ms, passed True
+2026-12-21T02:58:50 [peak 2672 MB] MILESTONE exported: the engine loads lr3-1619-1623-4f2a6fba, fallback lr3-1619-1623-4f2a6fba
+2026-12-21T02:58:50 [peak 2672 MB] stage t_export done in 4 s
+2026-12-21T02:58:50 [peak 2672 MB] [watchdog] active, enforced True; sample {'t': 284140.8, 'private_mb': 2338, 'peak_private_mb': 2672, 'working_set_mb': 1643, 'peak_working_set_mb': 1976, 'private_working_set_mb': 1463, 'system_available_mb': 5945, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 15283, 'gpu': {'dedicated_mb': 131, 'shared_mb': 78}, 'device_free_mb': 11217}
+2026-12-21T02:58:50 [peak 2672 MB] M52F_k32_F+2_R+0_S+6_random1_tight: reused, fingerprint matches
+2026-12-21T02:58:50 [peak 2672 MB] [full] fit M52F_k32_F+2_R+0_S+6_random1_tight on cuda: 6 iterations, 1.1 s, F/N 0.6910392355, validation 0.6932754899
+2026-12-21T02:58:50 [peak 2672 MB] [progress] full: 32 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:58:52 [peak 2672 MB] stage t_crosscheck done in 2 s
+2026-12-21T02:58:52 [peak 2672 MB] wrote outputs\q1_4\m5_smoke\t\t0_smoke.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t0_smoke
+[t0_smoke] ended 2026-12-21T02:58:53 after 0:02:56: exit 0; ledger state completed
+total elapsed 0:02:56; ETA 2.57 h for 9 experiments not yet current; measured/estimated ratio 0.49
+[t1_gates] started 2026-12-21T02:58:53: every requirement is completed under its current fingerprint; t1_gates's own result is outdated (code changed; upstream t0_smoke changed)
+    -m scripts.q1_4.m5 --stages t_gates --name t1_gates --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t1_gates
+2026-12-21T02:58:55 [peak 987 MB] gate t1_gates: run: every requirement is completed under its current fingerprint; t1_gates's own result is outdated (code changed; upstream t0_smoke changed)
+2026-12-21T02:58:55 [peak 987 MB] start: stages t_gates, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-21T02:59:09 [peak 1576 MB] targeted study: 8,013,207 training games; stages ['t_gates']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T02:59:09 [peak 1576 MB] [watchdog] active, enforced True; sample {'t': 284159.5, 'private_mb': 1564, 'peak_private_mb': 1576, 'working_set_mb': 1025, 'peak_working_set_mb': 1417, 'private_working_set_mb': 856, 'system_available_mb': 6585, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14502, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T02:59:12 [peak 1898 MB] decide LR1 kappa_S: grid: LR1_S+2 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] decide LR1 kappa_S: better neighbour: LR1_S+4 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] decide LR1 kappa_S: after the factor-2 step: LR1_S+3 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] decide LR3 kappa_I: grid: LR3_S+3_L+0_X+0_A+0 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] decide LR3 kappa_I: better neighbour: LR3_S+3_L-2_X-2_A-2 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] decide LR3 kappa_I: after the factor-2 step: LR3_S+3_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] decide LR3 kappa_S: grid: LR3_S+3_L-1_X-1_A-1 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] decide LR3 kappa_L: x2 or x1/2: LR3_S+3_L+0_X-1_A-1 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] adopt LR3 kappa_L: LR3_S+3_L+0_X-1_A-1 gains -3.34e-05, adopted False
+2026-12-21T02:59:12 [peak 1898 MB] decide LR3 kappa_X: x2 or x1/2: LR3_S+3_L-1_X-2_A-1 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] adopt LR3 kappa_X: LR3_S+3_L-1_X-2_A-1 gains -5.28e-05, adopted False
+2026-12-21T02:59:12 [peak 1898 MB] decide LR3 kappa_A: x2 or x1/2: LR3_S+3_L-1_X-1_A-2 (margin 1.0e-06)
+2026-12-21T02:59:12 [peak 1898 MB] adopt LR3 kappa_A: LR3_S+3_L-1_X-1_A-2 gains -1.42e-05, adopted False
+2026-12-21T02:59:12 [peak 1898 MB] [pilot] M51: early-stop probe on M51_k8_F+3_S+0 failed (F gap 2.0e-10, validation gap 1.1e-07); tuning fits tight
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1 k: best: M51_k32_F+3_S+0 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1 k: second best: M51_k16_F+3_S+0 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1 kappa_F at k = 32: grid: M51_k32_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1 kappa_F at k = 32: grid: M51_k32_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1 kappa_F at k = 16: grid: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1 kappa_F at k = 16: grid: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1: the better of the two k: M51_k16_F+1_S+0 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1 kappa_F x2 or x1/2: M51_k16_F+2_S+0 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] adopt M5.1 kappa_F x2 or x1/2: M51_k16_F+2_S+0 gains 5.27e-04, adopted True
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] decide M5.1 kappa_S x4 or x1/4: M51_k16_F+2_S+2 (margin 1.1e-06)
+2026-12-21T02:59:13 [peak 1898 MB] [pilot] adopt M5.1 kappa_S x4 or x1/4: M51_k16_F+2_S+2 gains 3.24e-04, adopted True
+2026-12-21T02:59:13 [peak 1909 MB] lr3_pilot_A_LR3_S+3_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:59:14 [peak 1961 MB] lr3_pilot_B_LR3_S+3_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-21T02:59:16 [peak 1961 MB] residual diagnostic: largest relative change of mu^EB 0.000; linear prediction adopted; median share 0.000 (refuted)
+2026-12-21T02:59:16 [peak 1961 MB] [pilot] M52F: early-stop probe on M52F_k16_F+2_R+0_S+2 passed (F gap 1.0e-09, validation gap 9.6e-08); tuning fits early
+2026-12-21T02:59:16 [peak 1961 MB] [pilot] decide M5.2F kappa_R: grid: M52F_k16_F+2_R+0_S+2 (margin 1.0e-06)
+2026-12-21T02:59:22 [peak 2698 MB] solver gate: gap 4.19e-15 per game, convex 80 passes against 261, largest probability difference 1.37e-07
+2026-12-21T02:59:22 [peak 2698 MB] M52_R-1_T+8_S+2_from_lr3_tight: reused, fingerprint matches
+2026-12-21T02:59:22 [peak 2698 MB] [pilot_control] fit M52_R-1_T+8_S+2_from_lr3_tight on cuda: 81 iterations, 21.5 s, F/N 0.6774519053, validation 0.6877665591
+2026-12-21T02:59:22 [peak 2698 MB] [progress] pilot_control: 1 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:59:22 [peak 2698 MB] [pilot_control] M52: early-stop probe on M52_R-1_T+8_S+2 passed (F gap 7.4e-11, validation gap 1.5e-08); tuning fits early
+2026-12-21T02:59:22 [peak 2698 MB] M52_R-2_T+8_S+2_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:59:22 [peak 2698 MB] [pilot_control] fit M52_R-2_T+8_S+2_from_lr3_early on cuda: 57 iterations, 15.3 s, F/N 0.6719861657, validation 0.6887635316
+2026-12-21T02:59:22 [peak 2698 MB] [progress] pilot_control: 2 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:59:22 [peak 2698 MB] [pilot_control] decide control kappa_R: grid: M52_R+0_T+8_S+2 (margin 1.0e-06)
+2026-12-21T02:59:22 [peak 2698 MB] M52_R+1_T+8_S+2_from_lr3_early: reused, fingerprint matches
+2026-12-21T02:59:22 [peak 2698 MB] [pilot_control] fit M52_R+1_T+8_S+2_from_lr3_early on cuda: 38 iterations, 10.4 s, F/N 0.6837429374, validation 0.6880864561
+2026-12-21T02:59:22 [peak 2698 MB] [progress] pilot_control: 3 fits asked for in this process, 0.00 h in fits
+2026-12-21T02:59:22 [peak 2698 MB] [pilot_control] decide control kappa_R: grid: M52_R+0_T+8_S+2 (margin 1.0e-06)
+2026-12-21T02:59:27 [peak 2698 MB] 500k M5.2F - LR3: +0.307 [+0.261, +0.353] x 1e-3
+2026-12-21T02:59:27 [peak 2698 MB] 500k control - LR3: +0.153 [+0.103, +0.203] x 1e-3
+2026-12-21T02:59:27 [peak 2698 MB] 500k M5.2F - control: +0.154 [+0.121, +0.186] x 1e-3
+2026-12-21T02:59:27 [peak 2698 MB] stage t_gates done in 18 s
+2026-12-21T02:59:27 [peak 2698 MB] wrote outputs\q1_4\m5\t\t1_gates.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t1_gates
+[t1_gates] ended 2026-12-21T02:59:28 after 0:00:35: exit 0; ledger state completed
+total elapsed 0:03:31; ETA 1.24 h for 8 experiments not yet current; measured/estimated ratio 0.25
+[t2_penalty] started 2026-12-21T02:59:28: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_penalty --name t2_penalty --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t2_penalty
+2026-12-21T02:59:30 [peak 987 MB] gate t2_penalty: run: every requirement is completed under its current fingerprint
+2026-12-21T02:59:30 [peak 987 MB] start: stages t_penalty, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-21T02:59:44 [peak 1574 MB] targeted study: 8,013,207 training games; stages ['t_penalty']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T02:59:44 [peak 1574 MB] [watchdog] active, enforced True; sample {'t': 284194.4, 'private_mb': 1565, 'peak_private_mb': 1574, 'working_set_mb': 1025, 'peak_working_set_mb': 1416, 'private_working_set_mb': 855, 'system_available_mb': 6591, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14499, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T03:04:55 [peak 3354 MB] [full_A] fit M51_k16_F+2_S+0_spectral_tight on cuda: 527 iterations, 498.9 s, F/N 0.6803463762, validation 0.6826949157
+2026-12-21T03:04:55 [peak 3354 MB] [progress] full_A: 1 fits asked for in this process, 0.08 h in fits
+2026-12-21T03:11:42 [peak 3456 MB] [full_B] fit M51_k16_F+2_S+0_spectral_tight on cuda: 481 iterations, 390.6 s, F/N 0.6804457741, validation 0.6827705407
+2026-12-21T03:11:42 [peak 3456 MB] [progress] full_B: 2 fits asked for in this process, 0.19 h in fits
+2026-12-21T03:11:46 [peak 3456 MB] [full_B] restart check of M51_k16_F+2_S+0_spectral_tight: validation moved 5.32e-11 over 1 round(s), ok True
+2026-12-21T03:11:53 [peak 3456 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-21T03:11:53 [peak 3456 MB] stage t_penalty done in 730 s
+2026-12-21T03:11:53 [peak 3456 MB] wrote outputs\q1_4\m5\t\t2_penalty.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t2_penalty
+[t2_penalty] ended 2026-12-21T03:11:54 after 0:12:26: exit 0; ledger state completed
+total elapsed 0:15:58; ETA 1.16 h for 7 experiments not yet current; measured/estimated ratio 0.27
+[t3_tune] started 2026-12-21T03:11:54: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_tune --name t3_tune --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t3_tune
+2026-12-21T03:12:00 [peak 986 MB] gate t3_tune: run: every requirement is completed under its current fingerprint
+2026-12-21T03:12:00 [peak 986 MB] start: stages t_tune, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-21T03:12:12 [peak 1587 MB] targeted study: 8,013,207 training games; stages ['t_tune']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T03:12:13 [peak 1587 MB] [watchdog] active, enforced True; sample {'t': 284942.7, 'private_mb': 1562, 'peak_private_mb': 1587, 'working_set_mb': 1024, 'peak_working_set_mb': 1416, 'private_working_set_mb': 854, 'system_available_mb': 6563, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14425, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T03:12:30 [peak 2102 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-21T03:24:17 [peak 4136 MB] [full] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 383 iterations, 700.1 s, F/N 0.6788849719, validation 0.6815132150
+2026-12-21T03:24:17 [peak 4136 MB] [progress] full: 1 fits asked for in this process, 0.20 h in fits
+2026-12-21T03:24:17 [peak 4136 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-21T03:24:17 [peak 4136 MB] MILESTONE first full-scale hybrid M52F_k0_F+2_R+0_S+0: validation 0.68151322, LR3 0.68198208, difference +0.4689 x 1e-3 (uncalibrated, untuned)
+2026-12-21T03:36:52 [peak 4136 MB] [full] fit M52F_k0_F+2_R-1_S+0_from_lr3_tight on cuda: 413 iterations, 750.0 s, F/N 0.6783212960, validation 0.6815521719
+2026-12-21T03:36:52 [peak 4136 MB] [progress] full: 2 fits asked for in this process, 0.41 h in fits
+2026-12-21T03:48:05 [peak 4136 MB] [full] fit M52F_k0_F+2_R+1_S+0_from_lr3_tight on cuda: 367 iterations, 668.0 s, F/N 0.6791888492, validation 0.6815105342
+2026-12-21T03:48:05 [peak 4136 MB] [progress] full: 3 fits asked for in this process, 0.59 h in fits
+2026-12-21T03:48:05 [peak 4136 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-21T03:48:05 [peak 4136 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-21T04:02:27 [peak 4136 MB] [full] fit M52F_k0_F+1_R+0_S+0_from_lr3_tight on cuda: 475 iterations, 857.3 s, F/N 0.6766534787, validation 0.6825398928
+2026-12-21T04:02:27 [peak 4136 MB] [progress] full: 4 fits asked for in this process, 0.83 h in fits
+2026-12-21T04:13:06 [peak 4136 MB] [full] fit M52F_k0_F+3_R+0_S+0_from_lr3_tight on cuda: 349 iterations, 633.2 s, F/N 0.6803708147, validation 0.6815343134
+2026-12-21T04:13:06 [peak 4136 MB] [progress] full: 5 fits asked for in this process, 1.01 h in fits
+2026-12-21T04:13:06 [peak 4136 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-21T04:13:06 [peak 4136 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-21T04:31:50 [peak 4136 MB] [full] fit M52F_k0_F+2_R+0_S-2_from_lr3_tight on cuda: 619 iterations, 1118.8 s, F/N 0.6787970613, validation 0.6815238277
+2026-12-21T04:31:50 [peak 4136 MB] [progress] full: 6 fits asked for in this process, 1.32 h in fits
+2026-12-21T04:41:34 [peak 4136 MB] [full] fit M52F_k0_F+2_R+0_S+2_from_lr3_tight on cuda: 318 iterations, 579.6 s, F/N 0.6790515711, validation 0.6815325232
+2026-12-21T04:41:34 [peak 4136 MB] [progress] full: 7 fits asked for in this process, 1.48 h in fits
+2026-12-21T04:41:34 [peak 4136 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-21T04:41:34 [peak 4136 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-21T04:42:25 [peak 4136 MB] [full] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 4.82e-11 over 1 round(s), ok True
+2026-12-21T04:42:25 [peak 4136 MB] M52F_k0_F+2_R+0_S+0_from_lr3_tight: reused, fingerprint matches
+2026-12-21T04:42:25 [peak 4136 MB] [full] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 383 iterations, 700.1 s, F/N 0.6788849719, validation 0.6815132150
+2026-12-21T04:42:25 [peak 4136 MB] [progress] full: 8 fits asked for in this process, 1.48 h in fits
+2026-12-21T04:42:25 [peak 4136 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-21T04:42:25 [peak 4136 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-21T04:42:25 [peak 4136 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-21T04:42:25 [peak 4136 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-21T04:42:25 [peak 4136 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-21T04:42:25 [peak 4136 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-21T04:42:25 [peak 4136 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-21T04:42:25 [peak 4136 MB] MILESTONE tuned hybrid M52F_k0_F+2_R+0_S+0: validation 0.68151322, difference to LR3 +0.4689 x 1e-3 (uncalibrated)
+2026-12-21T04:47:27 [peak 4136 MB] stage t_tune done in 5715 s
+2026-12-21T04:47:28 [peak 4136 MB] wrote outputs\q1_4\m5\t\t3_tune.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t3_tune
+[t3_tune] ended 2026-12-21T04:47:28 after 1:35:34: exit 0; ledger state completed
+total elapsed 1:51:32; ETA 1.46 h for 6 experiments not yet current; measured/estimated ratio 0.62
+[t4_control] started 2026-12-21T04:47:28: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_control --name t4_control --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t4_control
+2026-12-21T04:47:31 [peak 987 MB] gate t4_control: run: every requirement is completed under its current fingerprint
+2026-12-21T04:47:31 [peak 987 MB] start: stages t_control, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-21T04:47:43 [peak 1590 MB] targeted study: 8,013,207 training games; stages ['t_control']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T04:47:43 [peak 1590 MB] [watchdog] active, enforced True; sample {'t': 290673.9, 'private_mb': 1568, 'peak_private_mb': 1590, 'working_set_mb': 1025, 'peak_working_set_mb': 1417, 'private_working_set_mb': 856, 'system_available_mb': 7088, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14272, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T04:48:01 [peak 2106 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-21T04:48:01 [peak 2106 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-21T04:48:01 [peak 2106 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-21T04:48:01 [peak 2106 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-21T04:48:01 [peak 2106 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-21T04:48:01 [peak 2106 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-21T04:48:01 [peak 2106 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-21T04:48:01 [peak 2106 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-21T04:57:10 [peak 4223 MB] [control] fit M52_R-1_T+8_S+0_from_lr3_tight on cuda: 297 iterations, 542.3 s, F/N 0.6780423516, validation 0.6819891673
+2026-12-21T04:57:10 [peak 4223 MB] [progress] control: 1 fits asked for in this process, 0.15 h in fits
+2026-12-21T04:57:10 [peak 4223 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+0 passed (F gap 8.2e-10, validation gap 2.1e-08); tuning fits early
+2026-12-21T05:02:05 [peak 4223 MB] [control] fit M52_R-2_T+8_S+0_from_lr3_early on cuda: 160 iterations, 290.9 s, F/N 0.6762600068, validation 0.6823008015
+2026-12-21T05:02:05 [peak 4223 MB] [progress] control: 2 fits asked for in this process, 0.23 h in fits
+2026-12-21T05:04:58 [peak 4223 MB] [control] fit M52_R+0_T+8_S+0_from_lr3_early on cuda: 88 iterations, 168.5 s, F/N 0.6797457780, validation 0.6820308527
+2026-12-21T05:04:58 [peak 4223 MB] [progress] control: 3 fits asked for in this process, 0.28 h in fits
+2026-12-21T05:04:58 [peak 4223 MB] [control] decide control kappa_R: grid: M52_R-1_T+8_S+0 (margin 1.0e-06)
+2026-12-21T05:06:30 [peak 4223 MB] [control] restart check of M52_R-1_T+8_S+0_from_lr3_tight: validation moved 4.88e-11 over 1 round(s), ok True
+2026-12-21T05:06:30 [peak 4223 MB] M52_R-1_T+8_S+0_from_lr3_tight: reused, fingerprint matches
+2026-12-21T05:06:30 [peak 4223 MB] [control] fit M52_R-1_T+8_S+0_from_lr3_tight on cuda: 297 iterations, 542.3 s, F/N 0.6780423516, validation 0.6819891673
+2026-12-21T05:06:30 [peak 4223 MB] [progress] control: 4 fits asked for in this process, 0.28 h in fits
+2026-12-21T05:06:30 [peak 4223 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+0 passed (F gap 8.2e-10, validation gap 2.1e-08); tuning fits early
+2026-12-21T05:06:30 [peak 4223 MB] M52_R-2_T+8_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T05:06:30 [peak 4223 MB] [control] fit M52_R-2_T+8_S+0_from_lr3_early on cuda: 160 iterations, 290.9 s, F/N 0.6762600068, validation 0.6823008015
+2026-12-21T05:06:30 [peak 4223 MB] [progress] control: 5 fits asked for in this process, 0.28 h in fits
+2026-12-21T05:06:30 [peak 4223 MB] M52_R+0_T+8_S+0_from_lr3_early: reused, fingerprint matches
+2026-12-21T05:06:30 [peak 4223 MB] [control] fit M52_R+0_T+8_S+0_from_lr3_early on cuda: 88 iterations, 168.5 s, F/N 0.6797457780, validation 0.6820308527
+2026-12-21T05:06:30 [peak 4223 MB] [progress] control: 6 fits asked for in this process, 0.28 h in fits
+2026-12-21T05:06:30 [peak 4223 MB] [control] decide control kappa_R: grid: M52_R-1_T+8_S+0 (margin 1.0e-06)
+2026-12-21T05:06:44 [peak 4223 MB] stage t_control done in 1140 s
+2026-12-21T05:06:44 [peak 4223 MB] wrote outputs\q1_4\m5\t\t4_control.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t4_control
+[t4_control] ended 2026-12-21T05:06:44 after 0:19:16: exit 0; ledger state completed
+total elapsed 2:10:48; ETA 1.15 h for 5 experiments not yet current; measured/estimated ratio 0.62
+[t5_halves] started 2026-12-21T05:06:44: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_halves --name t5_halves --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t5_halves
+2026-12-21T05:06:47 [peak 987 MB] gate t5_halves: run: every requirement is completed under its current fingerprint
+2026-12-21T05:06:47 [peak 987 MB] start: stages t_halves, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-21T05:06:59 [peak 1571 MB] targeted study: 8,013,207 training games; stages ['t_halves']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T05:07:00 [peak 1571 MB] [watchdog] active, enforced True; sample {'t': 291830.0, 'private_mb': 1563, 'peak_private_mb': 1571, 'working_set_mb': 1025, 'peak_working_set_mb': 1417, 'private_working_set_mb': 856, 'system_available_mb': 6993, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14297, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T05:07:19 [peak 2103 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-21T05:07:19 [peak 2103 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-21T05:07:19 [peak 2103 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-21T05:07:19 [peak 2103 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-21T05:07:19 [peak 2103 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-21T05:07:19 [peak 2103 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-21T05:07:19 [peak 2103 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-21T05:07:19 [peak 2103 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-21T05:11:53 [peak 3595 MB] [full_A] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 276 iterations, 262.0 s, F/N 0.6792087870, validation 0.6826553049
+2026-12-21T05:11:53 [peak 3595 MB] [progress] full_A: 1 fits asked for in this process, 0.07 h in fits
+2026-12-21T05:12:49 [peak 3595 MB] [full_A] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 1.22e-10 over 1 round(s), ok True
+2026-12-21T05:17:32 [peak 3850 MB] [full_B] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 279 iterations, 267.3 s, F/N 0.6793124613, validation 0.6827350909
+2026-12-21T05:17:32 [peak 3850 MB] [progress] full_B: 2 fits asked for in this process, 0.15 h in fits
+2026-12-21T05:17:37 [peak 3850 MB] [full_B] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 2.55e-11 over 1 round(s), ok True
+2026-12-21T05:17:43 [peak 3850 MB] stage t_halves done in 643 s
+2026-12-21T05:17:43 [peak 3850 MB] wrote outputs\q1_4\m5\t\t5_halves.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t5_halves
+[t5_halves] ended 2026-12-21T05:17:43 after 0:10:59: exit 0; ledger state completed
+total elapsed 2:21:47; ETA 0.96 h for 4 experiments not yet current; measured/estimated ratio 0.62
+[t6_evaluate] started 2026-12-21T05:17:43: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_evaluate --name t6_evaluate --device cpu --threads 2 --plan scripts\q1_4\plans\t.json --experiment t6_evaluate
+2026-12-21T05:17:44 [peak 92 MB] gate t6_evaluate: run: every requirement is completed under its current fingerprint
+2026-12-21T05:17:44 [peak 92 MB] start: stages t_evaluate, smoke False, threads 2, {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False, 'subsample_games': 1000000}, policy cpu
+2026-12-21T05:17:57 [peak 676 MB] targeted study: 8,013,207 training games; stages ['t_evaluate']; devices {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False}
+2026-12-21T05:17:57 [peak 676 MB] [watchdog] active, enforced True; sample {'t': 292487.4, 'private_mb': 403, 'peak_private_mb': 676, 'working_set_mb': 419, 'peak_working_set_mb': 910, 'private_working_set_mb': 391, 'system_available_mb': 7611, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 13090}
+2026-12-21T05:18:15 [peak 870 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-21T05:18:15 [peak 870 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-21T05:18:15 [peak 870 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-21T05:18:15 [peak 870 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-21T05:18:15 [peak 870 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-21T05:18:15 [peak 870 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-21T05:18:15 [peak 870 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-21T05:18:15 [peak 870 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-21T05:18:15 [peak 870 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+0 passed (F gap 8.2e-10, validation gap 2.1e-08); tuning fits early
+2026-12-21T05:18:15 [peak 870 MB] [control] decide control kappa_R: grid: M52_R-1_T+8_S+0 (margin 1.0e-06)
+2026-12-21T05:20:17 [peak 1001 MB] calibrated M5.2F - LR3: +0.517 [+0.472, +0.562] x 1e-3
+2026-12-21T05:20:17 [peak 1001 MB] calibrated control - LR3: +0.007 [-0.003, +0.016] x 1e-3
+2026-12-21T05:20:17 [peak 1001 MB] calibrated M5.2F - control: +0.511 [+0.467, +0.554] x 1e-3
+2026-12-21T05:20:17 [peak 1001 MB] MILESTONE rule of §5.1 before the artifact gates: M5.2F (the only challenger with a reason (prediction, thin pairs, usable structure))
+2026-12-21T05:20:30 [peak 1001 MB] stage t_evaluate done in 153 s
+2026-12-21T05:20:30 [peak 1001 MB] wrote outputs\q1_4\m5\t\t6_evaluate.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t6_evaluate
+[t6_evaluate] ended 2026-12-21T05:20:30 after 0:02:47: exit 0; ledger state completed
+total elapsed 2:24:34; ETA 0.66 h for 3 experiments not yet current; measured/estimated ratio 0.57
+[t7_residuals] started 2026-12-21T05:20:30: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_residuals --name t7_residuals --device cpu --threads 2 --plan scripts\q1_4\plans\t.json --experiment t7_residuals
+2026-12-21T05:20:31 [peak 92 MB] gate t7_residuals: run: every requirement is completed under its current fingerprint
+2026-12-21T05:20:31 [peak 92 MB] start: stages t_residuals, smoke False, threads 2, {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False, 'subsample_games': 1000000}, policy cpu
+2026-12-21T05:20:44 [peak 676 MB] targeted study: 8,013,207 training games; stages ['t_residuals']; devices {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False}
+2026-12-21T05:20:44 [peak 676 MB] [watchdog] active, enforced True; sample {'t': 292654.2, 'private_mb': 399, 'peak_private_mb': 676, 'working_set_mb': 418, 'peak_working_set_mb': 910, 'private_working_set_mb': 390, 'system_available_mb': 7599, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 13095}
+2026-12-21T05:21:02 [peak 869 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-21T05:21:02 [peak 869 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-21T05:21:02 [peak 869 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-21T05:21:02 [peak 869 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-21T05:21:02 [peak 869 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-21T05:21:02 [peak 869 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-21T05:21:02 [peak 869 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-21T05:21:02 [peak 869 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-21T05:21:02 [peak 869 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+0 passed (F gap 8.2e-10, validation gap 2.1e-08); tuning fits early
+2026-12-21T05:21:02 [peak 869 MB] [control] decide control kappa_R: grid: M52_R-1_T+8_S+0 (margin 1.0e-06)
+2026-12-21T05:21:22 [peak 869 MB] stage t_residuals done in 39 s
+2026-12-21T05:21:23 [peak 869 MB] wrote outputs\q1_4\m5\t\t7_residuals.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t7_residuals
+[t7_residuals] ended 2026-12-21T05:21:23 after 0:00:52: exit 0; ledger state completed
+total elapsed 2:25:26; ETA 0.52 h for 2 experiments not yet current; measured/estimated ratio 0.55
+[t8_export] started 2026-12-21T05:21:23: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_export --name t8_export --device cpu --threads 2 --plan scripts\q1_4\plans\t.json --experiment t8_export
+2026-12-21T05:21:23 [peak 92 MB] gate t8_export: run: every requirement is completed under its current fingerprint
+2026-12-21T05:21:23 [peak 92 MB] start: stages t_export, smoke False, threads 2, {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False, 'subsample_games': 1000000}, policy cpu
+2026-12-21T05:21:36 [peak 676 MB] targeted study: 8,013,207 training games; stages ['t_export']; devices {'device_requested': 'cpu', 'device_actual': 'cpu', 'full_fit_device_requested': 'cpu', 'full_fit_device_actual': 'cpu', 'cpu_fallback': False}
+2026-12-21T05:21:36 [peak 676 MB] [watchdog] active, enforced True; sample {'t': 292706.4, 'private_mb': 400, 'peak_private_mb': 676, 'working_set_mb': 418, 'peak_working_set_mb': 910, 'private_working_set_mb': 390, 'system_available_mb': 7619, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 13076}
+2026-12-21T05:21:54 [peak 867 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-21T05:21:54 [peak 867 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-21T05:21:54 [peak 867 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-21T05:21:54 [peak 867 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-21T05:21:54 [peak 867 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-21T05:21:54 [peak 867 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-21T05:21:54 [peak 867 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-21T05:21:54 [peak 867 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-21T05:21:54 [peak 867 MB] [control] M52: early-stop probe on M52_R-1_T+8_S+0 passed (F gap 8.2e-10, validation gap 2.1e-08); tuning fits early
+2026-12-21T05:21:54 [peak 867 MB] [control] decide control kappa_R: grid: M52_R-1_T+8_S+0 (margin 1.0e-06)
+2026-12-21T05:21:55 [peak 867 MB] artifact lr3-1619-1623-aeafc9cd: parity 9.0e-09, 6.1 MB, candidates 0.025 ms, passed True
+2026-12-21T05:21:56 [peak 867 MB] artifact control-1619-1623-d6391a6c: parity 9.4e-09, 6.1 MB, candidates 0.025 ms, passed True
+2026-12-21T05:21:58 [peak 867 MB] artifact m52f-1619-1623-5700af57: parity 9.2e-09, 9.1 MB, candidates 0.025 ms, passed True
+2026-12-21T05:21:58 [peak 867 MB] MILESTONE exported: the engine loads m52f-1619-1623-5700af57, fallback lr3-1619-1623-aeafc9cd
+2026-12-21T05:21:58 [peak 867 MB] stage t_export done in 22 s
+2026-12-21T05:21:58 [peak 867 MB] wrote outputs\q1_4\m5\t\t8_export.json; hard checks failed: none. Markdown: python -m scripts.q1_4.m5 --report --name t8_export
+[t8_export] ended 2026-12-21T05:21:58 after 0:00:36: exit 0; ledger state completed
+total elapsed 2:26:02; ETA 0.46 h for 1 experiment not yet current; measured/estimated ratio 0.54
+[t9_crosscheck] started 2026-12-21T05:21:58: every requirement is completed under its current fingerprint
+    -m scripts.q1_4.m5 --stages t_crosscheck --name t9_crosscheck --device cuda --threads 6 --plan scripts\q1_4\plans\t.json --experiment t9_crosscheck
+2026-12-21T05:22:01 [peak 988 MB] gate t9_crosscheck: run: every requirement is completed under its current fingerprint
+2026-12-21T05:22:01 [peak 988 MB] start: stages t_crosscheck, smoke False, threads 6, {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False, 'subsample_games': 1000000}, policy gpu
+2026-12-21T05:22:13 [peak 1590 MB] targeted study: 8,013,207 training games; stages ['t_crosscheck']; devices {'device_requested': 'cuda', 'device_actual': 'cuda', 'full_fit_device_requested': 'cuda', 'full_fit_device_actual': 'cuda', 'cpu_fallback': False}
+2026-12-21T05:22:13 [peak 1590 MB] [watchdog] active, enforced True; sample {'t': 292743.7, 'private_mb': 1566, 'peak_private_mb': 1590, 'working_set_mb': 1025, 'peak_working_set_mb': 1417, 'private_working_set_mb': 856, 'system_available_mb': 6955, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 14269, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-21T05:22:32 [peak 2043 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-21T05:22:32 [peak 2043 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-21T05:22:32 [peak 2043 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-21T05:22:32 [peak 2043 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-21T05:22:33 [peak 2043 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-21T05:22:33 [peak 2043 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-21T05:22:33 [peak 2043 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-21T05:22:33 [peak 2043 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-21T05:24:13 [peak 4228 MB] M52F_k32_F+2_R+0_S+0_random1_tight: interrupted at iteration 49; checkpoint saved
+2026-12-21T05:24:13 [peak 4228 MB] interrupted: pause requested (outputs\q1_4\m5\PAUSE exists). Rerun the same command to resume from the last checkpoint.
+[t9_crosscheck] ended 2026-12-21T05:24:13 after 0:02:15: exit 4; ledger state interrupted; pause requested (outputs\q1_4\m5\PAUSE exists)
+total elapsed 2:28:17; ETA 0.46 h for 1 experiment not yet current; measured/estimated ratio 0.54
+{
+ "exit_code": 4,
+ "experiments": [
+  {
+   "id": "t0_smoke",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:55:56",
+   "finished_at": "2026-12-21T02:58:53",
+   "elapsed_hours": 0.049
+  },
+  {
+   "id": "t1_gates",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:58:53",
+   "finished_at": "2026-12-21T02:59:28",
+   "elapsed_hours": 0.0097
+  },
+  {
+   "id": "t2_penalty",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T02:59:28",
+   "finished_at": "2026-12-21T03:11:54",
+   "elapsed_hours": 0.2073
+  },
+  {
+   "id": "t3_tune",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T03:11:54",
+   "finished_at": "2026-12-21T04:47:28",
+   "elapsed_hours": 1.5929
+  },
+  {
+   "id": "t4_control",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T04:47:28",
+   "finished_at": "2026-12-21T05:06:44",
+   "elapsed_hours": 0.3211
+  },
+  {
+   "id": "t5_halves",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:06:44",
+   "finished_at": "2026-12-21T05:17:43",
+   "elapsed_hours": 0.1831
+  },
+  {
+   "id": "t6_evaluate",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:17:43",
+   "finished_at": "2026-12-21T05:20:30",
+   "elapsed_hours": 0.0463
+  },
+  {
+   "id": "t7_residuals",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:20:30",
+   "finished_at": "2026-12-21T05:21:23",
+   "elapsed_hours": 0.0145
+  },
+  {
+   "id": "t8_export",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:21:23",
+   "finished_at": "2026-12-21T05:21:58",
+   "elapsed_hours": 0.01
+  },
+  {
+   "id": "t9_crosscheck",
+   "action": "ran",
+   "exit_code": 4,
+   "state": "interrupted",
+   "reason": "pause requested (outputs\\q1_4\\m5\\PAUSE exists)",
+   "failed_checks": [],
+   "started_at": "2026-12-21T05:21:58",
+   "finished_at": "2026-12-21T05:24:13",
+   "elapsed_hours": 0.0375
+  }
+ ]
+}

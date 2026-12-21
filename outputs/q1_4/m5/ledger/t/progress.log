@@ -1,0 +1,16 @@
+2026-12-21T02:44:25 total elapsed 0:00:00; ETA 0.40 h for 2 experiments not yet current; measured/estimated ratio 1.00; next t0_smoke; expected finish 2026-12-21T03:08:25
+2026-12-21T02:48:31 total elapsed 0:04:06; ETA 0.21 h for 1 experiment not yet current; measured/estimated ratio 0.68; next t1_gates; expected finish 2026-12-21T03:00:50
+2026-12-21T02:50:39 total elapsed 0:06:14; ETA 0.00 h for 0 experiments not yet current; measured/estimated ratio 0.26; next none; expected finish 2026-12-21T02:50:39
+2026-12-21T02:50:57 total elapsed 0:00:00; ETA 2.60 h for 2 experiments not yet current; measured/estimated ratio 1.00; next t2_penalty; expected finish 2026-12-21T05:26:57
+2026-12-21T02:55:16 total elapsed 0:04:18; ETA 2.60 h for 2 experiments not yet current; measured/estimated ratio 1.00; next t2_penalty; expected finish 2026-12-21T05:31:16
+2026-12-21T02:55:56 total elapsed 0:00:00; ETA 5.35 h for 10 experiments not yet current; measured/estimated ratio 1.00; next t0_smoke; expected finish 2026-12-21T08:16:56
+2026-12-21T02:58:53 total elapsed 0:02:56; ETA 2.57 h for 9 experiments not yet current; measured/estimated ratio 0.49; next t1_gates; expected finish 2026-12-21T05:33:14
+2026-12-21T02:59:28 total elapsed 0:03:31; ETA 1.24 h for 8 experiments not yet current; measured/estimated ratio 0.25; next t2_penalty; expected finish 2026-12-21T04:13:43
+2026-12-21T03:11:54 total elapsed 0:15:58; ETA 1.16 h for 7 experiments not yet current; measured/estimated ratio 0.27; next t3_tune; expected finish 2026-12-21T04:21:20
+2026-12-21T04:47:28 total elapsed 1:51:32; ETA 1.46 h for 6 experiments not yet current; measured/estimated ratio 0.62; next t4_control; expected finish 2026-12-21T06:14:50
+2026-12-21T05:06:44 total elapsed 2:10:48; ETA 1.15 h for 5 experiments not yet current; measured/estimated ratio 0.62; next t5_halves; expected finish 2026-12-21T06:15:52
+2026-12-21T05:17:43 total elapsed 2:21:47; ETA 0.96 h for 4 experiments not yet current; measured/estimated ratio 0.62; next t6_evaluate; expected finish 2026-12-21T06:15:33
+2026-12-21T05:20:30 total elapsed 2:24:34; ETA 0.66 h for 3 experiments not yet current; measured/estimated ratio 0.57; next t7_residuals; expected finish 2026-12-21T06:00:05
+2026-12-21T05:21:23 total elapsed 2:25:26; ETA 0.52 h for 2 experiments not yet current; measured/estimated ratio 0.55; next t8_export; expected finish 2026-12-21T05:52:47
+2026-12-21T05:21:58 total elapsed 2:26:02; ETA 0.46 h for 1 experiment not yet current; measured/estimated ratio 0.54; next t9_crosscheck; expected finish 2026-12-21T05:49:34
+2026-12-21T05:24:13 total elapsed 2:28:17; ETA 0.46 h for 1 experiment not yet current; measured/estimated ratio 0.54; next t9_crosscheck; expected finish 2026-12-21T05:51:49

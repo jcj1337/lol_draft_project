@@ -1,0 +1,2809 @@
+{
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "tau2 at m = 50 against the Q1.3 benchmark's, largest relative difference",
+   "value": 0.0,
+   "expected": "below 1e-12",
+   "ok": true
+  },
+  {
+   "check": "fits ran on the requested device (no CPU fallback)",
+   "value": "cpu",
+   "expected": "cpu",
+   "ok": true
+  },
+  {
+   "check": "selected full-fold LR3 present with matching SHA-256",
+   "value": "LR3_S+0_L-1_X-1_A-1_tight",
+   "expected": "LR3_S+0_L-1_X-1_A-1_tight",
+   "ok": true
+  },
+  {
+   "check": "selected full-fold LR3 at the selected penalties",
+   "value": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "expected": {
+    "S": 0,
+    "L": -1,
+    "X": -1,
+    "A": -1
+   },
+   "ok": true
+  },
+  {
+   "check": "tuning.json's dataset manifests equal this load's",
+   "value": {
+    "p0": {
+     "built_at": "2026-12-15T14:06:36+00:00",
+     "limit": null,
+     "n_games": 11615690,
+     "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+     "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+     "arrays": {
+      "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+      "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+      "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+      "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+      "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+      "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+      "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+     }
+    },
+    "selection": {
+     "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+     "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+     "selected": 11450376
+    },
+    "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+   },
+   "expected": {
+    "p0": {
+     "built_at": "2026-12-15T14:06:36+00:00",
+     "limit": null,
+     "n_games": 11615690,
+     "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+     "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+     "arrays": {
+      "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+      "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+      "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+      "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+      "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+      "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+      "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+     }
+    },
+    "selection": {
+     "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+     "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+     "selected": 11450376
+    },
+    "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+   },
+   "ok": true
+  },
+  {
+   "check": "tuning.json train games equal this setup's",
+   "value": 8013207,
+   "expected": 8013207,
+   "ok": true
+  },
+  {
+   "check": "LR3 provenance: objective recomputed on this setup's training games against its record, relative difference",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "LR3 provenance: gradient norm recomputed against its record, relative difference",
+   "value": 0.0,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "LR3 provenance: validation loss recomputed against its record",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "peak private memory under 1,500 MB",
+   "value": 869,
+   "expected": "under 1,500",
+   "ok": true
+  },
+  {
+   "check": "watchdog: complete samples of every mandatory measurement (cpu policy)",
+   "value": 3,
+   "expected": "at least 1",
+   "ok": true
+  }
+ ],
+ "sources": {
+  "p0": {
+   "built_at": "2026-12-15T14:06:36+00:00",
+   "limit": null,
+   "n_games": 11615690,
+   "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+   "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+   "arrays": {
+    "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+    "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+    "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+    "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+    "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+    "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+    "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+   }
+  },
+  "selection": {
+   "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "selected": 11450376
+  },
+  "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+ },
+ "name": "t7_residuals",
+ "smoke": false,
+ "device_requested": "cpu",
+ "device_actual": "cpu",
+ "full_fit_device_requested": "cpu",
+ "full_fit_device_actual": "cpu",
+ "cpu_fallback": false,
+ "threads": 2,
+ "train_games": 8013207,
+ "validation_games": 1146704,
+ "stages": {
+  "t_residuals": {
+   "config": "M52F_k0_F+2_R+0_S+0",
+   "gauge": "pick-weighted gauge of the whole training fold, L and R separately",
+   "tables": [
+    {
+     "table": "top lane",
+     "rank": 56,
+     "rank_A": 44,
+     "rank_B": 46,
+     "shared_share_of_variance": 0.9792064900658657,
+     "corr_L": 0.8585166745156151,
+     "corr_R": 0.4879793344627043,
+     "corr_T": 0.8424427955722275
+    },
+    {
+     "table": "jungle lane",
+     "rank": 32,
+     "rank_A": 28,
+     "rank_B": 26,
+     "shared_share_of_variance": 0.9517748100118683,
+     "corr_L": 0.7945883498775957,
+     "corr_R": 0.5044125906532575,
+     "corr_T": 0.7767317530331679
+    },
+    {
+     "table": "mid lane",
+     "rank": 46,
+     "rank_A": 36,
+     "rank_B": 36,
+     "shared_share_of_variance": 0.9758233001719657,
+     "corr_L": 0.8594823074884486,
+     "corr_R": 0.5025353008208533,
+     "corr_T": 0.8422018294750122
+    },
+    {
+     "table": "adc lane",
+     "rank": 22,
+     "rank_A": 16,
+     "rank_B": 16,
+     "shared_share_of_variance": 0.9371920429218699,
+     "corr_L": 0.8732586547811406,
+     "corr_R": 0.5467870189903894,
+     "corr_T": 0.8403102557279458
+    },
+    {
+     "table": "support lane",
+     "rank": 30,
+     "rank_A": 22,
+     "rank_B": 24,
+     "shared_share_of_variance": 0.9677795590557868,
+     "corr_L": 0.8721605906234583,
+     "corr_R": 0.43570401912096585,
+     "corr_T": 0.8412771654781095
+    },
+    {
+     "table": "top vs enemy jungle",
+     "rank": 36,
+     "rank_A": 28,
+     "rank_B": 27,
+     "shared_share_of_variance": 0.9597459400317945,
+     "corr_L": 0.622494222216145,
+     "corr_R": 0.31746888977551374,
+     "corr_T": 0.5966498225697296
+    },
+    {
+     "table": "top vs enemy mid",
+     "rank": 31,
+     "rank_A": 24,
+     "rank_B": 22,
+     "shared_share_of_variance": 0.948789681220843,
+     "corr_L": 0.6352709640152301,
+     "corr_R": 0.35996909395775956,
+     "corr_T": 0.610412196351895
+    },
+    {
+     "table": "top vs enemy adc",
+     "rank": 22,
+     "rank_A": 16,
+     "rank_B": 17,
+     "shared_share_of_variance": 0.9454585806207159,
+     "corr_L": 0.6694934185502945,
+     "corr_R": 0.32150764105446805,
+     "corr_T": 0.6246275995984572
+    },
+    {
+     "table": "top vs enemy support",
+     "rank": 22,
+     "rank_A": 14,
+     "rank_B": 15,
+     "shared_share_of_variance": 0.9326697071195007,
+     "corr_L": 0.6139357991869199,
+     "corr_R": 0.26192938416304334,
+     "corr_T": 0.5575681989315703
+    },
+    {
+     "table": "jungle vs enemy mid",
+     "rank": 37,
+     "rank_A": 31,
+     "rank_B": 30,
+     "shared_share_of_variance": 0.9739427678826188,
+     "corr_L": 0.7075981191274611,
+     "corr_R": 0.3998301815689294,
+     "corr_T": 0.6922593241096855
+    },
+    {
+     "table": "jungle vs enemy adc",
+     "rank": 25,
+     "rank_A": 19,
+     "rank_B": 19,
+     "shared_share_of_variance": 0.957143438394414,
+     "corr_L": 0.7042379637780349,
+     "corr_R": 0.4391765368603062,
+     "corr_T": 0.6881733810234725
+    },
+    {
+     "table": "jungle vs enemy support",
+     "rank": 34,
+     "rank_A": 28,
+     "rank_B": 27,
+     "shared_share_of_variance": 0.9734591414052753,
+     "corr_L": 0.7122965796354612,
+     "corr_R": 0.32623606474579314,
+     "corr_T": 0.6847437783362796
+    },
+    {
+     "table": "mid vs enemy adc",
+     "rank": 24,
+     "rank_A": 18,
+     "rank_B": 17,
+     "shared_share_of_variance": 0.9595119180980749,
+     "corr_L": 0.7141177386075495,
+     "corr_R": 0.3947623700181494,
+     "corr_T": 0.6835988993132729
+    },
+    {
+     "table": "mid vs enemy support",
+     "rank": 30,
+     "rank_A": 21,
+     "rank_B": 22,
+     "shared_share_of_variance": 0.9755418460321551,
+     "corr_L": 0.7039368625017485,
+     "corr_R": 0.3089511276266437,
+     "corr_T": 0.6704951773094886
+    },
+    {
+     "table": "adc vs enemy support",
+     "rank": 32,
+     "rank_A": 24,
+     "rank_B": 25,
+     "shared_share_of_variance": 0.9782055339198283,
+     "corr_L": 0.816411533598825,
+     "corr_R": 0.3662310068393268,
+     "corr_T": 0.7855714868943783
+    },
+    {
+     "table": "top with jungle",
+     "rank": 24,
+     "rank_A": 16,
+     "rank_B": 17,
+     "shared_share_of_variance": 0.9439035759314309,
+     "corr_L": 0.7219499758263871,
+     "corr_R": 0.15839723973771228,
+     "corr_T": 0.6261738008707859
+    },
+    {
+     "table": "top with mid",
+     "rank": 21,
+     "rank_A": 14,
+     "rank_B": 14,
+     "shared_share_of_variance": 0.955436432373744,
+     "corr_L": 0.778682640718946,
+     "corr_R": 0.13499208163305057,
+     "corr_T": 0.6831509152826274
+    },
+    {
+     "table": "top with adc",
+     "rank": 9,
+     "rank_A": 4,
+     "rank_B": 4,
+     "shared_share_of_variance": 0.9255539011955669,
+     "corr_L": 0.6910060842385856,
+     "corr_R": 0.2481167682800914,
+     "corr_T": 0.6219145081743027
+    },
+    {
+     "table": "top with support",
+     "rank": 10,
+     "rank_A": 4,
+     "rank_B": 4,
+     "shared_share_of_variance": 0.7616160893535276,
+     "corr_L": 0.6694878051162872,
+     "corr_R": 0.24625515510855586,
+     "corr_T": 0.5205287423123471
+    },
+    {
+     "table": "jungle with mid",
+     "rank": 31,
+     "rank_A": 25,
+     "rank_B": 24,
+     "shared_share_of_variance": 0.9754684806592162,
+     "corr_L": 0.7932742852858787,
+     "corr_R": 0.18926541152771728,
+     "corr_T": 0.7363136867579173
+    },
+    {
+     "table": "jungle with adc",
+     "rank": 14,
+     "rank_A": 11,
+     "rank_B": 10,
+     "shared_share_of_variance": 0.8883852618993568,
+     "corr_L": 0.8243423658643674,
+     "corr_R": 0.3090354448417122,
+     "corr_T": 0.7236627503575117
+    },
+    {
+     "table": "jungle with support",
+     "rank": 21,
+     "rank_A": 16,
+     "rank_B": 14,
+     "shared_share_of_variance": 0.9270896221086715,
+     "corr_L": 0.6225257648993233,
+     "corr_R": 0.17324438664634995,
+     "corr_T": 0.5460335093942962
+    },
+    {
+     "table": "mid with adc",
+     "rank": 17,
+     "rank_A": 12,
+     "rank_B": 11,
+     "shared_share_of_variance": 0.920001057406989,
+     "corr_L": 0.8779702603213999,
+     "corr_R": 0.2566548829131979,
+     "corr_T": 0.7734028438240022
+    },
+    {
+     "table": "mid with support",
+     "rank": 15,
+     "rank_A": 9,
+     "rank_B": 11,
+     "shared_share_of_variance": 0.9102799871958147,
+     "corr_L": 0.7182065676655458,
+     "corr_R": 0.20687509726686018,
+     "corr_T": 0.6134026336619148
+    },
+    {
+     "table": "adc with support",
+     "rank": 27,
+     "rank_A": 20,
+     "rank_B": 21,
+     "shared_share_of_variance": 0.9393285574255515,
+     "corr_L": 0.8636928794515528,
+     "corr_R": 0.4855105645282786,
+     "corr_T": 0.8327548303221888
+    }
+   ],
+   "shared_share_of_variance": 0.9620850172239638,
+   "between_halves": {
+    "L": {
+     "pooled": 0.787262414126199,
+     "median": 0.7182065676655458
+    },
+    "R": {
+     "pooled": 0.3685965290696143,
+     "median": 0.32150764105446805
+    },
+    "T": {
+     "pooled": 0.750568241119234,
+     "median": 0.6847437783362796
+    }
+   },
+   "replication_of_top_cells": {
+    "L": {
+     "slope": 0.8478480956000755,
+     "slope_origin": 0.8507059398229195,
+     "sign_agreement": 1.0,
+     "median_ratio": 0.8542942871136001
+    },
+    "R": {
+     "slope": 0.5222553522436615,
+     "slope_origin": 0.5156621047797646,
+     "sign_agreement": 0.88,
+     "median_ratio": 0.5944760329562329
+    },
+    "T": {
+     "slope": 0.8422424887255824,
+     "slope_origin": 0.8448423789256629,
+     "sign_agreement": 1.0,
+     "median_ratio": 0.8504409397195354
+    }
+   },
+   "between_penalties": [
+    {
+     "config": "M52F_k0_F+2_R-1_S+0",
+     "validation_difference": 3.895689349187048e-05,
+     "shared_share_of_variance": 0.8523693370209101,
+     "L": {
+      "pooled": 0.9893188970484631,
+      "median": 0.9885418728085553
+     },
+     "R": {
+      "pooled": 0.9839621774882047,
+      "median": 0.9880732056205478
+     },
+     "T": {
+      "pooled": 0.999136062635347,
+      "median": 0.9993043789954886
+     }
+    },
+    {
+     "config": "M52F_k0_F+2_R+1_S+0",
+     "validation_difference": -2.6808520464660646e-06,
+     "shared_share_of_variance": 0.9907959525140936,
+     "L": {
+      "pooled": 0.9972746762864246,
+      "median": 0.9974242686536599
+     },
+     "R": {
+      "pooled": 0.9935950867059166,
+      "median": 0.9958625392997885
+     },
+     "T": {
+      "pooled": 0.9997322846589748,
+      "median": 0.9997990180419088
+     }
+    },
+    {
+     "config": "M52F_k0_F+1_R+0_S+0",
+     "validation_difference": 0.0010266777844394337,
+     "shared_share_of_variance": 0.9955347868598781,
+     "L": {
+      "pooled": 0.9564668056678244,
+      "median": 0.9524460003103016
+     },
+     "R": {
+      "pooled": 0.8484027040015395,
+      "median": 0.8505490788814923
+     },
+     "T": {
+      "pooled": 0.9752032474932065,
+      "median": 0.9759371847006016
+     }
+    },
+    {
+     "config": "M52F_k0_F+3_R+0_S+0",
+     "validation_difference": 2.1098331862923203e-05,
+     "shared_share_of_variance": 0.756678083273174,
+     "L": {
+      "pooled": 0.9251646233824152,
+      "median": 0.9168784825969141
+     },
+     "R": {
+      "pooled": 0.890180996848363,
+      "median": 0.9036996194946363
+     },
+     "T": {
+      "pooled": 0.9828946937648113,
+      "median": 0.982385521547483
+     }
+    },
+    {
+     "config": "M52F_k0_F+2_R+0_S-2",
+     "validation_difference": 1.0612638907558924e-05,
+     "shared_share_of_variance": 0.9620383254966738,
+     "L": {
+      "pooled": 0.9999815257022978,
+      "median": 0.9999891826671646
+     },
+     "R": {
+      "pooled": 0.9999027340989798,
+      "median": 0.9999679974520863
+     },
+     "T": {
+      "pooled": 0.9999874437437205,
+      "median": 0.999991424110358
+     }
+    },
+    {
+     "config": "M52F_k0_F+2_R+0_S+2",
+     "validation_difference": 1.9308214151636527e-05,
+     "shared_share_of_variance": 0.962246415429468,
+     "L": {
+      "pooled": 0.9997720490643581,
+      "median": 0.9999080339198759
+     },
+     "R": {
+      "pooled": 0.9989648892610709,
+      "median": 0.9996860105489952
+     },
+     "T": {
+      "pooled": 0.9998614199004393,
+      "median": 0.9999356300179403
+     }
+    }
+   ],
+   "support": [
+    {
+     "from": 0,
+     "to": 1,
+     "cells": 198663,
+     "games_share": 0.0,
+     "rms_T": 0.008290844637989674,
+     "rms_L": 0.00755546084283162,
+     "rms_R": 0.0011463403191191433,
+     "rms_LR3": 0.005094388055578192,
+     "specific_share_median": 0.13517996338292676,
+     "halves_sign_agreement_L": 0.7538142482495482,
+     "halves_sign_agreement_R": 0.6972007872628522,
+     "halves_sign_agreement_T": 0.7533662534040058
+    },
+    {
+     "from": 1,
+     "to": 10,
+     "cells": 186874,
+     "games_share": 0.0017090480197947658,
+     "rms_T": 0.012604898417106554,
+     "rms_L": 0.011608600693120457,
+     "rms_R": 0.0016933573805033195,
+     "rms_LR3": 0.007939266302779776,
+     "specific_share_median": 0.14040229382431543,
+     "halves_sign_agreement_L": 0.7191690657876431,
+     "halves_sign_agreement_R": 0.6009557241777882,
+     "halves_sign_agreement_T": 0.7101255391333198
+    },
+    {
+     "from": 10,
+     "to": 100,
+     "cells": 144832,
+     "games_share": 0.014637637867363494,
+     "rms_T": 0.02069722119806015,
+     "rms_L": 0.018887693996998484,
+     "rms_R": 0.003186043505318503,
+     "rms_LR3": 0.014802384735167703,
+     "specific_share_median": 0.16988314751659667,
+     "halves_sign_agreement_L": 0.6907796619531595,
+     "halves_sign_agreement_R": 0.5647785019885109,
+     "halves_sign_agreement_T": 0.6751270437472382
+    },
+    {
+     "from": 100,
+     "to": 1000,
+     "cells": 90772,
+     "games_share": 0.08593563378834744,
+     "rms_T": 0.034831411570628246,
+     "rms_L": 0.030649334002628363,
+     "rms_R": 0.00640352397649771,
+     "rms_LR3": 0.027969720461942002,
+     "specific_share_median": 0.2128058970208258,
+     "halves_sign_agreement_L": 0.6570858855153572,
+     "halves_sign_agreement_R": 0.5425461596086899,
+     "halves_sign_agreement_T": 0.6361543207156392
+    },
+    {
+     "from": 1000,
+     "to": 10000,
+     "cells": 42774,
+     "games_share": 0.4112923715949321,
+     "rms_T": 0.04365987824601149,
+     "rms_L": 0.03828814891304187,
+     "rms_R": 0.00833723014524199,
+     "rms_LR3": 0.03719076857277875,
+     "specific_share_median": 0.2131388864651781,
+     "halves_sign_agreement_L": 0.6994435872258848,
+     "halves_sign_agreement_R": 0.5761677654650021,
+     "halves_sign_agreement_T": 0.6749193435264413
+    },
+    {
+     "from": 10000,
+     "to": null,
+     "cells": 9055,
+     "games_share": 0.4864253087295622,
+     "rms_T": 0.03971942082967923,
+     "rms_L": 0.03565084202642304,
+     "rms_R": 0.007006754317988363,
+     "rms_LR3": 0.036966811167088894,
+     "specific_share_median": 0.1896099912435846,
+     "halves_sign_agreement_L": 0.7716178906681391,
+     "halves_sign_agreement_R": 0.6141358365543899,
+     "halves_sign_agreement_T": 0.7477636664826063
+    }
+   ],
+   "examples": [
+    {
+     "label": "Xayah with Rakan",
+     "table": "adc with support",
+     "row": "Xayah",
+     "col": "Rakan",
+     "games": 93601,
+     "se": 0.006469926788230976,
+     "T": 0.05832351153523372,
+     "L": 0.04074105655351187,
+     "R": 0.017582454981721847,
+     "T_A": 0.06207683535589256,
+     "T_B": 0.05320351586416136,
+     "L_A": 0.03779690746824478,
+     "L_B": 0.04041471419655511,
+     "R_A": 0.02427992788764778,
+     "R_B": 0.012788801667606249,
+     "LR3": 0.05833809129271615,
+     "share_specific": 0.3014642726218592,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Lucian with Nami",
+     "table": "adc with support",
+     "row": "Lucian",
+     "col": "Nami",
+     "games": 99194,
+     "se": 0.0062885083457885176,
+     "T": -0.020015815261840483,
+     "L": -0.009028613569514076,
+     "R": -0.010987201692326407,
+     "T_A": -0.018068288074471348,
+     "T_B": -0.022539237382169924,
+     "L_A": -0.00562700801734504,
+     "L_B": -0.010476883679868211,
+     "R_A": -0.012441280057126306,
+     "R_B": -0.012062353702301715,
+     "LR3": -0.020413040805483798,
+     "share_specific": 0.5489260141840516,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Kog'Maw with Lulu",
+     "table": "adc with support",
+     "row": "Kog'Maw",
+     "col": "Lulu",
+     "games": 45132,
+     "se": 0.009216714601494648,
+     "T": 0.05420689680901562,
+     "L": 0.023374993276328707,
+     "R": 0.030831903532686916,
+     "T_A": 0.042363758648801486,
+     "T_B": 0.058535846571275155,
+     "L_A": 0.016974137522474078,
+     "L_B": 0.02940310244462173,
+     "R_A": 0.025389621126327408,
+     "R_B": 0.029132744126653426,
+     "LR3": 0.05318184253965014,
+     "share_specific": 0.5687819326997334,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Irelia vs Yone (mid lane)",
+     "table": "mid lane",
+     "row": "Irelia",
+     "col": "Yone",
+     "games": 10736,
+     "se": 0.01793343818891394,
+     "T": 0.09653281889632778,
+     "L": 0.07085811835749936,
+     "R": 0.025674700538828414,
+     "T_A": 0.09331283012390382,
+     "T_B": 0.086454429051647,
+     "L_A": 0.0712795984842012,
+     "L_B": 0.06607859704076532,
+     "R_A": 0.02203323163970261,
+     "R_B": 0.020375832010881684,
+     "LR3": 0.09608380258276628,
+     "share_specific": 0.265968619091109,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Irelia vs Yone (top lane)",
+     "table": "top lane",
+     "row": "Irelia",
+     "col": "Yone",
+     "games": 17717,
+     "se": 0.014452841188694146,
+     "T": 0.12038321520293857,
+     "L": 0.12024195780415325,
+     "R": 0.00014125739878531325,
+     "T_A": 0.12074011675736687,
+     "T_B": 0.11533985514513354,
+     "L_A": 0.11157702381171503,
+     "L_B": 0.11795399139415555,
+     "R_A": 0.009163092945651853,
+     "R_B": -0.002614136249022017,
+     "LR3": 0.11735541578731085,
+     "share_specific": 0.0011733977909394227,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    },
+    {
+     "label": "Renekton vs Ambessa (top lane)",
+     "table": "top lane",
+     "row": "Renekton",
+     "col": "Ambessa",
+     "games": 20002,
+     "se": 0.013660766340806142,
+     "T": 0.14302735745587133,
+     "L": 0.1167917481674228,
+     "R": 0.02623560928844854,
+     "T_A": 0.17339484690898252,
+     "T_B": 0.10913740769661706,
+     "L_A": 0.14302572226334187,
+     "L_B": 0.09534814928272715,
+     "R_A": 0.03036912464564066,
+     "R_B": 0.013789258413889907,
+     "LR3": 0.14190185369404865,
+     "share_specific": 0.18343070692991786,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Tristana vs Leona (adc vs support)",
+     "table": "adc vs enemy support",
+     "row": "Tristana",
+     "col": "Leona",
+     "games": 29336,
+     "se": 0.011039437421173522,
+     "T": 0.03060741064121351,
+     "L": 0.016403405344998578,
+     "R": 0.014204005296214933,
+     "T_A": 0.022041610277208364,
+     "T_B": 0.036987736646569715,
+     "L_A": 0.01301642242848628,
+     "L_B": 0.02002885370814196,
+     "R_A": 0.009025187848722086,
+     "R_B": 0.016958882938427754,
+     "LR3": 0.030979392163773118,
+     "share_specific": 0.46407079196333406,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Garen vs Camille (top lane)",
+     "table": "top lane",
+     "row": "Garen",
+     "col": "Camille",
+     "games": 15527,
+     "se": 0.015357682336736834,
+     "T": -0.15149777435990527,
+     "L": -0.1279026071628732,
+     "R": -0.023595167197032082,
+     "T_A": -0.12966896978889847,
+     "T_B": -0.16502400173913,
+     "L_A": -0.10608299627650797,
+     "L_B": -0.13016301666928234,
+     "R_A": -0.023585973512390508,
+     "R_B": -0.034860985069847666,
+     "LR3": -0.151546262117322,
+     "share_specific": 0.15574596588447753,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Kalista with Taric",
+     "table": "adc with support",
+     "row": "Kalista",
+     "col": "Taric",
+     "games": 3398,
+     "se": 0.02733392194394114,
+     "T": 0.16378702911243304,
+     "L": 0.115897250142449,
+     "R": 0.047889778969984025,
+     "T_A": 0.12017848176048268,
+     "T_B": 0.16047623071382908,
+     "L_A": 0.07706332923052589,
+     "L_B": 0.11671250598511973,
+     "R_A": 0.043115152529956784,
+     "R_B": 0.043763724728709354,
+     "LR3": 0.1527532885540549,
+     "share_specific": 0.2923905466110486,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Vex vs Yasuo (mid lane)",
+     "table": "mid lane",
+     "row": "Vex",
+     "col": "Yasuo",
+     "games": 16721,
+     "se": 0.014735191634276812,
+     "T": 0.07430193874485355,
+     "L": 0.0698773524057081,
+     "R": 0.004424586339145454,
+     "T_A": 0.11261471603800582,
+     "T_B": 0.03294868431384371,
+     "L_A": 0.09882056049552197,
+     "L_B": 0.03520321144247682,
+     "R_A": 0.013794155542483845,
+     "R_B": -0.002254527128633108,
+     "LR3": 0.07135644710927413,
+     "share_specific": 0.05954873336938222,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    },
+    {
+     "label": "Lucian with Yuumi",
+     "table": "adc with support",
+     "row": "Lucian",
+     "col": "Yuumi",
+     "games": 37641,
+     "se": 0.010050793721385114,
+     "T": 0.23797988846243184,
+     "L": 0.2124631361237863,
+     "R": 0.025516752338645535,
+     "T_A": 0.255477400182261,
+     "T_B": 0.21367630220610878,
+     "L_A": 0.21526111398117442,
+     "L_B": 0.17667985890217405,
+     "R_A": 0.040216286201086596,
+     "R_B": 0.036996443303934735,
+     "LR3": 0.23227645426853197,
+     "share_specific": 0.10722230564736851,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "label": "Jinx with Braum",
+     "table": "adc with support",
+     "row": "Jinx",
+     "col": "Braum",
+     "games": 40741,
+     "se": 0.009679049513483813,
+     "T": 0.03933934027343428,
+     "L": 0.043813515516699084,
+     "R": -0.004474175243264799,
+     "T_A": 0.025965477665780896,
+     "T_B": 0.05282098082307831,
+     "L_A": 0.029969130940223215,
+     "L_B": 0.05046896589676368,
+     "R_A": -0.004003653274442319,
+     "R_B": 0.0023520149263146304,
+     "LR3": 0.03811757246287337,
+     "share_specific": 0.09265664132720157,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    }
+   ],
+   "syndra": [
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Viktor",
+     "games": 37960,
+     "se": 0.010042583768357104,
+     "T": 0.05969359164996903,
+     "L": 0.05749600850595905,
+     "R": 0.002197583144009977,
+     "T_A": 0.055575956688818824,
+     "T_B": 0.06379029911940094,
+     "L_A": 0.056765145054472874,
+     "L_B": 0.07302828941719398,
+     "R_A": -0.0011891883656540505,
+     "R_B": -0.009237990297793047,
+     "LR3": 0.059481730696473514,
+     "share_specific": 0.03681438967345362,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Ahri",
+     "games": 35560,
+     "se": 0.010360956871793992,
+     "T": 0.025000919185959848,
+     "L": 0.03270578961872224,
+     "R": -0.007704870432762391,
+     "T_A": 0.03853004276956512,
+     "T_B": 0.011544802179224795,
+     "L_A": 0.034234437588772024,
+     "L_B": 0.021363499233309532,
+     "R_A": 0.004295605180793095,
+     "R_B": -0.009818697054084738,
+     "LR3": 0.024653501023677925,
+     "share_specific": 0.19066430548142765,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Yone",
+     "games": 23244,
+     "se": 0.012662922375224529,
+     "T": 0.08067702514151966,
+     "L": 0.055251501753999066,
+     "R": 0.02542552338752059,
+     "T_A": 0.08635505421598015,
+     "T_B": 0.07063092423912395,
+     "L_A": 0.05625024807045723,
+     "L_B": 0.04395150774176762,
+     "R_A": 0.03010480614552292,
+     "R_B": 0.02667941649735634,
+     "LR3": 0.08008966340806362,
+     "share_specific": 0.315151969757442,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Yasuo",
+     "games": 22864,
+     "se": 0.012760486960019857,
+     "T": -0.05707248947540256,
+     "L": -0.05478184896037712,
+     "R": -0.0022906405150254438,
+     "T_A": -0.07354298581375403,
+     "T_B": -0.03996818272255925,
+     "L_A": -0.06458452894679644,
+     "L_B": -0.04150918559632398,
+     "R_A": -0.008958456866957594,
+     "R_B": 0.0015410028737647243,
+     "LR3": -0.0573628686023462,
+     "share_specific": 0.04013563340377289,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Locke",
+     "games": 21754,
+     "se": 0.013058933404668228,
+     "T": -0.1301567241117252,
+     "L": -0.12533863672929685,
+     "R": -0.004818087382428377,
+     "T_A": -0.1049723171368027,
+     "T_B": -0.1491789925605605,
+     "L_A": -0.10399837852854671,
+     "L_B": -0.14741379980757305,
+     "R_A": -0.0009739386082559913,
+     "R_B": -0.0017651927529874448,
+     "LR3": -0.12610205176992254,
+     "share_specific": 0.03701758334277513,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Fizz",
+     "games": 21255,
+     "se": 0.013200099912480627,
+     "T": -0.19142010371822218,
+     "L": -0.1852062165380305,
+     "R": -0.006213887180191693,
+     "T_A": -0.1963965393945861,
+     "T_B": -0.17903878839607124,
+     "L_A": -0.18392531349627228,
+     "L_B": -0.16213244131701962,
+     "R_A": -0.012471225898313818,
+     "R_B": -0.016906347079051608,
+     "LR3": -0.18607052080040998,
+     "share_specific": 0.03246204060853909,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Zed",
+     "games": 20841,
+     "se": 0.013320760438392736,
+     "T": -0.09278499403278037,
+     "L": -0.09690379205322829,
+     "R": 0.00411879802044792,
+     "T_A": -0.13547123608297895,
+     "T_B": -0.05189115285968223,
+     "L_A": -0.12628188758279046,
+     "L_B": -0.06120004607536001,
+     "R_A": -0.00918934850018849,
+     "R_B": 0.009308893215677782,
+     "LR3": -0.09080026847059212,
+     "share_specific": 0.040771059398141185,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Xerath",
+     "games": 19627,
+     "se": 0.013694617418145524,
+     "T": -0.08135862238307842,
+     "L": -0.07687510019564081,
+     "R": -0.004483522187437618,
+     "T_A": -0.0638273021257295,
+     "T_B": -0.09621578861246241,
+     "L_A": -0.06623805079780472,
+     "L_B": -0.09042140064075688,
+     "R_A": 0.002410748672075215,
+     "R_B": -0.005794387971705535,
+     "LR3": -0.07872225776779532,
+     "share_specific": 0.055108137971251275,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Sylas",
+     "games": 19405,
+     "se": 0.013766449637231573,
+     "T": -0.039262398320983716,
+     "L": -0.043232419555846294,
+     "R": 0.003970021234862579,
+     "T_A": -0.05911750239285429,
+     "T_B": -0.0148833471472006,
+     "L_A": -0.04980945589460345,
+     "L_B": -0.01952343351854586,
+     "R_A": -0.00930804649825084,
+     "R_B": 0.004640086371345259,
+     "LR3": -0.036375245607129084,
+     "share_specific": 0.08410627010720219,
+     "halves_agree": {
+      "L": true,
+      "R": false,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "LeBlanc",
+     "games": 18770,
+     "se": 0.013978328115590643,
+     "T": -0.07910699605060488,
+     "L": -0.06494259636417601,
+     "R": -0.014164399686428866,
+     "T_A": -0.07346897358606319,
+     "T_B": -0.08185894997307787,
+     "L_A": -0.06634524997647187,
+     "L_B": -0.06694810539611845,
+     "R_A": -0.007123723609591316,
+     "R_B": -0.014910844576959412,
+     "LR3": -0.0768135954009847,
+     "share_specific": 0.17905369175398692,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Katarina",
+     "games": 18754,
+     "se": 0.0139837938730183,
+     "T": -0.20146856920523049,
+     "L": -0.18248772359186105,
+     "R": -0.018980845613369435,
+     "T_A": -0.18587591941210502,
+     "T_B": -0.20935709894942672,
+     "L_A": -0.1680825327806512,
+     "L_B": -0.1904486842165275,
+     "R_A": -0.017793386631453835,
+     "R_B": -0.018908414732899226,
+     "LR3": -0.196757877508649,
+     "share_specific": 0.09421244062161463,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Syndra",
+     "col": "Twisted Fate",
+     "games": 18589,
+     "se": 0.014040536066676795,
+     "T": 0.006331348377389093,
+     "L": 0.024992170673283853,
+     "R": -0.01866082229589476,
+     "T_A": -0.011923849693076813,
+     "T_B": 0.02751227100320107,
+     "L_A": 0.01038466627641667,
+     "L_B": 0.040033908598927324,
+     "R_A": -0.022308515969493483,
+     "R_B": -0.012521637595726253,
+     "LR3": 0.0041692543492945,
+     "share_specific": 0.42748093605105875,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": false
+     }
+    }
+   ],
+   "general": [
+    {
+     "table": "mid lane",
+     "row": "Sylas",
+     "col": "Malphite",
+     "games": 3527,
+     "se": 0.02765933310544938,
+     "T": 0.455131105438237,
+     "L": 0.408833261799633,
+     "R": 0.046297843638604015,
+     "T_A": 0.4898863228132233,
+     "T_B": 0.321572900700085,
+     "L_A": 0.42615146863224274,
+     "L_B": 0.2725767917250338,
+     "R_A": 0.06373485418098057,
+     "R_B": 0.04899610897505119,
+     "LR3": 0.4237934877627755,
+     "share_specific": 0.10172419130532666,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top lane",
+     "row": "Malphite",
+     "col": "Vayne",
+     "games": 5735,
+     "se": 0.023623887529840477,
+     "T": 0.395336405736811,
+     "L": 0.36730654387771255,
+     "R": 0.028029861859098434,
+     "T_A": 0.35549276543921976,
+     "T_B": 0.40499109729826305,
+     "L_A": 0.33614812027187835,
+     "L_B": 0.36781764811225126,
+     "R_A": 0.019344645167341426,
+     "R_B": 0.03717344918601179,
+     "LR3": 0.376405969923897,
+     "share_specific": 0.07090129179187933,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top lane",
+     "row": "Malphite",
+     "col": "Kalista",
+     "games": 1394,
+     "se": 0.03761999571754156,
+     "T": 0.3616622275514207,
+     "L": 0.34503962982044123,
+     "R": 0.016622597730979457,
+     "T_A": 0.3096305903471658,
+     "T_B": 0.3534871990694278,
+     "L_A": 0.29358930400740807,
+     "L_B": 0.33078331737647027,
+     "R_A": 0.016041286339757727,
+     "R_B": 0.022703881692957572,
+     "LR3": 0.30911754718976436,
+     "share_specific": 0.045961663852817136,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Ashe",
+     "col": "Yuumi",
+     "games": 4579,
+     "se": 0.024740947318483003,
+     "T": -0.35852861974901634,
+     "L": -0.3203429321702847,
+     "R": -0.03818568757873163,
+     "T_A": -0.35361294927719045,
+     "T_B": -0.32072929421881136,
+     "L_A": -0.3101927448106378,
+     "L_B": -0.27118782999363467,
+     "R_A": -0.043420204466552655,
+     "R_B": -0.049541464225176676,
+     "LR3": -0.3257198674179965,
+     "share_specific": 0.10650666495038265,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Aurelion Sol",
+     "col": "Nasus",
+     "games": 1074,
+     "se": 0.03796294356220445,
+     "T": 0.37253423687108156,
+     "L": 0.31759605647668804,
+     "R": 0.05493818039439352,
+     "T_A": 0.21630034374657253,
+     "T_B": 0.36682530238397626,
+     "L_A": 0.17556282022453307,
+     "L_B": 0.2941922856984769,
+     "R_A": 0.040737523522039465,
+     "R_B": 0.07263301668549935,
+     "LR3": 0.35276522456802195,
+     "share_specific": 0.14747149377683993,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top lane",
+     "row": "Varus",
+     "col": "Illaoi",
+     "games": 1590,
+     "se": 0.03637970920179547,
+     "T": 0.3309924126652346,
+     "L": 0.3148547173831123,
+     "R": 0.016137695282122284,
+     "T_A": 0.2954756754693858,
+     "T_B": 0.30863175110175534,
+     "L_A": 0.2806645707829577,
+     "L_B": 0.27669515482892015,
+     "R_A": 0.014811104686428121,
+     "R_B": 0.03193659627283517,
+     "LR3": 0.29528210113501235,
+     "share_specific": 0.04875548400695195,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Jhin",
+     "col": "Yuumi",
+     "games": 14772,
+     "se": 0.015463633585789952,
+     "T": -0.3248000807682355,
+     "L": -0.30627157109222514,
+     "R": -0.018528509676010406,
+     "T_A": -0.35736517531896855,
+     "T_B": -0.2823173774684541,
+     "L_A": -0.33575989331160927,
+     "L_B": -0.25974051668860765,
+     "R_A": -0.021605282007359297,
+     "R_B": -0.022576860779846435,
+     "LR3": -0.3103825008451113,
+     "share_specific": 0.057045889989268864,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle lane",
+     "row": "Sylas",
+     "col": "Malphite",
+     "games": 3314,
+     "se": 0.023936762946017112,
+     "T": 0.3580132810041041,
+     "L": 0.30171948006904464,
+     "R": 0.05629380093505948,
+     "T_A": 0.26147550719631435,
+     "T_B": 0.3234493611793636,
+     "L_A": 0.21782240432439953,
+     "L_B": 0.26820712821494286,
+     "R_A": 0.043653102871914796,
+     "R_B": 0.055242232964420775,
+     "LR3": 0.33158941542939885,
+     "share_specific": 0.15723942077560565,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle lane",
+     "row": "Sylas",
+     "col": "Shyvana",
+     "games": 11920,
+     "se": 0.016019396438240484,
+     "T": 0.3468067260549112,
+     "L": 0.29665669427421926,
+     "R": 0.05015003178069193,
+     "T_A": 0.35956491989533645,
+     "T_B": 0.2901448668132164,
+     "L_A": 0.30033382291770694,
+     "L_B": 0.2425268643452757,
+     "R_A": 0.059231096977629495,
+     "R_B": 0.04761800246794065,
+     "LR3": 0.3366082128271243,
+     "share_specific": 0.14460513021524124,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle vs enemy mid",
+     "row": "Shyvana",
+     "col": "Sylas",
+     "games": 8645,
+     "se": 0.01727006705900771,
+     "T": -0.32385264102997646,
+     "L": -0.29435011136025335,
+     "R": -0.02950252966972311,
+     "T_A": -0.30172992330682186,
+     "T_B": -0.3012706429143397,
+     "L_A": -0.2668635917427353,
+     "L_B": -0.27026093164745013,
+     "R_A": -0.03486633156408659,
+     "R_B": -0.031009711266889554,
+     "LR3": -0.29725986479894406,
+     "share_specific": 0.09109862305242802,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Ziggs",
+     "col": "Yuumi",
+     "games": 1369,
+     "se": 0.03468583112081426,
+     "T": -0.3084654175451229,
+     "L": -0.2870973539238046,
+     "R": -0.02136806362131835,
+     "T_A": -0.319946626985674,
+     "T_B": -0.23171392112580497,
+     "L_A": -0.2893349432930267,
+     "L_B": -0.21315110808326643,
+     "R_A": -0.030611683692647246,
+     "R_B": -0.018562813042538553,
+     "LR3": -0.23279444845814862,
+     "share_specific": 0.06927215307107348,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top lane",
+     "row": "Teemo",
+     "col": "Vayne",
+     "games": 3690,
+     "se": 0.02794449837916588,
+     "T": 0.31546134823944605,
+     "L": 0.28638686830359333,
+     "R": 0.02907447993585269,
+     "T_A": 0.33686882937913615,
+     "T_B": 0.2653262120436746,
+     "L_A": 0.3031954991691849,
+     "L_B": 0.23948531658491118,
+     "R_A": 0.033673330209951224,
+     "R_B": 0.02584089545876346,
+     "LR3": 0.2998498401278919,
+     "share_specific": 0.09216495173850635,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top lane",
+     "row": "Yasuo",
+     "col": "Heimerdinger",
+     "games": 2667,
+     "se": 0.031237313738808458,
+     "T": 0.3117286314725034,
+     "L": 0.27904280700960904,
+     "R": 0.03268582446289436,
+     "T_A": 0.23701333135014357,
+     "T_B": 0.344132395656978,
+     "L_A": 0.19966738826258046,
+     "L_B": 0.30846192261130584,
+     "R_A": 0.03734594308756313,
+     "R_B": 0.03567047304567218,
+     "LR3": 0.29939767118761734,
+     "share_specific": 0.10485345638126753,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top lane",
+     "row": "Yasuo",
+     "col": "Varus",
+     "games": 1831,
+     "se": 0.035010608178152734,
+     "T": 0.29704425000280077,
+     "L": 0.27600690760618085,
+     "R": 0.0210373423966199,
+     "T_A": 0.2943874730853797,
+     "T_B": 0.25072247081533233,
+     "L_A": 0.26357134529694703,
+     "L_B": 0.22728059243726978,
+     "R_A": 0.030816127788432665,
+     "R_B": 0.023441878378062546,
+     "LR3": 0.27277543467399923,
+     "share_specific": 0.07082225088154893,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle vs enemy mid",
+     "row": "Sylas",
+     "col": "Malphite",
+     "games": 2378,
+     "se": 0.02366187488223433,
+     "T": 0.30130469109578556,
+     "L": 0.2718203405052972,
+     "R": 0.029484350590488356,
+     "T_A": 0.2548892043707807,
+     "T_B": 0.21303803251452416,
+     "L_A": 0.22413828403304634,
+     "L_B": 0.18876070123560196,
+     "R_A": 0.03075092033773438,
+     "R_B": 0.02427733127892221,
+     "LR3": 0.23296346201066373,
+     "share_specific": 0.0978555975456592,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    }
+   ],
+   "exceptional": [
+    {
+     "table": "adc with support",
+     "row": "Malzahar",
+     "col": "Vel'Koz",
+     "games": 1328,
+     "se": 0.03490169988617565,
+     "T": -0.11891569176746525,
+     "L": -0.05531393237072232,
+     "R": -0.06360175939674292,
+     "T_A": -0.09560492755696284,
+     "T_B": -0.055174663382258196,
+     "L_A": -0.0422704308846254,
+     "L_B": -0.020040728890495994,
+     "R_A": -0.05333449667233745,
+     "R_B": -0.035133934491762206,
+     "LR3": -0.13089706271967122,
+     "share_specific": 0.5348474911209662,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle lane",
+     "row": "Sylas",
+     "col": "Malphite",
+     "games": 3314,
+     "se": 0.023936762946017112,
+     "T": 0.3580132810041041,
+     "L": 0.30171948006904464,
+     "R": 0.05629380093505948,
+     "T_A": 0.26147550719631435,
+     "T_B": 0.3234493611793636,
+     "L_A": 0.21782240432439953,
+     "L_B": 0.26820712821494286,
+     "R_A": 0.043653102871914796,
+     "R_B": 0.055242232964420775,
+     "LR3": 0.33158941542939885,
+     "share_specific": 0.15723942077560565,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Aurelion Sol",
+     "col": "Nasus",
+     "games": 1074,
+     "se": 0.03796294356220445,
+     "T": 0.37253423687108156,
+     "L": 0.31759605647668804,
+     "R": 0.05493818039439352,
+     "T_A": 0.21630034374657253,
+     "T_B": 0.36682530238397626,
+     "L_A": 0.17556282022453307,
+     "L_B": 0.2941922856984769,
+     "R_A": 0.040737523522039465,
+     "R_B": 0.07263301668549935,
+     "LR3": 0.35276522456802195,
+     "share_specific": 0.14747149377683993,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top lane",
+     "row": "Yorick",
+     "col": "Tahm Kench",
+     "games": 2448,
+     "se": 0.03210670932809914,
+     "T": 0.25203123765687296,
+     "L": 0.1988869598337099,
+     "R": 0.053144277823163055,
+     "T_A": 0.235430570566876,
+     "T_B": 0.22389173087886965,
+     "L_A": 0.1909254716019087,
+     "L_B": 0.17477146828499265,
+     "R_A": 0.04450509896496731,
+     "R_B": 0.049120262593877,
+     "LR3": 0.2555083831352631,
+     "share_specific": 0.21086385289872736,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Naafiri",
+     "col": "Xerath",
+     "games": 1459,
+     "se": 0.03557562486479045,
+     "T": 0.21423980087771605,
+     "L": 0.1632473409336461,
+     "R": 0.05099245994406995,
+     "T_A": 0.2215685096891588,
+     "T_B": 0.1128414597344583,
+     "L_A": 0.16558816012657024,
+     "L_B": 0.08024785344222257,
+     "R_A": 0.055980349562588586,
+     "R_B": 0.032593606292235726,
+     "LR3": 0.219362968495597,
+     "share_specific": 0.23801581095183832,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Nunu & Willump",
+     "col": "Viktor",
+     "games": 1399,
+     "se": 0.03591820087367139,
+     "T": 0.21690701649579114,
+     "L": 0.16630347032574402,
+     "R": 0.0506035461700471,
+     "T_A": 0.16703984073222228,
+     "T_B": 0.1634813771029603,
+     "L_A": 0.12851230353514898,
+     "L_B": 0.11414912475132583,
+     "R_A": 0.0385275371970733,
+     "R_B": 0.04933225235163447,
+     "LR3": 0.21919494392970587,
+     "share_specific": 0.23329603157871573,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle lane",
+     "row": "Sylas",
+     "col": "Shyvana",
+     "games": 11920,
+     "se": 0.016019396438240484,
+     "T": 0.3468067260549112,
+     "L": 0.29665669427421926,
+     "R": 0.05015003178069193,
+     "T_A": 0.35956491989533645,
+     "T_B": 0.2901448668132164,
+     "L_A": 0.30033382291770694,
+     "L_B": 0.2425268643452757,
+     "R_A": 0.059231096977629495,
+     "R_B": 0.04761800246794065,
+     "LR3": 0.3366082128271243,
+     "share_specific": 0.14460513021524124,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Viktor",
+     "col": "Veigar",
+     "games": 6429,
+     "se": 0.021841656550678993,
+     "T": -0.16660644965396593,
+     "L": -0.11694138763174118,
+     "R": -0.04966506202222473,
+     "T_A": -0.13940888054457345,
+     "T_B": -0.15523583155614665,
+     "L_A": -0.09326830770757306,
+     "L_B": -0.10065509558257957,
+     "R_A": -0.046140572837000404,
+     "R_B": -0.05458073597356707,
+     "LR3": -0.16139982365900768,
+     "share_specific": 0.2980980755869705,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Orianna",
+     "col": "Pyke",
+     "games": 1029,
+     "se": 0.036608151933941915,
+     "T": -0.08901685062041842,
+     "L": -0.03938514927861763,
+     "R": -0.049631701341800796,
+     "T_A": -0.04226764260392704,
+     "T_B": -0.057041260843298885,
+     "L_A": -0.013298494043485178,
+     "L_B": -0.021612597064303504,
+     "R_A": -0.02896914856044186,
+     "R_B": -0.03542866377899538,
+     "LR3": -0.10822542637872823,
+     "share_specific": 0.5575540023701583,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Yone",
+     "col": "Aurelion Sol",
+     "games": 6146,
+     "se": 0.02257691043667345,
+     "T": 0.2982613097439719,
+     "L": 0.24983379888265025,
+     "R": 0.04842751086132164,
+     "T_A": 0.2682787385325273,
+     "T_B": 0.2981895550451618,
+     "L_A": 0.2200082519979546,
+     "L_B": 0.2561497747134031,
+     "R_A": 0.0482704865345727,
+     "R_B": 0.04203978033175868,
+     "LR3": 0.2893201600161958,
+     "share_specific": 0.1623660504370879,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Naafiri",
+     "col": "LeBlanc",
+     "games": 2793,
+     "se": 0.02983249741843372,
+     "T": 0.23611784056588084,
+     "L": 0.18774754126990043,
+     "R": 0.048370299295980405,
+     "T_A": 0.2225589334488699,
+     "T_B": 0.20203271528645905,
+     "L_A": 0.1884573350500551,
+     "L_B": 0.1517206602240276,
+     "R_A": 0.034101598398814804,
+     "R_B": 0.05031205506243143,
+     "LR3": 0.23091919018888268,
+     "share_specific": 0.2048566054138729,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Kai'Sa",
+     "col": "Ziggs",
+     "games": 1007,
+     "se": 0.03674381920903088,
+     "T": 0.11541564400765242,
+     "L": 0.06751228632326707,
+     "R": 0.04790335768438534,
+     "T_A": 0.05092283667832315,
+     "T_B": 0.10478560247852475,
+     "L_A": 0.03047143403269656,
+     "L_B": 0.06159911454392943,
+     "R_A": 0.02045140264562659,
+     "R_B": 0.04318648793459533,
+     "LR3": 0.11707835606742081,
+     "share_specific": 0.4150508199842406,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Kalista",
+     "col": "Taric",
+     "games": 3398,
+     "se": 0.02733392194394114,
+     "T": 0.16378702911243304,
+     "L": 0.115897250142449,
+     "R": 0.047889778969984025,
+     "T_A": 0.12017848176048268,
+     "T_B": 0.16047623071382908,
+     "L_A": 0.07706332923052589,
+     "L_B": 0.11671250598511973,
+     "R_A": 0.043115152529956784,
+     "R_B": 0.043763724728709354,
+     "LR3": 0.1527532885540549,
+     "share_specific": 0.2923905466110486,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Samira",
+     "col": "Milio",
+     "games": 1685,
+     "se": 0.03314637458925741,
+     "T": -0.2507047282827922,
+     "L": -0.2030598617092172,
+     "R": -0.04764486657357503,
+     "T_A": -0.18841528147726638,
+     "T_B": -0.22934582301945586,
+     "L_A": -0.135688077781807,
+     "L_B": -0.18083723996732592,
+     "R_A": -0.052727203695459385,
+     "R_B": -0.04850858305212994,
+     "LR3": -0.22150715465730791,
+     "share_specific": 0.19004374947341293,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Katarina",
+     "col": "Taliyah",
+     "games": 3376,
+     "se": 0.028067601551502577,
+     "T": 0.24969781728982185,
+     "L": 0.2022122909663185,
+     "R": 0.04748552632350337,
+     "T_A": 0.16132068769228325,
+     "T_B": 0.29288089991518007,
+     "L_A": 0.13536379791761385,
+     "L_B": 0.23897456036914955,
+     "R_A": 0.025956889774669402,
+     "R_B": 0.05390633954603054,
+     "LR3": 0.2426079677120913,
+     "share_specific": 0.19017197202163516,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    }
+   ],
+   "exceptional_by_z": [
+    {
+     "table": "adc with support",
+     "row": "Caitlyn",
+     "col": "Morgana",
+     "games": 67911,
+     "se": 0.007566495904406742,
+     "T": 0.08636515131986258,
+     "L": 0.059159947669535605,
+     "R": 0.027205203650326977,
+     "T_A": 0.08769196945771388,
+     "T_B": 0.0816811293332293,
+     "L_A": 0.06253456044451579,
+     "L_B": 0.06234880813649296,
+     "R_A": 0.025157409013198094,
+     "R_B": 0.019332321196736335,
+     "LR3": 0.08460442091294088,
+     "share_specific": 0.31500209557405384,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Kog'Maw",
+     "col": "Lulu",
+     "games": 45132,
+     "se": 0.009216714601494648,
+     "T": 0.05420689680901562,
+     "L": 0.023374993276328707,
+     "R": 0.030831903532686916,
+     "T_A": 0.042363758648801486,
+     "T_B": 0.058535846571275155,
+     "L_A": 0.016974137522474078,
+     "L_B": 0.02940310244462173,
+     "R_A": 0.025389621126327408,
+     "R_B": 0.029132744126653426,
+     "LR3": 0.05318184253965014,
+     "share_specific": 0.5687819326997334,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Yunara",
+     "col": "Braum",
+     "games": 35584,
+     "se": 0.010322489503991023,
+     "T": 0.17163695860500872,
+     "L": 0.13801901662560206,
+     "R": 0.03361794197940664,
+     "T_A": 0.1745858626674815,
+     "T_B": 0.16247457568916746,
+     "L_A": 0.13862437737640784,
+     "L_B": 0.1091819827049843,
+     "R_A": 0.03596148529107367,
+     "R_B": 0.053292592984183165,
+     "LR3": 0.168514755731116,
+     "share_specific": 0.19586656774064742,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle lane",
+     "row": "Sylas",
+     "col": "Shyvana",
+     "games": 11920,
+     "se": 0.016019396438240484,
+     "T": 0.3468067260549112,
+     "L": 0.29665669427421926,
+     "R": 0.05015003178069193,
+     "T_A": 0.35956491989533645,
+     "T_B": 0.2901448668132164,
+     "L_A": 0.30033382291770694,
+     "L_B": 0.2425268643452757,
+     "R_A": 0.059231096977629495,
+     "R_B": 0.04761800246794065,
+     "LR3": 0.3366082128271243,
+     "share_specific": 0.14460513021524124,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Ashe",
+     "col": "Seraphine",
+     "games": 107127,
+     "se": 0.006055527846833067,
+     "T": 0.09123957584096819,
+     "L": 0.07397096954827365,
+     "R": 0.01726860629269454,
+     "T_A": 0.0835876699258352,
+     "T_B": 0.09567486088425284,
+     "L_A": 0.06423064328549016,
+     "L_B": 0.06504888109124375,
+     "R_A": 0.01935702664034504,
+     "R_B": 0.030625979793009094,
+     "LR3": 0.09022142526489522,
+     "share_specific": 0.189266621786953,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top lane",
+     "row": "Garen",
+     "col": "Jax",
+     "games": 26757,
+     "se": 0.011912080972277164,
+     "T": 0.20017270052508856,
+     "L": 0.167656402675554,
+     "R": 0.032516297849534546,
+     "T_A": 0.19944489036649052,
+     "T_B": 0.1944066026164285,
+     "L_A": 0.17404032012818715,
+     "L_B": 0.15196308338669665,
+     "R_A": 0.025404570238303368,
+     "R_B": 0.042443519229731864,
+     "LR3": 0.1984897898707522,
+     "share_specific": 0.16244122082700846,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Xayah",
+     "col": "Rakan",
+     "games": 93601,
+     "se": 0.006469926788230976,
+     "T": 0.05832351153523372,
+     "L": 0.04074105655351187,
+     "R": 0.017582454981721847,
+     "T_A": 0.06207683535589256,
+     "T_B": 0.05320351586416136,
+     "L_A": 0.03779690746824478,
+     "L_B": 0.04041471419655511,
+     "R_A": 0.02427992788764778,
+     "R_B": 0.012788801667606249,
+     "LR3": 0.05833809129271615,
+     "share_specific": 0.3014642726218592,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Lucian",
+     "col": "Yuumi",
+     "games": 37641,
+     "se": 0.010050793721385114,
+     "T": 0.23797988846243184,
+     "L": 0.2124631361237863,
+     "R": 0.025516752338645535,
+     "T_A": 0.255477400182261,
+     "T_B": 0.21367630220610878,
+     "L_A": 0.21526111398117442,
+     "L_B": 0.17667985890217405,
+     "R_A": 0.040216286201086596,
+     "R_B": 0.036996443303934735,
+     "LR3": 0.23227645426853197,
+     "share_specific": 0.10722230564736851,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid lane",
+     "row": "Smolder",
+     "col": "Malzahar",
+     "games": 12801,
+     "se": 0.016607667992543866,
+     "T": 0.23490074438476732,
+     "L": 0.19378486035028253,
+     "R": 0.04111588403448478,
+     "T_A": 0.2344873723444283,
+     "T_B": 0.21361518180487724,
+     "L_A": 0.1916622334205487,
+     "L_B": 0.17355728484192728,
+     "R_A": 0.04282513892387961,
+     "R_B": 0.04005789696294995,
+     "LR3": 0.2308470835271354,
+     "share_specific": 0.17503513725412884,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Jhin",
+     "col": "Vel'Koz",
+     "games": 44047,
+     "se": 0.009324771850656024,
+     "T": 0.08086835904923195,
+     "L": 0.05790655907835488,
+     "R": 0.022961799970877078,
+     "T_A": 0.07209853465998689,
+     "T_B": 0.08370007277467513,
+     "L_A": 0.052186999478057106,
+     "L_B": 0.05499420188718142,
+     "R_A": 0.019911535181929778,
+     "R_B": 0.028705870887493715,
+     "LR3": 0.07819706551749586,
+     "share_specific": 0.28394047116620896,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "top vs enemy mid",
+     "row": "Malphite",
+     "col": "Sylas",
+     "games": 23123,
+     "se": 0.011599671681531507,
+     "T": -0.25661779209597313,
+     "L": -0.22880093184850175,
+     "R": -0.027816860247471376,
+     "T_A": -0.23817440321344494,
+     "T_B": -0.24567795791651978,
+     "L_A": -0.20792614163928472,
+     "L_B": -0.21936448460866537,
+     "R_A": -0.030248261574160214,
+     "R_B": -0.02631347330785442,
+     "LR3": -0.23411619857530697,
+     "share_specific": 0.10839801878222098,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle lane",
+     "row": "Sylas",
+     "col": "Malphite",
+     "games": 3314,
+     "se": 0.023936762946017112,
+     "T": 0.3580132810041041,
+     "L": 0.30171948006904464,
+     "R": 0.05629380093505948,
+     "T_A": 0.26147550719631435,
+     "T_B": 0.3234493611793636,
+     "L_A": 0.21782240432439953,
+     "L_B": 0.26820712821494286,
+     "R_A": 0.043653102871914796,
+     "R_B": 0.055242232964420775,
+     "LR3": 0.33158941542939885,
+     "share_specific": 0.15723942077560565,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "adc with support",
+     "row": "Samira",
+     "col": "Nautilus",
+     "games": 51510,
+     "se": 0.008649525112533592,
+     "T": 0.1375779706787149,
+     "L": 0.1172972272117572,
+     "R": 0.020280743466957716,
+     "T_A": 0.1480342830055887,
+     "T_B": 0.12244646578621494,
+     "L_A": 0.11334799034484258,
+     "L_B": 0.10431108840983645,
+     "R_A": 0.03468629266074613,
+     "R_B": 0.018135377376378492,
+     "LR3": 0.1352156603160555,
+     "share_specific": 0.14741272434028865,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "mid with adc",
+     "row": "Malzahar",
+     "col": "Twitch",
+     "games": 12415,
+     "se": 0.014657261430116949,
+     "T": 0.07914552531479116,
+     "L": 0.044998624910644436,
+     "R": 0.03414690040414672,
+     "T_A": 0.05332327632563136,
+     "T_B": 0.07851378120318321,
+     "L_A": 0.02282411386865999,
+     "L_B": 0.05164537765231591,
+     "R_A": 0.030499162456971367,
+     "R_B": 0.0268684035508673,
+     "LR3": 0.07346399493582656,
+     "share_specific": 0.4314444849324306,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    },
+    {
+     "table": "jungle with adc",
+     "row": "Jayce",
+     "col": "Caitlyn",
+     "games": 11974,
+     "se": 0.014685869625175393,
+     "T": -0.03888044696685408,
+     "L": -0.004760130253597724,
+     "R": -0.03412031671325636,
+     "T_A": -0.028810129879666736,
+     "T_B": -0.03213995715085624,
+     "L_A": -0.005070087663259646,
+     "L_B": -0.006726102659330272,
+     "R_A": -0.02374004221640709,
+     "R_B": -0.025413854491525965,
+     "LR3": -0.04693605999264341,
+     "share_specific": 0.8775700737788387,
+     "halves_agree": {
+      "L": true,
+      "R": true,
+      "T": true
+     }
+    }
+   ],
+   "disagreements": {
+    "share_of_games": 0.31009209338200466,
+    "largest": [
+     {
+      "table": "adc with support",
+      "row": "Swain",
+      "col": "Lux",
+      "games": 2410,
+      "se": 0.03026925890668088,
+      "T": 0.0015575413375686561,
+      "L": -0.03287864112498678,
+      "R": 0.034436182462555434,
+      "T_A": -0.014947451870908565,
+      "T_B": -0.008193567572575125,
+      "L_A": -0.04333404218541617,
+      "L_B": -0.029636004515046076,
+      "R_A": 0.028386590314507607,
+      "R_B": 0.02144243694247095,
+      "LR3": 0.023606388040414206,
+      "share_specific": 0.5115690813297838,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": false
+      }
+     },
+     {
+      "table": "adc with support",
+      "row": "Xerath",
+      "col": "Bard",
+      "games": 1873,
+      "se": 0.032322346836123214,
+      "T": 0.0059880498192563525,
+      "L": 0.03343151472674846,
+      "R": -0.02744346490749211,
+      "T_A": 0.04636670463547482,
+      "T_B": -0.03479756166777157,
+      "L_A": 0.03859970745752711,
+      "L_B": 0.0041321120969988745,
+      "R_A": 0.007766997177947707,
+      "R_B": -0.038929673764770446,
+      "LR3": -0.013034155750886706,
+      "share_specific": 0.4508168228126336,
+      "halves_agree": {
+       "L": true,
+       "R": false,
+       "T": false
+      }
+     },
+     {
+      "table": "adc with support",
+      "row": "Zeri",
+      "col": "Xerath",
+      "games": 2617,
+      "se": 0.029576204118202287,
+      "T": -0.03962700387946669,
+      "L": -0.06520325005794211,
+      "R": 0.025576246178475422,
+      "T_A": -0.004630911432830613,
+      "T_B": -0.09230582347129418,
+      "L_A": -0.0287644627289362,
+      "L_B": -0.10290032762458645,
+      "R_A": 0.024133551296105588,
+      "R_B": 0.010594504153292267,
+      "LR3": -0.030436216826348866,
+      "share_specific": 0.28174034048247043,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": true
+      }
+     },
+     {
+      "table": "top lane",
+      "row": "Aatrox",
+      "col": "Renekton",
+      "games": 20285,
+      "se": 0.01357146727535323,
+      "T": 0.0008573116874166231,
+      "L": 0.02617661146506637,
+      "R": -0.025319299777649747,
+      "T_A": -0.012525051081760006,
+      "T_B": 0.013976147146125181,
+      "L_A": 0.00023455999179186615,
+      "L_B": 0.024332714974472775,
+      "R_A": -0.012759611073551872,
+      "R_B": -0.010356567828347594,
+      "LR3": -0.0011412536230221773,
+      "share_specific": 0.4916759246828758,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": false
+      }
+     },
+     {
+      "table": "jungle with adc",
+      "row": "Kayn",
+      "col": "Syndra",
+      "games": 2424,
+      "se": 0.021086017040519888,
+      "T": 0.00022284189249848624,
+      "L": 0.0248005046481247,
+      "R": -0.024577662755626214,
+      "T_A": -0.017441363289227504,
+      "T_B": 0.02925277733352616,
+      "L_A": 0.008605664210631053,
+      "L_B": 0.0328722234352987,
+      "R_A": -0.026047027499858558,
+      "R_B": -0.0036194461017725393,
+      "LR3": -0.031347393246907704,
+      "share_specific": 0.4977435179937281,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": false
+      }
+     },
+     {
+      "table": "jungle with adc",
+      "row": "Wukong",
+      "col": "Veigar",
+      "games": 3552,
+      "se": 0.01987670547538707,
+      "T": -0.003804529120439496,
+      "L": -0.028364542476546743,
+      "R": 0.024560013356107246,
+      "T_A": -0.013666489421441663,
+      "T_B": -0.021809685404131363,
+      "L_A": -0.030585115233308497,
+      "L_B": -0.03453602945200206,
+      "R_A": 0.016918625811866834,
+      "R_B": 0.012726344047870694,
+      "LR3": 0.015085000639187919,
+      "share_specific": 0.464057051962143,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": true
+      }
+     },
+     {
+      "table": "top lane",
+      "row": "Vayne",
+      "col": "Zaahen",
+      "games": 1422,
+      "se": 0.03743502117465078,
+      "T": 0.04656766334124341,
+      "L": 0.0707242098038287,
+      "R": -0.024156546462585284,
+      "T_A": 0.036120079267531954,
+      "T_B": 0.058331058136993054,
+      "L_A": 0.044984151365956494,
+      "L_B": 0.07956939916590086,
+      "R_A": -0.00886407209842454,
+      "R_B": -0.021238341028907808,
+      "LR3": 0.01327237924508326,
+      "share_specific": 0.25459900840963523,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": true
+      }
+     },
+     {
+      "table": "adc lane",
+      "row": "Sivir",
+      "col": "Viktor",
+      "games": 3294,
+      "se": 0.0223642711981506,
+      "T": 0.001053195814127269,
+      "L": 0.02517732956050913,
+      "R": -0.02412413374638186,
+      "T_A": 0.026002537918191883,
+      "T_B": 0.011974784803938907,
+      "L_A": 0.04019676640807442,
+      "L_B": 0.03481280996396273,
+      "R_A": -0.01419422848988254,
+      "R_B": -0.022838025160023822,
+      "LR3": -0.022695776037358548,
+      "share_specific": 0.48931881790636367,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": true
+      }
+     },
+     {
+      "table": "top lane",
+      "row": "Kayle",
+      "col": "Fiora",
+      "games": 3918,
+      "se": 0.027342599813672243,
+      "T": 0.04662025680578977,
+      "L": 0.07059860901788789,
+      "R": -0.023978352212098125,
+      "T_A": 0.04857577767898799,
+      "T_B": 0.03593181648131352,
+      "L_A": 0.06007323081093744,
+      "L_B": 0.035583016575846574,
+      "R_A": -0.011497453131949453,
+      "R_B": 0.00034879990546695045,
+      "LR3": 0.03407972080928666,
+      "share_specific": 0.25353269866420375,
+      "halves_agree": {
+       "L": true,
+       "R": false,
+       "T": true
+      }
+     },
+     {
+      "table": "jungle with adc",
+      "row": "Zac",
+      "col": "Aphelios",
+      "games": 8118,
+      "se": 0.01650108621579304,
+      "T": 0.004897125654925668,
+      "L": 0.028718606660663643,
+      "R": -0.023821481005737975,
+      "T_A": 0.000308836259673078,
+      "T_B": 0.0205222129141884,
+      "L_A": 0.018542764918150573,
+      "L_B": 0.034627557636504595,
+      "R_A": -0.018233928658477495,
+      "R_B": -0.014105344722316195,
+      "LR3": -0.014620417968013404,
+      "share_specific": 0.4533962934548234,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": true
+      }
+     },
+     {
+      "table": "top lane",
+      "row": "Ryze",
+      "col": "Jax",
+      "games": 1114,
+      "se": 0.0396344514998654,
+      "T": -0.00025151232773621204,
+      "L": 0.023568549187135558,
+      "R": -0.02382006151487177,
+      "T_A": 0.032945780857031294,
+      "T_B": -0.02938339841167799,
+      "L_A": 0.04215021306115439,
+      "L_B": -0.012354276791048854,
+      "R_A": -0.009204432204123097,
+      "R_B": -0.017029121620629133,
+      "LR3": -0.02071040416480753,
+      "share_specific": 0.5026537212635098,
+      "halves_agree": {
+       "L": false,
+       "R": true,
+       "T": false
+      }
+     },
+     {
+      "table": "adc with support",
+      "row": "Syndra",
+      "col": "Xerath",
+      "games": 1128,
+      "se": 0.03601572378531169,
+      "T": -0.02038715832707104,
+      "L": -0.043533815274483884,
+      "R": 0.023146656947412844,
+      "T_A": -0.05624706091382084,
+      "T_B": -0.0025405409021465736,
+      "L_A": -0.05831911331551917,
+      "L_B": -0.031053710140631758,
+      "R_A": 0.0020720524016983287,
+      "R_B": 0.028513169238485184,
+      "LR3": 0.008247202710852834,
+      "share_specific": 0.34712796979580895,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": true
+      }
+     },
+     {
+      "table": "mid lane",
+      "row": "Mel",
+      "col": "Lissandra",
+      "games": 4154,
+      "se": 0.02613654874735422,
+      "T": 0.01187891344223993,
+      "L": 0.03495628971875632,
+      "R": -0.02307737627651639,
+      "T_A": 0.00683191981603188,
+      "T_B": 0.029574443505292092,
+      "L_A": 0.0349976613946048,
+      "L_B": 0.04541433640347383,
+      "R_A": -0.02816574157857292,
+      "R_B": -0.01583989289818174,
+      "LR3": 0.002114161647767631,
+      "share_specific": 0.3976549797559958,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": true
+      }
+     },
+     {
+      "table": "top lane",
+      "row": "Volibear",
+      "col": "Gwen",
+      "games": 3907,
+      "se": 0.027370750722094373,
+      "T": 0.02014852751640356,
+      "L": 0.04264743285970918,
+      "R": -0.022498905343305616,
+      "T_A": 0.06942451032528714,
+      "T_B": -0.023558783127007477,
+      "L_A": 0.07246208210282684,
+      "L_B": 0.007472832322310909,
+      "R_A": -0.0030375717775397056,
+      "R_B": -0.031031615449318387,
+      "LR3": 0.011173672172706182,
+      "share_specific": 0.34535947781427917,
+      "halves_agree": {
+       "L": true,
+       "R": true,
+       "T": false
+      }
+     },
+     {
+      "table": "adc with support",
+      "row": "Zeri",
+      "col": "Soraka",
+      "games": 8328,
+      "se": 0.019722172817573526,
+      "T": -0.007161104057183138,
+      "L": -0.029467177676243444,
+      "R": 0.022306073619060306,
+      "T_A": 0.020438750666109524,
+      "T_B": -0.038518800251731794,
+      "L_A": 0.0010428835850204259,
+      "L_B": -0.044693703923789935,
+      "R_A": 0.019395867081089098,
+      "R_B": 0.0061749036720581425,
+      "LR3": -0.004233306191239544,
+      "share_specific": 0.43084166168802396,
+      "halves_agree": {
+       "L": false,
+       "R": true,
+       "T": false
+      }
+     }
+    ]
+   },
+   "unseen_pairs": {
+    "cells": 198663,
+    "rms_L": 0.00755546084283162,
+    "largest_L": 0.14552126478808813
+   },
+   "tables_whose_split_is_stable": [],
+   "limits": "The split into shared and specific comes from the prior, not from the game. Every number is an association in patches 16.19 to 16.23. Duo queue, champion mains and counterpicks are not randomized, and the data has no pick order.",
+   "seconds": 38.8,
+   "hard": [
+    {
+     "check": "selected full-fold LR3 present with matching SHA-256",
+     "value": "LR3_S+0_L-1_X-1_A-1_tight",
+     "expected": "LR3_S+0_L-1_X-1_A-1_tight",
+     "ok": true
+    },
+    {
+     "check": "selected full-fold LR3 at the selected penalties",
+     "value": {
+      "S": 0,
+      "L": -1,
+      "X": -1,
+      "A": -1
+     },
+     "expected": {
+      "S": 0,
+      "L": -1,
+      "X": -1,
+      "A": -1
+     },
+     "ok": true
+    },
+    {
+     "check": "tuning.json's dataset manifests equal this load's",
+     "value": {
+      "p0": {
+       "built_at": "2026-12-15T14:06:36+00:00",
+       "limit": null,
+       "n_games": 11615690,
+       "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+       "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+       "arrays": {
+        "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+        "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+        "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+        "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+        "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+        "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+        "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+       }
+      },
+      "selection": {
+       "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+       "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+       "selected": 11450376
+      },
+      "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+     },
+     "expected": {
+      "p0": {
+       "built_at": "2026-12-15T14:06:36+00:00",
+       "limit": null,
+       "n_games": 11615690,
+       "source_sha256": "ba768b17a71c80ac08d4f8d72c68c74bf380e89a4262be7d067970a5e77ae899",
+       "code_git_head": "3b41f381e84c3f6397ad5195e21d7c1406366313",
+       "arrays": {
+        "duration": "6e7c946ec3db0f0d7956732e0380bbdd596a4b59496a7b523462a44eb91c1b8c",
+        "rowid": "077bfa8ff62348c30accd08b3e0d57e8ea8ea725015f31a5b8f5e0dde8f5a902",
+        "champ": "3acc3d39730f3a92f6597452a7550611a0417440d3e3726ea56b7b2190252ba0",
+        "patch": "9e1f972a843125d0294bf9e0c12b7d1e9d003b28b0c085a217ef6f8d6dcf67d5",
+        "platform": "00ab6dd5218f7898d710cb3d4ee971f3f28d1335a954eddace26f3a59b709c5a",
+        "blue_win": "a5023e185599abfff20f8b36ce352804d22c95e168955bdeeec34494547469ee",
+        "player": "bdc80bca1fa2a86fef3ee22a0aab2492b9fa0a9adb49813ed8dc39efd4ec7071"
+       }
+      },
+      "selection": {
+       "mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+       "manifest_mask_sha256": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+       "selected": 11450376
+      },
+      "test_outcomes": "blue_win, like every per-game field, is read through the memory map at the selected rows whose fold is not test, as sorted indices, so no test-fold outcome is loaded. The hard check recomputes the fold of every row read from its own rowid."
+     },
+     "ok": true
+    },
+    {
+     "check": "tuning.json train games equal this setup's",
+     "value": 8013207,
+     "expected": 8013207,
+     "ok": true
+    },
+    {
+     "check": "LR3 provenance: objective recomputed on this setup's training games against its record, relative difference",
+     "value": 0.0,
+     "expected": "at most 1e-12",
+     "ok": true
+    },
+    {
+     "check": "LR3 provenance: gradient norm recomputed against its record, relative difference",
+     "value": 0.0,
+     "expected": "at most 1e-09",
+     "ok": true
+    },
+    {
+     "check": "LR3 provenance: validation loss recomputed against its record",
+     "value": 0.0,
+     "expected": "at most 1e-12",
+     "ok": true
+    }
+   ],
+   "finished_at": "2026-12-21T05:21:22"
+  }
+ },
+ "skipped_stages": [],
+ "checkpoint": "T",
+ "run": {
+  "seconds": 49.1,
+  "memory": {
+   "peak_working_set_mb": 910,
+   "peak_private_mb": 869
+  },
+  "environment": {
+   "python": "3.13.9",
+   "numpy": "2.5.3"
+  },
+  "code": {
+   "git_head": "62d795980b96b65be2f8e3f17a7c2a7a76e00cbe",
+   "git_dirty": true,
+   "files": {
+    "scripts/q1_4/m5.py": "1f989fcd34be1580255944f30b35168fe2f607d20a02dbae2c1832cb0b63daec",
+    "scripts/q1_4/m5_torch.py": "acb0a8da56e918d212dd05b637c49a11efecc9ca1b887eb9ca1658918ab4b760",
+    "src/lowrank.py": "1868072f80a3c29c8ee1e8a540d4563a5722ac2f294ac10b121f5ad0709d851b",
+    "src/logistic.py": "8d9f1731c43f3083cd9b1be78175184fdb5895a35c57e9942920affee0453a24",
+    "scripts/q1_4/spectral.py": "e211265f6bafb3fb7969a1d0614e573848a470a26828492f00f6ae83537ab744",
+    "scripts/q1_4/tune.py": "897682632b2fa226277a38c4dcb5d2bea6f53aa0ad78a380865fb03c2b09255c",
+    "scripts/q1_4/logistic.py": "91928005a54d14181a9548c7ad423146f6d79881d4d971154e777961fc0ea984",
+    "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",
+    "scripts/q1_3/counting.py": "caa52ef1e625987247b0e0b8da26b03767b4b1285d0e64ca6465e5ff2b95e89c",
+    "scripts/q1_4/m5_d.py": "44951ac2f9f2624ebf138070120a030640ab15766417b9736ecd6509ebccb16d",
+    "scripts/q1_4/m5_eval.py": "6845c7266efb93592f5fd3fad6d10b06fba237b1a43c4cbd3fcfe497e9514cfe",
+    "scripts/q1_4/m5_m53.py": "d989d24ab39ef9aeff8206cf9b26ec31afcf572ef52a953dcb47d4f3a6f2419a",
+    "scripts/q1_4/m5_residuals.py": "d1a0e884eb5cf2f7bb205f615924324240d610ff23aa0fdf2a29d60e8d6502d2",
+    "scripts/q1_4/svd.py": "dc986a6d58acf7f746612cb3a08711b3e52f06d84090b7fe64b50219be252dd0",
+    "scripts/q1_4/evaluate.py": "fb5e4145153cc3e244a26481e95e9f9589c4c7d6ad239740b82dd26533ffc77e",
+    "scripts/q1_4/m5_pilot.py": "f87cc8666032239ea23d49a6ea6a6be2b2040e18bddb6eb87dab42bb78b8cc86",
+    "scripts/q1_3/benchmark.py": "959f9eea1feb4de40a39d4ed3ee98590e1456ff1894f729316a44e6f2e56189c",
+    "src/evaluation.py": "0db60c2f8058ace81fdb753741daaa57719b67a2915e2860aea1f4f20cadbc1f",
+    "scripts/q1_4/m5_t.py": "4ba5e536f1136a1b77c0e2d0ee64ed28afc7f27271533cac13c291ebb5eb9250",
+    "scripts/q1_4/m5_t_eval.py": "0edced82bca2531fe293a265efc493c6dc30e0884684cf23b38b258f58674a06",
+    "src/engine/artifact.py": "f938c41e73d3e9ffba78471732a0fe9ca3b57b64f59b1e6a7b456448168b5012",
+    "src/engine/value.py": "dbc5c897746eac59356edf57372b28ac208a0d6de73329ff8a7793084575c996"
+   }
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 3,
+   "complete_gpu_samples": 0,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "cpu",
+    "private_commit_mb": 1500,
+    "private_ws_mb": 1200,
+    "gpu_dedicated_mb": null,
+    "gpu_shared_mb": null,
+    "device_free_mb": null,
+    "start_available_mb": 3000,
+    "run_available_mb": 2000
+   },
+   "peak": {
+    "private_working_set_mb": 642,
+    "gpu_dedicated_mb": 0,
+    "gpu_shared_mb": 0
+   },
+   "lowest_available_mb": 7352,
+   "last": {
+    "t": 292693.2,
+    "private_mb": 486,
+    "peak_private_mb": 869,
+    "working_set_mb": 474,
+    "peak_working_set_mb": 910,
+    "private_working_set_mb": 446,
+    "system_available_mb": 7556,
+    "system_total_mb": 16253,
+    "system_commit_limit_mb": 26493,
+    "system_commit_mb": 13173
+   }
+  },
+  "seconds_with_load": 51.5
+ },
+ "experiment": {
+  "plan": "scripts\\q1_4\\plans\\t.json",
+  "id": "t7_residuals"
+ }
+}
