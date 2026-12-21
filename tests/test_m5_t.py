@@ -107,6 +107,19 @@ class CrossCap(unittest.TestCase):
                 check(bad)
 
 
+class VerifyOrder(unittest.TestCase):
+    def test_a_replayed_gpu_fit_uploads_its_games_before_the_cpu_rescoring(self):
+        _, s, ref = shared()
+        cx = types.SimpleNamespace(log=lambda *_: None, gpu=True, hard=[], scopes={})
+        st = m5_t.HybridStudy(cx, m5_d.Scope("full", s._replace(mu_eb=np.ones(len(GROUPS))), ref, None, "full", {}), True, compute=False)
+        calls = []
+        with mock.patch.object(m5_d.Study, "data_pass", lambda self, spec: calls.append("upload")), \
+                mock.patch.object(m5_d.Study, "verify", lambda self, *a: calls.append(("rescore", *a[2:])) or {}):
+            st.verify(hybrid(), None, {"device": "cuda"}, "x", certify=True, allow_cap=False)
+            st.verify(hybrid(), None, {"device": "cpu"}, "y", certify=False, allow_cap=True, hard=False)
+        self.assertEqual(calls, ["upload", ("rescore", {"device": "cuda"}, "x", True, False, True), ("rescore", {"device": "cpu"}, "y", False, True, False)])
+
+
 class Scales(unittest.TestCase):
     def test_two_columns_give_the_calibration_fit(self):
         rng = np.random.default_rng(3)

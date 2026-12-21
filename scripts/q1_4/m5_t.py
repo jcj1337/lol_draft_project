@@ -114,6 +114,13 @@ class HybridStudy(m5_d.Study):
             self.cx.log(f"[progress] {self.sc.name}: {len(done)} fits asked for in this process, {sum(done) / 3600:.2f} h in fits")
         return out
 
+    def verify(self, cfg, phi, r, name, certify, allow_cap, hard=True) -> dict:
+        """The games go to the GPU before the CPU rescoring. A replay has no copy there yet, and the upload's temporaries
+        on top of the rescoring's buffers took private commit past D-121's limit at full scale."""
+        if self.gpu and r["device"] == "cuda":
+            self.data_pass(self.spec(cfg))
+        return super().verify(cfg, phi, r, name, certify, allow_cap, hard)
+
     def from_lr3(self, cfg: m5.Config) -> Callable:
         return lambda: m5.spectral_start(self.spec(cfg), self.sc.ref)
 
