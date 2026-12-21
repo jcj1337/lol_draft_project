@@ -48,6 +48,7 @@ CROSS_K, CROSS_SEED = 32, 1
 STEPS = {"eR": 1, "eF": 1, "eS": 2}
 NAME = {"eR": "kappa_R", "eF": "kappa_F", "eS": "kappa_S"}
 VALIDATION_AGREEMENT = tune.TARGET_VALIDATION
+SETTLE_ROUNDS = 6
 
 
 def require_plan_code(args) -> None:
@@ -113,7 +114,9 @@ class HybridStudy(m5_d.Study):
 
     def refine(self, fam: m5_d.Family, cfg: m5.Config, field: str, why: str) -> m5.Config:
         """One step of field to each side of cfg, the better side adopted at a gain of tune.REFINE_THRESHOLD, then
-        D-069's edge rule: further steps the same way while each gains the threshold, at most tune.MAX_EXTENSIONS."""
+        D-069's edge rule: further steps the same way while each gains the threshold, at most tune.MAX_EXTENSIONS. A field
+        searched again answers for itself, so its earlier edge flag is dropped."""
+        self.flags = [f for f in self.flags if not f.startswith(f"M5.2F {NAME[field]}")]
         here = getattr(cfg, field)
         sides = [cfg._replace(**{field: here + d}) for d in (-STEPS[field], STEPS[field]) if abs(here + d) <= m5.EXPONENT_RANGE]
         for c in sides:
@@ -148,6 +151,17 @@ class HybridStudy(m5_d.Study):
         cfg = self.select()
         return cfg, *self.final(self.hybrid_family(), cfg)
 
+    def settled(self, search: Callable):
+        """search()'s result once repeating it fits nothing new. The winner's tight fit replaces its early value, which can
+        bring another comparison inside the margin and ask for a tight fit that a replaying stage may not compute."""
+        for _ in range(SETTLE_ROUNDS):
+            stored = len(list(self.sc.store.root.glob("*.npy")))
+            self._cache, self._families, self.done, self.steps, self.flags = {}, {}, {}, [], []
+            out = search()
+            if len(list(self.sc.store.root.glob("*.npy"))) == stored:
+                return out
+        raise SystemExit(f"{self.sc.name}: the search still asks for new fits after {SETTLE_ROUNDS} rounds")
+
 
 # Scopes and studies.
 
@@ -167,8 +181,13 @@ def half_scope(cx, parent: m5_d.Scope, side: str) -> m5_d.Scope:
 
 def penalty(cx, st: HybridStudy, verify: bool = False) -> dict:
     """The cross-fitted mu^EB of st's scope from two half-fold M5.1 fits at HALF_CFG, set on st."""
+    def adopt(out: dict) -> dict:
+        st.with_mu(np.asarray(out["mu_eb"]), {"rule": out["rule"], "source": f"half-fold M5.1 at {out['config']}"})
+        return out
+
     if (st.sc.name, "penalty") in cx.scopes:
-        return cx.scopes[(st.sc.name, "penalty")]
+        out = cx.scopes[(st.sc.name, "penalty")]
+        return out if np.array_equal(st.sc.s.mu_eb, out["mu_eb"]) else adopt(out)
     st.release()
     tables, fits = {}, {}
     for side in ("A", "B"):
@@ -176,16 +195,16 @@ def penalty(cx, st: HybridStudy, verify: bool = False) -> dict:
         phi, r = hs.final(m5_d.Family("M51", "spectral", hs.m51_start, None, 0.0), HALF_CFG)
         if st.compute and verify:
             hs.verify(HALF_CFG, phi, r, f"[{hs.sc.name}] half-fold M5.1", certify=False, allow_cap=True)
-        tables[side] = (hs.sc, lowrank.decompose(hs.spec(HALF_CFG), phi)[0])
+        counts_only = hs.sc._replace(s=hs.sc.s._replace(base=hs.sc.s.base._replace(data=None, column_counts=None)))
+        tables[side] = (counts_only, lowrank.decompose(hs.spec(HALF_CFG), phi)[0])
         fits[side] = {"games": len(hs.sc.s.base.data.train.y), "lr3": hs.sc.lr3, "fit": m5_d.fit_summary(r)}
         st.touched.update({f"{side}:{k}": v for k, v in hs.touched.items()})
         hs.release()
+        del hs
     diag = m5_d.residual_diagnostic(cx, tables)
     diag.pop("hm7")
-    st.with_mu(np.asarray(diag["mu_eb"]), {"rule": diag["rule"], "source": f"half-fold M5.1 at {m5.config_key(HALF_CFG)}"})
-    out = {**diag, "config": m5.config_key(HALF_CFG), "halves": fits}
-    cx.scopes[(st.sc.name, "penalty")] = out
-    return out
+    out = cx.scopes[(st.sc.name, "penalty")] = {**diag, "config": m5.config_key(HALF_CFG), "halves": fits}
+    return adopt(out)
 
 
 def control_study(cx, sc: m5_d.Scope, compute: bool, store: str) -> HybridStudy:
@@ -377,7 +396,9 @@ def stage_tune(cx) -> dict:
     lr3 = st.sc.lr3.get("validation_recomputed") or tune.validate(st.sc.s.base, "LR3", st.sc.ref.theta)
     cx.log(f"MILESTONE first full-scale hybrid {m5.config_key(START)}: validation {first['validation']:.8f}, LR3 {lr3:.8f}, "
            f"difference {1e3 * (lr3 - first['validation']):+.4f} x 1e-3 (uncalibrated, untuned)")
-    cfg, phi, r = st.selected()
+    st.selected()
+    cfg, phi, r = st.settled(st.selected)
+    fam = st.hybrid_family()
     cx.log(f"MILESTONE tuned hybrid {m5.config_key(cfg)}: validation {r['validation']:.8f}, difference to LR3 "
            f"{1e3 * (lr3 - r['validation']):+.4f} x 1e-3 (uncalibrated)")
     spec = st.spec(cfg)
@@ -398,7 +419,8 @@ def stage_control(cx) -> dict:
         sel = st.select()
     st.release()
     ct = control_study(cx, st.sc, True, "control")
-    cfg, phi, r = control_selected(ct, sel.eS)
+    control_selected(ct, sel.eS)
+    cfg, phi, r = ct.settled(lambda: control_selected(ct, sel.eS))
     fam = control_family(ct, sel.eS)
     checks = control_checks(ct, cfg, phi, r, "[full] control")
     cx.hard.extend(checks)
@@ -412,7 +434,7 @@ def stage_control(cx) -> dict:
 
 def halves(cx, st: HybridStudy, verify: bool = False) -> Iterator[tuple[str, HybridStudy, np.ndarray, dict]]:
     """(side, study, phi, record) of the selected hybrid on each half fold in turn, from the half's LR3, at the full
-    scope's mu^EB and lambda^EB. One half's games are in memory at a time if the caller keeps no study."""
+    scope's mu^EB and lambda^EB. One half's games are in memory at a time if the caller drops each study before the next."""
     pen = penalty(cx, st)
     cfg = st.select()
     st.release()
@@ -424,6 +446,7 @@ def halves(cx, st: HybridStudy, verify: bool = False) -> Iterator[tuple[str, Hyb
             hs.verify(cfg, phi, r, f"[{hs.sc.name}] half-fold M5.2F", certify=False, allow_cap=False)
         hs.release()
         yield side, hs, phi, r
+        hs = phi = r = None
 
 
 def stage_halves(cx) -> dict:

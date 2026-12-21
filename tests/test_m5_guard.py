@@ -277,6 +277,7 @@ class Watchdog(unittest.TestCase):
                  ("no GPU counters under an active context", guard.GPU_POLICY, {"gpu": lambda: None}, "gpu dedicated_mb"),
                  ("a GPU counter that reads zero under an active context", guard.GPU_POLICY,
                   {"gpu": lambda: {"dedicated_mb": 0, "shared_mb": 0}}, "gpu dedicated_mb"),
+                 ("no shared-memory reading under an active context", guard.GPU_POLICY, {"gpu": lambda: {"dedicated_mb": 900, "shared_mb": None}}, "gpu shared_mb"),
                  ("no device reading", guard.GPU_POLICY, {"device": lambda: None}, "device_free_mb")]
         for name, policy, sources, text in cases:
             with self.subTest(name):

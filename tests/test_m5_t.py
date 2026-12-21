@@ -63,6 +63,40 @@ class Search(unittest.TestCase):
         self.assertEqual(len(st.flags), 1)
         self.assertTrue(st.flags[0].startswith("M5.2F kappa_R"))
 
+    def test_a_recheck_that_finds_the_edge_interior_drops_its_flag(self):
+        def loss(c):
+            optimum = 9 if c.eF == 2 else 4
+            return 0.6 + 1e-4 * abs(c.eR - optimum) + 1e-2 * abs(c.eF - 3) + 1e-2 * abs(c.eS)
+        st, best = self.search(loss)
+        self.assertEqual(best, hybrid(eR=4, eF=3))
+        self.assertEqual(st.flags, [], "kappa_R stopped at its last extension, then both neighbours lost at the new kappa_F")
+
+    def test_a_settled_search_repeats_without_new_fits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            st = SearchStub(lambda c: 0.6)
+            st.sc = types.SimpleNamespace(name="stub", scale="full", store=types.SimpleNamespace(root=Path(tmp)))
+            rounds = []
+
+            def search():
+                rounds.append(st.flags)
+                if len(rounds) < 3:
+                    (Path(tmp) / f"{len(rounds)}.npy").write_text("")
+                return len(rounds)
+            self.assertEqual(st.settled(search), 3, "two rounds fitted something, the third did not")
+            with self.assertRaises(SystemExit):
+                st.settled(lambda: (Path(tmp) / f"x{len(list(Path(tmp).iterdir()))}.npy").write_text(""))
+
+
+class CachedPenalty(unittest.TestCase):
+    def test_a_second_study_of_the_scope_gets_the_cached_residual_penalty(self):
+        _, s, ref = shared()
+        mu = np.linspace(10.0, 100.0, len(GROUPS))
+        cx = types.SimpleNamespace(log=lambda *_: None, gpu=False, hard=[], scopes={("full", "penalty"): {"mu_eb": mu.tolist(), "rule": "linear", "config": "x"}})
+        st = m5_t.HybridStudy(cx, m5_d.Scope("full", s, ref, None, "full", {}), False, compute=False)
+        m5_t.penalty(cx, st)
+        np.testing.assert_array_equal(st.sc.s.mu_eb, mu)
+        np.testing.assert_array_equal(st.spec(hybrid(eR=1)).mu, 2 * mu)
+
 
 class Penalties(unittest.TestCase):
     def test_the_convex_form_carries_the_factorized_form_s_penalties(self):
@@ -142,11 +176,11 @@ class Rule(unittest.TestCase):
         self.assertEqual(self.choose(2e-4, 5e-5, 1.5e-4, gates=(False, True)), "control")
         self.assertEqual(self.choose(2e-4, 0.0, 2e-4, gates=(False, True)), "LR3")
 
-    def test_usable_structure_needs_enough_tables_and_both_correlations(self):
+    def test_usable_structure_needs_enough_tables_and_the_correlation_over_them(self):
         ranks = [1] * 13 + [0] * 12
-        self.assertTrue(m5_t_eval.usable_structure(ranks, {"pooled": 0.75, "median": 0.7}))
+        self.assertTrue(m5_t_eval.usable_structure(ranks, {"pooled": 0.7, "median": 0.6}))
         self.assertFalse(m5_t_eval.usable_structure(ranks[1:], {"pooled": 0.75, "median": 0.75}))
-        self.assertFalse(m5_t_eval.usable_structure(ranks, {"pooled": 0.75, "median": 0.6}))
+        self.assertFalse(m5_t_eval.usable_structure(ranks, {"pooled": 0.69, "median": 0.8}))
         self.assertFalse(m5_t_eval.usable_structure(ranks, {"pooled": None, "median": None}))
 
     def test_gates_catch_a_miscalibrated_model(self):
@@ -295,6 +329,41 @@ class EndToEnd(unittest.TestCase):
         model = value.PairwiseModel(art)
         self.assertLess(value.self_check(model, art.vectors), 1e-6)
         self.assertTrue(artifact.load_selected(root, "fallback").manifest["version"].startswith("lr3-"))
+        self.assertEqual(len([p for p in root.iterdir() if p.is_dir()]), 3, "all three models are exported")
+
+    def test_one_half_fold_is_in_memory_at_a_time(self):
+        import gc
+        import weakref
+        cx = types.SimpleNamespace(scopes={})
+        alive, seen = [], []
+
+        class Half:
+            pass
+
+        def scope(*_):
+            gc.collect()
+            seen.append(sum(r() is not None for r in alive))
+            h = Half()
+            h.base = types.SimpleNamespace(pen=None, _replace=lambda **k: h.base)
+            alive.append(weakref.ref(h))
+            return h
+        study = types.SimpleNamespace(sc=types.SimpleNamespace(name="full", s=types.SimpleNamespace(base=types.SimpleNamespace(column_counts=None))),
+                                      select=lambda: None, release=lambda: None, compute=False)
+
+        class HS:
+            def __init__(self, cx, sc, gpu, compute):
+                self.sc, self.touched = sc, {}
+            with_mu = release = lambda self, *a: None
+            spec = from_lr3 = lambda self, *a: None
+
+            def final(self, *a):
+                return 0, {}
+        cx.gpu = False
+        with mock.patch.object(m5_t, "penalty", lambda *a: {"mu_eb": [1.0], "rule": "linear"}), mock.patch.object(m5_t, "half_scope", scope), \
+                mock.patch.object(m5_t, "HybridStudy", HS), mock.patch.object(m5_t_eval, "split", lambda *a: (0, 0)), \
+                mock.patch.object(lowrank, "ranks", lambda *a: 0):
+            m5_t_eval.half_splits(cx, {"study": study, "cfg": None})
+        self.assertEqual(seen, [0, 0], "half A is gone when half B loads")
 
 
 if __name__ == "__main__":

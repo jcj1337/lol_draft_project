@@ -149,7 +149,7 @@
     "--device",
     "cpu",
     "--threads",
-    "6"
+    "2"
    ],
    "estimate_hours": 0.4,
    "purpose": "validation metrics, paired comparisons, strata, the gates and the rule of M5T 5.1; reads stored fits only; no test fold"
@@ -165,7 +165,7 @@
     "--device",
     "cpu",
     "--threads",
-    "6"
+    "2"
    ],
    "estimate_hours": 0.2,
    "purpose": "shared and specific parts: stability, support, examples and disagreements; reads stored fits only",
@@ -184,10 +184,10 @@
     "--device",
     "cpu",
     "--threads",
-    "6"
+    "2"
    ],
    "estimate_hours": 0.1,
-   "purpose": "artifacts of LR3 and the hybrid, read back by the engine and checked against the training code; the final choice of model",
+   "purpose": "artifacts of LR3, the control and the hybrid, read back by the engine and checked against the training code; the final choice of model",
    "independent_of": {
     "t7_residuals": "no number of the residual analysis enters an artifact or the rule"
    }

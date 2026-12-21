@@ -7,9 +7,12 @@
     model.probability(d); model.candidates(d, "blue adc"); model.terms(d)
 
 log-odds = baseline(server) + slope x (strengths + pairs), over the visible picks. Swapping the teams negates everything
-but the baseline. An open slot adds nothing, which in the artifact's gauge is about an average pick. A pair nobody
-played has the model's own estimate (0 without shared structure) and support 0, and support() reports it. All numbers
-are associations in past games, never the effect of making a pick.
+but the baseline. An open slot adds nothing, which in the artifact's gauge is about an average pick. All numbers are
+associations in past games, never the effect of making a pick.
+
+A pair nobody played still has a value. The gauge moves each champion's average pair effect into its strength, and an
+unplayed pair gives that average back, so its term is evidence about the two champions and not about the pair. support()
+and Term.games say 0 for it, and whatever shows terms to a player must say so.
 """
 from __future__ import annotations
 

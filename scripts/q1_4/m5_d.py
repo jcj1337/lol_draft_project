@@ -1117,7 +1117,11 @@ def run(args, data: q14.Data, reference_tau2, log, devices: dict) -> dict:
         r["hard"] = [h for h in r["hard"] if not h["check"].startswith("peak private memory under")]
         r["hard"] += m5.policy_checks(m5_guard.GPU_POLICY, r["run"]["memory"], m5.WATCHDOG)
     if m5.WATCHDOG is not None:
-        m5.WATCHDOG.check_now("end of the run")
+        # The results exist, so a breach here fails the record instead of discarding it, and a pause request waits for the
+        # runner, which reads it before the next experiment.
+        breach = m5.WATCHDOG.violation(force=True)
+        if breach and not breach.startswith("pause requested"):
+            r["hard"].append(check("watchdog: the last sample keeps the policy", breach, None, ok=False))
         r["hard"] += m5.WATCHDOG.checks()
         r["run"]["watchdog"] = m5.WATCHDOG.summary()
     return r

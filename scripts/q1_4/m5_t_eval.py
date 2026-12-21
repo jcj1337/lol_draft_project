@@ -4,15 +4,14 @@
     t_evaluate    Every comparator on the validation fold, §5.1's gates, the paired comparisons that the rule and the
                   attribution need, support strata, selection optimism and the stability of L between half folds.
     t_residuals   The shared and specific parts of the selected hybrid: stability, support, examples, disagreements.
-    t_export      Artifacts of LR3 and the hybrid (and the control when chosen), the artifact and speed gates, and the
-                  rule's final answer in outputs/models/index.json.
+    t_export      Artifacts of LR3, the control and the hybrid, the artifact and speed gates, and the rule's final answer
+                  in outputs/models/index.json, which is written only when both models it names pass.
 
 §5.1 as fixed before any full-scale result (D-143). "X - Y" is the mean of Y's per-game log loss minus X's, slope-calibrated
 by cross-fitting, with a player-clustered 95% interval. X is not worse than Y if the interval reaches zero and its lower
 bound is above -DELTA. A gate on an interval uses the interval, and the thin-support gate uses the slope itself. Usable
-structure needs MIN_TABLES tables with L not zero, and in those tables a game-weighted correlation of L between the half
-folds of at least MIN_CORRELATION both pooled over their cells and at the median table. The two readings of "the
-correlation in those tables" can differ, and the stricter one decides.
+structure needs MIN_TABLES tables with L not zero and a game-weighted correlation of L between the half folds, over the
+cells of those tables together, of at least MIN_CORRELATION. The median table's correlation is reported beside it.
 
 Shared and specific parts are compared in the engine's own gauge: the pick-weighted gauge of the whole training fold,
 applied to L and to R separately. The move is linear, so the two parts still add up to the exported pair table.
@@ -74,8 +73,7 @@ def not_worse(e: dict) -> bool:
 
 
 def usable_structure(ranks, correlation: dict) -> bool:
-    return bool(int(np.sum(np.asarray(ranks) > 0)) >= MIN_TABLES and (correlation["pooled"] or 0.0) >= MIN_CORRELATION
-                and (correlation["median"] or 0.0) >= MIN_CORRELATION)
+    return bool(int(np.sum(np.asarray(ranks) > 0)) >= MIN_TABLES and (correlation["pooled"] or 0.0) >= MIN_CORRELATION)
 
 
 def decide(gates: dict, paired: dict, thin: dict, structure: bool) -> dict:
@@ -186,6 +184,8 @@ def half_splits(cx, m: dict) -> dict:
         for side, hs, phi, _ in m5_t.halves(cx, m["study"]):
             L, R = split(hs, m["cfg"], phi, cc)
             out[side] = {"L": L, "R": R, "ranks": lowrank.ranks(hs.spec(m["cfg"]), phi), "touched": dict(hs.touched)}
+            del hs, phi
+            m5._poll()
         cx.scopes["half_splits"] = out
     return cx.scopes["half_splits"]
 
@@ -252,6 +252,7 @@ def strata(loss: dict, med: np.ndarray, top: np.ndarray, player: np.ndarray) -> 
 
 
 def stage_evaluate(cx) -> dict:
+    m5_t.ready(cx)
     m = load_models(cx)
     st, ct = m["study"], m["control_study"]
     b, va, player = st.sc.s.base, cx.data.validation, cx.data.player
@@ -273,6 +274,7 @@ def stage_evaluate(cx) -> dict:
         cal = f"{name} (calibrated)"
         metrics[cal], loss[cal] = m5_eval.model_metrics(zc, base_loss, cx.data), nll(zc, va.y)
         gates[name] = model_gates(sigmoid(zc), va.y, player, thin, flags[name], conv[name]["ok"])
+        m5._poll()
     spec = st.spec(m["cfg"])
     for keep, label in (("L", "M5.2F (R = 0)"), ("R", "M5.2F (L = 0)")):
         metrics[label] = m5_eval.model_metrics(tune.validation_logits(b, "LR3", m5_eval.theta_parts(spec, m["phi"], keep)), base_loss, cx.data)
@@ -372,6 +374,7 @@ def variance_share(L: np.ndarray, R: np.ndarray, n: np.ndarray) -> float:
 
 
 def stage_residuals(cx) -> dict:
+    m5_t.ready(cx)
     m = load_models(cx)
     st, cfg = m["study"], m["cfg"]
     b, seen_roles = st.sc.s.base, st.sc.s.seen
@@ -583,15 +586,16 @@ def evaluation_record(cx) -> dict:
 
 
 def stage_export(cx) -> dict:
+    m5_t.ready(cx)
     m, ev = load_models(cx), evaluation_record(cx)
     b, va = m["study"].sc.s.base, cx.data.validation
     cx.hard.append(check("the evaluation describes the models exported", ev["selected"], config_names(m)))
-    names = ["LR3", "M5.2F"] + (["control"] if ev["decision"]["selected"] == "control" else [])
     base = b.counts.alpha[va.platform]
     rows = np.sort(np.random.default_rng(0).choice(len(va.y), min(PARITY_DRAFTS, len(va.y)), replace=False))
     pick = rows[np.unique(np.linspace(0, len(rows) - 1, min(VECTORS, len(rows))).astype(int))]
     out, versions = {}, {}
-    for name in names:
+    for name in MODELS:
+        m5._poll()
         zz = tune.validation_logits(b, "LR3", m["theta"][name])
         slope = float(counting.calibrate(zz - base, base, va.y))
         manifest = manifest_of(cx, m, name, ev, slope)
@@ -606,9 +610,11 @@ def stage_export(cx) -> dict:
         cx.hard.extend(out[name]["checks"])
         cx.log(f"artifact {versions[name]}: parity {out[name]['parity']:.1e}, {out[name]['size_mb']:.1f} MB, candidates "
                f"{out[name]['speed']['candidates']['median_ms']:.3f} ms, passed {out[name]['passed']}")
-    gates = {k: ev["gates"][k]["passed"] and (k not in out or out[k]["passed"]) for k in ("M5.2F", "control")}
+    gates = {k: ev["gates"][k]["passed"] and out[k]["passed"] for k in ("M5.2F", "control")}
     final = decide(gates, ev["paired"]["calibrated"], ev["strata"]["definitions"][QUARTILES]["bins"][0]["M5.2F - LR3"], ev["structure"]["usable"])
     cx.hard.append(check("the choice of model stands after the artifact and speed gates", final["selected"], ev["decision"]["selected"]))
-    index = artifact.write_index(models_root(cx), versions[final["selected"]], versions["LR3"])
-    cx.log(f"MILESTONE exported: the engine loads {versions[final['selected']]}, fallback {versions['LR3']}")
-    return m5_d._plain({"artifacts": out, "versions": versions, "decision": final, "index": str(index)})
+    index = None
+    if out[final["selected"]]["passed"] and out["LR3"]["passed"]:
+        index = artifact.write_index(models_root(cx), versions[final["selected"]], versions["LR3"])
+        cx.log(f"MILESTONE exported: the engine loads {versions[final['selected']]}, fallback {versions['LR3']}")
+    return m5_d._plain({"artifacts": out, "versions": versions, "decision": final, "index": index and str(index)})

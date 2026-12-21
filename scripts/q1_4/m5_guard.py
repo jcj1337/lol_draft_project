@@ -146,8 +146,7 @@ def gpu_process_memory(pid: int | None = None) -> dict | None:
                 size, count = ctypes.c_ulong(0), ctypes.c_ulong(0)
                 pdh.PdhGetFormattedCounterArrayW(handle, 0x00000400, ctypes.byref(size), ctypes.byref(count), None)
                 if size.value == 0:
-                    out[name] = 0
-                    continue
+                    return None
                 buf = (ctypes.c_byte * size.value)()
 
                 class Value(ctypes.Structure):
@@ -159,6 +158,8 @@ def gpu_process_memory(pid: int | None = None) -> dict | None:
                 if pdh.PdhGetFormattedCounterArrayW(handle, 0x00000400, ctypes.byref(size), ctypes.byref(count), buf) != 0:
                     return None
                 items = ctypes.cast(buf, ctypes.POINTER(Item))
+                if any(items[i].FmtValue.CStatus not in (0, 1) for i in range(count.value)):
+                    return None
                 out[name] = round(sum(items[i].FmtValue.value for i in range(count.value)) / 2 ** 20)
             finally:
                 pdh.PdhCloseQuery(query)
@@ -261,9 +262,10 @@ class Watchdog:
         if pol.gpu_dedicated_mb is not None and (force or self._last_gpu is None or now - self._last_gpu >= GPU_POLL_SECONDS):
             self._last_gpu = now
             due = bool(self.active())
-            g = self._read(self.gpu, lambda r: not due or positive(r, "dedicated_mb"))
+            g = self._read(self.gpu, lambda r: not due or positive(r, "dedicated_mb") and r.get("shared_mb") is not None)
             free = self._read(self.device, lambda r: not due or r is not None)
-            missing = [k for k, ok in (("gpu dedicated_mb", positive(g, "dedicated_mb")), ("device_free_mb", free is not None)) if not ok]
+            missing = [k for k, ok in (("gpu dedicated_mb", positive(g, "dedicated_mb")), ("gpu shared_mb", bool(g) and g.get("shared_mb") is not None),
+                                       ("device_free_mb", free is not None)) if not ok]
             if self.enforced and due and missing:
                 return f"mandatory measurements missing after {MISSING_TRIES} tries: {', '.join(missing)} (D-141)"
             self.complete_gpu += due and not missing
