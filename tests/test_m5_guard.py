@@ -481,6 +481,19 @@ class PauseResume(Processes):
         self.assertEqual(self.lines(steps), list(range(1, 61)), "every step ran exactly once across the pause")
         self.assertEqual(self.spawned(), ["w", "w"])
 
+    def test_a_finished_process_its_parent_has_not_waited_for_is_not_alive(self):
+        done = self.dir / "done"
+        p = subprocess.Popen([sys.executable, "-c", f"open({str(done)!r}, 'w').close()"])
+        try:
+            deadline = time.monotonic() + 30
+            while guard.pid_alive(p.pid):
+                self.assertLess(time.monotonic(), deadline, "a finished child counts as exited before anyone waits for it")
+                time.sleep(0.05)
+            self.assertTrue(done.exists(), "it was alive until it had finished its work")
+        finally:
+            p.wait()
+        self.assertTrue(guard.pid_alive(os.getpid()))
+
     def test_pause_waits_for_a_directly_launched_experiment_to_exit_not_for_its_record(self):
         pause_file = self.dir / "PAUSE"
         steps = self.dir / "w.steps"

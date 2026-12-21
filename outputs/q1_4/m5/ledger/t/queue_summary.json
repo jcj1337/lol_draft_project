@@ -1,9 +1,9 @@
 {
  "plan": "scripts\\q1_4\\plans\\t.json",
- "runner_pid": 2304,
- "started_at": "2026-12-21T02:55:56",
- "finished_at": "2026-12-21T05:24:13",
- "exit_code": 4,
+ "runner_pid": 19616,
+ "started_at": "2026-12-21T06:12:01",
+ "finished_at": "2026-12-21T07:42:51",
+ "exit_code": 0,
  "experiments": [
   {
    "id": "t0_smoke",
@@ -12,9 +12,9 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T02:55:56",
-   "finished_at": "2026-12-21T02:58:53",
-   "elapsed_hours": 0.049
+   "started_at": "2026-12-21T06:12:01",
+   "finished_at": "2026-12-21T06:14:44",
+   "elapsed_hours": 0.0454
   },
   {
    "id": "t1_gates",
@@ -23,9 +23,9 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T02:58:53",
-   "finished_at": "2026-12-21T02:59:28",
-   "elapsed_hours": 0.0097
+   "started_at": "2026-12-21T06:14:44",
+   "finished_at": "2026-12-21T06:15:15",
+   "elapsed_hours": 0.0087
   },
   {
    "id": "t2_penalty",
@@ -34,9 +34,9 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T02:59:28",
-   "finished_at": "2026-12-21T03:11:54",
-   "elapsed_hours": 0.2073
+   "started_at": "2026-12-21T06:15:15",
+   "finished_at": "2026-12-21T06:16:01",
+   "elapsed_hours": 0.0126
   },
   {
    "id": "t3_tune",
@@ -45,9 +45,9 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T03:11:54",
-   "finished_at": "2026-12-21T04:47:28",
-   "elapsed_hours": 1.5929
+   "started_at": "2026-12-21T06:16:01",
+   "finished_at": "2026-12-21T06:21:32",
+   "elapsed_hours": 0.0921
   },
   {
    "id": "t4_control",
@@ -56,9 +56,9 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T04:47:28",
-   "finished_at": "2026-12-21T05:06:44",
-   "elapsed_hours": 0.3211
+   "started_at": "2026-12-21T06:21:32",
+   "finished_at": "2026-12-21T06:22:20",
+   "elapsed_hours": 0.0134
   },
   {
    "id": "t5_halves",
@@ -67,9 +67,9 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T05:06:44",
-   "finished_at": "2026-12-21T05:17:43",
-   "elapsed_hours": 0.1831
+   "started_at": "2026-12-21T06:22:20",
+   "finished_at": "2026-12-21T06:23:20",
+   "elapsed_hours": 0.0165
   },
   {
    "id": "t6_evaluate",
@@ -78,9 +78,9 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T05:17:43",
-   "finished_at": "2026-12-21T05:20:30",
-   "elapsed_hours": 0.0463
+   "started_at": "2026-12-21T06:23:20",
+   "finished_at": "2026-12-21T06:26:08",
+   "elapsed_hours": 0.0467
   },
   {
    "id": "t7_residuals",
@@ -89,9 +89,9 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T05:20:30",
-   "finished_at": "2026-12-21T05:21:23",
-   "elapsed_hours": 0.0145
+   "started_at": "2026-12-21T06:26:08",
+   "finished_at": "2026-12-21T06:27:16",
+   "elapsed_hours": 0.0191
   },
   {
    "id": "t8_export",
@@ -100,28 +100,26 @@
    "state": "completed",
    "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T05:21:23",
-   "finished_at": "2026-12-21T05:21:58",
-   "elapsed_hours": 0.01
+   "started_at": "2026-12-21T06:27:16",
+   "finished_at": "2026-12-21T06:27:52",
+   "elapsed_hours": 0.0099
   },
   {
    "id": "t9_crosscheck",
    "action": "ran",
-   "exit_code": 4,
-   "state": "interrupted",
-   "reason": "pause requested (outputs\\q1_4\\m5\\PAUSE exists)",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
    "failed_checks": [],
-   "started_at": "2026-12-21T05:21:58",
-   "finished_at": "2026-12-21T05:24:13",
-   "elapsed_hours": 0.0375
+   "started_at": "2026-12-21T06:27:52",
+   "finished_at": "2026-12-21T07:42:51",
+   "elapsed_hours": 1.2497
   }
  ],
- "updated_at": "2026-12-21T05:24:13",
- "elapsed_hours": 2.4715,
- "eta_ratio": 0.5409,
- "eta_hours": 0.4597,
- "remaining": [
-  "t9_crosscheck"
- ],
+ "updated_at": "2026-12-21T07:42:51",
+ "elapsed_hours": 1.514,
+ "eta_ratio": 0.283,
+ "eta_hours": 0.0,
+ "remaining": [],
  "unestimated": 0
 }

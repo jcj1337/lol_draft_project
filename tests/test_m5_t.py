@@ -16,7 +16,7 @@ from unittest import mock
 import numpy as np
 
 from scripts.q1_4 import logistic as q14
-from scripts.q1_4 import m5, m5_d, m5_guard, m5_t, m5_t_eval, m5_torch, tune
+from scripts.q1_4 import m5, m5_d, m5_guard, m5_t, m5_t_eval, m5_t_split, m5_torch, tune
 from src import logistic, lowrank
 from src.engine import artifact, value
 from src.evaluation import calibration, sigmoid
@@ -163,6 +163,21 @@ class Scales(unittest.TestCase):
         _, a, b = m5_t_eval.scales(np.column_stack([np.ones(n), true, noise]), base, y)
         self.assertAlmostEqual(a.value, 1.0, delta=0.05)
         self.assertAlmostEqual(b.value, 0.0, delta=0.05)
+
+
+class ResidualPieces(unittest.TestCase):
+    def test_the_slice_is_tau_times_each_shared_direction_and_the_pieces_add_up(self):
+        _, s, _ = shared()
+        spec = m5_t.hybrid_spec(s._replace(mu_eb=np.full(len(GROUPS), 40.0)), hybrid())
+        phi = np.random.default_rng(5).normal(0, 0.6, spec.layout.size)
+        L, R = lowrank.decompose(spec, phi)
+        p = m5_t_split.pieces(spec, phi)
+        np.testing.assert_allclose(p["L"] + p["inside"] + p["outside"], L + R, atol=1e-12)
+        kept = 0
+        for g, (U, _, V) in enumerate(lowrank.support(spec, phi)):
+            kept += U.shape[1]
+            np.testing.assert_allclose(p["inside"][g], spec.gamma[g] / spec.mu[g] * U @ V.T, atol=1e-9, err_msg="Q1.4_M5 2.7: R holds a slice of size tau of every kept direction")
+        self.assertGreater(kept, 0)
 
 
 class PlayerNames(unittest.TestCase):

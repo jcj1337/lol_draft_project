@@ -149,35 +149,36 @@ def equivalences(st: dict) -> list[str]:
 
 
 def cell_table(rows: list[dict], label: bool = False) -> str:
-    return table((["Pair"] if label else ["Table", "Champions"]) + ["Games", "Pair effect", "Shared", "Specific", "s.e.", "Half A / B", "Specific, half A / B"],
+    return table((["Pair"] if label else ["Table", "Champions"]) + ["Games", "Pair effect", "Shared", "Residual", "s.e.", "Half A / B", "Residual, half A / B"],
                  [([r["label"]] if label else [r["table"], f"{r['row']}, {r['col']}"]) + [f"{r['games']:,}", f"{r['T']:+.3f}", f"{r['L']:+.3f}", f"{r['R']:+.3f}", f"{r['se']:.3f}",
                   f"{r['T_A']:+.3f} / {r['T_B']:+.3f}", f"{r['R_A']:+.3f} / {r['R_B']:+.3f}"] for r in rows])
 
 
 def residuals(r: dict) -> list[str]:
     b = r["between_halves"]
-    out = ["## Shared and specific parts", "",
+    out = ["## Shared and residual parts", "", "The residual part is the table minus the shared part. Most of it lies along the shared part's own directions, because the fit takes a slice off each of them, "
+           "so it is not a measure of what is special about a pair (see \"What the residual part is made of\").", "",
            table(["Between the half folds", "Pooled correlation", "Median table"], [[k, num(b[p]["pooled"]), num(b[p]["median"])] for p, k in
-                                                                                    (("L", "Shared part"), ("R", "Specific part"), ("T", "Whole pair effect"))]), "",
-           table(["Table", "Rank", "Rank in halves A / B", "Shared share of variance", "Shared", "Specific", "Whole"],
+                                                                                    (("L", "Shared part"), ("R", "Residual part"), ("T", "Whole pair effect"))]), "",
+           table(["Table", "Rank", "Rank in halves A / B", "Shared share of variance", "Shared", "Residual", "Whole"],
                  [[t["table"], t["rank"], f"{t['rank_A']} / {t['rank_B']}", f"{100 * t['shared_share_of_variance']:.0f}%", num(t["corr_L"]), num(t["corr_R"]), num(t["corr_T"])] for t in r["tables"]]), "",
            "Tables where both parts reach 0.7 between halves: " + (", ".join(r["tables_whose_split_is_stable"]) or "none") + ".", "",
            "### By games behind the pair", "",
-           table(["Games", "Cells", "Share of games", "Pair effect (rms)", "Shared (rms)", "Specific (rms)", "Halves agree on the sign: whole", "shared", "specific"],
+           table(["Games", "Cells", "Share of games", "Pair effect (rms)", "Shared (rms)", "Residual (rms)", "Halves agree on the sign: whole", "shared", "residual"],
                  [[f"{s['from']:,}" + ("+" if s["to"] is None else f" to {s['to'] - 1:,.0f}"), f"{s['cells']:,}", f"{100 * s['games_share']:.1f}%",
                    *(num(s.get(f"rms_{p}"), ".4f") for p in ("T", "L", "R")), *("n/a" if s.get(f"halves_sign_agreement_{p}") is None else f"{100 * s[f'halves_sign_agreement_{p}']:.0f}%" for p in ("T", "L", "R"))]
                   for s in r["support"]]), "",
            "### Under neighbouring penalties", "",
-           table(["Configuration", "Validation loss change (x 10^-3)", "Shared share of variance", "Shared (pooled corr.)", "Specific", "Whole"],
+           table(["Configuration", "Validation loss change (x 10^-3)", "Shared share of variance", "Shared (pooled corr.)", "Residual", "Whole"],
                  [[f"`{v['config']}`", f"{1e3 * v['validation_difference']:+.4f}", f"{100 * v['shared_share_of_variance']:.0f}%", num(v["L"]["pooled"]), num(v["R"]["pooled"]), num(v["T"]["pooled"], ".3f")]
                   for v in r["between_penalties"]]), "",
            f"The selected fit's shared share of variance is {100 * r['shared_share_of_variance']:.0f}%. The parts have opposite signs in cells holding {100 * r['disagreements']['share_of_games']:.0f}% of pair observations.", ""]
     for title, key, label in (("Named pairs", "examples", True), ("Syndra in the mid lane, most played opponents", "syndra", False), ("Largest shared effects", "general", False),
-                              ("Largest specific effects", "exceptional", False), ("Clearest specific effects (by z)", "exceptional_by_z", False)):
+                              ("Largest residual effects", "exceptional", False), ("Largest residual effects by z", "exceptional_by_z", False)):
         if r[key]:
             out += [f"### {title}", "", cell_table(r[key], label), ""]
     if r["disagreements"]["largest"]:
-        out += ["### Shared and specific parts that disagree most", "", cell_table(r["disagreements"]["largest"]), ""]
+        out += ["### Shared and residual parts that disagree most", "", cell_table(r["disagreements"]["largest"]), ""]
     u = r["unseen_pairs"]
     return out + [f"{u['cells']:,} pairs of champions seen in their roles were never played together or against each other. The shared part gives them an rms effect of {num(u['rms_L'], '.4f')} "
                   f"(largest {num(u['largest_L'], '.3f')}).", "", r["limits"], ""]
@@ -186,14 +187,35 @@ def residuals(r: dict) -> list[str]:
 def specific(v: dict) -> list[str]:
     def against(w: dict) -> list[str]:
         return [ci(w["raw"]), ci(w["calibrated"])]
-    return ["### What the specific part adds to the forecast (exploratory)", "",
+    return ["### What the residual part adds to the forecast (exploratory)", "",
             table(["Whole model - shared part only", "Raw", "Calibrated"], [["Full training fold", *against(v["whole_against_shared_only"])],
                                                                             *([f"Half {side}", *against(w)] for side, w in v["halves"].items())]), "",
-            "A scale is the multiplier the validation games would give that part of the forecast: 1 is right-sized, 0 is noise.", "",
-            table(["Games behind the pair", "Validation games with one", "Shared only + this band's specific part - shared only (raw)", "Scale of the shared part", "Scale of the specific part"],
+            "A scale is the multiplier the validation games would give that part, with the other parts in the same fit: 1 is right-sized, 0 adds nothing to the rest.", "",
+            table(["Games behind the pair", "Validation games with one", "Shared only + this band's residual part - shared only (raw)", "Scale of the shared part", "Scale of the residual part"],
                   [[f"{b['from']:,}" + ("+" if b["to"] is None else f" to {b['to'] - 1:,.0f}"), f"{b['games_with_such_a_pair']:,}", ci(b["specific_added"]), plain(b["scale_L"], 2), plain(b["scale_R"], 2)]
                    for b in v["bands"]]), "",
             f"The strengths' own scale is {plain(v['scale_strengths'])}.", ""]
+
+
+def split_pieces(s: dict) -> list[str]:
+    c, league = s["composition"], s["league"]
+    out = ["### What the residual part is made of (exploratory)", "",
+           "`python -m scripts.q1_4.m5_t_split` separates the residual part into its slice along the shared part's directions and the rest.", "",
+           table(["Piece", "Share of the residual part's sum of squares", "Pooled correlation between halves"],
+                 [["Slice along the shared directions", f"{100 * c['share_inside']:.0f}%", num(c["between_halves"]["inside"])], ["The rest", f"{100 * c['share_outside']:.0f}%", num(c["between_halves"]["outside"])],
+                  ["Twice their product", f"{100 * c['share_cross']:.0f}%", ""]]), ""]
+    if "validation" in s:
+        v = s["validation"]
+        out += [table(["Against the shared part only", "Raw", "Calibrated"], [[k, ci(e["raw"]), ci(e["calibrated"])] for k, e in v["against_shared_only"].items()]), ""]
+    out += [table(["Pair", "Shared", "Slice", "The rest"], [[e["label"], f"{e['L']:+.3f}", f"{e['inside']:+.3f}", f"{e['outside']:+.3f}"] for e in c["examples"]]), "",
+            "### League lookups", "", f"From the exported model, before its calibration slope. {league['note'].capitalize()}.", "",
+            table(["Matchup", "Role combinations with 1,000 games", "Tables", "Effect for the first champion (its role against the other's)"],
+                  [[k, len(rows), len({r["table"] for r in rows}), ", ".join(f"{r['role']} against {r['against']} {r['effect']:+.3f}" for r in rows)] for k, rows in league["duels"].items()]), ""]
+    for who, rows in league["partners"].items():
+        out += [table([f"{who} with", "Games", f"Share of {who}'s games", "Share of the partner's", "Pair effect", "Against the other partners", "Partner's strength"],
+                      [[r["partner"], f"{r['games']:,}", f"{100 * r['share']:.0f}%", f"{100 * r['share_of_partner']:.0f}%", f"{r['effect']:+.3f}", f"{r['against_the_others']:+.3f}", f"{r['partner_strength']:+.3f}"] for r in rows]), ""]
+    return out + [table(["Lane", "Best matchups, then worst"], [[k, ", ".join(f"{r['against']} {r['effect']:+.3f}" for r in rows)] for k, rows in league["lanes"].items()]), "",
+                  f"A fresh Python process that loads the selected model uses {s['loaded_process_mb']['working_set_mb']} MB of physical memory.", ""]
 
 
 def artifacts(x: dict) -> list[str]:
@@ -271,7 +293,7 @@ def figures(st: dict, folder: Path) -> list[str]:
             rows = [s for s in st["t_residuals"]["support"] if s["cells"]]
             x = list(range(len(rows)))
             fig, ax = plt.subplots(figsize=(7.2, 3.0))
-            for p, label, color, marker in (("L", "Shared", SERIES[0], "o"), ("R", "Specific", SERIES[1], "s")):
+            for p, label, color, marker in (("L", "Shared", SERIES[0], "o"), ("R", "Residual", SERIES[1], "s")):
                 y = [s[f"rms_{p}"] for s in rows]
                 ax.plot(x, y, color=color, marker=marker, ms=8, markeredgecolor="white", markeredgewidth=1.5, label=label)
                 ax.annotate(label, (x[-1], y[-1]), textcoords="offset points", xytext=(9, 0), va="center", color=INK, fontsize=9)
@@ -282,7 +304,7 @@ def figures(st: dict, folder: Path) -> list[str]:
             ax.margins(x=0.1)
             fig.savefig(folder / "support.png", dpi=150)
             plt.close(fig)
-            out += ["![Shared and specific effects by support](figures/support.png)", "", "*Typical size of each part of a pair effect, by how often the pair was played.*", ""]
+            out += ["![Shared and residual effects by support](figures/support.png)", "", "*Typical size of each part of a pair effect, by how often the pair was played.*", ""]
     return out
 
 
@@ -305,6 +327,8 @@ def main() -> None:
         lines += residuals(st["t_residuals"])
         if "specific_value" in st["t_residuals"]:
             lines += specific(st["t_residuals"]["specific_value"])
+        if (folder / "split.json").exists():
+            lines += split_pieces(json.loads((folder / "split.json").read_text(encoding="utf-8")))
     if "t_export" in st:
         lines += artifacts(st["t_export"])
     lines += runs_table(runs, args.out / "m5" / "ledger" / "t")

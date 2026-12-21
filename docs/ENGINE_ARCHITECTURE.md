@@ -4,7 +4,7 @@
 
 ## Summary
 
-1. Every pairwise model we have (LR3, M5.1, M5.2 and M5.2F) exports to the same artifact: one strength table and 25 pair tables, 752,550 numbers, 3 MB. The engine can start on LR3 now and change model by changing a version string.
+1. Every pairwise model we have (LR3, M5.1, M5.2 and M5.2F) exports to the same artifact: one strength table and 25 pair tables, 752,550 numbers, 3 MB. The engine changes model by changing a version string. It loads M5.2F today, with LR3 as the fallback (D-148).
 2. Scoring all 173 champions for a slot takes 0.03 ms. Speed does not limit the design, and the whole engine could later run in a browser with no server.
 3. A partial draft has a simple first answer. Score the visible picks in the gauge we already use, where an average open slot contributes almost nothing.
 4. Predicting a partial draft and advising a pick are different problems. The first can be tested on our data. The second needs assumptions about players that the data cannot check.
@@ -97,8 +97,8 @@ One folder per version, `outputs/models/<version>/`. [`src/engine/artifact.py`](
 | `support.u32` | Training games behind each pair cell | 3.0 MB |
 | `strength_support.u32` | Training games behind each strength. Divided by its role's total, it is the pick frequency. | 17 KB |
 | `shared.f32` | `L` alone, for M5.2F only | 3.0 MB |
-| `vectors.json` | 200 drafts with the log-odds the training code gave them. A second implementation, such as one in a browser, can check itself against them. | 17 KB |
-| `manifest.json` | Version, model kind, champion, role, patch and server tables, side-and-server baseline, calibration slope, penalties, dataset and training hashes, code commit, configuration, validation metrics, and the SHA-256 of every file and of the manifest itself | small |
+| `vectors.json` | 200 drafts with the log-odds the training code gave them, and no players or results. A second implementation, such as one in a browser, can check itself against them. | 15 KB |
+| `manifest.json` | Version, model kind, champion, role, patch and server tables, side-and-server baseline, calibration slope, penalties, dataset and training hashes, code commit, configuration, validation metrics, and the SHA-256 of every file and of the manifest itself | 25 KB |
 
 - **Export is parity-checked.** 10,000 validation drafts must give the training code's probability within 10⁻⁶.
 - **Loading refuses a damaged folder.** `load()` checks every hash and shape, that all values are finite, and that lane tables are antisymmetric.
@@ -132,7 +132,7 @@ The incremental score agreed with full rescoring to 1.9 × 10⁻¹⁵ for every 
 | Score every champion for one slot, averaged over 1,000 sampled completions of four open slots | About 2.4 million additions | 9.4 ms (11.0) |
 | Every champion for all ten slots | Ten times the first row | 0.3 ms (arithmetic) |
 
-At this size Python call overhead probably dominates the first row, so these are upper bounds on the arithmetic (inferred, not profiled). They hold for M5.2F too, because its artifact has the same shape.
+At this size Python call overhead probably dominates the first row, so these are upper bounds on the arithmetic (inferred, not profiled). The built `PairwiseModel` agrees: on M5.2F a slot takes 0.026 ms (0.040), all ten slots 0.23 ms and a full explanation 0.07 ms. Loading and checking the 9.1 MB folder takes about 60 ms, and the process then uses about 45 MB of physical memory ([M5T R8](research/Q1.4_M5T.md#r8-the-exported-models)).
 
 ### Where inference runs
 
@@ -155,7 +155,7 @@ The terms add up exactly to the log-odds. Near even odds, 0.04 log-odds is about
 
 *Example (established, [Q1.4 R5](research/Q1.4.md#the-briefs-worked-example-now-with-real-coefficients)).* Blue has Camille, Kha'Zix, Vex, Lucian and Nami against Riven, Sylas, Yasuo, Caitlyn and Sona on EUW, patch 16.19. LR3 gives blue 51.2%. The largest terms for blue are Lucian's strength (−0.108), Vex's strength (+0.086), red's Sylas with Yasuo (−0.081) and Vex against Yasuo (+0.071). The engine could say: "Vex is strong this patch and does well into Yasuo. Lucian is weak this patch, and Sylas with Yasuo is a strong pair for them."
 
-**Rules.** Show the few largest terms and one line for the rest, so the parts always add up. Show games of support. Label a pair with no games as an estimate from the two champions, not as a record of the pair: the gauge puts each champion's average pair effect into its strength, and an unplayed pair gives that average back. Never call a residual a mechanic. Show the shared and specific parts of a pair only if they pass the stability rule in [`Q1.4_M5T.md`](research/Q1.4_M5T.md) §5.1.
+**Rules.** Show the few largest terms and one line for the rest, so the parts always add up. Show games of support. Label a pair with no games as an estimate from the two champions, not as a record of the pair: the gauge puts each champion's average pair effect into its strength, and an unplayed pair gives that average back. Never call a residual a mechanic. Show a pair's whole effect, not its shared and residual parts, because the residual part does not measure what is special about a pair ([M5T R5](research/Q1.4_M5T.md#r5-shared-and-residual-parts), D-151).
 
 ## 7. Partial drafts
 
@@ -249,4 +249,4 @@ Each step ends in something you can run.
 
 [`tests/test_engine_artifact.py`](../tests/test_engine_artifact.py) checks that `src/engine/` imports nothing outside itself, numpy and the standard library.
 
-**Effort (speculative).** About 3 to 5 hours of my working time for steps 1 to 5, none of it waiting on the GPU. The only anchor is checkpoint D1, a larger piece of code that took about 1.5 hours to write and test. Your play-testing and design changes come on top, and I cannot estimate them.
+**Effort (extrapolated).** About 1 to 2 hours of my working time for the rest of steps 2 to 5, none of it on the GPU. The basis is the targeted study, a similar amount of code with its tests, which took under two hours. Your play-testing and design changes come on top, and I cannot estimate them.

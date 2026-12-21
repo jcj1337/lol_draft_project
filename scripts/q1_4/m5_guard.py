@@ -421,6 +421,8 @@ def requirement_problem(ledger: Ledger, req: str, fps: dict[str, dict]) -> str |
 
 
 def pid_alive(pid: int | None) -> bool:
+    """Whether the process still runs. On Linux a finished child that its parent has not waited for yet (a zombie, state Z)
+    still answers signal 0, and it counts as exited."""
     if not pid:
         return False
     if os.name == "nt":
@@ -436,7 +438,11 @@ def pid_alive(pid: int | None) -> bool:
         os.kill(int(pid), 0)
     except OSError:
         return False
-    return True
+    try:
+        # "pid (name) state ...", and the name may hold spaces and parentheses.
+        return Path(f"/proc/{int(pid)}/stat").read_text(encoding="utf-8", errors="replace").rpartition(")")[2].split()[0] != "Z"
+    except (OSError, IndexError):
+        return True
 
 
 class Ledger:

@@ -1,0 +1,1266 @@
+{
+ "version": "m52f-1619-1623-5700af57",
+ "fit": "M52F_k0_F+2_R+0_S+0_from_lr3_tight",
+ "rebuilt_against_artifact": {
+  "shared": 1.4793834879345269e-08,
+  "pairs": 1.4799070136017889e-08
+ },
+ "composition": {
+  "share_inside": 0.952150947768268,
+  "share_outside": 0.2597054409798387,
+  "share_cross": -0.21185638874810656,
+  "correlation_L_R": 0.5394367082116692,
+  "between_halves": {
+   "L": 0.787262414126199,
+   "inside": 0.4337843861184841,
+   "outside": 0.05250170727217086,
+   "R": 0.3685965290696143
+  },
+  "examples": [
+   {
+    "label": "Xayah with Rakan",
+    "L": 0.04074105655351187,
+    "inside": 0.016653098860617492,
+    "outside": 0.0009293561211043467
+   },
+   {
+    "label": "Lucian with Nami",
+    "L": -0.009028613569514076,
+    "inside": -0.01255299824465962,
+    "outside": 0.0015657965523332151
+   },
+   {
+    "label": "Kog'Maw with Lulu",
+    "L": 0.023374993276328707,
+    "inside": 0.02193092589808633,
+    "outside": 0.008900977634600593
+   },
+   {
+    "label": "Irelia vs Yone (mid lane)",
+    "L": 0.07085811835749936,
+    "inside": 0.027388048941376558,
+    "outside": -0.0017133484025481458
+   },
+   {
+    "label": "Irelia vs Yone (top lane)",
+    "L": 0.12024195780415325,
+    "inside": 0.00216223590979638,
+    "outside": -0.002020978511011065
+   },
+   {
+    "label": "Renekton vs Ambessa (top lane)",
+    "L": 0.1167917481674228,
+    "inside": 0.03046866211989559,
+    "outside": -0.004233052831447045
+   },
+   {
+    "label": "Tristana vs Leona (adc vs support)",
+    "L": 0.016403405344998578,
+    "inside": 0.016658546628630394,
+    "outside": -0.002454541332415464
+   },
+   {
+    "label": "Garen vs Camille (top lane)",
+    "L": -0.1279026071628732,
+    "inside": -0.03012039983491716,
+    "outside": 0.006525232637885076
+   },
+   {
+    "label": "Kalista with Taric",
+    "L": 0.115897250142449,
+    "inside": 0.047174519256032256,
+    "outside": 0.0007152597139517512
+   },
+   {
+    "label": "Vex vs Yasuo (mid lane)",
+    "L": 0.0698773524057081,
+    "inside": 0.0086828017204696,
+    "outside": -0.004258215381324138
+   },
+   {
+    "label": "Lucian with Yuumi",
+    "L": 0.2124631361237863,
+    "inside": 0.03323248123058305,
+    "outside": -0.007715728891937516
+   },
+   {
+    "label": "Jinx with Braum",
+    "L": 0.043813515516699084,
+    "inside": -0.001693915640591001,
+    "outside": -0.002780259602673799
+   }
+  ]
+ },
+ "league": {
+  "duels": {
+   "Sylas against Malphite": [
+    {
+     "role": "mid",
+     "against": "mid",
+     "table": 2,
+     "games": 3527,
+     "effect": 0.4551311135292053
+    },
+    {
+     "role": "jungle",
+     "against": "jungle",
+     "table": 1,
+     "games": 3314,
+     "effect": 0.3580132722854614
+    },
+    {
+     "role": "jungle",
+     "against": "mid",
+     "table": 9,
+     "games": 2378,
+     "effect": 0.3013046979904175
+    },
+    {
+     "role": "jungle",
+     "against": "top",
+     "table": 5,
+     "games": 16090,
+     "effect": 0.2946021258831024
+    },
+    {
+     "role": "mid",
+     "against": "jungle",
+     "table": 9,
+     "games": 4092,
+     "effect": 0.29176628589630127
+    },
+    {
+     "role": "top",
+     "against": "top",
+     "table": 0,
+     "games": 23160,
+     "effect": 0.2806232273578644
+    },
+    {
+     "role": "mid",
+     "against": "top",
+     "table": 6,
+     "games": 23123,
+     "effect": 0.25661778450012207
+    },
+    {
+     "role": "jungle",
+     "against": "support",
+     "table": 11,
+     "games": 2326,
+     "effect": 0.19302374124526978
+    },
+    {
+     "role": "top",
+     "against": "mid",
+     "table": 6,
+     "games": 3150,
+     "effect": 0.17948739230632782
+    },
+    {
+     "role": "top",
+     "against": "jungle",
+     "table": 5,
+     "games": 2276,
+     "effect": 0.16836780309677124
+    },
+    {
+     "role": "support",
+     "against": "top",
+     "table": 8,
+     "games": 3457,
+     "effect": 0.1353696882724762
+    },
+    {
+     "role": "mid",
+     "against": "support",
+     "table": 13,
+     "games": 2757,
+     "effect": 0.123644158244133
+    },
+    {
+     "role": "top",
+     "against": "support",
+     "table": 8,
+     "games": 1397,
+     "effect": 0.035084594041109085
+    }
+   ],
+   "Sylas against Shyvana": [
+    {
+     "role": "jungle",
+     "against": "jungle",
+     "table": 1,
+     "games": 11920,
+     "effect": 0.34680673480033875
+    },
+    {
+     "role": "mid",
+     "against": "jungle",
+     "table": 9,
+     "games": 8645,
+     "effect": 0.32385262846946716
+    },
+    {
+     "role": "top",
+     "against": "jungle",
+     "table": 5,
+     "games": 1540,
+     "effect": 0.20146383345127106
+    },
+    {
+     "role": "support",
+     "against": "jungle",
+     "table": 11,
+     "games": 1202,
+     "effect": 0.055098794400691986
+    }
+   ],
+   "Malphite against Vayne": [
+    {
+     "role": "top",
+     "against": "top",
+     "table": 0,
+     "games": 5735,
+     "effect": 0.39533641934394836
+    },
+    {
+     "role": "top",
+     "against": "adc",
+     "table": 7,
+     "games": 11776,
+     "effect": 0.06352879106998444
+    },
+    {
+     "role": "jungle",
+     "against": "adc",
+     "table": 10,
+     "games": 1592,
+     "effect": 0.05837611109018326
+    },
+    {
+     "role": "mid",
+     "against": "adc",
+     "table": 12,
+     "games": 1353,
+     "effect": 0.03084036521613598
+    }
+   ],
+   "Malphite against Kalista": [
+    {
+     "role": "top",
+     "against": "top",
+     "table": 0,
+     "games": 1394,
+     "effect": 0.36166223883628845
+    },
+    {
+     "role": "mid",
+     "against": "adc",
+     "table": 12,
+     "games": 1272,
+     "effect": 0.036442797631025314
+    },
+    {
+     "role": "top",
+     "against": "adc",
+     "table": 7,
+     "games": 11476,
+     "effect": 0.02674947865307331
+    },
+    {
+     "role": "jungle",
+     "against": "adc",
+     "table": 10,
+     "games": 1416,
+     "effect": 0.015170476399362087
+    }
+   ],
+   "Yasuo against Heimerdinger": [
+    {
+     "role": "top",
+     "against": "top",
+     "table": 0,
+     "games": 2667,
+     "effect": 0.3117286264896393
+    },
+    {
+     "role": "mid",
+     "against": "mid",
+     "table": 2,
+     "games": 1076,
+     "effect": 0.19098839163780212
+    },
+    {
+     "role": "mid",
+     "against": "top",
+     "table": 6,
+     "games": 4445,
+     "effect": 0.04903153330087662
+    },
+    {
+     "role": "adc",
+     "against": "top",
+     "table": 7,
+     "games": 1043,
+     "effect": 0.01994161494076252
+    }
+   ],
+   "Yasuo against Varus": [
+    {
+     "role": "top",
+     "against": "top",
+     "table": 0,
+     "games": 1831,
+     "effect": 0.2970442473888397
+    },
+    {
+     "role": "adc",
+     "against": "adc",
+     "table": 3,
+     "games": 2393,
+     "effect": 0.05367998406291008
+    },
+    {
+     "role": "mid",
+     "against": "top",
+     "table": 6,
+     "games": 2458,
+     "effect": 0.015233292244374752
+    },
+    {
+     "role": "mid",
+     "against": "adc",
+     "table": 12,
+     "games": 10942,
+     "effect": -0.022302990779280663
+    },
+    {
+     "role": "top",
+     "against": "adc",
+     "table": 7,
+     "games": 4631,
+     "effect": -0.025282764807343483
+    }
+   ]
+  },
+  "partners": {
+   "Lucian": [
+    {
+     "partner": "Milio",
+     "games": 106516,
+     "share": 0.16014168530947054,
+     "share_of_partner": 0.22805732906833842,
+     "effect": 0.00897670816630125,
+     "against_the_others": 0.013340375885500941,
+     "partner_strength": 0.019858643412590027
+    },
+    {
+     "partner": "Nami",
+     "games": 99194,
+     "share": 0.14913341031007193,
+     "share_of_partner": 0.16246423359577045,
+     "effect": -0.020015815272927284,
+     "against_the_others": -0.027406679846751464,
+     "partner_strength": 0.04318498820066452
+    },
+    {
+     "partner": "Braum",
+     "games": 47470,
+     "share": 0.07136886290923962,
+     "share_of_partner": 0.11610899129243714,
+     "effect": -0.021144036203622818,
+     "against_the_others": -0.02554654259739453,
+     "partner_strength": 0.1009634256362915
+    },
+    {
+     "partner": "Thresh",
+     "games": 37716,
+     "share": 0.05670419282673017,
+     "share_of_partner": 0.03208438782671572,
+     "effect": 0.01869932748377323,
+     "against_the_others": 0.02044324100577786,
+     "partner_strength": 0.05502832755446434
+    },
+    {
+     "partner": "Yuumi",
+     "games": 37641,
+     "share": 0.05659143393230858,
+     "share_of_partner": 0.08052015838347883,
+     "effect": 0.23797988891601562,
+     "against_the_others": 0.273095620320702,
+     "partner_strength": -0.07873658388853073
+    },
+    {
+     "partner": "Nautilus",
+     "games": 22899,
+     "share": 0.03442754564480046,
+     "share_of_partner": 0.026326832582775062,
+     "effect": -0.0018034398090094328,
+     "against_the_others": -0.0019165041904081871,
+     "partner_strength": -0.01658666804432869
+    },
+    {
+     "partner": "Blitzcrank",
+     "games": 21229,
+     "share": 0.03191678092901301,
+     "share_of_partner": 0.0345804379200589,
+     "effect": -0.000547064351849258,
+     "against_the_others": -0.0005846958823592125,
+     "partner_strength": 0.05797176286578178
+    },
+    {
+     "partner": "Leona",
+     "games": 19743,
+     "share": 0.02968265136753987,
+     "share_of_partner": 0.029802194219192474,
+     "effect": -0.004858842585235834,
+     "against_the_others": -0.005156730016966935,
+     "partner_strength": 0.0729214832186699
+    },
+    {
+     "partner": "Pyke",
+     "games": 19364,
+     "share": 0.029112843087729427,
+     "share_of_partner": 0.041194741096881246,
+     "effect": -0.005375287029892206,
+     "against_the_others": -0.0057674167694693294,
+     "partner_strength": -0.028973009786568582
+    },
+    {
+     "partner": "Lulu",
+     "games": 13700,
+     "share": 0.0205972913810108,
+     "share_of_partner": 0.014197097159958797,
+     "effect": -0.12652596831321716,
+     "against_the_others": -0.131009038877595,
+     "partner_strength": -0.01293125725351274
+    },
+    {
+     "partner": "Senna",
+     "games": 13337,
+     "share": 0.020051538332010295,
+     "share_of_partner": 0.03121927697306205,
+     "effect": -0.05328911915421486,
+     "against_the_others": -0.05609677139035853,
+     "partner_strength": 0.037681394070386884
+    },
+    {
+     "partner": "Lux",
+     "games": 12178,
+     "share": 0.018309037550215294,
+     "share_of_partner": 0.01936935862260925,
+     "effect": -0.03810125216841698,
+     "against_the_others": -0.03956443365685252,
+     "partner_strength": -0.015679247118532656
+    }
+   ],
+   "Xayah": [
+    {
+     "partner": "Rakan",
+     "games": 93601,
+     "share": 0.18356052627966402,
+     "share_of_partner": 0.29920436782564497,
+     "effect": 0.058323509991168976,
+     "against_the_others": 0.09633761148055495,
+     "partner_strength": 0.04962525516748428
+    },
+    {
+     "partner": "Thresh",
+     "games": 37955,
+     "share": 0.07443339040122059,
+     "share_of_partner": 0.03228770123987155,
+     "effect": 0.060083698481321335,
+     "against_the_others": 0.06692027699038988,
+     "partner_strength": 0.05502832755446434
+    },
+    {
+     "partner": "Nautilus",
+     "games": 24473,
+     "share": 0.047993897069926794,
+     "share_of_partner": 0.02813645022919141,
+     "effect": 0.027613649144768715,
+     "against_the_others": 0.029805191599162974,
+     "partner_strength": -0.01658666804432869
+    },
+    {
+     "partner": "Blitzcrank",
+     "games": 22858,
+     "share": 0.04482672738219207,
+     "share_of_partner": 0.037233955908272005,
+     "effect": 0.07711521536111832,
+     "against_the_others": 0.08371661758787152,
+     "partner_strength": 0.05797176286578178
+    },
+    {
+     "partner": "Lulu",
+     "games": 21551,
+     "share": 0.04226357519527611,
+     "share_of_partner": 0.022332966488632994,
+     "effect": -0.04892044514417648,
+     "against_the_others": -0.05219673194297837,
+     "partner_strength": -0.01293125725351274
+    },
+    {
+     "partner": "Leona",
+     "games": 19634,
+     "share": 0.03850415458141391,
+     "share_of_partner": 0.029637657969894395,
+     "effect": -0.022083593532443047,
+     "against_the_others": -0.023642451719155744,
+     "partner_strength": 0.0729214832186699
+    },
+    {
+     "partner": "Alistar",
+     "games": 14716,
+     "share": 0.028859485526132583,
+     "share_of_partner": 0.03232573516005808,
+     "effect": -0.00680551677942276,
+     "against_the_others": -0.007235099383713628,
+     "partner_strength": 0.05893856212496758
+    },
+    {
+     "partner": "Pyke",
+     "games": 14272,
+     "share": 0.02798875899897827,
+     "share_of_partner": 0.030362081436412374,
+     "effect": 0.051430366933345795,
+     "against_the_others": 0.054521717192384044,
+     "partner_strength": -0.028973009786568582
+    },
+    {
+     "partner": "Nami",
+     "games": 13683,
+     "share": 0.02683367358345149,
+     "share_of_partner": 0.022410610604380574,
+     "effect": 0.02821394056081772,
+     "against_the_others": 0.029638686251151534,
+     "partner_strength": 0.04318498820066452
+    },
+    {
+     "partner": "Seraphine",
+     "games": 12410,
+     "share": 0.024337198653119417,
+     "share_of_partner": 0.022476712785283095,
+     "effect": -0.05100986361503601,
+     "against_the_others": -0.053455164467256656,
+     "partner_strength": 0.023902928829193114
+    },
+    {
+     "partner": "Lux",
+     "games": 11950,
+     "share": 0.02343509459345504,
+     "share_of_partner": 0.019006719949103343,
+     "effect": -0.042583681643009186,
+     "against_the_others": -0.04443064034899234,
+     "partner_strength": -0.015679247118532656
+    },
+    {
+     "partner": "Braum",
+     "games": 11902,
+     "share": 0.023340961995924843,
+     "share_of_partner": 0.029111632912630858,
+     "effect": -0.009219865314662457,
+     "against_the_others": -0.00971666221393448,
+     "partner_strength": 0.1009634256362915
+    }
+   ],
+   "Kog'Maw": [
+    {
+     "partner": "Lulu",
+     "games": 45132,
+     "share": 0.2646572450595203,
+     "share_of_partner": 0.04676959043965405,
+     "effect": 0.05420689657330513,
+     "against_the_others": 0.07637612710576984,
+     "partner_strength": -0.01293125725351274
+    },
+    {
+     "partner": "Milio",
+     "games": 11412,
+     "share": 0.06692077640297894,
+     "share_of_partner": 0.024433796230874966,
+     "effect": 0.014037392102181911,
+     "against_the_others": 0.015395736038316774,
+     "partner_strength": 0.019858643412590027
+    },
+    {
+     "partner": "Thresh",
+     "games": 8165,
+     "share": 0.047880138392071774,
+     "share_of_partner": 0.006945832713043109,
+     "effect": -0.04323558509349823,
+     "against_the_others": -0.04571222084958376,
+     "partner_strength": 0.05502832755446434
+    },
+    {
+     "partner": "Nami",
+     "games": 6395,
+     "share": 0.037500733008854745,
+     "share_of_partner": 0.010474008244903441,
+     "effect": 0.0004616088990587741,
+     "against_the_others": 0.0004844800987779645,
+     "partner_strength": 0.04318498820066452
+    },
+    {
+     "partner": "Nautilus",
+     "games": 5011,
+     "share": 0.029384858969096348,
+     "share_of_partner": 0.005761114374963353,
+     "effect": -0.0453895702958107,
+     "against_the_others": -0.04702672521513338,
+     "partner_strength": -0.01658666804432869
+    },
+    {
+     "partner": "Braum",
+     "games": 4911,
+     "share": 0.028798451885298774,
+     "share_of_partner": 0.012012034047549164,
+     "effect": -0.02270604856312275,
+     "against_the_others": -0.023655399176263654,
+     "partner_strength": 0.1009634256362915
+    },
+    {
+     "partner": "Karma",
+     "games": 4405,
+     "share": 0.02583123204128306,
+     "share_of_partner": 0.00812708135383707,
+     "effect": -0.05038900300860405,
+     "against_the_others": -0.05213799772300662,
+     "partner_strength": -0.03767756819725036
+    },
+    {
+     "partner": "Seraphine",
+     "games": 4333,
+     "share": 0.025409018940948807,
+     "share_of_partner": 0.007847832111090382,
+     "effect": -0.013716891407966614,
+     "against_the_others": -0.014183010268086571,
+     "partner_strength": 0.023902928829193114
+    },
+    {
+     "partner": "Blitzcrank",
+     "games": 4316,
+     "share": 0.025309329736703218,
+     "share_of_partner": 0.007030438082951351,
+     "effect": 0.020812243223190308,
+     "against_the_others": 0.021500020017527703,
+     "partner_strength": 0.05797176286578178
+    },
+    {
+     "partner": "Leona",
+     "games": 4254,
+     "share": 0.024945757344748725,
+     "share_of_partner": 0.006421442243247976,
+     "effect": -0.015674948692321777,
+     "against_the_others": -0.0161772824012812,
+     "partner_strength": 0.0729214832186699
+    },
+    {
+     "partner": "Janna",
+     "games": 4139,
+     "share": 0.024271389198381517,
+     "share_of_partner": 0.011090300609042118,
+     "effect": 0.04809154197573662,
+     "against_the_others": 0.049827156983093014,
+     "partner_strength": 0.07441394925117492
+    },
+    {
+     "partner": "Soraka",
+     "games": 4116,
+     "share": 0.024136515569108074,
+     "share_of_partner": 0.011825105653124487,
+     "effect": -0.01844053901731968,
+     "against_the_others": -0.01911730879240998,
+     "partner_strength": 0.04287741482257843
+    }
+   ],
+   "Yuumi": [
+    {
+     "partner": "Zeri",
+     "games": 88885,
+     "share": 0.19013932355451546,
+     "share_of_partner": 0.2522204250730683,
+     "effect": 0.08374922722578049,
+     "against_the_others": 0.13165987928325423,
+     "partner_strength": 0.08859659880399703
+    },
+    {
+     "partner": "Lucian",
+     "games": 37641,
+     "share": 0.08052015838347883,
+     "share_of_partner": 0.05659143393230858,
+     "effect": 0.23797988891601562,
+     "against_the_others": 0.273095620320702,
+     "partner_strength": -0.05198180116713047
+    },
+    {
+     "partner": "Tristana",
+     "games": 35672,
+     "share": 0.07630815041724334,
+     "share_of_partner": 0.04969560190022429,
+     "effect": 0.14620275795459747,
+     "against_the_others": 0.16592646514091522,
+     "partner_strength": 0.019599019642919303
+    },
+    {
+     "partner": "Twitch",
+     "games": 34852,
+     "share": 0.07455403841505284,
+     "share_of_partner": 0.08475722158181703,
+     "effect": 0.01590603031218052,
+     "against_the_others": 0.01866042020257043,
+     "partner_strength": 0.05003545247018337
+    },
+    {
+     "partner": "Ezreal",
+     "games": 32046,
+     "share": 0.06855155270999609,
+     "share_of_partner": 0.029902666568378346,
+     "effect": -0.22051078081130981,
+     "against_the_others": -0.24353676364138394,
+     "partner_strength": -0.1315015584230423
+    },
+    {
+     "partner": "Yunara",
+     "games": 23501,
+     "share": 0.0502724221505841,
+     "share_of_partner": 0.026110017376310444,
+     "effect": 0.010355361737310886,
+     "against_the_others": 0.011181135002299558,
+     "partner_strength": -0.017687321454286576
+    },
+    {
+     "partner": "Kai'Sa",
+     "games": 23362,
+     "share": 0.04997507877460303,
+     "share_of_partner": 0.014299529918715111,
+     "effect": -0.06383378803730011,
+     "against_the_others": -0.06811773348832709,
+     "partner_strength": -0.012611144687980413
+    },
+    {
+     "partner": "Sivir",
+     "games": 21021,
+     "share": 0.04496730292444697,
+     "share_of_partner": 0.06192920020268917,
+     "effect": 0.036463506519794464,
+     "against_the_others": 0.04058760887177956,
+     "partner_strength": 0.030492953211069106
+    },
+    {
+     "partner": "Jinx",
+     "games": 17795,
+     "share": 0.038066369608512146,
+     "share_of_partner": 0.014955892932783788,
+     "effect": -0.17474251985549927,
+     "against_the_others": -0.18431067386970862,
+     "partner_strength": 0.047651441767811775
+    },
+    {
+     "partner": "Jhin",
+     "games": 14772,
+     "share": 0.03159968597116839,
+     "share_of_partner": 0.0097903738594632,
+     "effect": -0.3248000741004944,
+     "against_the_others": -0.3386099178947693,
+     "partner_strength": -0.004792521335184574
+    },
+    {
+     "partner": "Caitlyn",
+     "games": 11737,
+     "share": 0.025107332402085254,
+     "share_of_partner": 0.009775245151521714,
+     "effect": -0.2536465525627136,
+     "against_the_others": -0.2626828857943407,
+     "partner_strength": -0.06036929413676262
+    },
+    {
+     "partner": "Katarina",
+     "games": 11057,
+     "share": 0.023652702936854106,
+     "share_of_partner": 0.17002921728433032,
+     "effect": 0.21687328815460205,
+     "against_the_others": 0.26655622510344246,
+     "partner_strength": 0.10813634246587753
+    }
+   ]
+  },
+  "lanes": {
+   "Yasuo mid": [
+    {
+     "against": "Akshan",
+     "games": 5270,
+     "effect": 0.2699187994003296
+    },
+    {
+     "against": "Ezreal",
+     "games": 1425,
+     "effect": 0.2062123566865921
+    },
+    {
+     "against": "Heimerdinger",
+     "games": 1076,
+     "effect": 0.19098839163780212
+    },
+    {
+     "against": "Diana",
+     "games": 10784,
+     "effect": 0.18611575663089752
+    },
+    {
+     "against": "Tristana",
+     "games": 2025,
+     "effect": 0.16169092059135437
+    },
+    {
+     "against": "Naafiri",
+     "games": 2452,
+     "effect": 0.1583271026611328
+    },
+    {
+     "against": "Kog'Maw",
+     "games": 1979,
+     "effect": 0.15467223525047302
+    },
+    {
+     "against": "Vel'Koz",
+     "games": 3017,
+     "effect": 0.15274174511432648
+    },
+    {
+     "against": "Gwen",
+     "games": 1542,
+     "effect": 0.14380750060081482
+    },
+    {
+     "against": "Smolder",
+     "games": 1841,
+     "effect": 0.14198151230812073
+    },
+    {
+     "against": "Sylas",
+     "games": 25248,
+     "effect": 0.13942228257656097
+    },
+    {
+     "against": "Twisted Fate",
+     "games": 16061,
+     "effect": 0.1260756105184555
+    },
+    {
+     "against": "Lissandra",
+     "games": 25692,
+     "effect": -0.14648666977882385
+    },
+    {
+     "against": "Renekton",
+     "games": 6828,
+     "effect": -0.14703986048698425
+    },
+    {
+     "against": "Kayle",
+     "games": 2025,
+     "effect": -0.15412460267543793
+    },
+    {
+     "against": "Riven",
+     "games": 2563,
+     "effect": -0.16044555604457855
+    },
+    {
+     "against": "Taliyah",
+     "games": 7634,
+     "effect": -0.16669465601444244
+    },
+    {
+     "against": "Malzahar",
+     "games": 21767,
+     "effect": -0.18137282133102417
+    },
+    {
+     "against": "Azir",
+     "games": 7929,
+     "effect": -0.1825292557477951
+    },
+    {
+     "against": "Ambessa",
+     "games": 1123,
+     "effect": -0.18419671058654785
+    },
+    {
+     "against": "Sett",
+     "games": 1906,
+     "effect": -0.1963178813457489
+    },
+    {
+     "against": "Gangplank",
+     "games": 1918,
+     "effect": -0.19977501034736633
+    },
+    {
+     "against": "Darius",
+     "games": 1035,
+     "effect": -0.2063048779964447
+    },
+    {
+     "against": "Volibear",
+     "games": 1708,
+     "effect": -0.20654956996440887
+    }
+   ],
+   "Syndra mid": [
+    {
+     "against": "Smolder",
+     "games": 1313,
+     "effect": 0.24537716805934906
+    },
+    {
+     "against": "Tristana",
+     "games": 2359,
+     "effect": 0.13374869525432587
+    },
+    {
+     "against": "Vex",
+     "games": 10046,
+     "effect": 0.1300736665725708
+    },
+    {
+     "against": "Annie",
+     "games": 6508,
+     "effect": 0.12279367446899414
+    },
+    {
+     "against": "Azir",
+     "games": 5982,
+     "effect": 0.1197950690984726
+    },
+    {
+     "against": "Pantheon",
+     "games": 2084,
+     "effect": 0.11915166676044464
+    },
+    {
+     "against": "Mel",
+     "games": 7283,
+     "effect": 0.1110323891043663
+    },
+    {
+     "against": "Sion",
+     "games": 1794,
+     "effect": 0.10373450070619583
+    },
+    {
+     "against": "Cassiopeia",
+     "games": 5511,
+     "effect": 0.10079176723957062
+    },
+    {
+     "against": "Neeko",
+     "games": 1025,
+     "effect": 0.09450621902942657
+    },
+    {
+     "against": "Orianna",
+     "games": 16749,
+     "effect": 0.08845942467451096
+    },
+    {
+     "against": "Kayle",
+     "games": 1487,
+     "effect": 0.0872436985373497
+    },
+    {
+     "against": "Sylas",
+     "games": 19405,
+     "effect": -0.039262399077415466
+    },
+    {
+     "against": "Kassadin",
+     "games": 8084,
+     "effect": -0.050173044204711914
+    },
+    {
+     "against": "Qiyana",
+     "games": 7191,
+     "effect": -0.05432990938425064
+    },
+    {
+     "against": "Yasuo",
+     "games": 22864,
+     "effect": -0.05707249045372009
+    },
+    {
+     "against": "LeBlanc",
+     "games": 18770,
+     "effect": -0.07910699397325516
+    },
+    {
+     "against": "Xerath",
+     "games": 19627,
+     "effect": -0.08135861903429031
+    },
+    {
+     "against": "Ekko",
+     "games": 15755,
+     "effect": -0.08750181645154953
+    },
+    {
+     "against": "Irelia",
+     "games": 8454,
+     "effect": -0.09222055971622467
+    },
+    {
+     "against": "Zed",
+     "games": 20841,
+     "effect": -0.09278499335050583
+    },
+    {
+     "against": "Locke",
+     "games": 21754,
+     "effect": -0.1301567256450653
+    },
+    {
+     "against": "Fizz",
+     "games": 21255,
+     "effect": -0.19142010807991028
+    },
+    {
+     "against": "Katarina",
+     "games": 18754,
+     "effect": -0.2014685720205307
+    }
+   ],
+   "Malphite top": [
+    {
+     "against": "Vayne",
+     "games": 5735,
+     "effect": 0.39533641934394836
+    },
+    {
+     "against": "Kalista",
+     "games": 1394,
+     "effect": 0.36166223883628845
+    },
+    {
+     "against": "Quinn",
+     "games": 2608,
+     "effect": 0.29469063878059387
+    },
+    {
+     "against": "Zed",
+     "games": 2092,
+     "effect": 0.26229873299598694
+    },
+    {
+     "against": "Tryndamere",
+     "games": 14389,
+     "effect": 0.2561742961406708
+    },
+    {
+     "against": "Irelia",
+     "games": 13981,
+     "effect": 0.23617881536483765
+    },
+    {
+     "against": "Corki",
+     "games": 1645,
+     "effect": 0.21960759162902832
+    },
+    {
+     "against": "Pantheon",
+     "games": 11043,
+     "effect": 0.16904222965240479
+    },
+    {
+     "against": "Kayle",
+     "games": 5786,
+     "effect": 0.16550801694393158
+    },
+    {
+     "against": "Gnar",
+     "games": 13811,
+     "effect": 0.15483419597148895
+    },
+    {
+     "against": "Fiora",
+     "games": 13689,
+     "effect": 0.15044675767421722
+    },
+    {
+     "against": "Jayce",
+     "games": 35289,
+     "effect": 0.14994601905345917
+    },
+    {
+     "against": "Ornn",
+     "games": 8560,
+     "effect": -0.15306706726551056
+    },
+    {
+     "against": "Shen",
+     "games": 8439,
+     "effect": -0.16530638933181763
+    },
+    {
+     "against": "Nasus",
+     "games": 15033,
+     "effect": -0.17003200948238373
+    },
+    {
+     "against": "Malzahar",
+     "games": 1847,
+     "effect": -0.18610194325447083
+    },
+    {
+     "against": "Mordekaiser",
+     "games": 19049,
+     "effect": -0.19051477313041687
+    },
+    {
+     "against": "Singed",
+     "games": 4516,
+     "effect": -0.1980574131011963
+    },
+    {
+     "against": "Tahm Kench",
+     "games": 5453,
+     "effect": -0.20222070813179016
+    },
+    {
+     "against": "Cho'Gath",
+     "games": 11001,
+     "effect": -0.21857205033302307
+    },
+    {
+     "against": "Sion",
+     "games": 9438,
+     "effect": -0.22389303147792816
+    },
+    {
+     "against": "Swain",
+     "games": 2100,
+     "effect": -0.22892113029956818
+    },
+    {
+     "against": "Dr. Mundo",
+     "games": 14129,
+     "effect": -0.2562253475189209
+    },
+    {
+     "against": "Sylas",
+     "games": 23160,
+     "effect": -0.2806232273578644
+    }
+   ]
+  },
+  "note": "strengths are unweighted means over the five patches"
+ },
+ "loaded_process_mb": {
+  "private_mb": 33,
+  "peak_private_mb": 38,
+  "working_set_mb": 44,
+  "peak_working_set_mb": 49,
+  "private_working_set_mb": 31
+ },
+ "finished_at": "2026-12-21T06:43:06",
+ "validation": {
+  "games": 1146704,
+  "slopes": {
+   "shared only": {
+    "fitted_on_A": 1.002933907809606,
+    "fitted_on_B": 0.9905958917896863,
+    "in_sample": 0.9967483646467024
+   },
+   "with the slice inside L": {
+    "fitted_on_A": 0.9253039120501505,
+    "fitted_on_B": 0.9135925714391993,
+    "in_sample": 0.9194320960676002
+   },
+   "with the rest": {
+    "fitted_on_A": 1.0070445207342553,
+    "fitted_on_B": 0.9941386539859361,
+    "in_sample": 1.0005749041421437
+   },
+   "whole model": {
+    "fitted_on_A": 0.932589290815324,
+    "fitted_on_B": 0.9203513366225186,
+    "in_sample": 0.9264540527979552
+   }
+  },
+  "loss": {
+   "shared only": {
+    "raw": 0.681359311949492,
+    "calibrated": 0.6813604853805348
+   },
+   "with the slice inside L": {
+    "raw": 0.6815649053739673,
+    "calibrated": 0.6814810316406436
+   },
+   "with the rest": {
+    "raw": 0.681369390152631,
+    "calibrated": 0.6813707893444916
+   },
+   "whole model": {
+    "raw": 0.6815132150190385,
+    "calibrated": 0.6814444931733445
+   }
+  },
+  "against_shared_only": {
+   "with the slice inside L": {
+    "raw": {
+     "value": -0.00020559342447536554,
+     "se": 2.1942320740075535e-05,
+     "low": -0.00024859958286313987,
+     "high": -0.00016258726608759123,
+     "inflation": 0.9865590487879868,
+     "n": 1146704
+    },
+    "calibrated": {
+     "value": -0.00012054626010871691,
+     "se": 1.8169579032593298e-05,
+     "low": -0.0001561579806268539,
+     "high": -8.493453959057994e-05,
+     "inflation": 0.9735854919536954,
+     "n": 1146704
+    }
+   },
+   "with the rest": {
+    "raw": {
+     "value": -1.007820313906544e-05,
+     "se": 1.160078036836536e-05,
+     "low": -3.281531485362084e-05,
+     "high": 1.2658908575489961e-05,
+     "inflation": 0.9964053656699403,
+     "n": 1146704
+    },
+    "calibrated": {
+     "value": -1.030396395669783e-05,
+     "se": 1.1570829931499592e-05,
+     "low": -3.2982373893675085e-05,
+     "high": 1.2374445980279425e-05,
+     "inflation": 0.9940618544542604,
+     "n": 1146704
+    }
+   },
+   "whole model": {
+    "raw": {
+     "value": -0.00015390306954662597,
+     "se": 2.2537568349105075e-05,
+     "low": -0.00019807589180998174,
+     "high": -0.00010973024728327019,
+     "inflation": 0.9745530731243442,
+     "n": 1146704
+    },
+    "calibrated": {
+     "value": -8.400779280972664e-05,
+     "se": 1.9356807712383548e-05,
+     "low": -0.00012194643878166554,
+     "high": -4.606914683778774e-05,
+     "inflation": 0.9750042554256843,
+     "n": 1146704
+    }
+   }
+  }
+ }
+}

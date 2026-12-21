@@ -1,9 +1,9 @@
 {
  "id": "t9_crosscheck",
- "state": "interrupted",
+ "state": "completed",
  "fingerprint": {
   "entry_sha256": "cd8ace24117c981240145bc152e42483de7ddd9d860b3fb583bebae97a8d9dfa",
-  "code_sha256": "0d8b6531ae1ab2897c13f40f1ecf5869550630017fe1bace776aa34f5a620727",
+  "code_sha256": "ef32d24e5e9c8d60f738eb6a12e3e1a8bb70bd7babab06373f59771d4164b337",
   "data": {
    "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
    "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
@@ -16,13 +16,13 @@
    "outputs/q1_4/m5/d/d1_pilot_500k.json": "5765392190c3f2ea9f4b96845ba51c3272024863be3dae673a4f62a2ba3c23cb"
   },
   "requires": {
-   "t0_smoke": "bbfbe0836e5af50bd3b04269e7ffdda431d6a52af84d48e068e2b439e33b9bff",
-   "t1_gates": "f9014f6998cdde0323e46031a48706be8e9109962535ef7507232a2850de08d2",
-   "t2_penalty": "29a36263fb20974bdf1d39820df9bba7addc4f4f79e95158b4c8cee0b4aa8531",
-   "t3_tune": "01bed8370a529344ccd3b21a2d634219cecdb145ff465846c6b4398415b70b9c"
+   "t0_smoke": "129d94c965e5ac748d0ecd42a198de1497ca97ebe88f65eb360ba78ac68f2289",
+   "t1_gates": "030617ed0901fbd57ee42e4570fc1dcb80611224af84e49c30ec1f9502bd32ab",
+   "t2_penalty": "85619a1d5139bf04230d1903bc4b9d2db3118cd9ada148f1e5d64db6ee06bfc6",
+   "t3_tune": "f28ba13b8d188f35a5483394e34bf74f10b2aa2cfb2cc678394222f42b724b07"
   }
  },
- "pid": 14804,
+ "pid": 21648,
  "argv": [
   "--stages",
   "t_crosscheck",
@@ -37,10 +37,60 @@
   "--experiment",
   "t9_crosscheck"
  ],
- "started_at": "2026-12-21T05:22:01",
- "finished_at": "2026-12-21T05:24:13",
- "exit_code": 4,
+ "started_at": "2026-12-21T06:27:55",
+ "finished_at": "2026-12-21T07:42:51",
+ "exit_code": 0,
  "failed_checks": [],
- "reason": "pause requested (outputs\\q1_4\\m5\\PAUSE exists)",
- "history": []
+ "reason": null,
+ "history": [
+  {
+   "id": "t9_crosscheck",
+   "state": "interrupted",
+   "fingerprint": {
+    "entry_sha256": "cd8ace24117c981240145bc152e42483de7ddd9d860b3fb583bebae97a8d9dfa",
+    "code_sha256": "0d8b6531ae1ab2897c13f40f1ecf5869550630017fe1bace776aa34f5a620727",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/q1_3/benchmark.json": "47ba85d26488f0e30b24d4f534cf15b19aa6647ef4a4b579c74a9189a400ee04",
+     "outputs/q1_4/tuning.json": "14cc8bd15c6bfbe54d13c0888503ba783590d60000f99182785d660a3158eab4",
+     "outputs/q1_4/full_run.json": "5bf02b4c271fd53e4bf7e0a508cb6ef2904c6569b3a96e1ad045ff25860822f3",
+     "outputs/q1_4/m5/svd.json": "f63fb8af5d06b9809a17f72a56b5221279e8b8810db3cd27057760f9525be291",
+     "outputs/q1_4/m5/artifacts/weighted_blocks.npz": "90fb322c4aee6640cbfb53067094711e25c48a7882cc1372ff4324cf1fa2911b",
+     "outputs/q1_4/m5/d/d1_pilot_500k.json": "5765392190c3f2ea9f4b96845ba51c3272024863be3dae673a4f62a2ba3c23cb"
+    },
+    "requires": {
+     "t0_smoke": "bbfbe0836e5af50bd3b04269e7ffdda431d6a52af84d48e068e2b439e33b9bff",
+     "t1_gates": "f9014f6998cdde0323e46031a48706be8e9109962535ef7507232a2850de08d2",
+     "t2_penalty": "29a36263fb20974bdf1d39820df9bba7addc4f4f79e95158b4c8cee0b4aa8531",
+     "t3_tune": "01bed8370a529344ccd3b21a2d634219cecdb145ff465846c6b4398415b70b9c"
+    }
+   },
+   "pid": 14804,
+   "argv": [
+    "--stages",
+    "t_crosscheck",
+    "--name",
+    "t9_crosscheck",
+    "--device",
+    "cuda",
+    "--threads",
+    "6",
+    "--plan",
+    "scripts\\q1_4\\plans\\t.json",
+    "--experiment",
+    "t9_crosscheck"
+   ],
+   "started_at": "2026-12-21T05:22:01",
+   "finished_at": "2026-12-21T05:24:13",
+   "exit_code": 4,
+   "failed_checks": [],
+   "reason": "pause requested (outputs\\q1_4\\m5\\PAUSE exists)"
+  }
+ ],
+ "record": "outputs\\q1_4\\m5\\t\\t9_crosscheck.json",
+ "device_requested": "cuda",
+ "device_actual": "cuda",
+ "cpu_fallback": false
 }

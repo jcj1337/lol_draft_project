@@ -69,9 +69,9 @@ No dataset we have can show that following the advice wins more games. That need
 | Risk | Why it matters | What we do |
 |---|---|---|
 | **The model ages.** It describes patches 16.19 to 16.23. | Players care about the current patch. This is the largest gap between a good prototype and a public product. | Label it. Keep champion strengths separate from pair tables in the artifact, so a later update could refresh the small part alone. Going public needs your decision on D-006, and this document does not assume one. |
-| **The edge is modest.** The best model names a 60% favourite in one game in five and has an AUC of 0.584. | Overselling destroys trust. | Show probabilities, never verdicts. |
+| **The edge is modest.** The engine's model names a favourite at 60% or more in about one game in five and has an AUC of 0.586. | Overselling destroys trust. | Show probabilities, never verdicts. |
 | **Advice looks stronger than it is.** The best plausible alternative beats the actual pick by 6.7 points at the median, with a standard error of about 2.8. | Part of that gap is noise, and part is the player's reason for the pick, which the model cannot see. | Show uncertainty, test advice calibration before trusting rankings, and keep the player's own pool first. |
 | **Picks are choices.** People pick champions they play well. | A champion's record includes who plays it. | Associational wording everywhere. Personalization waits for Phase 4's evidence. |
 | **Riot's rules for third-party tools** | They may limit what a public tool can do in champion select. | Read the current policy before Phase 6. I have not checked it. |
 
-The win-rate figures come from the selected LR3 on the validation fold ([Q1.4 R2](research/Q1.4.md#r2-the-model-comparison)). The alternative-pick figures come from `python -m scripts.q1_4.m5_replan --part engine`, on 20,000 validation drafts with one random slot each.
+The favourite and AUC figures come from the selected M5.2F on the validation fold ([M5T R2](research/Q1.4_M5T.md#r2-the-models-compared)). The alternative-pick figures come from `python -m scripts.q1_4.m5_replan --part engine`, with LR3 on 20,000 validation drafts with one random slot each.
