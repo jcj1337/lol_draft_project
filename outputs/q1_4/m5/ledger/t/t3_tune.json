@@ -3,7 +3,7 @@
  "state": "completed",
  "fingerprint": {
   "entry_sha256": "ccb1c5032142a007a3dfae31d9e17acf106e0a4961f78dc607f109d3ac7c6d7d",
-  "code_sha256": "0d8b6531ae1ab2897c13f40f1ecf5869550630017fe1bace776aa34f5a620727",
+  "code_sha256": "ef32d24e5e9c8d60f738eb6a12e3e1a8bb70bd7babab06373f59771d4164b337",
   "data": {
    "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
    "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
@@ -16,12 +16,12 @@
    "outputs/q1_4/m5/d/d1_pilot_500k.json": "5765392190c3f2ea9f4b96845ba51c3272024863be3dae673a4f62a2ba3c23cb"
   },
   "requires": {
-   "t0_smoke": "bbfbe0836e5af50bd3b04269e7ffdda431d6a52af84d48e068e2b439e33b9bff",
-   "t1_gates": "f9014f6998cdde0323e46031a48706be8e9109962535ef7507232a2850de08d2",
-   "t2_penalty": "29a36263fb20974bdf1d39820df9bba7addc4f4f79e95158b4c8cee0b4aa8531"
+   "t0_smoke": "129d94c965e5ac748d0ecd42a198de1497ca97ebe88f65eb360ba78ac68f2289",
+   "t1_gates": "030617ed0901fbd57ee42e4570fc1dcb80611224af84e49c30ec1f9502bd32ab",
+   "t2_penalty": "85619a1d5139bf04230d1903bc4b9d2db3118cd9ada148f1e5d64db6ee06bfc6"
   }
  },
- "pid": 12620,
+ "pid": 8560,
  "argv": [
   "--stages",
   "t_tune",
@@ -36,12 +36,161 @@
   "--experiment",
   "t3_tune"
  ],
- "started_at": "2026-12-21T03:12:00",
- "finished_at": "2026-12-21T04:47:28",
+ "started_at": "2026-12-21T06:16:03",
+ "finished_at": "2026-12-21T06:21:32",
  "exit_code": 0,
  "failed_checks": [],
  "reason": null,
- "history": [],
+ "history": [
+  {
+   "id": "t3_tune",
+   "state": "completed",
+   "fingerprint": {
+    "entry_sha256": "ccb1c5032142a007a3dfae31d9e17acf106e0a4961f78dc607f109d3ac7c6d7d",
+    "code_sha256": "0d8b6531ae1ab2897c13f40f1ecf5869550630017fe1bace776aa34f5a620727",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/q1_3/benchmark.json": "47ba85d26488f0e30b24d4f534cf15b19aa6647ef4a4b579c74a9189a400ee04",
+     "outputs/q1_4/tuning.json": "14cc8bd15c6bfbe54d13c0888503ba783590d60000f99182785d660a3158eab4",
+     "outputs/q1_4/full_run.json": "5bf02b4c271fd53e4bf7e0a508cb6ef2904c6569b3a96e1ad045ff25860822f3",
+     "outputs/q1_4/m5/svd.json": "f63fb8af5d06b9809a17f72a56b5221279e8b8810db3cd27057760f9525be291",
+     "outputs/q1_4/m5/artifacts/weighted_blocks.npz": "90fb322c4aee6640cbfb53067094711e25c48a7882cc1372ff4324cf1fa2911b",
+     "outputs/q1_4/m5/d/d1_pilot_500k.json": "5765392190c3f2ea9f4b96845ba51c3272024863be3dae673a4f62a2ba3c23cb"
+    },
+    "requires": {
+     "t0_smoke": "bbfbe0836e5af50bd3b04269e7ffdda431d6a52af84d48e068e2b439e33b9bff",
+     "t1_gates": "f9014f6998cdde0323e46031a48706be8e9109962535ef7507232a2850de08d2",
+     "t2_penalty": "29a36263fb20974bdf1d39820df9bba7addc4f4f79e95158b4c8cee0b4aa8531"
+    }
+   },
+   "pid": 12620,
+   "argv": [
+    "--stages",
+    "t_tune",
+    "--name",
+    "t3_tune",
+    "--device",
+    "cuda",
+    "--threads",
+    "6",
+    "--plan",
+    "scripts\\q1_4\\plans\\t.json",
+    "--experiment",
+    "t3_tune"
+   ],
+   "started_at": "2026-12-21T03:12:00",
+   "finished_at": "2026-12-21T04:47:28",
+   "exit_code": 0,
+   "failed_checks": [],
+   "reason": null,
+   "record": "outputs\\q1_4\\m5\\t\\t3_tune.json",
+   "device_requested": "cuda",
+   "device_actual": "cuda",
+   "cpu_fallback": false
+  },
+  {
+   "id": "t3_tune",
+   "state": "failed",
+   "fingerprint": {
+    "entry_sha256": "ccb1c5032142a007a3dfae31d9e17acf106e0a4961f78dc607f109d3ac7c6d7d",
+    "code_sha256": "74e4509b759d075c3e81ddcb1c5628668c5e34fa31d42e522c6fe2e4a612b663",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/q1_3/benchmark.json": "47ba85d26488f0e30b24d4f534cf15b19aa6647ef4a4b579c74a9189a400ee04",
+     "outputs/q1_4/tuning.json": "14cc8bd15c6bfbe54d13c0888503ba783590d60000f99182785d660a3158eab4",
+     "outputs/q1_4/full_run.json": "5bf02b4c271fd53e4bf7e0a508cb6ef2904c6569b3a96e1ad045ff25860822f3",
+     "outputs/q1_4/m5/svd.json": "f63fb8af5d06b9809a17f72a56b5221279e8b8810db3cd27057760f9525be291",
+     "outputs/q1_4/m5/artifacts/weighted_blocks.npz": "90fb322c4aee6640cbfb53067094711e25c48a7882cc1372ff4324cf1fa2911b",
+     "outputs/q1_4/m5/d/d1_pilot_500k.json": "5765392190c3f2ea9f4b96845ba51c3272024863be3dae673a4f62a2ba3c23cb"
+    },
+    "requires": {
+     "t0_smoke": "c833466780bb4ad4845da44493aa3931cf5c3c968f005d1346b5bea117158274",
+     "t1_gates": "c346fbedf7c234c03582bd250f1715e29484f1d52d4c1c6cd36182031f992604",
+     "t2_penalty": "78f73c5ed40db907a9c0161b0dbd0ac0e75af4545124f455c210145a9b024037"
+    }
+   },
+   "pid": 18444,
+   "argv": [
+    "--stages",
+    "t_tune",
+    "--name",
+    "t3_tune",
+    "--device",
+    "cuda",
+    "--threads",
+    "6",
+    "--plan",
+    "scripts\\q1_4\\plans\\t.json",
+    "--experiment",
+    "t3_tune"
+   ],
+   "started_at": "2026-12-21T05:34:10",
+   "finished_at": "2026-12-21T05:39:41",
+   "exit_code": 1,
+   "failed_checks": [
+    "peak private commit under 4,600 MB (gpu policy, D-121)"
+   ],
+   "reason": null,
+   "record": "outputs\\q1_4\\m5\\t\\t3_tune.json",
+   "device_requested": "cuda",
+   "device_actual": "cuda",
+   "cpu_fallback": false
+  },
+  {
+   "id": "t3_tune",
+   "state": "failed",
+   "fingerprint": {
+    "entry_sha256": "ccb1c5032142a007a3dfae31d9e17acf106e0a4961f78dc607f109d3ac7c6d7d",
+    "code_sha256": "62b3eae64369973c4cdb1600d2cdc507ad40a0e36c236f8bdeb5049d8bac2e88",
+    "data": {
+     "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+     "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+     "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+     "outputs/q1_3/benchmark.json": "47ba85d26488f0e30b24d4f534cf15b19aa6647ef4a4b579c74a9189a400ee04",
+     "outputs/q1_4/tuning.json": "14cc8bd15c6bfbe54d13c0888503ba783590d60000f99182785d660a3158eab4",
+     "outputs/q1_4/full_run.json": "5bf02b4c271fd53e4bf7e0a508cb6ef2904c6569b3a96e1ad045ff25860822f3",
+     "outputs/q1_4/m5/svd.json": "f63fb8af5d06b9809a17f72a56b5221279e8b8810db3cd27057760f9525be291",
+     "outputs/q1_4/m5/artifacts/weighted_blocks.npz": "90fb322c4aee6640cbfb53067094711e25c48a7882cc1372ff4324cf1fa2911b",
+     "outputs/q1_4/m5/d/d1_pilot_500k.json": "5765392190c3f2ea9f4b96845ba51c3272024863be3dae673a4f62a2ba3c23cb"
+    },
+    "requires": {
+     "t0_smoke": "fd0c12f9529b394e36a65bbb6d66946c56c65d7846449d4ed1cc0c69ccc908ed",
+     "t1_gates": "acbb9e31952915def8202dc2829d4f66d2f2ccfea77b23498bac6864532172fe",
+     "t2_penalty": "f98ac1f7979d44e4aaf7e2a98769fec5c3ce3b1c570d18db79d09041d956b6ae"
+    }
+   },
+   "pid": 5628,
+   "argv": [
+    "--stages",
+    "t_tune",
+    "--name",
+    "t3_tune",
+    "--device",
+    "cuda",
+    "--threads",
+    "6",
+    "--plan",
+    "scripts\\q1_4\\plans\\t.json",
+    "--experiment",
+    "t3_tune"
+   ],
+   "started_at": "2026-12-21T05:44:59",
+   "finished_at": "2026-12-21T05:50:31",
+   "exit_code": 1,
+   "failed_checks": [
+    "peak private commit under 4,600 MB (gpu policy, D-121)"
+   ],
+   "reason": null,
+   "record": "outputs\\q1_4\\m5\\t\\t3_tune.json",
+   "device_requested": "cuda",
+   "device_actual": "cuda",
+   "cpu_fallback": false
+  }
+ ],
  "record": "outputs\\q1_4\\m5\\t\\t3_tune.json",
  "device_requested": "cuda",
  "device_actual": "cuda",

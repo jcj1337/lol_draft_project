@@ -129,8 +129,14 @@
    "ok": true
   },
   {
+   "check": "strengths, shared and specific parts add up to the hybrid's log-odds",
+   "value": 3.885780586188048e-15,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
    "check": "peak private memory under 1,500 MB",
-   "value": 869,
+   "value": 1179,
    "expected": "under 1,500",
    "ok": true
   },
@@ -2621,8 +2627,270 @@
     "largest_L": 0.14552126478808813
    },
    "tables_whose_split_is_stable": [],
+   "specific_value": {
+    "whole_against_shared_only": {
+     "raw": {
+      "value": -0.00015390306954662602,
+      "se": 2.2537568349105075e-05,
+      "low": -0.0001980758918099818,
+      "high": -0.00010973024728327024,
+      "inflation": 0.9745530731243445,
+      "n": 1146704
+     },
+     "calibrated": {
+      "value": -8.40077928097266e-05,
+      "se": 1.9356807712383548e-05,
+      "low": -0.00012194643878166549,
+      "high": -4.60691468377877e-05,
+      "inflation": 0.9750042554256879,
+      "n": 1146704
+     },
+     "shared_only_log_loss": {
+      "raw": 0.681359311949492,
+      "calibrated": 0.6813604853805348
+     }
+    },
+    "halves": {
+     "A": {
+      "raw": {
+       "value": -0.00014525967000961088,
+       "se": 2.4451691873612388e-05,
+       "low": -0.00019318410544296187,
+       "high": -9.73352345762599e-05,
+       "inflation": 0.990604702697904,
+       "n": 1146704
+      },
+      "calibrated": {
+       "value": -4.227389340273479e-05,
+       "se": 2.053086062587023e-05,
+       "low": -8.251364080105191e-05,
+       "high": -2.0341460044176704e-06,
+       "inflation": 0.9858768952396577,
+       "n": 1146704
+      },
+      "shared_only_log_loss": {
+       "raw": 0.6825130988610362,
+       "calibrated": 0.6825121821487963
+      }
+     },
+     "B": {
+      "raw": {
+       "value": -0.00015902139607822815,
+       "se": 2.4510597126080584e-05,
+       "low": -0.00020706128368491703,
+       "high": -0.00011098150847153927,
+       "inflation": 0.9941443249868291,
+       "n": 1146704
+      },
+      "calibrated": {
+       "value": -5.392672150574228e-05,
+       "se": 2.064007577595821e-05,
+       "low": -9.438052666479798e-05,
+       "high": -1.3472916346686589e-05,
+       "inflation": 0.9916718526606114,
+       "n": 1146704
+      },
+      "shared_only_log_loss": {
+       "raw": 0.6825708697746066,
+       "calibrated": 0.6825689841585489
+      }
+     }
+    },
+    "bands": [
+     {
+      "from": 0,
+      "to": 1,
+      "games_with_such_a_pair": 6740,
+      "specific_added": {
+       "value": -3.502439768710309e-08,
+       "se": 5.648153301035092e-08,
+       "low": -1.4572616817900103e-07,
+       "high": 7.567737280479486e-08,
+       "inflation": 1.0247613705526966,
+       "n": 1146704
+      },
+      "scale_L": {
+       "value": 1.9366454000861868,
+       "se": 2.801402918235038,
+       "low": -3.554003425839893,
+       "high": 7.4272942260122665,
+       "inflation": 1.018755804767272,
+       "n": 1146704
+      },
+      "scale_R": {
+       "value": -14.98203876554105,
+       "se": 19.560742927025515,
+       "low": -53.32039041335765,
+       "high": 23.356312882275553,
+       "inflation": 1.0209749633481304,
+       "n": 1146704
+      }
+     },
+     {
+      "from": 1,
+      "to": 10,
+      "games_with_such_a_pair": 49973,
+      "specific_added": {
+       "value": 1.0360952140890028e-07,
+       "se": 2.400866313125559e-07,
+       "low": -3.6695162913325556e-07,
+       "high": 5.741706719510561e-07,
+       "inflation": 1.0193845713703105,
+       "n": 1146704
+      },
+      "scale_L": {
+       "value": 2.8312414593388064,
+       "se": 0.6164702384387012,
+       "low": 1.6229819944581327,
+       "high": 4.03950092421948,
+       "inflation": 0.9792678544601384,
+       "n": 1146704
+      },
+      "scale_R": {
+       "value": -5.24519554583704,
+       "se": 4.3405330070905945,
+       "low": -13.752483913441942,
+       "high": 3.2620928217678618,
+       "inflation": 1.0054409690038026,
+       "n": 1146704
+      }
+     },
+     {
+      "from": 10,
+      "to": 100,
+      "games_with_such_a_pair": 250418,
+      "specific_added": {
+       "value": 4.165069771255344e-06,
+       "se": 1.3516382391776453e-06,
+       "low": 1.515907502340024e-06,
+       "high": 6.814232040170664e-06,
+       "inflation": 0.9873671815916724,
+       "n": 1146704
+      },
+      "scale_L": {
+       "value": 1.578670884768142,
+       "se": 0.1333451930817423,
+       "low": 1.3173191088163876,
+       "high": 1.8400226607198966,
+       "inflation": 0.9958443323171681,
+       "n": 1146704
+      },
+      "scale_R": {
+       "value": 0.7866791156508699,
+       "se": 0.7513089966064415,
+       "low": -0.6858594589586806,
+       "high": 2.2592176902604204,
+       "inflation": 0.9770075302384944,
+       "n": 1146704
+      }
+     },
+     {
+      "from": 100,
+      "to": 1000,
+      "games_with_such_a_pair": 720777,
+      "specific_added": {
+       "value": -8.693619648519454e-06,
+       "se": 6.392032186961517e-06,
+       "low": -2.122177252298482e-05,
+       "high": 3.834533225945912e-06,
+       "inflation": 1.0159138050673953,
+       "n": 1146704
+      },
+      "scale_L": {
+       "value": 1.15113129802553,
+       "se": 0.03732966359335807,
+       "low": 1.0779665018275522,
+       "high": 1.2242960942235077,
+       "inflation": 1.032739562889949,
+       "n": 1146704
+      },
+      "scale_R": {
+       "value": -0.11011285289037216,
+       "se": 0.1750116078643495,
+       "low": -0.45312930118094397,
+       "high": 0.23290359540019967,
+       "inflation": 1.035372831094532,
+       "n": 1146704
+      }
+     },
+     {
+      "from": 1000,
+      "to": 10000,
+      "games_with_such_a_pair": 1143424,
+      "specific_added": {
+       "value": -0.00014665095178863438,
+       "se": 1.6183210325812208e-05,
+       "low": -0.00017836946118146303,
+       "high": -0.00011493244239580574,
+       "inflation": 0.9597657994685966,
+       "n": 1146704
+      },
+      "scale_L": {
+       "value": 0.9744317206997615,
+       "se": 0.0145500703032497,
+       "low": 0.9459141069328663,
+       "high": 1.0029493344666567,
+       "inflation": 1.031530795777351,
+       "n": 1146704
+      },
+      "scale_R": {
+       "value": 0.09057569106830635,
+       "se": 0.06529593008880961,
+       "low": -0.03740198024280572,
+       "high": 0.21855336237941841,
+       "inflation": 0.9920826216556533,
+       "n": 1146704
+      }
+     },
+     {
+      "from": 10000,
+      "to": null,
+      "games_with_such_a_pair": 1145736,
+      "specific_added": {
+       "value": -8.193986378585807e-06,
+       "se": 1.4597518710012659e-05,
+       "low": -3.68045973138602e-05,
+       "high": 2.041662455668859e-05,
+       "inflation": 0.9955844559560868,
+       "n": 1146704
+      },
+      "scale_L": {
+       "value": 1.0003231604680658,
+       "se": 0.013748235596694752,
+       "low": 0.9733771138475725,
+       "high": 1.027269207088559,
+       "inflation": 0.9899183106278576,
+       "n": 1146704
+      },
+      "scale_R": {
+       "value": 0.4718847143380851,
+       "se": 0.06884699132960695,
+       "low": 0.33694709088811414,
+       "high": 0.606822337788056,
+       "inflation": 0.9850510305353977,
+       "n": 1146704
+      }
+     }
+    ],
+    "scale_strengths": {
+     "value": 0.9671989392440881,
+     "se": 0.009110077032405696,
+     "low": 0.9493435163641873,
+     "high": 0.9850543621239888,
+     "inflation": 1.0199714283101444,
+     "n": 1146704
+    },
+    "intercept": {
+     "value": 0.01511258047213323,
+     "se": 0.0019274298235810409,
+     "low": 0.011334887435186,
+     "high": 0.01889027350908046,
+     "inflation": 1.0363068869957663,
+     "n": 1146704
+    }
+   },
    "limits": "The split into shared and specific comes from the prior, not from the game. Every number is an association in patches 16.19 to 16.23. Duo queue, champion mains and counterpicks are not randomized, and the data has no pick order.",
-   "seconds": 38.8,
+   "seconds": 55.2,
    "hard": [
     {
      "check": "selected full-fold LR3 present with matching SHA-256",
@@ -2721,25 +2989,31 @@
      "value": 0.0,
      "expected": "at most 1e-12",
      "ok": true
+    },
+    {
+     "check": "strengths, shared and specific parts add up to the hybrid's log-odds",
+     "value": 3.885780586188048e-15,
+     "expected": "at most 1e-09",
+     "ok": true
     }
    ],
-   "finished_at": "2026-12-21T05:21:22"
+   "finished_at": "2026-12-21T06:27:16"
   }
  },
  "skipped_stages": [],
  "checkpoint": "T",
  "run": {
-  "seconds": 49.1,
+  "seconds": 65.3,
   "memory": {
-   "peak_working_set_mb": 910,
-   "peak_private_mb": 869
+   "peak_working_set_mb": 1163,
+   "peak_private_mb": 1179
   },
   "environment": {
    "python": "3.13.9",
    "numpy": "2.5.3"
   },
   "code": {
-   "git_head": "62d795980b96b65be2f8e3f17a7c2a7a76e00cbe",
+   "git_head": "075db16d852d5fcbab0a3535d68e750b79231b56",
    "git_dirty": true,
    "files": {
     "scripts/q1_4/m5.py": "1f989fcd34be1580255944f30b35168fe2f607d20a02dbae2c1832cb0b63daec",
@@ -2751,7 +3025,7 @@
     "scripts/q1_4/logistic.py": "91928005a54d14181a9548c7ad423146f6d79881d4d971154e777961fc0ea984",
     "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",
     "scripts/q1_3/counting.py": "caa52ef1e625987247b0e0b8da26b03767b4b1285d0e64ca6465e5ff2b95e89c",
-    "scripts/q1_4/m5_d.py": "44951ac2f9f2624ebf138070120a030640ab15766417b9736ecd6509ebccb16d",
+    "scripts/q1_4/m5_d.py": "13c35df6904d1e67274ae933ca12443d1f19936e805d363126efdb1bfeabf743",
     "scripts/q1_4/m5_eval.py": "6845c7266efb93592f5fd3fad6d10b06fba237b1a43c4cbd3fcfe497e9514cfe",
     "scripts/q1_4/m5_m53.py": "d989d24ab39ef9aeff8206cf9b26ec31afcf572ef52a953dcb47d4f3a6f2419a",
     "scripts/q1_4/m5_residuals.py": "d1a0e884eb5cf2f7bb205f615924324240d610ff23aa0fdf2a29d60e8d6502d2",
@@ -2760,8 +3034,8 @@
     "scripts/q1_4/m5_pilot.py": "f87cc8666032239ea23d49a6ea6a6be2b2040e18bddb6eb87dab42bb78b8cc86",
     "scripts/q1_3/benchmark.py": "959f9eea1feb4de40a39d4ed3ee98590e1456ff1894f729316a44e6f2e56189c",
     "src/evaluation.py": "0db60c2f8058ace81fdb753741daaa57719b67a2915e2860aea1f4f20cadbc1f",
-    "scripts/q1_4/m5_t.py": "4ba5e536f1136a1b77c0e2d0ee64ed28afc7f27271533cac13c291ebb5eb9250",
-    "scripts/q1_4/m5_t_eval.py": "0edced82bca2531fe293a265efc493c6dc30e0884684cf23b38b258f58674a06",
+    "scripts/q1_4/m5_t.py": "a1ed8ada403d3d2fd81b7ef11156792fa7f5d37c9e31c362911cfc0740405607",
+    "scripts/q1_4/m5_t_eval.py": "769bb41c0bade032946083c94ff7eac59cd3814c5d342688a057d25b8960b3ac",
     "src/engine/artifact.py": "f938c41e73d3e9ffba78471732a0fe9ca3b57b64f59b1e6a7b456448168b5012",
     "src/engine/value.py": "dbc5c897746eac59356edf57372b28ac208a0d6de73329ff8a7793084575c996"
    }
@@ -2782,25 +3056,25 @@
     "run_available_mb": 2000
    },
    "peak": {
-    "private_working_set_mb": 642,
+    "private_working_set_mb": 647,
     "gpu_dedicated_mb": 0,
     "gpu_shared_mb": 0
    },
-   "lowest_available_mb": 7352,
+   "lowest_available_mb": 7195,
    "last": {
-    "t": 292693.2,
-    "private_mb": 486,
-    "peak_private_mb": 869,
-    "working_set_mb": 474,
-    "peak_working_set_mb": 910,
-    "private_working_set_mb": 446,
-    "system_available_mb": 7556,
+    "t": 296646.9,
+    "private_mb": 497,
+    "peak_private_mb": 1179,
+    "working_set_mb": 485,
+    "peak_working_set_mb": 1163,
+    "private_working_set_mb": 457,
+    "system_available_mb": 7381,
     "system_total_mb": 16253,
     "system_commit_limit_mb": 26493,
-    "system_commit_mb": 13173
+    "system_commit_mb": 13248
    }
   },
-  "seconds_with_load": 51.5
+  "seconds_with_load": 67.7
  },
  "experiment": {
   "plan": "scripts\\q1_4\\plans\\t.json",

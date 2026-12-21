@@ -190,19 +190,19 @@
   },
   {
    "check": "peak private commit under 4,600 MB (gpu policy, D-121)",
-   "value": 4136,
+   "value": 4117,
    "expected": "under 4,600",
    "ok": true
   },
   {
    "check": "peak private working set under 2,600 MB, sampled (gpu policy, D-121)",
-   "value": 2196,
+   "value": 2322,
    "expected": "under 2,600",
    "ok": true
   },
   {
    "check": "peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",
-   "value": 1103,
+   "value": 111,
    "expected": "under 3,000",
    "ok": true
   },
@@ -214,13 +214,13 @@
   },
   {
    "check": "watchdog: complete samples of every mandatory measurement (gpu policy)",
-   "value": 531,
+   "value": 20,
    "expected": "at least 1",
    "ok": true
   },
   {
    "check": "watchdog: complete GPU samples while CUDA was active",
-   "value": 91,
+   "value": 6,
    "expected": "at least 1",
    "ok": true
   }
@@ -23089,7 +23089,24 @@
      "f_limit": 1e-08,
      "validation_limit": 1e-07,
      "passed": false
-    }
+    },
+    "restart": {
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "status": 0,
+     "iterations": 25,
+     "evaluations": 28,
+     "passes": 28.0,
+     "seconds": 48.495287400030065,
+     "f_before": 5440045.809336357,
+     "f_after": 5440045.809336279,
+     "f_change_per_game": 9.762769920669739e-15,
+     "validation_before": 0.6815132150190386,
+     "validation_after": 0.681513214970858,
+     "validation_change": 4.8180570644262843e-11,
+     "max_phi_change": 1.3686367601184468e-06,
+     "ok": true
+    },
+    "restart_rounds": 1
    },
    "penalties": {
     "strength_lambda": 12.5,
@@ -23644,7 +23661,7 @@
      }
     ]
    },
-   "seconds": 5715.4,
+   "seconds": 316.2,
    "hard": [
     {
      "check": "selected full-fold LR3 present with matching SHA-256",
@@ -23805,23 +23822,23 @@
      "ok": true
     }
    ],
-   "finished_at": "2026-12-21T04:47:27"
+   "finished_at": "2026-12-21T06:21:31"
   }
  },
  "skipped_stages": [],
  "checkpoint": "T",
  "run": {
-  "seconds": 5725.4,
+  "seconds": 326.2,
   "memory": {
-   "peak_working_set_mb": 2416,
-   "peak_private_mb": 4136
+   "peak_working_set_mb": 2929,
+   "peak_private_mb": 4117
   },
   "environment": {
    "python": "3.13.9",
    "numpy": "2.5.3"
   },
   "code": {
-   "git_head": "bbf2d17a7d5c62c6352ec915adbd74765a4e6bb6",
+   "git_head": "075db16d852d5fcbab0a3535d68e750b79231b56",
    "git_dirty": true,
    "files": {
     "scripts/q1_4/m5.py": "1f989fcd34be1580255944f30b35168fe2f607d20a02dbae2c1832cb0b63daec",
@@ -23833,7 +23850,7 @@
     "scripts/q1_4/logistic.py": "91928005a54d14181a9548c7ad423146f6d79881d4d971154e777961fc0ea984",
     "scripts/q1_4/pooled.py": "a8879f3633004e32c226131d9baa870b421acff2502abd5892f700eea310269f",
     "scripts/q1_3/counting.py": "caa52ef1e625987247b0e0b8da26b03767b4b1285d0e64ca6465e5ff2b95e89c",
-    "scripts/q1_4/m5_d.py": "44951ac2f9f2624ebf138070120a030640ab15766417b9736ecd6509ebccb16d",
+    "scripts/q1_4/m5_d.py": "13c35df6904d1e67274ae933ca12443d1f19936e805d363126efdb1bfeabf743",
     "scripts/q1_4/m5_eval.py": "6845c7266efb93592f5fd3fad6d10b06fba237b1a43c4cbd3fcfe497e9514cfe",
     "scripts/q1_4/m5_m53.py": "d989d24ab39ef9aeff8206cf9b26ec31afcf572ef52a953dcb47d4f3a6f2419a",
     "scripts/q1_4/m5_residuals.py": "d1a0e884eb5cf2f7bb205f615924324240d610ff23aa0fdf2a29d60e8d6502d2",
@@ -23842,16 +23859,16 @@
     "scripts/q1_4/m5_pilot.py": "f87cc8666032239ea23d49a6ea6a6be2b2040e18bddb6eb87dab42bb78b8cc86",
     "scripts/q1_3/benchmark.py": "959f9eea1feb4de40a39d4ed3ee98590e1456ff1894f729316a44e6f2e56189c",
     "src/evaluation.py": "0db60c2f8058ace81fdb753741daaa57719b67a2915e2860aea1f4f20cadbc1f",
-    "scripts/q1_4/m5_t.py": "4ba5e536f1136a1b77c0e2d0ee64ed28afc7f27271533cac13c291ebb5eb9250",
-    "scripts/q1_4/m5_t_eval.py": "0edced82bca2531fe293a265efc493c6dc30e0884684cf23b38b258f58674a06",
+    "scripts/q1_4/m5_t.py": "a1ed8ada403d3d2fd81b7ef11156792fa7f5d37c9e31c362911cfc0740405607",
+    "scripts/q1_4/m5_t_eval.py": "769bb41c0bade032946083c94ff7eac59cd3814c5d342688a057d25b8960b3ac",
     "src/engine/artifact.py": "f938c41e73d3e9ffba78471732a0fe9ca3b57b64f59b1e6a7b456448168b5012",
     "src/engine/value.py": "dbc5c897746eac59356edf57372b28ac208a0d6de73329ff8a7793084575c996"
    }
   },
   "watchdog": {
    "enforced": true,
-   "complete_samples": 531,
-   "complete_gpu_samples": 91,
+   "complete_samples": 20,
+   "complete_gpu_samples": 6,
    "missing_reading_retries": 0,
    "policy": {
     "name": "gpu",
@@ -23864,22 +23881,22 @@
     "run_available_mb": 3000
    },
    "peak": {
-    "private_working_set_mb": 2196,
-    "gpu_dedicated_mb": 1103,
+    "private_working_set_mb": 2322,
+    "gpu_dedicated_mb": 111,
     "gpu_shared_mb": 78
    },
-   "lowest_available_mb": 5123,
+   "lowest_available_mb": 5280,
    "last": {
-    "t": 290658.2,
-    "private_mb": 2494,
-    "peak_private_mb": 4136,
-    "working_set_mb": 552,
-    "peak_working_set_mb": 2416,
-    "private_working_set_mb": 278,
-    "system_available_mb": 7255,
+    "t": 296302.3,
+    "private_mb": 2830,
+    "peak_private_mb": 4117,
+    "working_set_mb": 2150,
+    "peak_working_set_mb": 2929,
+    "private_working_set_mb": 1971,
+    "system_available_mb": 5703,
     "system_total_mb": 16253,
     "system_commit_limit_mb": 26493,
-    "system_commit_mb": 15205,
+    "system_commit_mb": 15570,
     "gpu": {
      "dedicated_mb": 109,
      "shared_mb": 78
@@ -23887,7 +23904,7 @@
     "device_free_mb": 11239
    }
   },
-  "seconds_with_load": 5727.9
+  "seconds_with_load": 328.5
  },
  "experiment": {
   "plan": "scripts\\q1_4\\plans\\t.json",
