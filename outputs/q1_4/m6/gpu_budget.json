@@ -1,0 +1,12 @@
+{
+ "limit_seconds": 1800.0,
+ "used_seconds": 5.4,
+ "sessions": [
+  {
+   "what": "CUDA tests",
+   "started": "2026-12-21T11:12:25",
+   "seconds": 5.4,
+   "closed": true
+  }
+ ]
+}

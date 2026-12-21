@@ -1,0 +1,43 @@
+{
+ "name": "m6a",
+ "description": "M6 checkpoint A (docs/research/Q1.4_M6.md): offsets, GPU benchmark, short pilots, evaluation and latency. The GPU stages share the 1,800-second budget of outputs/q1_4/m6/gpu_budget.json. Every experiment requires every one listed before it.",
+ "ledger": "outputs/q1_4/m6/ledger",
+ "code": [
+  "src/transformer.py",
+  "scripts/q1_4/m6_torch.py",
+  "scripts/q1_4/m6.py",
+  "scripts/q1_4/m6_eval.py",
+  "scripts/q1_4/m5_engine.py",
+  "scripts/q1_4/m5_t_eval.py",
+  "scripts/q1_4/m5_t_split.py",
+  "scripts/q1_4/m5_d.py",
+  "scripts/q1_4/logistic.py",
+  "src/champion_labels.py",
+  "src/evaluation.py",
+  "src/logistic.py",
+  "src/lowrank.py",
+  "src/splits.py",
+  "src/engine/artifact.py",
+  "src/engine/value.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/models/index.json",
+  "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json",
+  "outputs/q1_4/m5/t/t3_tune.json"
+ ],
+ "experiments": [
+  {"id": "a1_offsets", "module": "scripts.q1_4.m6", "args": ["--stage", "offsets"], "estimate_hours": 0.05,
+   "purpose": "the fixed log-odds of every fit, the check that they behave as on unseen games, and the composition probe"},
+  {"id": "a2_bench", "module": "scripts.q1_4.m6", "args": ["--stage", "bench", "--device", "cuda"], "estimate_hours": 0.05,
+   "purpose": "throughput, memory and scoring time, and the pilots' batch and precision by the rule of section 6"},
+  {"id": "a3_pilot", "module": "scripts.q1_4.m6", "args": ["--stage", "pilot", "--device", "cuda"], "estimate_hours": 0.4,
+   "purpose": "the fits of m6.RUNS on 500,000 to 2,000,000 games, until the GPU budget is spent"},
+  {"id": "a4_evaluate", "module": "scripts.q1_4.m6", "args": ["--stage", "evaluate"], "estimate_hours": 0.05,
+   "purpose": "every pilot against the engine's model on validation, and whether each model earns full-scale training"},
+  {"id": "a5_latency", "module": "scripts.q1_4.m6", "args": ["--stage", "latency"], "estimate_hours": 0.01,
+   "purpose": "scoring time in numpy on one CPU thread"}
+ ]
+}
