@@ -1,0 +1,227 @@
+{
+ "seconds_per_pass": {
+  "M5.1": 1.618556678573285,
+  "H-C": 1.7390390062564014,
+  "M5.2F": 1.685137436780374
+ },
+ "factor_growth": 6.947689420595824,
+ "convex_tight_passes": {
+  "optimistic": 348.718085106383,
+  "realistic": 481.50710900473933,
+  "pessimistic": 818.5620853080569
+ },
+ "plans": {
+  "optimistic": {
+   "A": {
+    "gates": 0.2,
+    "half-fold M5.1 (2)": 0.45496620607053356,
+    "hybrid tuning (5)": 0.44471852493716224,
+    "final tight fit": 0.09938785216398703,
+    "checks and loading": 0.1,
+    "evaluation": 0.2,
+    "export": 0.02
+   },
+   "B": {
+    "gates": 0.2,
+    "half-fold M5.1 (2)": 0.45496620607053356,
+    "first hybrid fit, tight": 0.16845398671862208,
+    "hybrid tuning (8 more)": 0.5525290764370804,
+    "tight refits of close decisions (2)": 0.19877570432797406,
+    "final tight fit": 0.09938785216398703,
+    "L = 0 control (3)": 0.3065862558278922,
+    "half-fold hybrids (2)": 0.18192215783440727,
+    "checks and loading": 0.2,
+    "evaluation": 0.2,
+    "export": 0.02,
+    "factorized cross-check, random start": 0.6790530694226002
+   },
+   "B with the factorized solver": {
+    "gates": 0.2,
+    "half-fold M5.1 (2)": 0.45496620607053356,
+    "first hybrid fit, tight": 0.6270183514591825,
+    "hybrid tuning (8 more)": 1.4546825753853032,
+    "tight refits of close decisions (2)": 0.8903660590720393,
+    "final tight fit": 0.4451830295360196,
+    "L = 0 control (3)": 0.3065862558278922,
+    "half-fold hybrids (2)": 0.6586969161224207,
+    "checks and loading": 0.2,
+    "evaluation": 0.2,
+    "export": 0.02,
+    "factorized cross-check, random start": 0.6790530694226002
+   },
+   "C": {
+    "M5.1 sweep and selection (16)": 8.185266271119673,
+    "M5.1 random starts (3)": 1.5168564602670012,
+    "half-fold M5.1 (2)": 0.45496620607053356,
+    "M5.2 path (14)": 1.1657015880928647,
+    "M5.2F tuning (4)": 1.1725243172286712,
+    "M5.2F random starts (3)": 1.6963318056074153,
+    "half-fold hybrids (4)": 0.8406190739568279,
+    "checks and loading": 0.2,
+    "evaluation and M5.3": 0.4
+   },
+   "optional M5.1 tail (3)": {
+    "M5.1 at kappa_F 2, 4 and 8": 1.3094444566390586
+   }
+  },
+  "realistic": {
+   "A": {
+    "gates": 0.3,
+    "half-fold M5.1 (2)": 0.5687077575881669,
+    "hybrid tuning (5)": 0.8001436601557059,
+    "final tight fit": 0.09071396147114108,
+    "checks and loading": 0.2,
+    "evaluation": 0.4,
+    "export": 0.05
+   },
+   "B": {
+    "gates": 0.3,
+    "half-fold M5.1 (2)": 0.5687077575881669,
+    "first hybrid fit, tight": 0.23259990120805404,
+    "hybrid tuning (10 more)": 1.4188593973691297,
+    "tight refits of close decisions (2)": 0.18142792294228216,
+    "final tight fit": 0.09071396147114108,
+    "L = 0 control (3)": 0.5163717806818799,
+    "half-fold hybrids (2)": 0.2511966428584462,
+    "checks and loading": 0.4,
+    "evaluation": 0.4,
+    "export": 0.05,
+    "factorized cross-check, random start": 0.8488163367782502
+   },
+   "B with the factorized solver": {
+    "gates": 0.3,
+    "half-fold M5.1 (2)": 0.5687077575881669,
+    "first hybrid fit, tight": 0.7837729393239782,
+    "hybrid tuning (10 more)": 3.135091757295913,
+    "tight refits of close decisions (2)": 0.9405275271887737,
+    "final tight fit": 0.4702637635943869,
+    "L = 0 control (3)": 0.5163717806818799,
+    "half-fold hybrids (2)": 0.8233711451530259,
+    "checks and loading": 0.4,
+    "evaluation": 0.4,
+    "export": 0.05,
+    "factorized cross-check, random start": 0.8488163367782502
+   },
+   "C": {
+    "M5.1 sweep and selection (16)": 9.557184222827388,
+    "M5.1 random starts (3)": 1.8960705753337517,
+    "half-fold M5.1 (2)": 0.5687077575881669,
+    "M5.2 path (14)": 2.1678310792590634,
+    "M5.2F tuning (4)": 1.724300466512752,
+    "M5.2F random starts (3)": 2.120414757009269,
+    "half-fold hybrids (4)": 1.0745677880114721,
+    "checks and loading": 0.4,
+    "evaluation and M5.3": 0.8
+   },
+   "optional M5.1 tail (3)": {
+    "M5.1 at kappa_F 2, 4 and 8": 1.6368055707988236
+   }
+  },
+  "pessimistic": {
+   "A": {
+    "gates": 0.6,
+    "half-fold M5.1 (2)": 0.9668031878998838,
+    "hybrid tuning (5)": 1.9770991602684596,
+    "final tight fit": 0.0,
+    "checks and loading": 0.4,
+    "evaluation": 1.0,
+    "export": 0.1
+   },
+   "B": {
+    "gates": 0.6,
+    "half-fold M5.1 (2)": 0.9668031878998838,
+    "first hybrid fit, tight": 0.3954198320536919,
+    "hybrid tuning (12 more)": 4.745037984644303,
+    "tight refits of close decisions (2)": 0.0,
+    "final tight fit": 0.0,
+    "L = 0 control (3)": 1.1862594961610757,
+    "half-fold hybrids (2)": 0.4270342928593585,
+    "checks and loading": 0.8,
+    "evaluation": 1.0,
+    "export": 0.1,
+    "factorized cross-check, random start": 1.4042811973169784
+   },
+   "B with the factorized solver": {
+    "gates": 0.6,
+    "half-fold M5.1 (2)": 0.9668031878998838,
+    "first hybrid fit, tight": 1.332413996850763,
+    "hybrid tuning (12 more)": 15.988967962209156,
+    "tight refits of close decisions (2)": 0.0,
+    "final tight fit": 0.0,
+    "L = 0 control (3)": 1.1862594961610757,
+    "half-fold hybrids (2)": 1.3997309467601438,
+    "checks and loading": 0.8,
+    "evaluation": 1.0,
+    "export": 0.1,
+    "factorized cross-check, random start": 1.4042811973169784
+   },
+   "C": {
+    "M5.1 sweep and selection (16)": 14.066827937970512,
+    "M5.1 random starts (3)": 3.2233199780673774,
+    "half-fold M5.1 (2)": 0.9668031878998838,
+    "M5.2 path (14)": 5.535877648751687,
+    "M5.2F tuning (4)": 5.329655987403052,
+    "M5.2F random starts (3)": 3.5659985117097097,
+    "half-fold hybrids (4)": 1.8267652396195022,
+    "checks and loading": 0.8,
+    "evaluation and M5.3": 2.0
+   },
+   "optional M5.1 tail (3)": {
+    "M5.1 at kappa_F 2, 4 and 8": 2.7825694703579997
+   }
+  }
+ },
+ "milestones": {
+  "optimistic": {
+   "gates": 0.2,
+   "half-fold M5.1 (2)": 0.65,
+   "first hybrid fit, tight": 0.82,
+   "hybrid tuning (8 more)": 1.38,
+   "tight refits of close decisions (2)": 1.57,
+   "final tight fit": 1.67,
+   "L = 0 control (3)": 1.98,
+   "half-fold hybrids (2)": 2.16,
+   "checks and loading": 2.36,
+   "evaluation": 2.56,
+   "export": 2.58,
+   "factorized cross-check, random start": 3.26
+  },
+  "realistic": {
+   "gates": 0.3,
+   "half-fold M5.1 (2)": 0.87,
+   "first hybrid fit, tight": 1.1,
+   "hybrid tuning (10 more)": 2.52,
+   "tight refits of close decisions (2)": 2.7,
+   "final tight fit": 2.79,
+   "L = 0 control (3)": 3.31,
+   "half-fold hybrids (2)": 3.56,
+   "checks and loading": 3.96,
+   "evaluation": 4.36,
+   "export": 4.41,
+   "factorized cross-check, random start": 5.26
+  },
+  "pessimistic": {
+   "gates": 0.6,
+   "half-fold M5.1 (2)": 1.57,
+   "first hybrid fit, tight": 1.96,
+   "hybrid tuning (12 more)": 6.71,
+   "tight refits of close decisions (2)": 6.71,
+   "final tight fit": 6.71,
+   "L = 0 control (3)": 7.89,
+   "half-fold hybrids (2)": 8.32,
+   "checks and loading": 9.12,
+   "evaluation": 10.12,
+   "export": 10.22,
+   "factorized cross-check, random start": 11.62
+  }
+ },
+ "run": {
+  "seconds": 0.0,
+  "threads": 1,
+  "memory": {
+   "peak_working_set_mb": 76,
+   "peak_private_mb": 57
+  },
+  "at": "2026-12-21T00:39:35"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "model": "LR3_S+0_L-1_X-1_A-1_tight",
+ "incremental_error": 1.887379141862766e-15,
+ "timings": {
+  "incremental": {
+   "median_ms": 0.028699985705316067,
+   "p95_ms": 0.04596999788191157,
+   "min_ms": 0.019899976905435324,
+   "runs": 200
+  },
+  "full_rescoring": {
+   "median_ms": 0.3465999907348305,
+   "p95_ms": 0.5548649729462339,
+   "min_ms": 0.2805000403895974,
+   "runs": 200
+  },
+  "completion_samples": {
+   "median_ms": 9.427650016732514,
+   "p95_ms": 11.029370027245022,
+   "min_ms": 8.799000002909452,
+   "runs": 200
+  }
+ },
+ "lookups_per_candidate": 10,
+ "artifact_values": 752550,
+ "artifact_mb_float32": 3.0102,
+ "plausible_rule": "at least 10000 training games in the role",
+ "plausible_median": 74.0,
+ "best_minus_actual_pp": {
+  "q10": 2.516263958099475,
+  "median": 6.711321605942508,
+  "q90": 11.452268362622792
+ },
+ "standard_error_pp_median": 2.756358912025897,
+ "draft_logit_sd": 0.31623497235134734,
+ "drafts": 20000,
+ "run": {
+  "seconds": 10.1,
+  "threads": 1,
+  "memory": {
+   "peak_working_set_mb": 910,
+   "peak_private_mb": 676
+  },
+  "at": "2026-12-21T00:59:54"
+ }
+}

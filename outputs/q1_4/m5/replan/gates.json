@@ -1,0 +1,32 @@
+{
+ "model": "LR3_S+0_L-1_X-1_A-1_tight",
+ "fitted_slopes": {
+  "fitted_on_A": 0.963055401219303,
+  "fitted_on_B": 0.9500894685288039,
+  "in_sample": 0.9565564621385053
+ },
+ "all": {
+  "slope": 1.0031033364362933,
+  "low": 0.9905777341240757,
+  "high": 1.0156289387485111,
+  "intercept": 0.014858200714537122
+ },
+ "thin_quartile": {
+  "slope": 0.9859439209293815,
+  "low": 0.962485521531012,
+  "high": 1.0094023203277511,
+  "intercept": 0.012178191890301988
+ },
+ "games_per_bin": 57336,
+ "largest_gap_points": 0.8159665733452948,
+ "bins_outside_one_point": [],
+ "run": {
+  "seconds": 17.6,
+  "threads": 1,
+  "memory": {
+   "peak_working_set_mb": 910,
+   "peak_private_mb": 676
+  },
+  "at": "2026-12-21T00:57:29"
+ }
+}

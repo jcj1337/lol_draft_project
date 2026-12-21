@@ -1,18 +1,21 @@
 # Roadmap: an AI drafting engine for League of Legends
 
-*Adopted 2026-12-15. Revised 2026-12-15 to a fixed-dataset scope (D-006). This is the primary plan for development and research. It says what we will build, in what order, how we know a stage is finished, and why we made each significant decision. [CLAUDE.md](../CLAUDE.md) holds the working agreement that every coding session follows.*
+*Adopted 2026-12-15. Revised 2026-12-15 to a fixed-dataset scope (D-006), and 2026-12-21 to a product-driven plan (D-135 to D-138). This is the primary plan for development and research. It says what we will build, in what order, how we know a stage is finished, and why we made each significant decision. [CLAUDE.md](../CLAUDE.md) holds the working agreement that every coding session follows.*
 
 ## Status
 
 | | |
 |---|---|
-| Current stage | 1.4, model architecture, part 2: M5. **The GPU smoke run and the 500k pilot are done and wait for your review** ([report](research/Q1.4_M5.md#checkpoint-d1-p-the-gpu-smoke-run-and-the-500k-pilot)). You authorized both on 2026-12-20, accepted D-131 and D-132 for the pilot, and unlocked `plans/d_pilot.json` only (D-133). Both ran on CUDA with every hard check passing. Run 1 showed that the watchdog was not active inside D stages started with `python -m`; the fix and a repeat of both experiments are D-134, and a real pause and resume on the GPU now works. At 500k, as validation readouts: M5.1 − LR3 is −0.052 [−0.121, 0.016] × 10⁻³, in H1.3's refutation region; M5.2F − M5.1 is 0.359 [0.312, 0.407] × 10⁻³, so explicit residuals add to shared structure; the convex M5.2 is overconfident (calibration slope 0.83). Verdicts wait for stage 1.5's test look. Revised D2 estimate: about 15.2 h on the GPU (realistic) if M5.1's early-stop probe passes at full scale, 17.8 h if it fails as at 500k. Decisions for you: OD-53 and OD-54 in §13. |
+| Direction | **Product-driven since 2026-12-21 (D-135).** The aim is a working drafting engine. Research serves it. Vision: [`PRODUCT.md`](PRODUCT.md). |
+| Current phase | Phase 1, the predictive model (§5). M5.2F is the primary candidate, and LR3 is the benchmark and fallback (D-136). |
+| Waiting for you | OD-55 to OD-60 in §13. The first is whether to run the targeted hybrid study ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md)): 15 to 21 fits, about 5.3 h on the GPU (realistic, 3.3 to 11.6). It replaces checkpoints D2 and D3 (D-137), now estimated at 20.3 h. |
+| New finding | At 500k games LR3's and M5.1's penalty estimate sits at its floor in 13 of 25 tables, and those tables carry 0.133 of M5.2F's 0.307 × 10⁻³ gain over LR3. The floor does not occur at full scale. The pilot is therefore weak evidence for M5.2F ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md) §2.1). |
 | Done in stage 1.4 | M5.0, the SVD diagnostics of LR3's tables, accepted at checkpoint B (D-090): weighted compression to 8 coordinates per champion costs 0.098 [0.008, 0.187] × 10⁻³ on validation, rank grid frozen (D-091), architecture A (D-092), L2 residuals (D-093). The logistic-regression part, accepted as the cell-by-cell benchmark (D-070). LR3 with group penalties gains 11.05 [10.77, 11.33] × 10⁻³ nats over the side-and-server baseline on validation, 2.44 × 10⁻³ more than `count_pairs`, of which pooling across patches is 82%. Selected LR3 (κ_S = 1, κ_I = 1/2) is the reference for M5 and H1.3 (D-070). Report: end of [`docs/research/Q1.4.md`](research/Q1.4.md). It is merged into `main` at `9196c56`. No test-fold outcome was read. 1.3, 1.2, 1.1 and P0 are done. |
-| In progress | Nothing. D2 and D3 are not authorized; [`scripts/q1_4/plans/d.json`](../scripts/q1_4/plans/d.json) is still a draft. The pilot's records are in the shared ledger, so D2 reuses them if no fingerprinted code changes. H1.3, H1.8 and H1.9 stay open. Work is committed on branch `q1-4-m5-brief`, not merged. |
+| In progress | Nothing. No training is authorized. [`scripts/q1_4/plans/d.json`](../scripts/q1_4/plans/d.json) stays a draft, as the record of the comprehensive plan. H1.3, H1.8 and H1.9 are deferred, not judged. Work is on branch `q1-4-m5-brief`, not merged. |
 | Repository | Restructured on 2026-12-16 (D-022). Archived models and the retired collector are in [`legacy/`](../legacy/README.md). |
-| Last updated | 2026-12-20 |
+| Last updated | 2026-12-21 |
 
-The per-stage progress table is in [§11](#11-progress). Decisions are in [§12](#12-decision-log), and decisions waiting for review are in [§13](#13-open-decisions).
+The product phases are in [§5](#5-product-phases). Progress is in [§11](#11-progress). Decisions are in [§12](#12-decision-log), and decisions waiting for review are in [§13](#13-open-decisions).
 
 ---
 
@@ -29,6 +32,8 @@ The goal is a drafting engine that does for League of Legends champion select wh
 
 The whole project works from one fixed dataset (§2). Every capability above is built from it and limited by it.
 
+The project is product-driven (D-135). [`PRODUCT.md`](PRODUCT.md) says who the engine is for and what its first version must do. Q1 to Q4 below keep their questions and identifiers, and the product phases of §5 decide the order in which we work on them.
+
 The chess analogy maps onto concrete components. Each one is the product of a research question.
 
 | Chess engine | Drafting engine | Comes from |
@@ -43,7 +48,7 @@ The chess analogy maps onto concrete components. Each one is the product of a re
 
 ### Where the analogy breaks
 
-These differences are the reason the roadmap answers research questions before it builds the engine.
+These differences limit what the engine may claim, whatever the order of work.
 
 1. **The signal is small.** In chess the position decides the game. In solo queue the draft decides a small part of it. The best model so far lowers test log loss by 8.6 × 10⁻³ against a constant prediction whose log loss is about 0.693 (established, [feasibility study §3.4](FEASIBILITY_STUDY.md)). Every engine component works with an evaluation that is mostly noise for any single game.
 2. **There is no simulator.** A chess engine can check an evaluation by playing the position out. We cannot play League games to test a draft, and the fixed scope rules out collecting new games to test one. `V` is learned only from games already in the dataset. A search that maximizes `V` will also seek out drafts where `V` is wrong in our favour, so search amplifies evaluation errors.
@@ -129,11 +134,13 @@ These items were in the earlier plan or in feasibility §6 and §7. The fixed sc
 | Document | Role | Rule |
 |---|---|---|
 | `docs/ROADMAP.md` (this file) | The plan, progress and decision log. | Update it at the end of every stage. |
+| [`docs/PRODUCT.md`](PRODUCT.md) | Who the engine is for, the first version's requirements and the product risks. | Update it when a requirement changes, by agreement. |
+| [`docs/ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md) | The engine's layers, interfaces, artifact, costs and partial-draft method. A proposal until OD-60 is decided. | Update it when the design changes. |
 | [`docs/PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) | What the code and data do today. | Update it when a stage changes what it describes. |
 | [`legacy/README.md`](../legacy/README.md) | The archived v1 and v2 models and the retired collector. It holds the overview as of 2026-12-15, a map from old paths to new ones, and how to run archived code. | Do not extend it. Update its path map only if archived files move. |
 | [`docs/FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) | A dated snapshot of what the data supported on 2026-12-15. | Do not edit. Its measurements are the baseline this roadmap cites as established. This roadmap replaces its §7 plan. Its §6 collection plan and its advice to keep collecting do not apply (D-006). |
 | [`CLAUDE.md`](../CLAUDE.md) | The working agreement for every session. | Change it only by agreement. |
-| `docs/research/<stage>.md` | One file per stage: its brief, then its report (D-013). Stage 1.4 has two: [`Q1.4.md`](research/Q1.4.md) for the LR part and [`Q1.4_M5.md`](research/Q1.4_M5.md) for M5 (D-077). | Write the brief before any code. Append the report when the stage ends. |
+| `docs/research/<stage>.md` | One file per stage: its brief, then its report (D-013). Stage 1.4 has three: [`Q1.4.md`](research/Q1.4.md) for the LR part, [`Q1.4_M5.md`](research/Q1.4_M5.md) for M5 (D-077) and [`Q1.4_M5T.md`](research/Q1.4_M5T.md) for the targeted study that replaces D2 and D3 (D-137). | Write the brief before any code. Append the report when the stage ends. |
 | [`docs/CI.md`](CI.md) | How continuous integration works, what it verifies, and how stages extend it. | Update it when the workflow or the test layout changes. |
 
 Each stage has one file under `docs/research/` that holds its brief and, later, its report (D-013).
@@ -143,6 +150,16 @@ Each stage has one file under `docs/research/` that holds its brief and, later, 
 ## 4. How we work
 
 The user designs this project together with Claude and uses it to learn machine learning, statistics and software architecture. The workflow serves that aim as much as it serves the results. [CLAUDE.md](../CLAUDE.md) states the full protocol. This section is the summary.
+
+### Principles (D-135)
+
+1. **Research serves the product.** Before a substantial experiment, say which product or architectural decision its result could change. If none, it goes to the backlog.
+2. **Add complexity for a reason.** The reason is a demonstrated limit, a real uncertainty or a valuable new capability.
+3. **Spend compute where it informs.** Weigh what an experiment can tell us against its compute and development cost.
+4. **Keep the rigor.** Leakage safeguards, uncertainty, calibration, reproducibility and honest negative results do not relax.
+5. **Build early.** Once a model is good enough, put it in the engine instead of polishing offline metrics.
+6. **Explain the decisions.** Document the motivation, alternatives and limits of each substantial choice, because learning is a goal of the project.
+7. **Keep parts replaceable.** A better model, a new study or a new dataset must not force a rewrite of the application.
 
 ### The stage lifecycle
 
@@ -189,7 +206,45 @@ Every claim in a brief, a report or this roadmap carries one of these labels.
 
 ---
 
-## 5. Phase overview
+## 5. Product phases
+
+*Adopted 2026-12-21 (D-138). Q1 to Q4, E0 and every stage number stay valid. This section decides the order of work. §6 to §10 hold each research stage's plan.*
+
+| Phase | Delivers | Draws on | Done when |
+|---|---|---|---|
+| **1. Predictive model** | Full-scale M5.2F against LR3, calibration, a frozen evaluation, a versioned artifact, a stable model interface | 1.4 (M5T), a streamlined 1.5 | One model is selected by [the rule fixed in advance](research/Q1.4_M5T.md#5-acceptance), passes its test look, and exports with a parity check |
+| **2. Drafting engine prototype** | Interactive picks and bans, roles, complete and partial drafts, ranked picks, contributions, basic bans, a local page | E0, the first part of Q4 | You can use it in your own champion select, and it passes [the engine checks](ENGINE_ARCHITECTURE.md#8-engine-acceptance-proposed) |
+| **3. Champion understanding** | Representations, similar and substitute champions, archetypes, general against specific pairs, readable reasons | Q2, M5.3 | Similarities are stable across split halves, and each explanation adds up to the forecast |
+| **4. Personalization** | Experience, role familiarity, comfort against draft advantage | Q3 | Q3 has bounded what in-window histories can identify, and the engine shows only that |
+| **5. Advanced drafting** | Effects beyond pairs, opponent responses, multi-step search, pick and ban strategy | M6, Q4 | Each item starts from a limit measured in the working engine |
+| **6. Public release** | A public application, versioning, monitoring, patch adaptation | Deployment (§10) | Set when it is planned |
+
+**What can run in parallel.** Phase 2 does not need Phase 1's result. LR3 exports to the same artifact as M5.2F, so the engine can start on it now and switch by version ([`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md) §2).
+
+### Changes I recommend to the proposed sequence (proposed, OD-59)
+
+1. **Start the engine core on LR3 now.** The first prototype then waits on no training run.
+2. **Move the "champions I play" filter into Phase 2.** It needs no model of skill, and a recommendation outside a player's pool is of little use.
+3. **Show uncertainty and support from the first version.** The best alternative's predicted advantage has a median of 6.7 points and a standard error of about 2.8.
+4. **Test partial drafts and advice calibration before showing rankings.** Both tests use validation games we already have.
+5. **Treat Phase 6 as conditional on D-006.** The model describes patches 16.19 to 16.23, and a public tool needs the current patch. Retraining and automated ingestion need new data, which D-006 excludes. Deciding that is yours, later. Nothing before Phase 6 depends on it.
+
+### Time to the first prototype
+
+| Milestone | Estimate | Kind |
+|---|---|---|
+| First full-scale hybrid | 1.1 h into the run (0.8 to 2.0) | Extrapolated from measured passes |
+| Tuned M5.2F | 2.8 h (1.7 to 6.7) | Same |
+| Statistical evaluation on validation, and the choice of model | 4.4 h (2.6 to 10.1) | Same |
+| Exportable model | 4.4 h (2.6 to 10.2) | Same |
+| Code for the study | 1 to 2 h of Claude's working time before the run | Speculative |
+| First interactive prototype | 3 to 5 h of Claude's working time, in parallel with the run | Speculative |
+
+Your reviews and play-testing come on top and are not estimated.
+
+### The research sequence adopted on 2026-12-15
+
+Kept as the record. D-138 replaces its order, not its questions.
 
 ```
 P0  Fixed-dataset preparation, validation and research infrastructure
@@ -207,7 +262,7 @@ Q3  How does reconstructed player experience      ──▶ experience effects, 
 Q4  The full drafting engine, personalized within the data's limits
 ```
 
-The order follows from dependencies.
+The order followed from dependencies.
 
 - **P0 comes first** because every analysis reads the same dataset, and it must be frozen, checked and fast to load before any result can be reproduced.
 - **Q1 comes next** because its value model is the evaluation function every later component reuses. It is also the question the dataset answers best (feasibility §1).
@@ -540,7 +595,13 @@ M5.1 needs M5.0's rank grid. M5.2 needs M5.1's code and, for its cross-check, M5
 
 **A methodological correction (D-075).** Stage 1.3's protocol said that a nested model must not lose on validation and that a loss means the fit failed (Q1.3 §8). A nested model can represent its predecessor, so its penalized training objective cannot be worse at matched penalties for a convex fit run to convergence. Its tuned validation loss can be worse, through estimation variance, a finite grid, selection noise, different penalties on shared blocks or a local optimum. The LR code's four validation hard checks become diagnostics at the next approved implementation stage. No code changes until then.
 
+#### The targeted study that replaces checkpoints D2 and D3 (D-137, 2026-12-21)
+
+The comprehensive plan above tuned three families for three hypotheses. The product needs one trustworthy M5.2F and a fair comparison with LR3. [`research/Q1.4_M5T.md`](research/Q1.4_M5T.md) is that study's brief. It keeps the half-fold fits that M5.2F's residual penalty needs, adds a control without shared structure, and defers the rest to [the backlog](#research-backlog-classified-2026-12-21). It waits for approval.
+
 ### 1.5 Evaluation, ablations and scaling experiments
+
+*Revised 2026-12-21. The product needs a short frozen evaluation of the selected model first ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md) §5.2, OD-58). The full stage below stays planned and is required for Q1's verdicts. Before any fit on fewer than about 5M games, OD-61 must settle the penalty estimator.*
 
 **Objective.** Measure each effect class's contribution, and how it grows with data and with model capacity.
 
@@ -588,7 +649,7 @@ M5.1 needs M5.0's rank grid. M5.2 needs M5.1's code and, for its cross-check, M5
 
 ## 8. Q2. Can we discover strategic champion representations on our own?
 
-*High-level. Stage design waits for the Q1 conclusions.*
+*High-level. Since D-138 this is the research behind Phase 3. It needs a selected value model, not every Q1 verdict.*
 
 **The question.** Can we learn champion representations without supplying archetypes such as "tank" or "enchanter", and do those representations recover recognizable strategic concepts or reveal unexpected relationships?
 
@@ -619,9 +680,9 @@ M5.1 needs M5.0's rank grid. M5.2 needs M5.1's code and, for its cross-check, M5
 
 ---
 
-## 9. E0. A non-personalized drafting engine (optional milestone)
+## 9. E0. A non-personalized drafting engine
 
-*Decided after Q2 whether to build it. It is the first part of Q4, pulled forward.*
+*Since D-138 this is Phase 2, no longer optional and no longer after Q2 (resolves OD-4). Design: [`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md). The scope below was written on 2026-12-15.*
 
 **Scope.**
 
@@ -639,7 +700,7 @@ M5.1 needs M5.0's rank grid. M5.2 needs M5.1's code and, for its cross-check, M5
 
 ## 10. Q3 and Q4
 
-*High-level. Each gets a detailed design when its prerequisites are met.*
+*High-level. Each gets a detailed design when its prerequisites are met. Since D-138, Q3 is the research behind Phase 4. Q4's components are split between Phase 2 (evaluation, order-agnostic opponent, bans, review), Phase 4 (personalization) and Phase 5 (search).*
 
 ### Q3. How does reconstructed player experience relate to draft value?
 
@@ -698,7 +759,7 @@ M5.1 needs M5.0's rank grid. M5.2 needs M5.1's code and, for its cross-check, M5
 
 ### Deployment and MLOps, once the engine is deployable
 
-*Not scheduled. Nothing is deployed until E0 or Q4 produces something a person uses. Building deployment infrastructure earlier would be infrastructure without a stage that needs it (D-021).*
+*Phase 6, not scheduled. Nothing is deployed until Phase 2 produces something a person uses. Building deployment infrastructure earlier would be infrastructure without a stage that needs it (D-021).*
 
 A deployed engine adds four concerns that research code does not have.
 
@@ -719,6 +780,19 @@ A deployed engine adds four concerns that research code does not have.
 
 ## 11. Progress
 
+### Product phases
+
+| Phase | Status |
+|---|---|
+| 1. Predictive model | In progress. LR3 is ready to export. The M5.2F study has a brief ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md)) and waits for approval. |
+| 2. Drafting engine prototype | Architecture proposed ([`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md)). Not started. |
+| 3. Champion understanding | Not designed |
+| 4. Personalization | Not designed |
+| 5. Advanced drafting | Not designed |
+| 6. Public release | Not scheduled, conditional on D-006 |
+
+### Research stages
+
 | Stage | Status | Started | Finished | Record |
 |---|---|---|---|---|
 | P0 Fixed-dataset preparation and infrastructure | Done | 2026-12-15 | 2026-12-15 | [`research/P0.md`](research/P0.md) |
@@ -728,18 +802,60 @@ A deployed engine adds four concerns that research code does not have.
 | 1.4 Model architecture and mathematical justification | In progress | 2026-12-18 | | [`research/Q1.4.md`](research/Q1.4.md), [`research/Q1.4_M5.md`](research/Q1.4_M5.md) |
 | 1.4, LR part (M0 to M4) | Done, accepted as the cell-by-cell benchmark (D-053 to D-070) | 2026-12-18 | 2026-12-19 | [`research/Q1.4.md`](research/Q1.4.md) |
 | 1.4, M5.0 SVD and interaction-structure diagnostics | Done, accepted (D-090) | 2026-12-19 | 2026-12-20 | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §3 and the checkpoint B report |
-| 1.4, M5.1 pure low-rank interactions | C1 accepted (D-101). C2 reviewed (D-116, D-117). C2.1 accepted (D-126 to D-129). D1 done. GPU smoke run and 500k pilot done (D-133, D-134): `k = 16`, `κ_F = 4`, `κ_S = 4`, rank cap not binding; M5.1 − LR3 = −0.052 [−0.121, 0.016] × 10⁻³ on validation. D2 not authorized. | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §4, checkpoints C1, C2 and C2.1 |
-| 1.4, M5.2 hybrid low-rank and residual interactions (H-C as M5.2, H-F as M5.2F) | C1 accepted (D-101). C2 reviewed (D-116). C2.1 accepted (D-126 to D-129). D1 done. GPU smoke run and 500k pilot done (D-133, D-134): M5.2F − M5.1 = 0.359 [0.312, 0.407] × 10⁻³; H-C's `κ_R` at its grid edge and its calibration slope 0.83 (OD-54). D2 not authorized. | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §5, checkpoints C1, C2 and C2.1 |
-| 1.4, M5.3 residual analysis | Approved (D-096, D-105). D1 done: the five residual definitions and §6.2's analyses implemented and smoke-tested on CPU and GPU; the last experiment of D2's plan, not run. | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §6, C1.7, C21.8 |
-| 1.4, M6 higher-order effects | Not designed, pending a decision after M5 (D-076) | | | |
-| 1.5 Evaluation, ablations and scaling experiments | Not started | | | |
+| 1.4, M5.1 pure low-rank interactions | C1 accepted (D-101). C2 reviewed (D-116, D-117). C2.1 accepted (D-126 to D-129). D1 done. GPU smoke run and 500k pilot done (D-133, D-134): `k = 16`, `κ_F = 4`, `κ_S = 4`, rank cap not binding; M5.1 − LR3 = −0.052 [−0.121, 0.016] × 10⁻³ on validation. Full-scale tuning deferred (D-137). | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §4, checkpoints C1, C2 and C2.1 |
+| 1.4, M5.2 hybrid low-rank and residual interactions (H-C as M5.2, H-F as M5.2F) | C1 accepted (D-101). C2 reviewed (D-116). C2.1 accepted (D-126 to D-129). D1 done. GPU smoke run and 500k pilot done (D-133, D-134): M5.2F − M5.1 = 0.359 [0.312, 0.407] × 10⁻³; H-C's `κ_R` at its grid edge and its calibration slope 0.83. M5.2F continues in M5T. H-C's own study is deferred (D-137). | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §5, checkpoints C1, C2 and C2.1 |
+| 1.4, M5.3 residual analysis | Approved (D-096, D-105). D1 done: the five residual definitions and §6.2's analyses implemented and smoke-tested on CPU and GPU. Deferred (D-137), except the residual analysis inside M5T. | 2026-12-19 | | [`research/Q1.4_M5.md`](research/Q1.4_M5.md) §6, C1.7, C21.8 |
+| 1.4, M5T targeted hybrid study | Brief proposed (D-137, OD-55 to OD-58) | 2026-12-21 | | [`research/Q1.4_M5T.md`](research/Q1.4_M5T.md) |
+| 1.4, M6 higher-order effects | Deferred to Phase 5 (D-138) | | | |
+| 1.5 Evaluation, ablations and scaling experiments | Not started. A streamlined product evaluation is proposed first (OD-58). | | | |
 | 1.6 Interpretation and conclusions | Not started | | | |
 | Q2 Champion representations | Not designed | | | |
-| E0 Non-personalized engine | Optional, not designed | | | |
+| E0 Non-personalized engine | Phase 2 (D-138). Architecture proposed. | | | |
 | Q3 Reconstructed player experience | Not designed | | | |
 | Q4 Drafting engine | Not designed | | | |
 
 Status values are: not designed, not started, brief proposed, approved, in progress, done, deferred.
+
+### Research backlog, classified 2026-12-21
+
+Nothing here is dropped, and no criterion changed. A deferred hypothesis is unresolved until its accepted protocol runs.
+
+**Required for the immediate product.**
+
+| Item | Where |
+|---|---|
+| Full-scale M5.2F, calibrated, against LR3 and a control that has M5.2F's penalty estimator but no shared structure | M5T §3, §5 |
+| Residual penalty from two half-fold M5.1 fits, with D-111's diagnostic | M5T §3.2 |
+| Reliability for thin pairs, and stability of the `L` and `R` split | M5T §5.1 |
+| A frozen test look at the selected model | M5T §5.2 |
+| Hidden-slot test of partial drafts, and advice calibration | [`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md) §7.3, §8 |
+
+**Required before making a particular scientific claim.**
+
+| Claim | State today | Still needs |
+|---|---|---|
+| H1.1 for fitted models: the signal is about champions, not the players seen | Supported for the counting pair model only | The leave-players-out readout for LR3 and the selected model |
+| H1.2a, H1.2b: which pair groups matter most | Unresolved | Stage 1.5 ablations |
+| H1.3: low rank learns pairs better than cells | Unresolved. The 500k validation readout fell in its refutation region, with both models' penalties at the floor in 13 tables. | OD-61, three 500k keys, M5.1 tuned at full scale, the test look |
+| H1.4: little signal beyond pairs | Unresolved | M6 |
+| H1.5: the gain still grows at full scale | Unresolved | Stage 1.5 scaling, OD-61 |
+| H1.6: crawl selection inflates `Δ` little | Unresolved | Stage 1.5 |
+| H1.7: off-role picks carry signal | Benchmark reading only | Stage 1.5's final model |
+| H1.8: M5.2 beats LR3 by `ε` | Unresolved | M5.2 tuned as accepted and the test look. M5T does not count as this test unless you decide so beforehand. |
+| H1.9: residuals add to shared structure | Unresolved. The 500k readout was above `ε` on validation. | M5.1 at full scale with its approved budget, and the test look |
+| HM4 to HM7 | Not judged. The pilot's values are readouts. | Checkpoint D's full-scale fits |
+
+**Deferred research.**
+
+| Item | Returns when |
+|---|---|
+| M5.1's rank sweep, selection and seeds at full scale | H1.3 or H1.9 is worth a verdict |
+| The convex M5.2 as its own tuned family (OD-54's changes included) | H1.8 is worth a verdict |
+| M5.3's five residual definitions and D-105's half-fold fits | Phase 3 shows pair-specific effects to users |
+| Q2's full study, Q3 | Phases 3 and 4 |
+| The side-specific LR3 (OD-28) | The calibration intercept of 0.015 matters to a user |
+
+**Optional future improvement.** M6 and other effects beyond pairs. Shared champion embeddings across tables (architecture B, D-092). L1 residual penalties (D-093). A faster GPU pass (C2.12 item 4). Search over an assumed pick order.
 
 ---
 
@@ -884,18 +1000,27 @@ Each entry gives the decision, why we made it, and the main alternative. Entries
 | D-133 | 2026-12-20 | Run the GPU smoke run and the complete 500k pilot (`plans/d_pilot.json`, CUDA) beyond D1, accept D-131 and D-132's implementation choices for the pilot, remove `"draft"` from `plans/d_pilot.json` only, keep `plans/d.json` protected, and commit and push the result. Stop before full-scale training; read no test-fold outcome. Resolves OD-52 and the held-back items of OD-53. | Your authorization of 2026-12-20. The pilot rehearses D end to end at a tenth of its cost, and it is the first real-data GPU run of D's stages. The alternative was to authorize D2 directly, as recommended at D1, with the pilot as its second experiment. | Decided (your authorization) |
 | D-134 | 2026-12-20 | `m5.py`'s entry point runs the package copy's `main()`, so the D stages poll the watchdog that `main()` sets; exit 6 logs its reason; both pilot experiments were repeated after the fix (run 2), with a real `--pause` and `--resume` during `d0_smoke`. | `python -m` loaded `m5.py` twice, and run 1's D stages polled a copy whose watchdog was `None`: no pause, live memory cap or 3,000 MB floor was enforced inside them, and the sampled D-121 caps passed as `None`. A test through `runpy` as `__main__` reproduces it. The fix changes `m5.py`, so run 1 could not be reused by D2; repeating it also proved the watchdog live and the run deterministic (Q1.4_M5 P.1, P.8). The alternative was to look the watchdog up through `sys.modules["__main__"]` in `m5_d`, which leaves two copies of every other global. | Done (a mechanical fix inside D-122; for your review) |
 
+| D-135 | 2026-12-21 | The project becomes product-driven. The objective is a useful drafting engine, and research is a means to it. Adopt the seven principles of §4. The statistical and reproducibility standards stay. | Your decision after the 500k pilot. A working engine shows which research matters, and exhaustive study before any product does not. The alternative was to finish every Q1 hypothesis first. | Decided |
+| D-136 | 2026-12-21 | M5.2F, the factorized hybrid, is the primary candidate for the engine's first value model. The full-scale LR3 stays the benchmark and the fallback. | Your decision: the best pilot loss of four models, with strengths, shared structure and residuals in one additive model. Claude's assessment ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md) §2) agrees with the priority and finds the pilot's evidence weaker than it looks. The alternative was LR3 alone. | Decided |
+| D-137 | 2026-12-21 | A targeted study replaces checkpoints D2 and D3. `plans/d.json` stays a draft, as the record of the comprehensive plan. The targeted study gets its own brief, plan file and ledger. H1.3, H1.8, H1.9 and HM4 to HM7 are deferred with their criteria unchanged. Closes OD-53 (D2 is not authorized), OD-54 (the convex family is not tuned separately; its lesson, tuning `κ_S` and extending `κ_R`, enters the targeted search) and OD-31 (M5.2F is the candidate). | Your instruction. The comprehensive plan spends about 20 h, most of it on comparisons no product decision needs. The alternative was to edit `d.json`, which would lose the record. | Decided (direction); the study's design is OD-55 to OD-58 |
+| D-138 | 2026-12-21 | Order the work by six product phases (§5). Q1 to Q4, E0 and stage numbers keep their identifiers and questions. E0 becomes Phase 2, before Q2. Resolves OD-4. | Your instruction. The alternative was the research order of 2026-12-15, kept in §5 as the record. | Decided; Claude's recommended changes are OD-59 |
+| D-139 | 2026-12-21 | Record a finding about the pilot. On small training sets the per-patch `τ²` behind LR3's and M5.1's penalties falls to its floor in some tables: 13 of 25 at 500k games, one at 5M, none at the full 8.0M. Add `scripts/q1_4/m5_replan.py`, which reproduces it and the replan's other numbers and fits nothing. | It changes how the pilot reads: 43% of M5.2F's gain over LR3 lies in those tables, where M5.2F has no shared structure. The pilot's report keeps its numbers and gains a dated note. The alternative was to leave the reading as it was. | Done (analysis of stored fits; for your review) |
+
 ---
 
 ## 13. Open decisions
 
-These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, D-013 resolved OD-1, D-023 resolved OD-2, D-035 resolved OD-8, D-039 to D-044 resolved OD-10, D-046 to D-049 resolved OD-11 to OD-14, D-058 resolved OD-16, D-059 resolved OD-15, and D-063 to D-068 resolved OD-17 to OD-22, except that D-067 deferred OD-21, which returned as OD-24. D-070 to D-074 resolved OD-23 to OD-27: D-071 approves CUDA in principle, with its timing in OD-35, and D-072 resolves OD-25 provisionally, until the stage 1.5 test plan. OD-29 to OD-37 were the decisions of the M5 brief ([`research/Q1.4_M5.md`](research/Q1.4_M5.md), Decisions for you). D-078 to D-087 recorded your answers: D-079, D-082, D-084 and D-087 resolved OD-29, OD-32, OD-34 and OD-37, D-086 resolved OD-36 in principle, and OD-28, OD-30, OD-31, OD-33 and OD-35 stay open. At checkpoint B's review, D-090 to D-097 resolved OD-30, OD-38 and OD-39, narrowed OD-31 to the final choice between the hybrids, and narrowed OD-35 to the approval of C2. OD-40 to OD-42 were checkpoint C1's. At C1's review, D-101 to D-106 resolved OD-35 and OD-40 to OD-42, and OD-33 stays open until C2's results. OD-43 to OD-47 were checkpoint C2's. At C2's review D-116 to D-118 resolved OD-44, OD-45 (direction) and OD-47, and C2.1 proposed D-119 and D-120 for OD-43 and OD-46, which OD-48 asks you to confirm. OD-48 to OD-51 were checkpoint C2.1's. At its review D-126 to D-130 resolved OD-33, OD-48, OD-49 and OD-50, and OD-51 in part. OD-52 and OD-53 are checkpoint D1's. D-133 resolved OD-52 for the pilot and the held-back items of OD-53. OD-54 is the pilot's.
+These need the user's review. Each is listed here until it becomes a decision-log entry. IDs are not reused. D-006 resolved OD-3 and withdrew OD-5. D-012 resolved OD-6, D-013 resolved OD-1, D-023 resolved OD-2, D-035 resolved OD-8, D-039 to D-044 resolved OD-10, D-046 to D-049 resolved OD-11 to OD-14, D-058 resolved OD-16, D-059 resolved OD-15, and D-063 to D-068 resolved OD-17 to OD-22, except that D-067 deferred OD-21, which returned as OD-24. D-070 to D-074 resolved OD-23 to OD-27: D-071 approves CUDA in principle, with its timing in OD-35, and D-072 resolves OD-25 provisionally, until the stage 1.5 test plan. OD-29 to OD-37 were the decisions of the M5 brief ([`research/Q1.4_M5.md`](research/Q1.4_M5.md), Decisions for you). D-078 to D-087 recorded your answers: D-079, D-082, D-084 and D-087 resolved OD-29, OD-32, OD-34 and OD-37, D-086 resolved OD-36 in principle, and OD-28, OD-30, OD-31, OD-33 and OD-35 stay open. At checkpoint B's review, D-090 to D-097 resolved OD-30, OD-38 and OD-39, narrowed OD-31 to the final choice between the hybrids, and narrowed OD-35 to the approval of C2. OD-40 to OD-42 were checkpoint C1's. At C1's review, D-101 to D-106 resolved OD-35 and OD-40 to OD-42, and OD-33 stays open until C2's results. OD-43 to OD-47 were checkpoint C2's. At C2's review D-116 to D-118 resolved OD-44, OD-45 (direction) and OD-47, and C2.1 proposed D-119 and D-120 for OD-43 and OD-46, which OD-48 asks you to confirm. OD-48 to OD-51 were checkpoint C2.1's. At its review D-126 to D-130 resolved OD-33, OD-48, OD-49 and OD-50, and OD-51 in part. OD-52 and OD-53 were checkpoint D1's. D-133 resolved OD-52 for the pilot and the held-back items of OD-53. OD-54 is the pilot's. On 2026-12-21, D-137 closed OD-31, OD-53 and OD-54, D-138 resolved OD-4, and OD-55 to OD-61 are new.
 
 | ID | Question | Claude's recommendation | Needed by |
 |---|---|---|---|
-| OD-4 | Build E0 before Q3? | Decide after Q2. Lean towards yes, because Q3 is the riskiest study and E0 shows which engine parts need personalization. | End of Q2 |
-| OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Q4 design |
-| OD-9 | What form does the deployed engine take (a local app, a web service, an in-client overlay), and where are model artifacts stored? | Decide in the Q4 design, or in E0 if it is built. The form decides the artifact store and the release workflow (§10, deployment and MLOps). | E0 or Q4 design |
-| OD-28 | Run the side-specific LR3 diagnostic, which tests whether the calibration intercept of about 0.015 comes from side-dependent pair effects? Deferred by D-073 and D-078. | Revisit after M5, before stage 1.5's test plan is frozen. About 1 h of compute and a short brief (Q1.4 R11). | After M5 |
-| OD-31 | M5.2's final estimator, the convex H-C or the factorized H-F. Both are kept (D-095). The residual penalty and the threshold grids are decided (D-093, D-094). | Decide at checkpoint D from the fitted families, as you asked. | Checkpoint D |
-| OD-53 | Authorize D2 and D3: remove `"draft"` from `plans/d.json` and run the queue, with D-132's choices as accepted for the pilot? | Yes, after deciding OD-54. Revised D2 estimate: about 15.2 h on the GPU (realistic) if M5.1's early-stop probe passes at full scale, 17.8 h if it fails as at 500k. Close the browser first: each experiment's start needs 5,000 MB available after torch loads, about 5,600 MB before (Q1.4_M5 P.9). | Next |
-| OD-54 | Amend H-C's tuning for D2: D-069's edge rule on `κ_R` (replacing D-132 item 2's flag) and a `κ_S` × 1/4 and × 4 refinement as M5.1 has? | Yes, both. At the pilot H-C's `κ_R` ended at the edge of {1/2, 1, 2}, its `κ_S` is the only strength penalty no family tunes (LR3 selects 8 and M5.1 selects 4 at 500k), and its calibration slope is 0.83 against 0.92 for the others. Without them H1.8 compares a tuned LR3 with a partly tuned H-C. Cost: about 0.6 h, plus 0.55 h to repeat the pilot, because `m5_d.py` changes. The alternative is the frozen §7.3 protocol, with the asymmetry reported (Q1.4_M5 P.11). | Before D2 |
+| OD-7 | Where does a player profile for personalization come from? | From the player's history in the dataset when they appear in it, otherwise from a profile the user enters by hand (champions and approximate games played). Never from an API lookup. | Phase 4. Phase 2 needs only a typed-in champion list (OD-59). |
+| OD-9 | What form does the deployed engine take (a local app, a web service, an in-client overlay), and where are model artifacts stored? | Decide in the Q4 design, or in E0 if it is built. The form decides the artifact store and the release workflow (§10, deployment and MLOps). | Phase 6. The prototype is a local app (OD-60). |
+| OD-28 | Run the side-specific LR3 diagnostic, which tests whether the calibration intercept of about 0.015 comes from side-dependent pair effects? Deferred by D-073, D-078 and D-137. | Leave it deferred. The intercept is worth about 0.4 points of win probability. | Not scheduled |
+| OD-55 | Run plan B of the targeted hybrid study? | Yes. About 5.3 h of GPU time (realistic), after 1 to 2 h of implementation. Plan A (2.4 h) is the fallback ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md) §4). | Next |
+| OD-56 | Fit M5.2F with the convex solver? | Yes. It is the same model when the rank cap does not bind, took a quarter of the passes in the one comparison we have, and removes the rank search and seeds. The run's first gate checks it (M5T §3.1). | Before the run |
+| OD-57 | Adopt the rule for choosing between M5.2F and LR3? | Yes, with a tolerance of 0.1 × 10⁻³ nats (M5T §5.1). | Before the first full-scale result |
+| OD-58 | Split the test fold by a keyed hash, use half for product acceptance and keep half unread? | Yes. The dataset never grows, so a spent test fold cannot be replaced. The cost is about 1.4 times wider intervals for every hypothesis judged later (M5T §5.2). | Before the frozen evaluation |
+| OD-59 | Accept the five changes to the phase sequence, first of all starting the engine on LR3 now? | Yes (§5). | Before Phase 2 |
+| OD-60 | Accept the engine architecture: a Python engine in `src/engine/`, one local page in `app/`, and partial drafts scored on visible picks first? | Yes ([`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md)). | Before Phase 2 |
+| OD-61 | Which `τ²` estimator should fits below about 5M games use, now that the per-patch one is known to hit its floor? | Decide in the full stage 1.5 brief. Lean towards the pooled estimator for every family, with the per-patch result reported beside it. No product decision needs it. | Before stage 1.5's scaling |

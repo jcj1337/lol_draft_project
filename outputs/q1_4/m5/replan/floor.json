@@ -1,0 +1,192 @@
+{
+ "sizes": [
+  {
+   "games": 100000,
+   "per_patch_at_floor": 20,
+   "pooled_at_floor": 12
+  },
+  {
+   "games": 250000,
+   "per_patch_at_floor": 15,
+   "pooled_at_floor": 5
+  },
+  {
+   "games": 500000,
+   "per_patch_at_floor": 13,
+   "pooled_at_floor": 3
+  },
+  {
+   "games": 1000000,
+   "per_patch_at_floor": 7,
+   "pooled_at_floor": 2
+  },
+  {
+   "games": 2000000,
+   "per_patch_at_floor": 2,
+   "pooled_at_floor": 0
+  },
+  {
+   "games": 5000000,
+   "per_patch_at_floor": 1,
+   "pooled_at_floor": 0
+  },
+  {
+   "games": 8013207,
+   "per_patch_at_floor": 0,
+   "pooled_at_floor": 0
+  }
+ ],
+ "halves": {
+  "A": {
+   "games": 4006991,
+   "at_floor": []
+  },
+  "B": {
+   "games": 4006216,
+   "at_floor": [
+    "top with support"
+   ]
+  }
+ },
+ "full_fold": [
+  {
+   "group": "top lane",
+   "lr3_ridge": 69.48252291675703,
+   "pooled_eb": 131.30786219727116
+  },
+  {
+   "group": "jungle lane",
+   "lr3_ridge": 186.68973023445758,
+   "pooled_eb": 342.08564865087834
+  },
+  {
+   "group": "mid lane",
+   "lr3_ridge": 86.7597101739256,
+   "pooled_eb": 166.7790822816514
+  },
+  {
+   "group": "adc lane",
+   "lr3_ridge": 234.29306924030408,
+   "pooled_eb": 439.36901271135116
+  },
+  {
+   "group": "support lane",
+   "lr3_ridge": 178.03708293444132,
+   "pooled_eb": 344.79000531159323
+  },
+  {
+   "group": "top vs enemy jungle",
+   "lr3_ridge": 414.92045522333524,
+   "pooled_eb": 796.7231847550274
+  },
+  {
+   "group": "top vs enemy mid",
+   "lr3_ridge": 597.2247152841219,
+   "pooled_eb": 951.3438144411053
+  },
+  {
+   "group": "top vs enemy adc",
+   "lr3_ridge": 751.159333929553,
+   "pooled_eb": 1251.3850114455508
+  },
+  {
+   "group": "top vs enemy support",
+   "lr3_ridge": 1121.256457360377,
+   "pooled_eb": 1749.862787571495
+  },
+  {
+   "group": "jungle vs enemy mid",
+   "lr3_ridge": 306.8508090324902,
+   "pooled_eb": 546.9454567756355
+  },
+  {
+   "group": "jungle vs enemy adc",
+   "lr3_ridge": 463.0638440848153,
+   "pooled_eb": 856.6211264419791
+  },
+  {
+   "group": "jungle vs enemy support",
+   "lr3_ridge": 326.1915755119507,
+   "pooled_eb": 632.6207045613922
+  },
+  {
+   "group": "mid vs enemy adc",
+   "lr3_ridge": 607.4067132759549,
+   "pooled_eb": 993.4542317538417
+  },
+  {
+   "group": "mid vs enemy support",
+   "lr3_ridge": 550.1423905466935,
+   "pooled_eb": 916.9091809934944
+  },
+  {
+   "group": "adc vs enemy support",
+   "lr3_ridge": 208.16215063447393,
+   "pooled_eb": 385.9236739100135
+  },
+  {
+   "group": "top with jungle",
+   "lr3_ridge": 819.7636464111314,
+   "pooled_eb": 1486.9946277956174
+  },
+  {
+   "group": "top with mid",
+   "lr3_ridge": 1031.027677035002,
+   "pooled_eb": 2108.784876906451
+  },
+  {
+   "group": "top with adc",
+   "lr3_ridge": 3086.5455708235086,
+   "pooled_eb": 3371.1386797904506
+  },
+  {
+   "group": "top with support",
+   "lr3_ridge": 3087.348720941877,
+   "pooled_eb": 2719.412163113016
+  },
+  {
+   "group": "jungle with mid",
+   "lr3_ridge": 430.288472259783,
+   "pooled_eb": 826.0441747821832
+  },
+  {
+   "group": "jungle with adc",
+   "lr3_ridge": 816.6777430176849,
+   "pooled_eb": 1466.3955760620436
+  },
+  {
+   "group": "jungle with support",
+   "lr3_ridge": 866.3662054303882,
+   "pooled_eb": 1582.6270793948236
+  },
+  {
+   "group": "mid with adc",
+   "lr3_ridge": 772.8335684077359,
+   "pooled_eb": 1232.0450819898497
+  },
+  {
+   "group": "mid with support",
+   "lr3_ridge": 1470.5308691176604,
+   "pooled_eb": 2009.9829083565162
+  },
+  {
+   "group": "adc with support",
+   "lr3_ridge": 188.67184637213694,
+   "pooled_eb": 368.0981689160126
+  }
+ ],
+ "ratio": {
+  "median": 1.8267414743037163,
+  "min": 0.8808244253935097,
+  "max": 2.0453232477432906
+ },
+ "run": {
+  "seconds": 37.3,
+  "threads": 1,
+  "memory": {
+   "peak_working_set_mb": 910,
+   "peak_private_mb": 730
+  },
+  "at": "2026-12-21T00:58:19"
+ }
+}

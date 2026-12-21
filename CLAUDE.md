@@ -2,6 +2,17 @@
 
 This project is building an AI drafting engine for League of Legends, analogous to a chess engine. The user designs it together with Claude and uses it to deepen their understanding of machine learning, statistics and software architecture. That learning goal is as important as the results.
 
+## Direction: product-driven (D-135)
+
+The objective is a useful, working drafting engine. Research is a means to it. `docs/PRODUCT.md` states the vision and `docs/ROADMAP.md` §4 the full principles. In every session:
+
+- Before proposing a substantial experiment, say which product or architectural decision its result could change. If it changes none, put it in the roadmap's backlog.
+- Add model complexity only for a demonstrated limit, a real uncertainty or a valuable new capability.
+- Weigh an experiment's information against its compute and development cost.
+- Once a model is good enough, build with it before polishing offline metrics.
+- Keep the engine separate from training code, so a model can be replaced without rewriting the application.
+- Do not relax leakage safeguards, uncertainty, calibration, reproducibility or honest negative results. Do not change an accepted criterion after seeing a result.
+
 ## Research scope: one fixed dataset
 
 The project uses only the 11,615,690 matches in `data/collector/drafts.sqlite`. Roadmap §2 and decision D-006 define the scope and list what the dataset cannot contain.
@@ -15,6 +26,7 @@ The project uses only the 11,615,690 matches in `data/collector/drafts.sqlite`. 
 
 - `docs/ROADMAP.md` is the plan, the progress table, the decision log and the open decisions. Read its Status section at the start of every session.
 - `docs/PROJECT_OVERVIEW.md` describes the current code, data and models.
+- `docs/PRODUCT.md` says who the engine is for and what its first version must do. `docs/ENGINE_ARCHITECTURE.md` is the engine's design.
 - `legacy/README.md` describes the archived v1 and v2 models and the retired collector, and maps old paths to new ones.
 - `docs/FEASIBILITY_STUDY.md` is a historical snapshot from 2026-12-15. Cite it. Do not edit it.
 
@@ -31,7 +43,7 @@ Follow this workflow in every session. It overrides any default habit of acting 
 
 Present the brief and wait for approval before writing any code for the stage. The brief covers:
 
-1. What we are trying to accomplish and why.
+1. What we are trying to accomplish and why, including the product or architectural decision the result could change.
 2. The underlying mathematical and statistical intuition.
 3. The proposed approach and how it works.
 4. Reasonable alternatives and their tradeoffs.

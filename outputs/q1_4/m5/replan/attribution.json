@@ -1,0 +1,240 @@
+{
+ "differences": {
+  "M5.2F - LR3": {
+   "value": 0.0003069442241626063,
+   "se": 2.350817079138594e-05,
+   "low": 0.00026086820941148987,
+   "high": 0.00035302023891372274
+  },
+  "M5.2F - M5.1": {
+   "value": 0.0003592640779713272,
+   "se": 2.430048779910626e-05,
+   "low": 0.0003116351218850789,
+   "high": 0.00040689303405757547
+  },
+  "LR3 with M5.2F's tables where LR3's penalty is at the floor - LR3": {
+   "value": 0.00013295152391379925,
+   "se": 1.1302561296211605e-05,
+   "low": 0.0001107985037732245,
+   "high": 0.000155104544054374
+  },
+  "LR3 with M5.2F's tables in the other groups - LR3": {
+   "value": 0.00020532062025582995,
+   "se": 1.731569764515631e-05,
+   "low": 0.00017138185287132358,
+   "high": 0.00023925938764033633
+  },
+  "LR3 with M5.2F's tables where M5.2F's L is zero - LR3": {
+   "value": 0.00012560911337331938,
+   "se": 1.1469405975278922e-05,
+   "low": 0.00010312907766177269,
+   "high": 0.00014808914908486607
+  },
+  "LR3 with M5.2F's tables where M5.2F's L is not zero - LR3": {
+   "value": 0.00021271152353267677,
+   "se": 1.720531991852764e-05,
+   "low": 0.0001789890964923626,
+   "high": 0.00024643395057299093
+  },
+  "M5.1 with M5.2F's tables where M5.1's penalty is at the floor - M5.1": {
+   "value": 0.00015748997495098073,
+   "se": 1.2090210353440444e-05,
+   "low": 0.00013379316265823746,
+   "high": 0.000181186787243724
+  }
+ },
+ "groups": [
+  {
+   "group": "top lane",
+   "lr3_ridge": 95.31063036176123,
+   "m52f_mu": 250.74328036789822,
+   "at_floor": false,
+   "m52f_rank": 10
+  },
+  {
+   "group": "jungle lane",
+   "lr3_ridge": 158.09837032379633,
+   "m52f_mu": 353.6844794508364,
+   "at_floor": false,
+   "m52f_rank": 4
+  },
+  {
+   "group": "mid lane",
+   "lr3_ridge": 151.99810393746816,
+   "m52f_mu": 278.1540242773335,
+   "at_floor": false,
+   "m52f_rank": 4
+  },
+  {
+   "group": "adc lane",
+   "lr3_ridge": 199.27112790631168,
+   "m52f_mu": 507.910015767758,
+   "at_floor": false,
+   "m52f_rank": 2
+  },
+  {
+   "group": "support lane",
+   "lr3_ridge": 295.9398400687884,
+   "m52f_mu": 666.3478812411521,
+   "at_floor": false,
+   "m52f_rank": 2
+  },
+  {
+   "group": "top vs enemy jungle",
+   "lr3_ridge": 445.90860877193535,
+   "m52f_mu": 2839.094001598359,
+   "at_floor": false,
+   "m52f_rank": 5
+  },
+  {
+   "group": "top vs enemy mid",
+   "lr3_ridge": 2188.7995000584538,
+   "m52f_mu": 2714.6857220286256,
+   "at_floor": false,
+   "m52f_rank": 0
+  },
+  {
+   "group": "top vs enemy adc",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 38525.7663856855,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "top vs enemy support",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 1553.3782237786545,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "jungle vs enemy mid",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 909.2053116483427,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "jungle vs enemy adc",
+   "lr3_ridge": 1546.9764556553685,
+   "m52f_mu": 1359.7513220495791,
+   "at_floor": false,
+   "m52f_rank": 0
+  },
+  {
+   "group": "jungle vs enemy support",
+   "lr3_ridge": 1143.1595428804173,
+   "m52f_mu": 1488.7412553128565,
+   "at_floor": false,
+   "m52f_rank": 0
+  },
+  {
+   "group": "mid vs enemy adc",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 4430.310224004738,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "mid vs enemy support",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 4587.4402746589585,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "adc vs enemy support",
+   "lr3_ridge": 417.6078930547358,
+   "m52f_mu": 496.7091540814067,
+   "at_floor": false,
+   "m52f_rank": 3
+  },
+  {
+   "group": "top with jungle",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 3790.396600367844,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "top with mid",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 12168.02604527494,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "top with adc",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 62500.0,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "top with support",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 62500.0,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "jungle with mid",
+   "lr3_ridge": 708.1284180663473,
+   "m52f_mu": 625.5977945965233,
+   "at_floor": false,
+   "m52f_rank": 0
+  },
+  {
+   "group": "jungle with adc",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 1960.3277494551005,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "jungle with support",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 62500.0,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "mid with adc",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 5822.855555266181,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "mid with support",
+   "lr3_ridge": 31250.0,
+   "m52f_mu": 1681.1747195204875,
+   "at_floor": true,
+   "m52f_rank": 0
+  },
+  {
+   "group": "adc with support",
+   "lr3_ridge": 343.4753647037174,
+   "m52f_mu": 559.7178131854142,
+   "at_floor": false,
+   "m52f_rank": 4
+  }
+ ],
+ "at_floor": 13,
+ "zero_L": 17,
+ "zero_L_at_floor": 13,
+ "validation": {
+  "LR3": 0.6878530234837068,
+  "M5.1": 0.6879053433375154,
+  "M5.2F": 0.6875460792595441
+ },
+ "run": {
+  "seconds": 11.7,
+  "threads": 1,
+  "memory": {
+   "peak_working_set_mb": 909,
+   "peak_private_mb": 682
+  },
+  "at": "2026-12-21T00:40:10"
+ }
+}

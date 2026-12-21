@@ -1,0 +1,660 @@
+{
+ "views": {
+  "top lane, given top": {
+   "strength_met": {
+    "rms": 0.0024449504219922376,
+    "largest": 0.01326988151299433
+   },
+   "pair_met": {
+    "rms": 3.587282947992313e-17,
+    "largest": 2.341120304053334e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.009007143565669862,
+    "largest": 0.08970065411699901
+   }
+  },
+  "jungle lane, given jungle": {
+   "strength_met": {
+    "rms": 0.002420599735983902,
+    "largest": 0.008621303547905902
+   },
+   "pair_met": {
+    "rms": 1.818568579593313e-17,
+    "largest": 1.0171158305414968e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0025043575989894115,
+    "largest": 0.011107688785734577
+   }
+  },
+  "mid lane, given mid": {
+   "strength_met": {
+    "rms": 0.0022323179517527284,
+    "largest": 0.012695996514701931
+   },
+   "pair_met": {
+    "rms": 4.524468623713188e-17,
+    "largest": 1.864342385662378e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.009118894260589153,
+    "largest": 0.07980393168914854
+   }
+  },
+  "adc lane, given adc": {
+   "strength_met": {
+    "rms": 0.003015454549794115,
+    "largest": 0.00799944621681369
+   },
+   "pair_met": {
+    "rms": 2.5713728264698145e-17,
+    "largest": 1.179535309117176e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0020201216714843422,
+    "largest": 0.006941782460911895
+   }
+  },
+  "support lane, given support": {
+   "strength_met": {
+    "rms": 0.004415563957399187,
+    "largest": 0.017896006532103815
+   },
+   "pair_met": {
+    "rms": 4.1391333333507986e-17,
+    "largest": 1.1806841138360166e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0035551191831215394,
+    "largest": 0.01773144956505004
+   }
+  },
+  "top vs enemy jungle, given top": {
+   "strength_met": {
+    "rms": 0.0019095908648998523,
+    "largest": 0.006802409586882369
+   },
+   "pair_met": {
+    "rms": 9.711495687550387e-18,
+    "largest": 6.450683030050842e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0012343546220586969,
+    "largest": 0.0047052952041192475
+   }
+  },
+  "top vs enemy jungle, given jungle": {
+   "strength_met": {
+    "rms": 0.0017643917851015523,
+    "largest": 0.004281071645213946
+   },
+   "pair_met": {
+    "rms": 1.0503779132983184e-17,
+    "largest": 4.701195477000509e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.001351752608330558,
+    "largest": 0.009603883207903733
+   }
+  },
+  "top vs enemy mid, given top": {
+   "strength_met": {
+    "rms": 0.0009487789131477944,
+    "largest": 0.006441079575916849
+   },
+   "pair_met": {
+    "rms": 1.0648620867991177e-17,
+    "largest": 6.5750104683277e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0010473645079113955,
+    "largest": 0.0038883455028810633
+   }
+  },
+  "top vs enemy mid, given mid": {
+   "strength_met": {
+    "rms": 0.0012401395788933203,
+    "largest": 0.004693937966505115
+   },
+   "pair_met": {
+    "rms": 1.4406828602850497e-17,
+    "largest": 1.0905300145023828e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.001057376626068422,
+    "largest": 0.00903827709035126
+   }
+  },
+  "top vs enemy adc, given top": {
+   "strength_met": {
+    "rms": 0.001593213230813663,
+    "largest": 0.00573348800835505
+   },
+   "pair_met": {
+    "rms": 1.381722784491672e-17,
+    "largest": 8.87245568051473e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.000360811428995855,
+    "largest": 0.001502485175185959
+   }
+  },
+  "top vs enemy adc, given adc": {
+   "strength_met": {
+    "rms": 0.0012977209492108317,
+    "largest": 0.004121765973418593
+   },
+   "pair_met": {
+    "rms": 8.378895805113722e-18,
+    "largest": 5.3971762016930907e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.00036852225920215115,
+    "largest": 0.0021155099547167625
+   }
+  },
+  "top vs enemy support, given top": {
+   "strength_met": {
+    "rms": 0.0023956129567624536,
+    "largest": 0.012819965663222481
+   },
+   "pair_met": {
+    "rms": 5.710005126419322e-18,
+    "largest": 2.5921216287167478e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0004411141680738894,
+    "largest": 0.002907750589111349
+   }
+  },
+  "top vs enemy support, given support": {
+   "strength_met": {
+    "rms": 0.0013868115642410724,
+    "largest": 0.005761608623325936
+   },
+   "pair_met": {
+    "rms": 5.268920768466418e-18,
+    "largest": 3.499866351079822e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0002768887322802564,
+    "largest": 0.0021492005240032093
+   }
+  },
+  "jungle vs enemy mid, given jungle": {
+   "strength_met": {
+    "rms": 0.0008288314941042258,
+    "largest": 0.0031170902353810843
+   },
+   "pair_met": {
+    "rms": 1.2649367537753001e-17,
+    "largest": 6.633815745445124e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.001049408321875524,
+    "largest": 0.0050833114824453554
+   }
+  },
+  "jungle vs enemy mid, given mid": {
+   "strength_met": {
+    "rms": 0.0014462508811461728,
+    "largest": 0.0056666530653847165
+   },
+   "pair_met": {
+    "rms": 1.262465201671586e-17,
+    "largest": 1.3958439538367045e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0007953273370145601,
+    "largest": 0.0031067297128976445
+   }
+  },
+  "jungle vs enemy adc, given jungle": {
+   "strength_met": {
+    "rms": 0.0019831106076632775,
+    "largest": 0.004458519322994273
+   },
+   "pair_met": {
+    "rms": 1.6517914825324336e-17,
+    "largest": 6.045856930340855e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0006782469903058686,
+    "largest": 0.0018819323848022474
+   }
+  },
+  "jungle vs enemy adc, given adc": {
+   "strength_met": {
+    "rms": 0.0014910255642478563,
+    "largest": 0.005344203922182815
+   },
+   "pair_met": {
+    "rms": 1.316196875169002e-17,
+    "largest": 8.053059414819542e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0007392612556917785,
+    "largest": 0.0023830734865683176
+   }
+  },
+  "jungle vs enemy support, given jungle": {
+   "strength_met": {
+    "rms": 0.002842343650546742,
+    "largest": 0.007694765764395996
+   },
+   "pair_met": {
+    "rms": 1.3046577214511915e-17,
+    "largest": 9.544788446264092e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.00120988021227929,
+    "largest": 0.004366455781771242
+   }
+  },
+  "jungle vs enemy support, given support": {
+   "strength_met": {
+    "rms": 0.0016381098313267488,
+    "largest": 0.007055873731018224
+   },
+   "pair_met": {
+    "rms": 1.2578395232491997e-17,
+    "largest": 5.212047969778477e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.000912388839114933,
+    "largest": 0.005494146287877048
+   }
+  },
+  "mid vs enemy adc, given mid": {
+   "strength_met": {
+    "rms": 0.001510090893195312,
+    "largest": 0.007627370850234859
+   },
+   "pair_met": {
+    "rms": 1.393754004883319e-17,
+    "largest": 1.0524138036557141e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0006116299701861592,
+    "largest": 0.003699689915131344
+   }
+  },
+  "mid vs enemy adc, given adc": {
+   "strength_met": {
+    "rms": 0.0006105896472087479,
+    "largest": 0.005409670050249155
+   },
+   "pair_met": {
+    "rms": 1.161133463016618e-17,
+    "largest": 1.002577493792184e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0006240340534341062,
+    "largest": 0.003648945313873876
+   }
+  },
+  "mid vs enemy support, given mid": {
+   "strength_met": {
+    "rms": 0.002170956183314805,
+    "largest": 0.010030573661472697
+   },
+   "pair_met": {
+    "rms": 9.282399173280333e-18,
+    "largest": 5.632065621205047e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0008969885920038002,
+    "largest": 0.0033828638952173675
+   }
+  },
+  "mid vs enemy support, given support": {
+   "strength_met": {
+    "rms": 0.0008620842380465815,
+    "largest": 0.004623344384268339
+   },
+   "pair_met": {
+    "rms": 7.225674764997341e-18,
+    "largest": 3.7740175257610063e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0006098670094542351,
+    "largest": 0.0035786256172365112
+   }
+  },
+  "adc vs enemy support, given adc": {
+   "strength_met": {
+    "rms": 0.0023708429313297518,
+    "largest": 0.008882350744184371
+   },
+   "pair_met": {
+    "rms": 2.7524190910901193e-17,
+    "largest": 1.4275313730947471e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0024431566209180268,
+    "largest": 0.011798339759909075
+   }
+  },
+  "adc vs enemy support, given support": {
+   "strength_met": {
+    "rms": 0.0022094215295663383,
+    "largest": 0.0079439959652972
+   },
+   "pair_met": {
+    "rms": 7.062479878081344e-17,
+    "largest": 5.455709645033771e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.001516228954126878,
+    "largest": 0.00796266612811334
+   }
+  },
+  "top with jungle, given top": {
+   "strength_met": {
+    "rms": 0.0021463320576956685,
+    "largest": 0.008571383593174562
+   },
+   "pair_met": {
+    "rms": 9.005471197598368e-18,
+    "largest": 6.645501296639344e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0013906555568303754,
+    "largest": 0.0036109122550836933
+   }
+  },
+  "top with jungle, given jungle": {
+   "strength_met": {
+    "rms": 0.0018839869484305217,
+    "largest": 0.005050410822797486
+   },
+   "pair_met": {
+    "rms": 6.1291478746819245e-18,
+    "largest": 2.7244021146985357e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0013764047892893413,
+    "largest": 0.004947284977677478
+   }
+  },
+  "top with mid, given top": {
+   "strength_met": {
+    "rms": 0.0031706080224428415,
+    "largest": 0.011684251461060259
+   },
+   "pair_met": {
+    "rms": 5.17104003160411e-18,
+    "largest": 2.926801343329445e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0022637089202145497,
+    "largest": 0.008084438821301049
+   }
+  },
+  "top with mid, given mid": {
+   "strength_met": {
+    "rms": 0.0021312285136764575,
+    "largest": 0.005492583496937556
+   },
+   "pair_met": {
+    "rms": 4.859795428658798e-18,
+    "largest": 2.6383811105310172e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0024771823723568785,
+    "largest": 0.007871096283479304
+   }
+  },
+  "top with adc, given top": {
+   "strength_met": {
+    "rms": 0.0018220607301576669,
+    "largest": 0.007146348299421643
+   },
+   "pair_met": {
+    "rms": 5.6745632482524655e-18,
+    "largest": 4.2908466859081196e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0002956356753821736,
+    "largest": 0.0007287427696469759
+   }
+  },
+  "top with adc, given adc": {
+   "strength_met": {
+    "rms": 0.001558088161587731,
+    "largest": 0.008709084408830933
+   },
+   "pair_met": {
+    "rms": 4.3062800464082615e-18,
+    "largest": 2.930394751934217e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0003093725131731731,
+    "largest": 0.0013176768196032282
+   }
+  },
+  "top with support, given top": {
+   "strength_met": {
+    "rms": 0.0024858222249925094,
+    "largest": 0.012598037088218014
+   },
+   "pair_met": {
+    "rms": 3.504304053250579e-18,
+    "largest": 3.240521480022712e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.00027251557972878877,
+    "largest": 0.000976597607230849
+   }
+  },
+  "top with support, given support": {
+   "strength_met": {
+    "rms": 0.0016763160763288514,
+    "largest": 0.0053462674701191685
+   },
+   "pair_met": {
+    "rms": 2.567658226685716e-18,
+    "largest": 2.4269825910396765e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0002526130533934499,
+    "largest": 0.0009487074101174908
+   }
+  },
+  "jungle with mid, given jungle": {
+   "strength_met": {
+    "rms": 0.0037573251689462543,
+    "largest": 0.009907444786603303
+   },
+   "pair_met": {
+    "rms": 1.3511408328376388e-17,
+    "largest": 5.992309568422194e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.005168449818075884,
+    "largest": 0.014789683102462692
+   }
+  },
+  "jungle with mid, given mid": {
+   "strength_met": {
+    "rms": 0.004549554933376967,
+    "largest": 0.010733192110613469
+   },
+   "pair_met": {
+    "rms": 1.3385792719632636e-17,
+    "largest": 4.7342599246425037e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.005966545652622422,
+    "largest": 0.015463670780276221
+   }
+  },
+  "jungle with adc, given jungle": {
+   "strength_met": {
+    "rms": 0.0022877552997403227,
+    "largest": 0.005698877451465597
+   },
+   "pair_met": {
+    "rms": 3.1841412816115234e-17,
+    "largest": 1.4088937800834066e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0009299947511996486,
+    "largest": 0.002318456402638185
+   }
+  },
+  "jungle with adc, given adc": {
+   "strength_met": {
+    "rms": 0.001801524871651199,
+    "largest": 0.008821452835236925
+   },
+   "pair_met": {
+    "rms": 2.918468180428133e-17,
+    "largest": 1.399068462344211e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.001285768670908769,
+    "largest": 0.006655102545986748
+   }
+  },
+  "jungle with support, given jungle": {
+   "strength_met": {
+    "rms": 0.0029084369659569055,
+    "largest": 0.00871671792105518
+   },
+   "pair_met": {
+    "rms": 5.913603299771949e-18,
+    "largest": 2.4520598908774665e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0012923260403886446,
+    "largest": 0.0062551233681980446
+   }
+  },
+  "jungle with support, given support": {
+   "strength_met": {
+    "rms": 0.0018773768936330782,
+    "largest": 0.007594949151268298
+   },
+   "pair_met": {
+    "rms": 6.1762403231338565e-18,
+    "largest": 3.752866562113205e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0009218159356366205,
+    "largest": 0.002563271806213972
+   }
+  },
+  "mid with adc, given mid": {
+   "strength_met": {
+    "rms": 0.004349185729204723,
+    "largest": 0.024267698467751873
+   },
+   "pair_met": {
+    "rms": 3.4560795974796875e-17,
+    "largest": 1.8869430920088435e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.001996865332553879,
+    "largest": 0.005346344756149768
+   }
+  },
+  "mid with adc, given adc": {
+   "strength_met": {
+    "rms": 0.004490598338260383,
+    "largest": 0.020219797672290908
+   },
+   "pair_met": {
+    "rms": 2.2029120718405472e-17,
+    "largest": 6.225701587575914e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.004179997614601268,
+    "largest": 0.022525538730855936
+   }
+  },
+  "mid with support, given mid": {
+   "strength_met": {
+    "rms": 0.0027364511630206777,
+    "largest": 0.013628031737310224
+   },
+   "pair_met": {
+    "rms": 5.80338687770729e-18,
+    "largest": 2.584005320559088e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0006821092740923726,
+    "largest": 0.0018321502890714086
+   }
+  },
+  "mid with support, given support": {
+   "strength_met": {
+    "rms": 0.0020127847827988775,
+    "largest": 0.0094833477133542
+   },
+   "pair_met": {
+    "rms": 5.621472700225925e-18,
+    "largest": 4.1337026105784304e-17
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.0006049199711900005,
+    "largest": 0.0025463904831579203
+   }
+  },
+  "adc with support, given adc": {
+   "strength_met": {
+    "rms": 0.008662403440473889,
+    "largest": 0.0328518871959039
+   },
+   "pair_met": {
+    "rms": 2.2926975142892896e-16,
+    "largest": 3.8460478253030035e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.018679448257028556,
+    "largest": 0.06448182752652762
+   }
+  },
+  "adc with support, given support": {
+   "strength_met": {
+    "rms": 0.008712891198641881,
+    "largest": 0.023923077925202867
+   },
+   "pair_met": {
+    "rms": 2.3005430093374944e-16,
+    "largest": 3.402949653671849e-16
+   },
+   "pair_by_pick_rate": {
+    "rms": 0.02447198900254519,
+    "largest": 0.09906061609961296
+   }
+  }
+ },
+ "summary": {
+  "strength_met": {
+   "rms_max": 0.008712891198641881,
+   "largest": 0.0328518871959039,
+   "where": "adc with support, given adc"
+  },
+  "pair_met": {
+   "rms_max": 2.3005430093374944e-16,
+   "largest": 5.455709645033771e-16,
+   "where": "adc vs enemy support, given support"
+  },
+  "pair_by_pick_rate": {
+   "rms_max": 0.02447198900254519,
+   "largest": 0.09906061609961296,
+   "where": "adc with support, given support"
+  }
+ },
+ "run": {
+  "seconds": 15.4,
+  "threads": 1,
+  "memory": {
+   "peak_working_set_mb": 910,
+   "peak_private_mb": 676
+  },
+  "at": "2026-12-21T00:58:43"
+ }
+}
