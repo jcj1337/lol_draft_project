@@ -137,9 +137,9 @@ def league(a: artifact.Artifact, code: dict, names: list[str]) -> dict:
     return {"duels": duels, "partners": partners, "lanes": lanes, "note": "strengths are unweighted means over the five patches"}
 
 
-def process_memory() -> dict:
-    """A fresh Python process that only loads the selected model, in MB."""
-    code = ("from src.engine import artifact, value; m = value.PairwiseModel(artifact.load_selected()); "
+def process_memory(folder: Path) -> dict:
+    """A fresh Python process that only loads the model in folder, in MB."""
+    code = (f"from src.engine import artifact, value; m = value.PairwiseModel(artifact.load({folder.as_posix()!r})); "
             "from scripts.q1_4.m5_guard import process_memory; import json; print(json.dumps(process_memory()))")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
     return json.loads(out)
@@ -151,9 +151,8 @@ def main() -> None:
     ap.add_argument("--skip-validation", action="store_true")
     args = ap.parse_args()
     folder = args.out / "m5" / "t"
-    a = artifact.load_selected()
-    if a.shared is None:
-        raise SystemExit(f"{a.manifest['version']} has no shared part to split")
+    exported = Path("outputs/models") / json.loads((folder / "t8_export.json").read_text(encoding="utf-8"))["stages"]["t_export"]["versions"]["M5.2F"]
+    a = artifact.load(exported)
     names = [c["name"] for c in a.manifest["champions"]]
     code = {nm: i for i, nm in enumerate(names)}
     layout = Layout(len(a.manifest["patches"]), len(names))
@@ -169,7 +168,7 @@ def main() -> None:
     if max(gap) > 1e-6:
         raise SystemExit(f"the rebuilt tables differ from the artifact by {gap}")
     out = {"version": a.manifest["version"], "fit": final, "rebuilt_against_artifact": {"shared": gap[0], "pairs": gap[1]},
-           "composition": composition(tables, halves, n, code), "league": league(a, code, names), "loaded_process_mb": process_memory(),
+           "composition": composition(tables, halves, n, code), "league": league(a, code, names), "loaded_process_mb": process_memory(exported),
            "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     if not args.skip_validation:
         out["validation"] = forecasts(args.out, layout, lowrank.theta(spec, phi), tables, cc, np.asarray(a.manifest["baseline"]["log_odds_by_server"]))
