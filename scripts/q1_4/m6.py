@@ -8,7 +8,9 @@ r"""M6, transformers on complete drafts (docs/research/Q1.4_M6.md). Checkpoint A
                 they do on unseen ones, and the composition probe.
     bench       GPU. Training throughput by batch and precision, scoring time, memory. Chooses the pilots' batch and precision.
     pilot       GPU. The fits of RUNS on nested subsamples of the training fold, in order, until the GPU budget is spent.
-    evaluate    CPU. Every pilot against the engine's model on the validation fold, and the rules of §6.
+    followup    GPU. Exploratory, designed after the pilots' results (§11): stronger decay and four epochs, with settings chosen on
+                training games that no fit reads.
+    evaluate    CPU. Every fit against the engine's model on the validation fold, and the rules of §6.
     latency     CPU. Scoring time for one slot's candidates and for all ten slots.
 
 Every stage reads training and validation games only. Stages other than report need --plan and --experiment (m5_guard's gate
@@ -31,6 +33,7 @@ from typing import NamedTuple
 import numpy as np
 
 from scripts.p0.build import peak_memory_mb
+from scripts.q1_3.benchmark import nll
 from scripts.q1_4 import logistic as q14
 from scripts.q1_4 import m5, m5_guard, m5_t_eval, m5_torch, m6_eval, m6_torch, tune
 from scripts.q1_4.m6_eval import IN_SAMPLE, RESIDUAL, SAMPLE_GAMES, STANDALONE, load_offsets, pick
@@ -40,8 +43,8 @@ from src.engine import artifact, value
 from src.transformer import Spec
 
 OUT = Path("outputs/q1_4/m6")
-STAGES = ("offsets", "bench", "pilot", "evaluate", "latency")
-GPU_STAGES = ("bench", "pilot")
+STAGES = ("offsets", "bench", "pilot", "followup", "evaluate", "latency")
+GPU_STAGES = ("bench", "pilot", "followup")
 GPU_BUDGET = 1800.0
 SMOKE_GAMES = 4_096
 BENCH_BATCHES, BENCH_BLOCKS, BENCH_GAMES = (2048, 4096, 8192, 16384), 5, 1 << 16
@@ -78,6 +81,9 @@ RUNS = {
     "R 1M, fp32": Run(RESIDUAL, "attention", 1_000_000, {"precision": "fp32"}),
 }
 BASE = Schedule(lr=1e-3, epochs=8, weight_decay=0.1)
+FOLLOWUP = {"S2": (STANDALONE, "attention", 4, True), "Q2": (STANDALONE, "pairs", 4, True), "R2": (RESIDUAL, "attention", 2, False)}
+FOLLOWUP_GRID = ((1e-3, 1.0), (3e-3, 1.0), (1e-3, 3.0), (3e-3, 3.0))
+FOLLOWUP_EPOCHS, DEVELOPMENT_GAMES = 4, 500_000
 
 
 def choose(speeds: dict[tuple[int, str], float]) -> dict:
@@ -181,11 +187,11 @@ class Fit(NamedTuple):
         return r if r and r["fingerprint"] == self.fingerprint else None
 
 
-def planned(out: Path, data: q14.Data, smoke: bool) -> list[Fit]:
+def planned(out: Path, data: q14.Data, smoke: bool, runs: dict[str, Run]) -> list[Fit]:
     offsets_sha = json.loads((out / "offsets.json").read_text(encoding="utf-8"))["offsets_sha256"]
     choice = json.loads((out / "bench.json").read_text(encoding="utf-8"))["choice"]
     fits = []
-    for name, run in RUNS.items():
+    for name, run in runs.items():
         spec, s = Spec(mixer=run.mixer), BASE._replace(**choice)._replace(**run.changes)
         s = s._replace(batch=256, epochs=2) if smoke else s
         rows = pick(data, SMOKE_GAMES if smoke else run.games)
@@ -193,33 +199,78 @@ def planned(out: Path, data: q14.Data, smoke: bool) -> list[Fit]:
     return fits
 
 
-def train_missing(out: Path, data: q14.Data, args, poll, log) -> str | None:
+def train_missing(out: Path, data: q14.Data, args, poll, log, runs: dict[str, Run], evaluations: int = 4) -> str | None:
     """Trains every planned fit that has no current record, in order. Returns why it stopped early, None if it did not: a spent GPU
     budget ends the stage with the fits it has, so they can still be evaluated."""
     offsets, tr, va = load_offsets(out), data.train, data.validation
     (out / "fits").mkdir(parents=True, exist_ok=True)
     scored = {k: m6_torch.games(va.champ, va.patch, offsets.validation["baseline" if k == STANDALONE else "engine"], va.y, "cuda") for k in (RESIDUAL, STANDALONE)}
-    sample = pick(data, SAMPLE_GAMES)
-    drafts = m6_torch.games(tr.champ[sample], tr.patch[sample], np.zeros(len(sample)), np.zeros(len(sample)), "cuda")
-    for fit in planned(out, data, args.smoke):
+    for fit in planned(out, data, args.smoke, runs):
         if fit.stored():
             continue
         g = m6_torch.games(tr.champ[fit.rows], tr.patch[fit.rows], offsets.train[fit.run.offset][fit.rows], tr.y[fit.rows], "cuda")
         target = scored[STANDALONE if fit.run.offset == STANDALONE else RESIDUAL]
         try:
-            params, history, info = m6_torch.fit(fit.spec, fit.schedule, g, target, "cuda", poll, fit.stem.with_suffix(".partial.pt"), fit.fingerprint)
+            params, history, info = m6_torch.fit(fit.spec, fit.schedule, g, target, "cuda", poll, fit.stem.with_suffix(".partial.pt"), fit.fingerprint, evaluations)
         except m6_torch.BudgetSpent as e:
             log(f"stopped at {fit.name}: {e}")
             return f"{e}, during {fit.name}"
         net, p = m6_torch.Network(fit.spec, "cuda"), m6_torch.tensors(params, "cuda", grad=False)
         np.savez(fit.stem.with_suffix(".npz"), **params)
         np.save(fit.stem.with_suffix(".f.npy"), m6_torch.predict(net, p, target))
-        np.save(fit.stem.with_suffix(".t.npy"), m6_torch.predict(net, p, drafts))
         r = {"fingerprint": fit.fingerprint, "slug": fit.stem.name, "run": fit.run._asdict(), "schedule": fit.schedule._asdict(), "train_games": len(fit.rows),
              "history": history, **info}
         fit.stem.with_suffix(".json").write_text(json.dumps(r, indent=1), encoding="utf-8")
         log(f"{fit.name}: validation gain {1e3 * history[-1]['validation_gain']:.3f}e-3, training gain {1e3 * history[-1]['train_gain']:.3f}e-3, {info['seconds']:.0f} s")
     return None
+
+
+def development(data: q14.Data, smoke: bool) -> np.ndarray:
+    """Training games just past the largest subsample in the nested order, which no pilot trains on."""
+    largest = SMOKE_GAMES if smoke else SAMPLE_GAMES
+    return np.setdiff1d(pick(data, largest + DEVELOPMENT_GAMES), pick(data, largest))
+
+
+def on_training_drafts(data: q14.Data, fit: Fit, rows: np.ndarray) -> np.ndarray:
+    """A stored fit's effect on these training drafts."""
+    p, zero = np.load(fit.stem.with_suffix(".npz")), np.zeros(len(rows))
+    g = m6_torch.games(data.train.champ[rows], data.train.patch[rows], zero, zero, "cuda")
+    return m6_torch.predict(m6_torch.Network(fit.spec, "cuda"), m6_torch.tensors({k: p[k] for k in p.files}, "cuda", grad=False), g)
+
+
+def save_projection_sample(data: q14.Data, fits: list[Fit]) -> None:
+    """The effects that m6_eval.beyond_pairs projects, for fits that do not have them yet."""
+    for fit in fits:
+        if fit.stored() and not fit.stem.with_suffix(".t.npy").exists():
+            np.save(fit.stem.with_suffix(".t.npy"), on_training_drafts(data, fit, pick(data, SAMPLE_GAMES)))
+
+
+def development_gain(out: Path, data: q14.Data, fit: Fit, rows: np.ndarray) -> float:
+    """The fit's log-loss gain over its fixed log-odds on the development games."""
+    offset, y = load_offsets(out).train[fit.run.offset][rows].astype(np.float64), data.train.y[rows]
+    return float((nll(offset, y) - nll(offset + on_training_drafts(data, fit, rows), y)).mean())
+
+
+def follow_up(out: Path, data: q14.Data, args, poll, log) -> tuple[dict[str, Run], dict, str | None]:
+    """(every run, development gains, why it stopped). For each family of FOLLOWUP: the first settings of FOLLOWUP_GRID on 2M games,
+    then, for the best on the development games, the 500,000 and 1M points of its curve."""
+    rows, runs, gains = development(data, args.smoke), {}, {}
+    for family, (offset, mixer, settings, curve) in FOLLOWUP.items():
+        grid = {f"{family} 2M, lr {lr:g}, decay {decay:g}": Run(offset, mixer, 2_000_000, {"lr": lr, "weight_decay": decay, "epochs": FOLLOWUP_EPOCHS})
+                for lr, decay in FOLLOWUP_GRID[:settings]}
+        runs |= grid
+        if stopped := train_missing(out, data, args, poll, log, grid, 1):
+            return runs, gains, stopped
+        for fit in planned(out, data, args.smoke, grid):
+            gains[fit.name] = development_gain(out, data, fit, rows)
+        best = max(grid, key=gains.get)
+        save_projection_sample(data, [f for f in planned(out, data, args.smoke, grid) if f.name == best])
+        log(f"{family}: {best}, development gain {1e3 * gains[best]:.3f}e-3")
+        rest = {f"{family} {label}": grid[best]._replace(games=n) for label, n in (("500k", 500_000), ("1M", 1_000_000)) if curve}
+        runs |= rest
+        if stopped := train_missing(out, data, args, poll, log, rest, 1):
+            return runs, gains, stopped
+    return runs, gains, None
 
 
 def stage_latency(out: Path, data: q14.Data, args) -> dict:
@@ -268,26 +319,36 @@ def gpu_stage(out: Path, data: q14.Data, args, watchdog: m5_guard.Watchdog, log)
     bench = json.loads((out / "bench.json").read_text(encoding="utf-8")) if (out / "bench.json").exists() else None
     if args.stage == "bench" and bench and bench["network_code"] == network_code():
         return {**bench, "hard": []}
+    if args.stage == "followup" and (out / "followup.json").exists():
+        old = json.loads((out / "followup.json").read_text(encoding="utf-8"))
+        runs = {n: Run(**x["run"]) for n, x in old["runs"].items()}
+        if not old["stopped"] and all(f.stored() for f in planned(out, data, args.smoke, runs)):
+            return {**old, "hard": []}
     meter, r, stopped = m6_torch.Meter(OUT / "gpu_budget.json", GPU_BUDGET, f"{args.stage}{' (smoke)' if args.smoke else ''}"), None, None
 
     def poll() -> None:
         watchdog.poll()
         meter.check()
-    if args.stage == "bench" or not all(f.stored() for f in planned(out, data, args.smoke)):
+    if args.stage != "pilot" or not all(f.stored() for f in planned(out, data, args.smoke, RUNS)):
         try:
             with meter:
                 m6_torch.setup("cuda")
                 if args.stage == "bench":
                     r = {**stage_bench(out, data, args, poll, log), "network_code": network_code(), "versions": m5_torch.versions()}
+                elif args.stage == "pilot":
+                    stopped = train_missing(out, data, args, poll, log, RUNS)
+                    save_projection_sample(data, planned(out, data, args.smoke, {n: RUNS[n] for n in ("R 2M", "R 2M, seed 2")}))
                 else:
-                    stopped = train_missing(out, data, args, poll, log)
+                    runs, gains, stopped = follow_up(out, data, args, poll, log)
+                    r = {"development_gains": gains, "runs": runs}
                 watchdog.check_now("at the end of the stage")
         except m6_torch.BudgetSpent as e:
-            if args.stage == "bench":
+            if args.stage != "pilot":
                 raise
             stopped = str(e)
-    if args.stage == "pilot":
-        r = {"choice": bench["choice"], "runs": {f.name: x for f in planned(out, data, args.smoke) if (x := f.stored())}, "stopped": stopped, "hard": []}
+    if args.stage != "bench":
+        runs = r.pop("runs") if r else RUNS
+        r = {**(r or {}), "choice": bench["choice"], "runs": {f.name: x for f in planned(out, data, args.smoke, runs) if (x := f.stored())}, "stopped": stopped, "hard": []}
     return {**r, "gpu_seconds": {"total": round(meter.used(), 1), "budget": GPU_BUDGET, "sessions": meter.sessions()}}
 
 

@@ -1,169 +1,169 @@
 {
  "choice": {
-  "precision": "tf32",
-  "batch": 2048
+  "precision": "bf16",
+  "batch": 4096
  },
  "rows": [
   {
    "batch": 2048,
    "precision": "fp32",
    "mixer": "attention",
-   "games_per_second": 105163.38145837325,
-   "low": 105124.81045133881,
-   "high": 105324.55007306064,
-   "ms_per_step": 19.47445937548764,
-   "peak_allocated_mb": 279.08837890625
+   "games_per_second": 117723.60316726059,
+   "low": 117087.99357579277,
+   "high": 118122.32084419651,
+   "ms_per_step": 17.396681250829715,
+   "peak_allocated_mb": 275.83642578125
   },
   {
    "batch": 4096,
    "precision": "fp32",
    "mixer": "attention",
-   "games_per_second": 111789.50630735456,
-   "low": 111520.43761190539,
-   "high": 111973.72745333528,
-   "ms_per_step": 36.640290625655325,
-   "peak_allocated_mb": 435.72509765625
+   "games_per_second": 122883.76332334329,
+   "low": 122678.60007478291,
+   "high": 123091.0010562196,
+   "ms_per_step": 33.332312497805106,
+   "peak_allocated_mb": 433.47314453125
   },
   {
    "batch": 8192,
    "precision": "fp32",
    "mixer": "attention",
-   "games_per_second": 117112.53693572606,
-   "low": 116461.15604050638,
-   "high": 117426.02707676744,
-   "ms_per_step": 69.94981249954435,
-   "peak_allocated_mb": 750.99853515625
+   "games_per_second": 128562.4355489317,
+   "low": 128142.10760218064,
+   "high": 128635.28747623549,
+   "ms_per_step": 63.72001249837922,
+   "peak_allocated_mb": 754.99658203125
   },
   {
    "batch": 16384,
    "precision": "fp32",
    "mixer": "attention",
-   "games_per_second": 119089.03502675678,
-   "low": 118975.44524532523,
-   "high": 119765.83016838558,
-   "ms_per_step": 137.57773749966873,
-   "peak_allocated_mb": 1381.54541015625
+   "games_per_second": 130319.43135210434,
+   "low": 130220.69521801235,
+   "high": 130715.43444674308,
+   "ms_per_step": 125.72184999589808,
+   "peak_allocated_mb": 1401.04345703125
   },
   {
    "batch": 2048,
    "precision": "tf32",
    "mixer": "attention",
-   "games_per_second": 122854.94527279292,
-   "low": 122721.70817140648,
-   "high": 122905.6911309262,
-   "ms_per_step": 16.670065624566632,
-   "peak_allocated_mb": 279.08837890625
+   "games_per_second": 142903.1831848419,
+   "low": 142386.5786151799,
+   "high": 143449.010120038,
+   "ms_per_step": 14.331381249576227,
+   "peak_allocated_mb": 275.83642578125
   },
   {
    "batch": 4096,
    "precision": "tf32",
    "mixer": "attention",
-   "games_per_second": 131356.7683349845,
-   "low": 131167.54244009982,
-   "high": 132206.95706443506,
-   "ms_per_step": 31.18225312573486,
-   "peak_allocated_mb": 435.72509765625
+   "games_per_second": 149310.75688159265,
+   "low": 149171.65300065177,
+   "high": 150061.5715904196,
+   "ms_per_step": 27.4327187507879,
+   "peak_allocated_mb": 433.47314453125
   },
   {
    "batch": 8192,
    "precision": "tf32",
    "mixer": "attention",
-   "games_per_second": 139778.22662351606,
-   "low": 139634.40994177485,
-   "high": 140389.60171142677,
-   "ms_per_step": 58.60712499998044,
-   "peak_allocated_mb": 750.99853515625
+   "games_per_second": 157620.60612147764,
+   "low": 157505.71095696237,
+   "high": 158183.59201317505,
+   "ms_per_step": 51.97290000069188,
+   "peak_allocated_mb": 754.99658203125
   },
   {
    "batch": 16384,
    "precision": "tf32",
    "mixer": "attention",
-   "games_per_second": 143816.61099424143,
-   "low": 143384.71818500338,
-   "high": 144278.551646573,
-   "ms_per_step": 113.92286250338657,
-   "peak_allocated_mb": 1381.54541015625
+   "games_per_second": 160938.36180998976,
+   "low": 160349.31564850066,
+   "high": 161315.25495963893,
+   "ms_per_step": 101.80294999736361,
+   "peak_allocated_mb": 1401.04345703125
   },
   {
    "batch": 2048,
    "precision": "bf16",
    "mixer": "attention",
-   "games_per_second": 105280.4906790145,
-   "low": 104991.48514440189,
-   "high": 105579.10224802246,
-   "ms_per_step": 19.452796874247724,
-   "peak_allocated_mb": 247.22802734375
+   "games_per_second": 223247.1947585049,
+   "low": 212966.9497298461,
+   "high": 228994.96382100234,
+   "ms_per_step": 9.173687500151573,
+   "peak_allocated_mb": 230.15673828125
   },
   {
    "batch": 4096,
    "precision": "bf16",
    "mixer": "attention",
-   "games_per_second": 112737.63607503255,
-   "low": 112213.98049878111,
-   "high": 113233.65664258813,
-   "ms_per_step": 36.33214375076932,
-   "peak_allocated_mb": 372.36572265625
+   "games_per_second": 255447.1962804215,
+   "low": 252942.5568615901,
+   "high": 255990.2003647819,
+   "ms_per_step": 16.03462500133901,
+   "peak_allocated_mb": 348.11376953125
   },
   {
    "batch": 8192,
    "precision": "bf16",
    "mixer": "attention",
-   "games_per_second": 118985.41404479789,
-   "low": 118969.81895877927,
-   "high": 119541.63546110166,
-   "ms_per_step": 68.84877500124276,
-   "peak_allocated_mb": 620.15478515625
+   "games_per_second": 280447.5795090429,
+   "low": 278769.71421226097,
+   "high": 281752.6306858232,
+   "ms_per_step": 29.21045000402955,
+   "peak_allocated_mb": 576.65283203125
   },
   {
    "batch": 16384,
    "precision": "bf16",
    "mixer": "attention",
-   "games_per_second": 121808.85103516513,
-   "low": 121302.62614109591,
-   "high": 121847.47591567792,
-   "ms_per_step": 134.50582499353914,
-   "peak_allocated_mb": 1119.73291015625
+   "games_per_second": 291489.6635432201,
+   "low": 290181.3190358139,
+   "high": 291760.3608756096,
+   "ms_per_step": 56.207825007732026,
+   "peak_allocated_mb": 1043.23095703125
   },
   {
    "batch": 8192,
    "precision": "bf16",
    "mixer": "pairs",
-   "games_per_second": 357882.8034060733,
-   "low": 357380.9477888973,
-   "high": 358639.65818907385,
-   "ms_per_step": 22.89017500152113,
-   "peak_allocated_mb": 362.9169921875
+   "games_per_second": 383056.125642191,
+   "low": 380677.54751065525,
+   "high": 384242.17765659257,
+   "ms_per_step": 21.385900006862357,
+   "peak_allocated_mb": 354.4169921875
   },
   {
    "batch": 16384,
    "precision": "bf16",
    "mixer": "pairs",
-   "games_per_second": 358395.77205875365,
-   "low": 357653.5100568661,
-   "high": 358911.6874902156,
-   "ms_per_step": 45.7148249988677,
-   "peak_allocated_mb": 605.7919921875
+   "games_per_second": 380755.84122647706,
+   "low": 379588.76334521215,
+   "high": 381876.2607985049,
+   "ms_per_step": 43.03020000224933,
+   "peak_allocated_mb": 597.2919921875
   }
  ],
  "blocks": 5,
  "scoring": {
   "one slot's candidates": {
    "drafts": 173,
-   "median_ms": 2.4335000198334455,
-   "p95_ms": 2.635900001041591
+   "median_ms": 1.6638999804854393,
+   "p95_ms": 2.0279800286516543
   },
   "ten slots' candidates": {
    "drafts": 1730,
-   "median_ms": 4.640300001483411,
-   "p95_ms": 5.223340017255396
+   "median_ms": 3.8300000014714897,
+   "p95_ms": 4.632220009807497
   },
   "a validation batch": {
    "drafts": 16384,
-   "median_ms": 37.72640001261607,
-   "p95_ms": 38.38404001435265
+   "median_ms": 32.78609999688342,
+   "p95_ms": 33.04995998041704
   }
  },
- "reserved_mb": 1570.0,
+ "reserved_mb": 1584.0,
  "hard": [
   {
    "check": "arrays whose SHA-256 differs from the P0 manifest",
@@ -185,19 +185,19 @@
   },
   {
    "check": "peak private commit under 4,600 MB (gpu policy, D-121)",
-   "value": 4442,
+   "value": 4427,
    "expected": "under 4,600",
    "ok": true
   },
   {
    "check": "peak private working set under 2,600 MB, sampled (gpu policy, D-121)",
-   "value": 1868,
+   "value": 1854,
    "expected": "under 2,600",
    "ok": true
   },
   {
    "check": "peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",
-   "value": 1075,
+   "value": 1025,
    "expected": "under 3,000",
    "ok": true
   },
@@ -210,7 +210,7 @@
  ],
  "network_code": {
   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
-  "scripts/q1_4/m6_torch.py": "5c4c81963cd0f7056f6ddeca6239c9195f26a4579cd3ee8b7a4b1154fc9cbf45"
+  "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8"
  },
  "versions": {
   "torch": "2.14.1+cu132",
@@ -218,7 +218,7 @@
   "cuda_device": "NVIDIA GeForce RTX 3060"
  },
  "gpu_seconds": {
-  "total": 359.2,
+  "total": 429.2,
   "budget": 1800.0,
   "sessions": [
    {
@@ -262,6 +262,30 @@
     "started": "2026-12-21T11:46:56",
     "seconds": 100.6,
     "closed": true
+   },
+   {
+    "what": "profile",
+    "started": "2026-12-21T11:48:58",
+    "seconds": 7.5,
+    "closed": true
+   },
+   {
+    "what": "profile",
+    "started": "2026-12-21T11:49:14",
+    "seconds": 10.6,
+    "closed": true
+   },
+   {
+    "what": "profile",
+    "started": "2026-12-21T11:49:43",
+    "seconds": 6.2,
+    "closed": true
+   },
+   {
+    "what": "bench",
+    "started": "2026-12-21T11:53:06",
+    "seconds": 45.7,
+    "closed": true
    }
   ]
  },
@@ -269,15 +293,15 @@
   "stage": "bench",
   "device": "cuda",
   "smoke": false,
-  "seconds": 102.9,
+  "seconds": 48.0,
   "memory": {
-   "peak_working_set_mb": 2065,
-   "peak_private_mb": 4442
+   "peak_working_set_mb": 2050,
+   "peak_private_mb": 4427
   },
   "watchdog": {
    "enforced": true,
-   "complete_samples": 10,
-   "complete_gpu_samples": 3,
+   "complete_samples": 5,
+   "complete_gpu_samples": 2,
    "missing_reading_retries": 0,
    "policy": {
     "name": "gpu",
@@ -290,34 +314,34 @@
     "run_available_mb": 3000
    },
    "peak": {
-    "private_working_set_mb": 1868,
-    "gpu_dedicated_mb": 1075,
+    "private_working_set_mb": 1854,
+    "gpu_dedicated_mb": 1025,
     "gpu_shared_mb": 78
    },
-   "lowest_available_mb": 5757,
+   "lowest_available_mb": 5872,
    "last": {
-    "t": 315927.2,
-    "private_mb": 3648,
-    "peak_private_mb": 4442,
-    "working_set_mb": 1943,
-    "peak_working_set_mb": 2065,
-    "private_working_set_mb": 1747,
-    "system_available_mb": 5894,
+    "t": 316242.3,
+    "private_mb": 3581,
+    "peak_private_mb": 4427,
+    "working_set_mb": 1930,
+    "peak_working_set_mb": 2050,
+    "private_working_set_mb": 1735,
+    "system_available_mb": 6001,
     "system_total_mb": 16253,
     "system_commit_limit_mb": 26493,
-    "system_commit_mb": 16507,
+    "system_commit_mb": 16415,
     "gpu": {
-     "dedicated_mb": 1075,
+     "dedicated_mb": 1025,
      "shared_mb": 78
     },
-    "device_free_mb": 10273
+    "device_free_mb": 10323
    }
   },
-  "commit": "1e8cb4a717ba84320c6116571602c617fdc68aed",
+  "commit": "3868ce699644b21570633aade623f3d302447ed2",
   "code": {
    "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
-   "scripts/q1_4/m6_torch.py": "5c4c81963cd0f7056f6ddeca6239c9195f26a4579cd3ee8b7a4b1154fc9cbf45",
-   "scripts/q1_4/m6.py": "575752cdaeea9cf9082e980a56c5db30c68386df005bfb65db0a97cd53cbd2a3",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "ccc541db1fd4c1735365ad62e868b77d4644c1e9ff95708f553cebcfd3e4eb3e",
    "scripts/q1_4/m6_eval.py": "d07b6db7d02dbc68c7bae9a398f5e4efde3d518c78bc7cfbecd2764a7a719fd1"
   }
  }

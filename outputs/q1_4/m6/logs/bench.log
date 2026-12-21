@@ -12,3 +12,17 @@
 2026-12-21T11:48:35 [peak 4442 MB] (16384, 'bf16', 'attention'): 121,809 games/s, 1120 MB
 2026-12-21T11:48:35 [peak 4442 MB] (8192, 'bf16', 'pairs'): 357,883 games/s, 363 MB
 2026-12-21T11:48:35 [peak 4442 MB] (16384, 'bf16', 'pairs'): 358,396 games/s, 606 MB
+2026-12-21T11:53:50 [peak 4427 MB] (2048, 'fp32', 'attention'): 117,724 games/s, 276 MB
+2026-12-21T11:53:50 [peak 4427 MB] (4096, 'fp32', 'attention'): 122,884 games/s, 433 MB
+2026-12-21T11:53:50 [peak 4427 MB] (8192, 'fp32', 'attention'): 128,562 games/s, 755 MB
+2026-12-21T11:53:50 [peak 4427 MB] (16384, 'fp32', 'attention'): 130,319 games/s, 1401 MB
+2026-12-21T11:53:50 [peak 4427 MB] (2048, 'tf32', 'attention'): 142,903 games/s, 276 MB
+2026-12-21T11:53:50 [peak 4427 MB] (4096, 'tf32', 'attention'): 149,311 games/s, 433 MB
+2026-12-21T11:53:50 [peak 4427 MB] (8192, 'tf32', 'attention'): 157,621 games/s, 755 MB
+2026-12-21T11:53:50 [peak 4427 MB] (16384, 'tf32', 'attention'): 160,938 games/s, 1401 MB
+2026-12-21T11:53:50 [peak 4427 MB] (2048, 'bf16', 'attention'): 223,247 games/s, 230 MB
+2026-12-21T11:53:50 [peak 4427 MB] (4096, 'bf16', 'attention'): 255,447 games/s, 348 MB
+2026-12-21T11:53:50 [peak 4427 MB] (8192, 'bf16', 'attention'): 280,448 games/s, 577 MB
+2026-12-21T11:53:50 [peak 4427 MB] (16384, 'bf16', 'attention'): 291,490 games/s, 1043 MB
+2026-12-21T11:53:50 [peak 4427 MB] (8192, 'bf16', 'pairs'): 383,056 games/s, 354 MB
+2026-12-21T11:53:50 [peak 4427 MB] (16384, 'bf16', 'pairs'): 380,756 games/s, 597 MB

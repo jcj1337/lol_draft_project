@@ -1,26 +1,37 @@
 {
  "plan": "scripts\\q1_4\\plans\\m6a.json",
- "runner_pid": 15584,
- "started_at": "2026-12-21T11:46:53",
- "finished_at": "2026-12-21T11:48:37",
- "exit_code": 0,
+ "runner_pid": 3448,
+ "started_at": "2026-12-21T12:09:31",
+ "finished_at": "2026-12-21T12:18:46",
+ "exit_code": 1,
  "experiments": [
   {
-   "id": "a2_bench",
+   "id": "a4_evaluate",
    "action": "ran",
-   "exit_code": 0,
-   "state": "completed",
+   "exit_code": 1,
+   "state": "failed",
    "reason": null,
-   "failed_checks": [],
-   "started_at": "2026-12-21T11:46:53",
-   "finished_at": "2026-12-21T11:48:37",
-   "elapsed_hours": 0.0291
+   "failed_checks": [
+    "S 2M: the pair projection converged",
+    "peak private commit under 1,500 MB (cpu policy, D-121)"
+   ],
+   "started_at": "2026-12-21T12:09:31",
+   "finished_at": "2026-12-21T12:18:46",
+   "elapsed_hours": 0.1541
+  },
+  {
+   "id": "a5_latency",
+   "action": "blocked",
+   "reason": "requires a4_evaluate, which did not complete in this run"
   }
  ],
- "updated_at": "2026-12-21T11:48:37",
- "elapsed_hours": 0.0291,
- "eta_ratio": 0.5823,
- "eta_hours": 0.0,
- "remaining": [],
+ "updated_at": "2026-12-21T12:18:46",
+ "elapsed_hours": 0.1541,
+ "eta_ratio": 1.0,
+ "eta_hours": 0.06,
+ "remaining": [
+  "a4_evaluate",
+  "a5_latency"
+ ],
  "unestimated": 0
 }

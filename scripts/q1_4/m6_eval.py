@@ -24,10 +24,12 @@ SAMPLE_GAMES, MATCHED_GAMES, FULL_GAMES = 2_000_000, 500_000, 8_013_207
 ENGINE_LOSS = 0.681337
 GROWTH = 1.5
 CURVES = {"R": ("R 500k", "R 1M", "R 2M"), "S": ("S 500k", "S 1M", "S 2M")}
+FAMILIES = ("S2", "Q2", "R2")
 SEEDS = {"R 2M, both seeds": ("R 2M", "R 2M, seed 2")}
 CONTRASTS = (("R 1M", "P 1M"), ("R 2M", "P 2M"), ("R 2M, seed 2", "P 2M, seed 2"), ("R 2M, seed 2", "R 2M"), ("R 2M, in-sample offset", "R 2M"),
              ("R 2M, lr / 3", "R 2M"), ("R 2M, lr x 3", "R 2M"), ("R 2M, decay x 10", "R 2M"), ("S 2M, lr x 3", "S 2M"), ("S 2M, decay x 10", "S 2M"),
-             ("R 1M, fp32", "R 1M"), ("S 500k, scaled", "M5.2F 500k, scaled"))
+             ("R 1M, fp32", "R 1M"), ("S 500k, scaled", "M5.2F 500k, scaled"),
+             ("S2 500k, scaled", "M5.2F 500k, scaled"), ("Q2 500k, scaled", "M5.2F 500k, scaled"), ("S2 500k", "Q2 500k"), ("S2 1M", "Q2 1M"), ("S2 2M", "Q2 2M"))
 
 
 def pick(data: q14.Data, games: int) -> np.ndarray:
@@ -222,7 +224,7 @@ def composition(data: q14.Data, offset: np.ndarray, z: dict, champions: list[dic
 # What a network adds beyond strengths and pairs (§6).
 
 def pair_projection(layout: Layout, champ: np.ndarray, patch: np.ndarray, f: np.ndarray, ridge: float = 1.0, tolerance: float = 1e-7,
-                    steps: int = 200, threads: int = 6) -> tuple[np.ndarray, dict]:
+                    steps: int = 600, threads: int = 6) -> tuple[np.ndarray, dict]:
     """(theta, record): the strengths and pair tables whose sum is closest to f in squared error over these drafts, by conjugate
     gradients. It reads no outcome. f minus this fit is nearly uncorrelated, over such drafts, with every sum of strengths and pair
     effects, so an error in the engine's pairs cannot pass for an effect beyond pairs. It stops when a step lowers the squared error by
@@ -311,49 +313,55 @@ def matched_m52f(data: q14.Data) -> np.ndarray:
 
 def stage_evaluate(out: Path, data: q14.Data, args) -> dict:
     offsets, pilot = load_offsets(out), json.loads((out / "pilot.json").read_text(encoding="utf-8"))
-    runs, y, player, thin = pilot["runs"], data.validation.y, data.player, thin_games(data.validation.champ)
+    follow = json.loads((out / "followup.json").read_text(encoding="utf-8")) if (out / "followup.json").exists() else {"runs": {}, "development_gains": {}}
+    chosen = {f: max(g, key=g.get) for f in FAMILIES if (g := {n: v for n, v in follow["development_gains"].items() if n.startswith(f)})}
+    runs = {**pilot["runs"], **{(f"{n.split()[0]} 2M" if n in chosen.values() else n): r for n, r in follow["runs"].items()}}
+    y, player, thin = data.validation.y, data.player, thin_games(data.validation.champ)
     engine, halves, base = (offsets.validation[k] for k in ("engine", "mean of halves", "baseline"))
     d, known, one, hard, results, gains = engine - base, halves - engine, np.ones(len(y)), [], {}, {}
-    loss = {"engine": nll(with_constant(engine, y), y), "engine, known parts scaled": nll(blended(engine, [known], y), y)}
+    loss = {k: nll(z, y).astype(np.float32) for k, z in (("engine", with_constant(engine, y)), ("engine, known parts scaled", blended(engine, [known], y)))}
     if not args.smoke:
-        drift = abs(float(loss["engine"].mean()) - ENGINE_LOSS)
+        drift = abs(float(loss["engine"].mean(dtype=np.float64)) - ENGINE_LOSS)
         hard.append(check(f"the engine model's validation loss against the recorded {ENGINE_LOSS}", drift, "at most 1e-6", ok=drift <= 1e-6))
 
     def effect(name: str, part: str = "f") -> np.ndarray:
         """The network's effect on the validation games ("f") or on its projection sample ("t"), averaged over seeds."""
         return np.mean([np.load(out / "fits" / f"{runs[n]['slug']}.{part}.npy").astype(np.float64) for n in SEEDS.get(name, (name,))], axis=0)
+    curves = {**CURVES, **{f: (f"{f} 500k", f"{f} 1M", f"{f} 2M") for f in ("S2", "Q2")}}
     names = [*runs, *(k for k, members in SEEDS.items() if all(n in runs for n in members))]
     for name in names:
         f, residual = effect(name), runs[SEEDS.get(name, (name,))[0]]["run"]["offset"] != STANDALONE
         z = with_constant((engine if residual else base) + f, y)
-        loss[name] = nll(z, y)
-        gains[name] = mean(loss["engine"] - loss[name])
-        row = {"log_loss": float(loss[name].mean()), "against engine": est(gains[name], player), "thin": est(subset_mean(loss["engine"] - loss[name], thin), player),
+        loss[name] = nll(z, y).astype(np.float32)
+        gain = mean(loss["engine"] - loss[name])
+        row = {"log_loss": float(loss[name].mean(dtype=np.float64)), "against engine": est(gain, player), "thin": est(subset_mean(loss["engine"] - loss[name], thin), player),
                "rms_f": float(np.sqrt(np.mean(f ** 2))), "gates": m5_t_eval.model_gates(sigmoid(z), y, player, thin, [], True)}
         if residual:
-            loss[f"{name}, scaled"] = nll(blended(engine, [known, f], y), y)
-            gains[name] = mean(loss["engine, known parts scaled"] - loss[f"{name}, scaled"])
+            loss[f"{name}, scaled"] = nll(blended(engine, [known, f], y), y).astype(np.float32)
+            gain = mean(loss["engine, known parts scaled"] - loss[f"{name}, scaled"])
             x = np.column_stack([one, d, known])
-            row |= {"multiplier": est(m5_t_eval.scales(np.column_stack([one, known, f]), engine, y)[2], player), "scaled beyond known parts": est(gains[name], player),
+            row |= {"multiplier": est(m5_t_eval.scales(np.column_stack([one, known, f]), engine, y)[2], player), "scaled beyond known parts": est(gain, player),
                     "on the mean of the halves, against engine": est(mean(loss["engine"] - nll(with_constant(halves + f, y), y)), player),
                     "explained_by_known_parts": float(1 - np.var(f - x @ np.linalg.lstsq(x, f, rcond=None)[0]) / np.var(f)) if np.var(f) else None}
         else:
-            loss[f"{name}, scaled"] = nll(blended(base, [f], y), y)
-            loss[f"{name}, blended"] = nll(blended(base, [d, f], y), y)
+            loss[f"{name}, scaled"] = nll(blended(base, [f], y), y).astype(np.float32)
+            loss[f"{name}, blended"] = nll(blended(base, [d, f], y), y).astype(np.float32)
             row |= {"correlation_with_engine": float(np.corrcoef(f, d)[0, 1]), "blend": est(m5_t_eval.scales(np.column_stack([one, d, f]), base, y)[2], player),
                     "blended against engine": est(mean(loss["engine"] - loss[f"{name}, blended"]), player)}
         results[name] = row
+        if any(name in c for c in curves.values()):
+            gains[name] = gain
     if not args.smoke:
-        loss["M5.2F 500k, scaled"] = nll(blended(base, [matched_m52f(data)], y), y)
-        results["M5.2F 500k, scaled"] = {"log_loss": float(loss["M5.2F 500k, scaled"].mean()), "against engine": est(mean(loss["engine"] - loss["M5.2F 500k, scaled"]), player)}
+        loss["M5.2F 500k, scaled"] = nll(blended(base, [matched_m52f(data)], y), y).astype(np.float32)
+        results["M5.2F 500k, scaled"] = {"log_loss": float(loss["M5.2F 500k, scaled"].mean(dtype=np.float64)), "against engine": est(mean(loss["engine"] - loss["M5.2F 500k, scaled"]), player)}
     rules = {}
-    for family, curve in CURVES.items():
+    for family, curve in curves.items():
         if all(n in runs for n in curve) and not args.smoke:
             p = projection(gains[curve[1]], gains[curve[2]], float(np.log2(FULL_GAMES / runs[curve[2]]["train_games"])), player)
             m = results[curve[2]].get("multiplier")
             rules[family] = {"gains": [est(gains[n], player) for n in curve], **p, "multiplier": m, "proceeds": proceeds(p, m)}
-    rest = {n: beyond_pairs(data, engine, known, effect(n, "t"), effect(n)) for n in (*SEEDS, "S 2M") if n in names}
+    rest = {n: beyond_pairs(data, engine, known, effect(n, "t"), effect(n)) for n in (*SEEDS, "S2 2M", "R2 2M") if n in names}
     hard += [check(f"{n}: the pair projection converged", r["last_decrease"], "at most 1e-7 of the sum of squares per step", ok=r["converged"]) for n, r in rest.items()]
     return {"engine_log_loss": float(loss["engine"].mean()), "engine, known parts scaled": est(mean(loss["engine"] - loss["engine, known parts scaled"]), player),
-            "results": results, "rules": rules, "beyond pairs": rest, "stopped": pilot.get("stopped"), "hard": hard,
+            "results": results, "rules": rules, "beyond pairs": rest, "stopped": pilot.get("stopped"), "chosen": chosen, "hard": hard,
             "paired": {f"{a} - {b}": est(mean(loss[b] - loss[a]), player) for a, b in CONTRASTS if a in loss and b in loss}}

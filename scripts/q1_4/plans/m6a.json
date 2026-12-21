@@ -35,6 +35,8 @@
    "purpose": "throughput, memory and scoring time, and the pilots' batch and precision by the rule of section 6"},
   {"id": "a3_pilot", "module": "scripts.q1_4.m6", "args": ["--stage", "pilot", "--device", "cuda"], "estimate_hours": 0.4,
    "purpose": "the fits of m6.RUNS on 500,000 to 2,000,000 games, until the GPU budget is spent"},
+  {"id": "a3b_followup", "module": "scripts.q1_4.m6", "args": ["--stage", "followup", "--device", "cuda"], "estimate_hours": 0.12,
+   "purpose": "exploratory, designed after a3_pilot: four epochs and stronger decay, settings chosen on held-back training games"},
   {"id": "a4_evaluate", "module": "scripts.q1_4.m6", "args": ["--stage", "evaluate"], "estimate_hours": 0.05,
    "purpose": "every pilot against the engine's model on validation, and whether each model earns full-scale training"},
   {"id": "a5_latency", "module": "scripts.q1_4.m6", "args": ["--stage", "latency"], "estimate_hours": 0.01,

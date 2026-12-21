@@ -1,6 +1,6 @@
 {
  "limit_seconds": 1800.0,
- "used_seconds": 383.5,
+ "used_seconds": 1318.0,
  "sessions": [
   {
    "what": "CUDA tests",
@@ -60,6 +60,24 @@
    "what": "profile",
    "started": "2026-12-21T11:49:43",
    "seconds": 6.2,
+   "closed": true
+  },
+  {
+   "what": "bench",
+   "started": "2026-12-21T11:53:06",
+   "seconds": 45.7,
+   "closed": true
+  },
+  {
+   "what": "pilot",
+   "started": "2026-12-21T11:54:24",
+   "seconds": 879.8,
+   "closed": true
+  },
+  {
+   "what": "followup (smoke)",
+   "started": "2026-12-21T12:20:41",
+   "seconds": 9.0,
    "closed": true
   }
  ]

@@ -1,0 +1,17 @@
+2026-12-21T11:55:15 [peak 4217 MB] R 500k: validation gain -35.054e-3, training gain 30.837e-3, 21 s
+2026-12-21T11:55:52 [peak 4217 MB] R 1M: validation gain -17.382e-3, training gain 15.700e-3, 32 s
+2026-12-21T11:56:54 [peak 4220 MB] R 2M: validation gain -7.422e-3, training gain 6.921e-3, 57 s
+2026-12-21T11:57:19 [peak 4220 MB] S 500k: validation gain -35.288e-3, training gain 48.699e-3, 20 s
+2026-12-21T11:57:57 [peak 4220 MB] S 1M: validation gain -15.165e-3, training gain 34.083e-3, 32 s
+2026-12-21T11:58:59 [peak 4220 MB] S 2M: validation gain -1.156e-3, training gain 24.526e-3, 57 s
+2026-12-21T11:59:22 [peak 4220 MB] P 1M: validation gain -27.129e-3, training gain 32.232e-3, 20 s
+2026-12-21T12:00:02 [peak 4222 MB] P 2M: validation gain -14.871e-3, training gain 17.882e-3, 38 s
+2026-12-21T12:01:05 [peak 4222 MB] R 2M, in-sample offset: validation gain -6.673e-3, training gain 6.152e-3, 58 s
+2026-12-21T12:02:07 [peak 4222 MB] R 2M, seed 2: validation gain -7.937e-3, training gain 7.335e-3, 57 s
+2026-12-21T12:02:47 [peak 4226 MB] P 2M, seed 2: validation gain -14.748e-3, training gain 17.861e-3, 37 s
+2026-12-21T12:03:50 [peak 4226 MB] R 2M, lr / 3: validation gain -4.593e-3, training gain 4.413e-3, 57 s
+2026-12-21T12:04:52 [peak 4226 MB] R 2M, lr x 3: validation gain -0.218e-3, training gain 0.186e-3, 57 s
+2026-12-21T12:05:55 [peak 4226 MB] S 2M, lr x 3: validation gain -1.064e-3, training gain 23.961e-3, 57 s
+2026-12-21T12:06:57 [peak 4226 MB] R 2M, decay x 10: validation gain -0.207e-3, training gain 0.181e-3, 57 s
+2026-12-21T12:08:00 [peak 4226 MB] S 2M, decay x 10: validation gain 3.422e-3, training gain 20.420e-3, 57 s
+2026-12-21T12:09:04 [peak 4226 MB] R 1M, fp32: validation gain -17.377e-3, training gain 15.721e-3, 59 s
