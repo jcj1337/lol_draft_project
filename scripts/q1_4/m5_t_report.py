@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 from scripts.p0.audit import table
@@ -34,12 +35,24 @@ def load(folder: Path) -> tuple[dict, dict]:
     return stages, runs
 
 
+def longest_minutes(ledger: Path, name: str) -> float | None:
+    """The longest completed attempt of an experiment in the plan's ledger: its real cost, where a later attempt that
+    replays stored fits is short."""
+    path = ledger / f"{name}.json"
+    if not path.exists():
+        return None
+    r = json.loads(path.read_text(encoding="utf-8"))
+    spans = [(datetime.fromisoformat(a["finished_at"]) - datetime.fromisoformat(a["started_at"])).total_seconds() / 60
+             for a in (r, *r.get("history", [])) if a.get("state") == "completed" and a.get("finished_at")]
+    return max(spans, default=None)
+
+
 def ci(e: dict | None, digits: int = 3) -> str:
     return "n/a" if e is None else f"{1e3 * e['value']:+.{digits}f} [{1e3 * e['low']:+.{digits}f}, {1e3 * e['high']:+.{digits}f}]"
 
 
-def plain(e: dict, digits: int = 3) -> str:
-    return f"{e['value']:.{digits}f} [{e['low']:.{digits}f}, {e['high']:.{digits}f}]"
+def plain(e: dict | None, digits: int = 3) -> str:
+    return "n/a" if e is None else f"{e['value']:.{digits}f} [{e['low']:.{digits}f}, {e['high']:.{digits}f}]"
 
 
 def num(x, fmt: str = ".2f") -> str:
@@ -117,9 +130,10 @@ def search(st: dict, e: dict | None) -> list[str]:
 
 def equivalences(st: dict) -> list[str]:
     rows = []
-    for stage, label in (("t_gates", "500k games, the pilot's penalties"), ("t_crosscheck", "8.0M games, random start, k = 32")):
+    for stage, label in (("t_gates", "500k games, the pilot's penalties"), ("t_crosscheck", "8.0M games, random start")):
         if stage in st:
             q = st[stage]["equivalence"]
+            label = f"{label}, k = {q['k']}"
             f = st[stage]["pilot"]["factorized"] if stage == "t_gates" else st[stage]["fit"]
             rows.append([label, f"{q['gap_per_game']:.1e}", f"{q['convex_form_minus_factorized_form_relative']:.1e}", f"{q['prediction']['max_probability_difference']:.1e}",
                          f"{q['prediction']['validation_loss_difference']:.1e}", f"{q['components']['shared L']['max_difference']:.1e}", f"{q['components']['residual R']['max_difference']:.1e}",
@@ -169,6 +183,19 @@ def residuals(r: dict) -> list[str]:
                   f"(largest {num(u['largest_L'], '.3f')}).", "", r["limits"], ""]
 
 
+def specific(v: dict) -> list[str]:
+    def against(w: dict) -> list[str]:
+        return [ci(w["raw"]), ci(w["calibrated"])]
+    return ["### What the specific part adds to the forecast (exploratory)", "",
+            table(["Whole model - shared part only", "Raw", "Calibrated"], [["Full training fold", *against(v["whole_against_shared_only"])],
+                                                                            *([f"Half {side}", *against(w)] for side, w in v["halves"].items())]), "",
+            "A scale is the multiplier the validation games would give that part of the forecast: 1 is right-sized, 0 is noise.", "",
+            table(["Games behind the pair", "Validation games with one", "Shared only + this band's specific part - shared only (raw)", "Scale of the shared part", "Scale of the specific part"],
+                  [[f"{b['from']:,}" + ("+" if b["to"] is None else f" to {b['to'] - 1:,.0f}"), f"{b['games_with_such_a_pair']:,}", ci(b["specific_added"]), plain(b["scale_L"], 2), plain(b["scale_R"], 2)]
+                   for b in v["bands"]]), "",
+            f"The strengths' own scale is {plain(v['scale_strengths'])}.", ""]
+
+
 def artifacts(x: dict) -> list[str]:
     rows = [[f"`{a['version']}`", f"{a['parity']:.1e}", f"{a['swap']:.1e}", f"{a['worst']['incremental']:.1e}", f"{a['size_mb']:.1f}", f"{a['load_ms']:.0f}", f"{a['arrays_in_memory_mb']:.0f}",
              f"{a['speed']['candidates']['median_ms']:.3f} ({a['speed']['candidates']['p95_ms']:.3f})", f"{a['speed']['all ten slots']['median_ms']:.2f}", f"{a['speed']['terms']['median_ms']:.3f}", yes(a["passed"])]
@@ -177,16 +204,18 @@ def artifacts(x: dict) -> list[str]:
             f"The engine loads **{x['versions'][x['decision']['selected']]}** and falls back to {x['versions']['LR3']}.", ""]
 
 
-def runs_table(runs: dict) -> list[str]:
+def runs_table(runs: dict, ledger: Path) -> list[str]:
     rows, total = [], 0.0
     for name, r in runs.items():
-        w, total = r["run"].get("watchdog") or {}, total + r["run"]["seconds_with_load"]
+        w, last = r["run"].get("watchdog") or {}, r["run"]["seconds_with_load"] / 60
+        longest = max(longest_minutes(ledger, name) or 0.0, last)
+        total += longest / 60
         peak = w.get("peak", {})
-        rows.append([name, r["device_actual"], f"{r['run']['seconds_with_load'] / 60:.1f}", f"{r['run']['memory'].get('peak_private_mb', 0):,}", f"{peak.get('private_working_set_mb', 0):,}",
+        rows.append([name, r["device_actual"], f"{longest:.1f}", f"{last:.1f}", f"{r['run']['memory'].get('peak_private_mb', 0):,}", f"{peak.get('private_working_set_mb', 0):,}",
                      f"{peak.get('gpu_dedicated_mb', 0):,}", f"{w.get('lowest_available_mb') or 0:,}", f"{w.get('complete_samples', 0)} / {w.get('complete_gpu_samples', 0)}",
                      f"{sum(h['ok'] for h in r['hard'])} of {len(r['hard'])}"])
-    return ["## Runs", "", table(["Experiment", "Device", "Minutes", "Peak commit MB", "Peak working set MB", "Peak GPU MB", "Lowest free RAM MB", "Watchdog samples CPU / GPU", "Hard checks passed"], rows), "",
-            f"Total {total / 3600:.2f} hours, loading included.", ""]
+    return ["## Runs", "", table(["Experiment", "Device", "Longest completed run, minutes", "Latest run, minutes", "Peak commit MB", "Peak working set MB", "Peak GPU MB", "Lowest free RAM MB", "Watchdog samples CPU / GPU", "Hard checks passed"], rows), "",
+            f"The longest completed runs total {total:.2f} hours, loading included. Memory, samples and checks are the latest run's. A run whose fits are stored replays them.", ""]
 
 
 def figures(st: dict, folder: Path) -> list[str]:
@@ -274,9 +303,11 @@ def main() -> None:
     lines += search(st, e) + equivalences(st)
     if "t_residuals" in st:
         lines += residuals(st["t_residuals"])
+        if "specific_value" in st["t_residuals"]:
+            lines += specific(st["t_residuals"]["specific_value"])
     if "t_export" in st:
         lines += artifacts(st["t_export"])
-    lines += runs_table(runs)
+    lines += runs_table(runs, args.out / "m5" / "ledger" / "t")
     (folder / "report.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {folder / 'report.md'} from {sorted(runs)}")
 

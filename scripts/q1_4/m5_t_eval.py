@@ -3,7 +3,8 @@
 
     t_evaluate    Every comparator on the validation fold, §5.1's gates, the paired comparisons that the rule and the
                   attribution need, support strata, selection optimism and the stability of L between half folds.
-    t_residuals   The shared and specific parts of the selected hybrid: stability, support, examples, disagreements.
+    t_residuals   The shared and specific parts of the selected hybrid: stability, support, examples, disagreements, and
+                  what the specific part adds to prediction. The last is exploratory and decides nothing.
     t_export      Artifacts of LR3, the control and the hybrid, the artifact and speed gates, and the rule's final answer
                   in outputs/models/index.json, which is written only when both models it names pass.
 
@@ -34,7 +35,7 @@ from scripts.q1_4 import spectral as sp
 from scripts.q1_4.evaluate import group_name
 from src import dataset, logistic, lowrank
 from src.engine import artifact, value
-from src.evaluation import EPSILON, bonferroni_z, calibration, mean, reliability, sigmoid, subset_mean
+from src.evaluation import EPSILON, Stat, bonferroni_z, calibration, mean, reliability, sigmoid, subset_mean
 from src.logistic import GROUP_BLOCK, GROUPS, Layout
 
 DELTA = 0.5 * EPSILON
@@ -50,6 +51,7 @@ BASELINES = (("LR3", "count_pairs"), ("LR3", "pooled"), ("M5.2F", "count_pairs")
 QUARTILES = "median pair count, quartile"
 SUPPORT_EDGES = (0, 1, 10, 100, 1_000, 10_000, np.inf)
 MIN_GAMES = 1_000
+PLAYER_NAMES = {"FiddleSticks": "Fiddlesticks", "Renata": "Renata Glasc"}
 EXAMPLES = (("Xayah with Rakan", "adc", "support", False, "Xayah", "Rakan"),
             ("Lucian with Nami", "adc", "support", False, "Lucian", "Nami"),
             ("Kog'Maw with Lulu", "adc", "support", False, "Kog'Maw", "Lulu"),
@@ -161,12 +163,21 @@ def lr3_ridge(st) -> np.ndarray:
     return np.array([2.0 ** exps[m5.BLOCK_CLASS[b]] for b in GROUP_BLOCK]) * np.asarray(st.sc.s.base.pen["group_lambda"])
 
 
-def gauged(layout: Layout, tables: np.ndarray, cc: np.ndarray) -> np.ndarray:
-    """(25, K, K) full tables moved to the pick-weighted gauge of the counts cc."""
+def champion_name(key: str) -> str:
+    return PLAYER_NAMES.get(key) or svd.display(key)
+
+
+def with_tables(layout: Layout, tables: np.ndarray) -> np.ndarray:
+    """The coefficient vector with these (25, K, K) full tables and no strengths."""
     th = np.zeros(layout.size)
     for g in range(len(GROUPS)):
         th[layout.group_slice(g)] = lowrank.stored(tables[g], lowrank.is_lane(g)).ravel()
-    fixed = logistic.gauge_fix(layout, th, cc)
+    return th
+
+
+def gauged(layout: Layout, tables: np.ndarray, cc: np.ndarray) -> np.ndarray:
+    """(25, K, K) full tables moved to the pick-weighted gauge of the counts cc."""
+    fixed = logistic.gauge_fix(layout, with_tables(layout, tables), cc)
     return np.stack([sp.table(layout, fixed, g) for g in range(len(GROUPS))])
 
 
@@ -177,13 +188,13 @@ def split(st, cfg, phi: np.ndarray, cc: np.ndarray) -> tuple[np.ndarray, np.ndar
 
 
 def half_splits(cx, m: dict) -> dict:
-    """{side: {"L", "R" in the engine's gauge, "ranks", "touched"}} of the half-fold hybrids. Each half's games are dropped
-    before the next half loads, so the CPU memory limit holds at full scale."""
+    """{side: {"L", "R" in the engine's gauge, "theta", "ranks", "touched"}} of the half-fold hybrids. Each half's games are
+    dropped before the next half loads, so the CPU memory limit holds at full scale."""
     if "half_splits" not in cx.scopes:
         cc, out = m["study"].sc.s.base.column_counts, {}
         for side, hs, phi, _ in m5_t.halves(cx, m["study"]):
             L, R = split(hs, m["cfg"], phi, cc)
-            out[side] = {"L": L, "R": R, "ranks": lowrank.ranks(hs.spec(m["cfg"]), phi), "touched": dict(hs.touched)}
+            out[side] = {"L": L, "R": R, "theta": lowrank.theta(hs.spec(m["cfg"]), phi), "ranks": lowrank.ranks(hs.spec(m["cfg"]), phi), "touched": dict(hs.touched)}
             del hs, phi
             m5._poll()
         cx.scopes["half_splits"] = out
@@ -373,12 +384,84 @@ def variance_share(L: np.ndarray, R: np.ndarray, n: np.ndarray) -> float:
     return a / (a + b) if a + b > 0 else 0.0
 
 
+def scales(x: np.ndarray, offset: np.ndarray, y: np.ndarray, steps: int = 50, chunk: int = 1 << 16) -> list[Stat]:
+    """The coefficients of logit P(y = 1) = offset + x @ beta by Newton's method, with the logistic regression's influence
+    values (evaluation.calibration for any number of columns). A right-sized part of a forecast has coefficient 1."""
+    n, beta = len(y), np.zeros(x.shape[1])
+    y = np.asarray(y, dtype=np.float64)
+
+    def moments() -> tuple[np.ndarray, np.ndarray]:
+        g, h = np.zeros(len(beta)), np.zeros((len(beta), len(beta)))
+        for i in range(0, n, chunk):
+            xi = x[i:i + chunk]
+            p = sigmoid(offset[i:i + chunk] + xi @ beta)
+            g += xi.T @ (y[i:i + chunk] - p)
+            h += (xi * (p * (1 - p))[:, None]).T @ xi
+        return g / n, h / n
+    for _ in range(steps):
+        g, h = moments()
+        step = np.linalg.solve(h, g)
+        beta += step
+        if np.abs(step).max() < 1e-10:
+            break
+    else:
+        raise RuntimeError(f"scales did not converge in {steps} steps")
+    inverse, r = np.linalg.inv(moments()[1]), y - sigmoid(offset + x @ beta)
+    return [Stat(float(b), (x @ inverse[j]) * r) for j, b in enumerate(beta)]
+
+
+def specific_value(cx, m: dict, L: np.ndarray, R: np.ndarray, n: np.ndarray, halves: dict) -> dict:
+    """What the specific part adds to the validation forecast, in the engine's gauge: the model with and without it, the same
+    for the half-fold fits, the specific part added to the shared-only model for one support band of pairs at a time, and
+    the multiplier that each part of each band would want, where MIN_GAMES validation games have such a pair (the other
+    bands keep multiplier 1). Exploratory: §5.1 does not use it."""
+    b, va, player = m["study"].sc.s.base, cx.data.validation, cx.data.player
+    layout, cc, base = b.layout, b.column_counts, b.counts.alpha[va.platform]
+
+    def draft(th: np.ndarray) -> np.ndarray:
+        return tune.validation_logits(b, "LR3", th) - base
+
+    def strengths(theta: np.ndarray) -> np.ndarray:
+        th = logistic.gauge_fix(layout, theta, cc).copy()
+        th[layout.strength_size:] = 0.0
+        return draft(th)
+
+    def against_shared(whole: np.ndarray, shared: np.ndarray) -> dict:
+        cal = [nll(m5_eval.calibrated(base + z, base, va.y)[0], va.y) for z in (whole, shared)]
+        return {"raw": est(mean(nll(base + shared, va.y) - nll(base + whole, va.y)), player), "calibrated": est(mean(cal[1] - cal[0]), player),
+                "shared_only_log_loss": {"raw": float(nll(base + shared, va.y).mean()), "calibrated": float(cal[1].mean())}}
+    own = strengths(m["theta"]["M5.2F"])
+    bands = [(lo, hi, (n >= lo) & (n < hi)) for lo, hi in zip(SUPPORT_EDGES[:-1], SUPPORT_EDGES[1:])]
+    parts = {p: [draft(with_tables(layout, np.where(k, t, 0.0))) for _, _, k in bands] for p, t in (("L", L), ("R", R))}
+    shared = own + sum(parts["L"])
+    whole = shared + sum(parts["R"])
+    worst = float(np.abs(whole - draft(m["theta"]["M5.2F"])).max())
+    cx.hard.append(check("strengths, shared and specific parts add up to the hybrid's log-odds", worst, f"at most {SCORE_LIMIT:g}", ok=worst <= SCORE_LIMIT))
+    out = {"whole_against_shared_only": against_shared(whole, shared), "halves": {}, "bands": []}
+    for side, h in halves.items():
+        s = strengths(h["theta"]) + draft(with_tables(layout, h["L"]))
+        out["halves"][side] = against_shared(s + draft(with_tables(layout, h["R"])), s)
+    shared_loss = nll(base + shared, va.y)
+    used = [(p, i) for p in ("L", "R") for i in range(len(bands)) if np.count_nonzero(parts[p][i]) >= MIN_GAMES]
+    x = np.column_stack([np.ones(len(va.y)), own, *(parts[p][i] for p, i in used)])
+    rest = sum((parts[p][i] for p in ("L", "R") for i in range(len(bands)) if (p, i) not in used), np.zeros(len(va.y)))
+    fitted = dict(zip(["intercept", "strengths", *used], scales(x, base + rest, va.y)))
+    for i, (lo, hi, _) in enumerate(bands):
+        row = {"from": lo, "to": None if hi == np.inf else hi, "games_with_such_a_pair": int(np.count_nonzero(parts["L"][i]))}
+        row["specific_added"] = est(mean(shared_loss - nll(base + shared + parts["R"][i], va.y)), player)
+        for p in ("L", "R"):
+            row[f"scale_{p}"] = est(fitted[p, i], player) if (p, i) in fitted else None
+        out["bands"].append(row)
+    out.update(scale_strengths=est(fitted["strengths"], player), intercept=est(fitted["intercept"], player))
+    return out
+
+
 def stage_residuals(cx) -> dict:
     m5_t.ready(cx)
     m = load_models(cx)
     st, cfg = m["study"], m["cfg"]
     b, seen_roles = st.sc.s.base, st.sc.s.seen
-    names = [svd.display(c[1]) for c in dataset.codes(cx.args.root)["champion"]]
+    names = [champion_name(c[1]) for c in dataset.codes(cx.args.root)["champion"]]
     cc, n = b.column_counts, games_per_cell(b.layout, b.column_counts)
     spec, groups = st.spec(cfg), range(len(GROUPS))
     ranks = lowrank.ranks(spec, m["phi"])
@@ -434,7 +517,7 @@ def stage_residuals(cx) -> dict:
                           "largest": top_cells(np.where(opposed, np.sign(L) * np.minimum(np.abs(L), np.abs(R)), 0.0), n, row)},
         "unseen_pairs": {"cells": int(unseen.sum()), "rms_L": float(np.sqrt(np.mean(flat["L"][unseen] ** 2))) if unseen.any() else None,
                          "largest_L": float(np.abs(flat["L"][unseen]).max()) if unseen.any() else None},
-        "tables_whose_split_is_stable": stable,
+        "tables_whose_split_is_stable": stable, "specific_value": specific_value(cx, m, L, R, n, halves),
         "limits": ("The split into shared and specific comes from the prior, not from the game. Every number is an association in patches 16.19 "
                    "to 16.23. Duo queue, champion mains and counterpicks are not randomized, and the data has no pick order.")})
 
@@ -466,7 +549,7 @@ def manifest_of(cx, m: dict, name: str, evaluation: dict, slope: float) -> dict:
     return {"model": {"LR3": "LR3: logistic regression on champions and pairs", "control": "LR3 with the pooled ridge estimate",
                       "M5.2F": "M5.2F: shared structure plus specific pairs"}[name], "kind": "hybrid" if name == "M5.2F" else "pairwise",
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-            "champions": [{"code": i, "riot_id": c[0], "key": c[1], "name": svd.display(c[1])} for i, c in enumerate(codes["champion"])],
+            "champions": [{"code": i, "riot_id": c[0], "key": c[1], "name": champion_name(c[1])} for i, c in enumerate(codes["champion"])],
             "roles": list(artifact.ROLES), "patches": list(codes["patch"]), "servers": list(codes["platform"]),
             "role_pairs": [{"first": artifact.ROLES[a], "second": artifact.ROLES[c], "enemy": bool(e)} for a, c, e in GROUPS],
             "baseline": {"log_odds_by_server": alpha.tolist(), "unknown_server": float(alpha @ games / games.sum()),

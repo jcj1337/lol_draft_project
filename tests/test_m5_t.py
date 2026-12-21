@@ -18,6 +18,7 @@ from scripts.q1_4 import logistic as q14
 from scripts.q1_4 import m5, m5_d, m5_guard, m5_t, m5_t_eval, tune
 from src import logistic, lowrank
 from src.engine import artifact, value
+from src.evaluation import calibration, sigmoid
 from src.logistic import GROUPS
 from tests.test_logistic import p0_arrays
 from tests.test_m5 import counting_passes, reference_tau2, shared
@@ -85,6 +86,52 @@ class Search(unittest.TestCase):
             self.assertEqual(st.settled(search), 3, "two rounds fitted something, the third did not")
             with self.assertRaises(SystemExit):
                 st.settled(lambda: (Path(tmp) / f"x{len(list(Path(tmp).iterdir()))}.npy").write_text(""))
+
+
+class CrossCap(unittest.TestCase):
+    def test_the_cap_leaves_every_table_s_rank_below_it(self):
+        ranks = np.zeros(len(GROUPS), dtype=int)
+        self.assertEqual(m5_t.cross_cap(ranks), 32, "never below M5.1's largest k")
+        for lane, cross, k in ((62, 31, 32), (64, 0, 48), (56, 32, 48), (56, 37, 48), (0, 48, 64)):
+            ranks[0], ranks[5] = lane, cross
+            self.assertEqual(m5_t.cross_cap(ranks), k)
+            self.assertTrue(lane < 2 * k and cross < k)
+
+    def test_the_study_takes_a_wider_cap_for_the_hybrid_only(self):
+        st = SearchStub(lambda c: 0.6)
+        check = lambda cfg: m5_t.HybridStudy.check(st, cfg, False)
+        st.sc = types.SimpleNamespace(name="stub", scale="full")
+        self.assertEqual(check(m5.Config("M52F", k=48, eF=2)).k, 48)
+        for bad in (m5.Config("M52F", k=40, eF=2), m5.Config("M51", k=48, eF=2), m5.Config("M52F", k=48, eF=99)):
+            with self.assertRaises(ValueError):
+                check(bad)
+
+
+class Scales(unittest.TestCase):
+    def test_two_columns_give_the_calibration_fit(self):
+        rng = np.random.default_rng(3)
+        z = rng.normal(0, 0.4, 5_000)
+        y = rng.random(5_000) < sigmoid(0.05 + 0.8 * z)
+        want = calibration(sigmoid(z), y)
+        got = m5_t_eval.scales(np.column_stack([np.ones(5_000), z]), np.zeros(5_000), y, chunk=777)
+        for a, b in zip(got, want):
+            self.assertAlmostEqual(a.value, b.value, places=8)
+            np.testing.assert_allclose(a.influence, b.influence, atol=1e-6)
+
+    def test_a_noise_part_scales_to_zero_and_a_true_part_to_one(self):
+        rng = np.random.default_rng(4)
+        n = 200_000
+        base, true, noise = rng.normal(0, 0.1, n), rng.normal(0, 0.4, n), rng.normal(0, 0.4, n)
+        y = rng.random(n) < sigmoid(base + true)
+        _, a, b = m5_t_eval.scales(np.column_stack([np.ones(n), true, noise]), base, y)
+        self.assertAlmostEqual(a.value, 1.0, delta=0.05)
+        self.assertAlmostEqual(b.value, 0.0, delta=0.05)
+
+
+class PlayerNames(unittest.TestCase):
+    def test_names_that_players_see(self):
+        self.assertEqual([m5_t_eval.champion_name(k) for k in ("FiddleSticks", "Renata", "MonkeyKing", "Kaisa", "Ahri")],
+                         ["Fiddlesticks", "Renata Glasc", "Wukong", "Kai'Sa", "Ahri"])
 
 
 class CachedPenalty(unittest.TestCase):
@@ -323,6 +370,14 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(st["t_gates"]["equivalence"]["checks"][1]["ok"], True)
         self.assertEqual(st["t_crosscheck"]["fit"]["start"], "random1")
 
+    def test_the_specific_part_s_value_covers_the_whole_fold_both_halves_and_every_band(self):
+        v = self.record()["stages"]["t_residuals"]["specific_value"]
+        e = self.record()["stages"]["t_evaluate"]["models"]
+        whole = v["whole_against_shared_only"]
+        self.assertAlmostEqual(whole["shared_only_log_loss"]["raw"] - whole["raw"]["value"], e["M5.2F"]["validation_log_loss"], places=9)
+        self.assertEqual((set(v["halves"]), len(v["bands"])), ({"A", "B"}, 6))
+        self.assertTrue(all(np.isfinite(b["specific_added"]["value"]) for b in v["bands"]))
+
     def test_the_exported_models_load_without_the_training_code(self):
         root = self.out / "m5_smoke" / "t" / "models"
         art = artifact.load_selected(root)
@@ -361,7 +416,7 @@ class EndToEnd(unittest.TestCase):
         cx.gpu = False
         with mock.patch.object(m5_t, "penalty", lambda *a: {"mu_eb": [1.0], "rule": "linear"}), mock.patch.object(m5_t, "half_scope", scope), \
                 mock.patch.object(m5_t, "HybridStudy", HS), mock.patch.object(m5_t_eval, "split", lambda *a: (0, 0)), \
-                mock.patch.object(lowrank, "ranks", lambda *a: 0):
+                mock.patch.object(lowrank, "ranks", lambda *a: 0), mock.patch.object(lowrank, "theta", lambda *a: 0):
             m5_t_eval.half_splits(cx, {"study": study, "cfg": None})
         self.assertEqual(seen, [0, 0], "half A is gone when half B loads")
 

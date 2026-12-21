@@ -13,7 +13,8 @@ not bind. The fits, stores, decisions, early-stop probe, restart protocol and ch
     t_tune        M5T §3.4's staged search and the selected hybrid's tight fit with its checks.
     t_control     LR3 with ridge kappa_R times the pooled estimate at the hybrid's kappa_S, tuned on kappa_R.
     t_halves      The selected hybrid on the two half folds.
-    t_crosscheck  The factorized form at the selected penalties, k = CROSS_K, from a random start, against the hybrid.
+    t_crosscheck  The factorized form at the selected penalties from a random start, against the hybrid, with a rank cap
+                  above every rank the convex fit has (cross_cap): at a cap that binds the two forms are different models.
 
 The control is the convex form with its threshold at 2**OFF of the bulk edge, above every singular value, where L = 0
 and the objective is LR3's with ridge mu (§5.5). So the hybrid and the control differ in shared structure and in the
@@ -44,7 +45,7 @@ HALF_CFG = m5.Config("M51", k=16, eF=2)
 SMOKE_REFERENCE = m5.Config("M52F", k=16, eF=2)
 OFF = m5.EXPONENT_RANGE
 CONTROL_ER = (-2, -1, 0)
-CROSS_K, CROSS_SEED = 32, 1
+CROSS_STEP, CROSS_SEED = 16, 1
 STEPS = {"eR": 1, "eF": 1, "eS": 2}
 NAME = {"eR": "kappa_R", "eF": "kappa_F", "eS": "kappa_S"}
 VALIDATION_AGREEMENT = tune.TARGET_VALIDATION
@@ -75,6 +76,13 @@ def ready(cx) -> None:
     cx.log(f"[watchdog] active, enforced {dog.enforced}; sample {dog.samples[-1]}")
 
 
+def cross_cap(ranks) -> int:
+    """The cross-check's k: the smallest multiple of CROSS_STEP, at least the largest k of M5.1's grid, that leaves every
+    table's rank below its cap (k, or 2k for a lane)."""
+    need = max(int(r) // (2 if lowrank.is_lane(g) else 1) for g, r in enumerate(ranks))
+    return max(m5.KS[-1], CROSS_STEP * (need // CROSS_STEP + 1))
+
+
 def hybrid_spec(s: m5.Setup, cfg: m5.Config) -> lowrank.Spec:
     """M5.2F's penalties at cfg in the convex form."""
     pen = s.base.pen
@@ -89,7 +97,7 @@ class HybridStudy(m5_d.Study):
         return hybrid_spec(self.sc.s, cfg) if cfg.family == "M52F" and cfg.k == 0 else super().spec(cfg)
 
     def check(self, cfg: m5.Config, beyond_grid: bool) -> m5.Config:
-        if cfg.family == "M52F" and cfg.k == 0:
+        if cfg.family == "M52F" and (cfg.k == 0 or (cfg.k > m5.KS[-1] and cfg.k % CROSS_STEP == 0)):
             super().check(cfg._replace(k=m5.KS[0]), beyond_grid)
             return cfg
         return super().check(cfg, beyond_grid or cfg.eT == OFF)
@@ -466,7 +474,7 @@ def stage_crosscheck(cx) -> dict:
     with st.replaying():
         penalty(cx, st)
         cfg, phi, r = st.selected()
-    cfg_f = cfg._replace(k=CROSS_K)
+    cfg_f = cfg._replace(k=cross_cap(lowrank.ranks(st.spec(cfg), phi)))
     fam = m5_d.Family("M52F", "from_lr3", st.from_lr3, None, 0.0)
     phi_f, r_f = st.final(fam, cfg_f, f"random{CROSS_SEED}", lambda: m5.random_start(st.spec(cfg_f), st.sc.ref, CROSS_SEED))
     out = {"config": m5.config_key(cfg_f), "fit": m5_d.fit_summary(r_f), "convex": m5_d.fit_summary(r)}
