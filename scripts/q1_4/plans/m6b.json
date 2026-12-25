@@ -1,0 +1,89 @@
+{
+ "name": "m6b",
+ "description": "M6 checkpoint B (docs/research/Q1.4_M6.md, checkpoint B): five-fold offsets for M6-R, then full-scale search and seeds of M6-P and M6-S, then M6-R. The GPU stages share the budget of outputs/q1_4/m6/b/gpu_budget.json.",
+ "ledger": "outputs/q1_4/m6/b/ledger",
+ "code": [
+  "scripts/q1_4/m6b.py",
+  "scripts/q1_4/m6b_folds.py",
+  "src/transformer.py",
+  "scripts/q1_4/m6_torch.py",
+  "scripts/q1_4/m6.py",
+  "scripts/q1_4/m6_eval.py",
+  "scripts/q1_4/m5.py",
+  "scripts/q1_4/m5_d.py",
+  "scripts/q1_4/m5_t.py",
+  "scripts/q1_4/m5_torch.py",
+  "scripts/q1_4/m5_engine.py",
+  "scripts/q1_4/m5_t_eval.py",
+  "scripts/q1_4/m5_t_split.py",
+  "scripts/q1_4/m5_guard.py",
+  "scripts/q1_4/tune.py",
+  "scripts/q1_4/spectral.py",
+  "scripts/q1_4/svd.py",
+  "scripts/q1_4/logistic.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_3/counting.py",
+  "src/evaluation.py",
+  "src/logistic.py",
+  "src/lowrank.py",
+  "src/splits.py",
+  "src/engine/artifact.py",
+  "src/engine/value.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/models/index.json",
+  "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json",
+  "outputs/q1_4/m5/t/t3_tune.json",
+  "outputs/q1_4/m6/bench.json",
+  "outputs/q1_4/m5/t/t2_penalty.json",
+  "outputs/q1_4/full_run.json",
+  "outputs/q1_4/tuning.json"
+ ],
+ "experiments": [
+  {
+   "id": "b1_folds",
+   "module": "scripts.q1_4.m6b",
+   "args": [
+    "--stage",
+    "folds",
+    "--device",
+    "cuda"
+   ],
+   "estimate_hours": 1.75,
+   "purpose": "five fold fits of the engine's configuration, each from its own LR3, and the cross-fitted offsets of M6-R"
+  },
+  {
+   "id": "b2_networks",
+   "module": "scripts.q1_4.m6b",
+   "args": [
+    "--stage",
+    "networks",
+    "--device",
+    "cuda"
+   ],
+   "estimate_hours": 1.25,
+   "purpose": "M6-P and M6-S: settings chosen on 500,000 held-out training games, then three seeds on every training game",
+   "independent_of": {
+    "b1_folds": "M6-P and M6-S train on the server baseline, which the fold fits do not change"
+   }
+  },
+  {
+   "id": "b3_residual",
+   "module": "scripts.q1_4.m6b",
+   "args": [
+    "--stage",
+    "residual",
+    "--device",
+    "cuda"
+   ],
+   "estimate_hours": 0.4,
+   "purpose": "M6-R on the cross-fitted offsets: the same search, then three seeds",
+   "independent_of": {
+    "b2_networks": "M6-R reads only the fold offsets"
+   }
+  }
+ ]
+}
