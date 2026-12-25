@@ -1,0 +1,38 @@
+{
+ "id": "c1_seeds",
+ "state": "completed",
+ "fingerprint": {
+  "entry_sha256": "00da60a3e685a9d5898dc1b2bb28e41e57117a44b1eb6cad3eded50353bb9a98",
+  "code_sha256": "347b1432c36acd85d81b409280bc249ae17b3815c639743f9f5bfc99fa3802f1",
+  "data": {
+   "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+   "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+   "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+   "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+   "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+   "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a",
+   "outputs/q1_4/m6/bench.json": "7977b2d5bf1f33912a310e616b8932383b986865c65643f17503bcd71601fc60",
+   "outputs/q1_4/m5/t/t2_penalty.json": "96d070b1209b68413d31ca1165f90ceae87f874d8b6d36e0eb8eab692f331ddb",
+   "outputs/q1_4/full_run.json": "5bf02b4c271fd53e4bf7e0a508cb6ef2904c6569b3a96e1ad045ff25860822f3",
+   "outputs/q1_4/tuning.json": "14cc8bd15c6bfbe54d13c0888503ba783590d60000f99182785d660a3158eab4"
+  },
+  "requires": {}
+ },
+ "pid": 13916,
+ "argv": [
+  "--stage",
+  "seeds",
+  "--device",
+  "cuda",
+  "--plan",
+  "scripts/q1_4/plans/m6c.json",
+  "--experiment",
+  "c1_seeds"
+ ],
+ "started_at": "2026-12-25T11:38:43",
+ "finished_at": "2026-12-25T12:03:59",
+ "exit_code": 0,
+ "failed_checks": [],
+ "reason": null,
+ "history": []
+}

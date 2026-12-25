@@ -2,13 +2,16 @@
 provenance and their checks, and no code.
 
     strength.f32          (patches, 5 roles, K champions) log-odds of each champion against its role's average pick
-    pairs.f32             (G role pairs, K, K) log-odds of each pair beyond its two strengths; equal to shared + specific
+    pairs.f32             (G role pairs, K, K) log-odds of each pair beyond its two strengths; equal to shared + specific.
+                          Format 2 gives it, and shared.f32, a leading patch axis: (patches, G, K, K)
     strength_support.u32  training games behind each strength; divided by its role's total it is the pick frequency
     support.u32           training games behind each pair cell
     shared.f32            the part of pairs a hybrid model assigns to shared structure; absent for other models
     vectors.json          drafts with the log-odds the training code gave them, so any reader can check itself
     manifest.json         version, code tables, baseline, calibration, penalties, provenance, metrics and file hashes
 
+Format 1 has one pair table per role pair for every patch; format 2 (docs/research/Q1.4_M6.md §C4) has one per patch, and
+differs in nothing else. save() writes format 1 whenever the pairs have no patch axis, so a format-1 artifact is unchanged.
 Arrays are little-endian, row-major, and in the pick-weighted gauge. For role pair g = (first, second, enemy), row x is
 the champion in role `first` and column y the champion in role `second`. A lane (first == second) is stored as the full
 antisymmetric matrix with the row champion on the team whose log-odds it raises. load() refuses a folder whose format,
@@ -25,7 +28,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-FORMAT = 1
+FORMATS = (1, 2)
 ROLES = ("top", "jungle", "mid", "adc", "support")
 FILES = {"strength": ("strength.f32", "<f4"), "pairs": ("pairs.f32", "<f4"), "strength_support": ("strength_support.u32", "<u4"),
          "support": ("support.u32", "<u4"), "shared": ("shared.f32", "<f4")}
@@ -59,8 +62,8 @@ def manifest_sha(manifest: dict) -> str:
 
 def _expected_shapes(manifest: dict) -> dict:
     P, K, G = len(manifest["patches"]), len(manifest["champions"]), len(manifest["role_pairs"])
-    return {"strength": (P, len(ROLES), K), "strength_support": (P, len(ROLES), K), "pairs": (G, K, K), "support": (G, K, K),
-            "shared": (G, K, K)}
+    pairs = (P, G, K, K) if manifest["format"] == 2 else (G, K, K)
+    return {"strength": (P, len(ROLES), K), "strength_support": (P, len(ROLES), K), "pairs": pairs, "support": (G, K, K), "shared": pairs}
 
 
 def _check_values(manifest: dict, arrays: dict) -> None:
@@ -72,7 +75,8 @@ def _check_values(manifest: dict, arrays: dict) -> None:
         if rp["first"] == rp["second"]:
             for name in ("pairs", "shared"):
                 a = arrays.get(name)
-                if a is not None and not np.array_equal(a[g], -a[g].T):
+                lane = None if a is None else a[g] if a.ndim == 3 else a[:, g]
+                if lane is not None and not np.array_equal(lane, -lane.swapaxes(-1, -2)):
                     raise ArtifactError(f"{name}: lane table {g} is not antisymmetric")
             if not np.array_equal(arrays["support"][g], arrays["support"][g].T):
                 raise ArtifactError(f"support: lane table {g} is not symmetric")
@@ -91,7 +95,7 @@ def save(root: Path, manifest: dict, arrays: dict, vectors: dict) -> Path:
         raise ArtifactError(f"the manifest has no {missing}")
     if tuple(manifest["roles"]) != ROLES:
         raise ArtifactError(f"roles must be {ROLES}")
-    manifest = {**manifest, "format": FORMAT, "files": {}}
+    manifest = {**manifest, "format": 2 if np.ndim(arrays.get("pairs")) == 4 else 1, "files": {}}
     shapes = _expected_shapes(manifest)
     payload = {}
     typed = {}
@@ -134,8 +138,8 @@ def load(folder: Path) -> Artifact:
         manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         raise ArtifactError(f"{folder} has no readable manifest.json: {e}") from e
-    if manifest.get("format") != FORMAT:
-        raise ArtifactError(f"{folder} has format {manifest.get('format')!r}; this code reads {FORMAT}")
+    if manifest.get("format") not in FORMATS:
+        raise ArtifactError(f"{folder} has format {manifest.get('format')!r}; this code reads {FORMATS}")
     if manifest.get("manifest_sha256") != manifest_sha(manifest):
         raise ArtifactError(f"{folder}: manifest.json was changed after it was written")
     shapes = _expected_shapes(manifest)

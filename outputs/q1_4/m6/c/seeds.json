@@ -1,0 +1,184 @@
+{
+ "config": {
+  "family": "P",
+  "lr": 0.001,
+  "decay": 0.3,
+  "epochs": 4,
+  "spec": [],
+  "seed": 1
+ },
+ "fits": [
+  "final: P, lr 0.001, decay 0.3, 4 epochs",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 2",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 3",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 4",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 5",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 6",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 7",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 8",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 9",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 10",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 11",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 12",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 13",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 14",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 15",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 16",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 17",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 18",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 19",
+  "final: P, lr 0.001, decay 0.3, 4 epochs, seed 20"
+ ],
+ "reused_from_b": [
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs",
+   "fingerprint": "f8b57888e81b6182f181b85e797f9ddb0854708c8a2a84ab8ba00f91e651dd98"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 2",
+   "fingerprint": "a47031a34da9c490105eed09b5fba62a96e2b5af93f5dd8dead53df268f69f97"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 3",
+   "fingerprint": "63c89f45c051e838dec398900f7a21220df0acc73c59bb2702ad6e0b7dff4da5"
+  }
+ ],
+ "trained": 17,
+ "fit_seconds": 1483.2949147003237,
+ "batch_and_precision": {
+  "precision": "bf16",
+  "batch": 4096
+ },
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "seeds 1 to 3 reused checkpoint B's fits, none retrained",
+   "value": 17,
+   "expected": "17 fits trained",
+   "ok": true
+  },
+  {
+   "check": "peak private commit under 4,600 MB (gpu policy, D-121)",
+   "value": 3443,
+   "expected": "under 4,600",
+   "ok": true
+  },
+  {
+   "check": "peak private working set under 2,600 MB, sampled (gpu policy, D-121)",
+   "value": 1642,
+   "expected": "under 2,600",
+   "ok": true
+  },
+  {
+   "check": "peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",
+   "value": 1045,
+   "expected": "under 3,000",
+   "ok": true
+  },
+  {
+   "check": "peak shared GPU memory under 256 MB, sampled (gpu policy, D-121)",
+   "value": 76,
+   "expected": "under 256",
+   "ok": true
+  }
+ ],
+ "gpu_seconds": {
+  "total": 1520.8,
+  "budget": 5400.0,
+  "sessions": [
+   {
+    "what": "seeds (smoke)",
+    "started": "2026-12-25T11:37:21",
+    "pid": 3708,
+    "file": "2026-12-25T113721_3708_26dd5bb8440.json",
+    "seconds": 7.6,
+    "closed": true
+   },
+   {
+    "what": "seeds",
+    "started": "2026-12-25T11:38:45",
+    "pid": 13916,
+    "file": "2026-12-25T113845_13916_26c33924590.json",
+    "seconds": 1513.2,
+    "closed": true
+   }
+  ]
+ },
+ "run": {
+  "stage": "seeds",
+  "device": "cuda",
+  "smoke": false,
+  "seconds": 1515.3,
+  "memory": {
+   "peak_working_set_mb": 1918,
+   "peak_private_mb": 3443
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 151,
+   "complete_gpu_samples": 26,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "gpu",
+    "private_commit_mb": 4600,
+    "private_ws_mb": 2600,
+    "gpu_dedicated_mb": 3000,
+    "gpu_shared_mb": 256,
+    "device_free_mb": 2000,
+    "start_available_mb": 5000,
+    "run_available_mb": 3000
+   },
+   "peak": {
+    "private_working_set_mb": 1642,
+    "gpu_dedicated_mb": 1045,
+    "gpu_shared_mb": 76
+   },
+   "lowest_available_mb": 4650,
+   "last": {
+    "t": 662460.6,
+    "private_mb": 2981,
+    "peak_private_mb": 3443,
+    "working_set_mb": 1500,
+    "peak_working_set_mb": 1918,
+    "private_working_set_mb": 1217,
+    "system_available_mb": 6293,
+    "system_total_mb": 16253,
+    "system_commit_limit_mb": 26493,
+    "system_commit_mb": 15134,
+    "gpu": {
+     "dedicated_mb": 599,
+     "shared_mb": 76
+    },
+    "device_free_mb": 10749
+   }
+  },
+  "commit": "7c1f3392ce38a03b4acb94f236d357f08beca30a",
+  "code": {
+   "scripts/q1_4/m6c.py": "dc031a312a5b9287b51214d3bb67204dd272b2e0da503201a2700389bf9c692f",
+   "scripts/q1_4/gpu_meter.py": "5c3ebcfc83e5927f29735a050b6904910c55efedd63920fdf93e1d55f90e24d4",
+   "scripts/q1_4/m6b.py": "001b5a9370d953271e5bc619b350ed961bfe80a08d060f69e5cd75b7c21d8adf",
+   "scripts/q1_4/m6b_folds.py": "91bebf572df936f0a7134714f4e7c884a27d2d25d9447a8222fb66f2649f79bb",
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3"
+  }
+ }
+}

@@ -6,7 +6,8 @@
     d = model.draft({"blue mid": "Vex", "red mid": "Yasuo"}, patch="16.23", server="EUW1")
     model.probability(d); model.candidates(d, "blue adc"); model.terms(d)
 
-log-odds = baseline(server) + slope x (strengths + pairs), over the visible picks. Swapping the teams negates everything
+log-odds = baseline(server) + slope x (strengths + pairs), over the visible picks, both read at the draft's patch (a
+format-1 artifact has the same pairs on every patch). Swapping the teams negates everything
 but the baseline. An open slot adds nothing, which in the artifact's gauge is about an average pick. All numbers are
 associations in past games, never the effect of making a pick.
 
@@ -83,7 +84,7 @@ def _pair_terms(role_pairs) -> list[tuple[int, int, int, float]]:
 
 
 class PairwiseModel:
-    """The value model of any additive pairwise artifact (LR3, M5.1, M5.2, M5.2F)."""
+    """The value model of any additive pairwise artifact (LR3, M5.1, M5.2, M5.2F, and the format-2 blends of M6)."""
 
     def __init__(self, art: Artifact):
         m = art.manifest
@@ -101,6 +102,11 @@ class PairwiseModel:
         self._pairs = _pair_terms(m["role_pairs"])
         self._partners = [[(j, g, sign, True) if i == s else (i, g, sign, False) for i, j, g, sign in self._pairs if s in (i, j)]
                           for s in range(N_SLOTS)]
+
+    @staticmethod
+    def _at(tables: np.ndarray | None, patch: int) -> np.ndarray | None:
+        """(G, K, K) pair tables of one patch; a format-1 artifact has no patch axis."""
+        return tables if tables is None or tables.ndim == 3 else tables[patch]
 
     # Input.
 
@@ -153,13 +159,13 @@ class PairwiseModel:
 
     def log_odds(self, draft: Draft) -> float:
         self._validate(draft)
-        c, total = draft.picks, 0.0
+        c, total, T = draft.picks, 0.0, self._at(self._T, draft.patch)
         for s, who in enumerate(c):
             if who is not None:
                 total += (1.0 if s < 5 else -1.0) * self._S[draft.patch, s % 5, who]
         for i, j, g, sign in self._pairs:
             if c[i] is not None and c[j] is not None:
-                total += sign * self._T[g, c[i], c[j]]
+                total += sign * T[g, c[i], c[j]]
         return self.baseline(draft.server) + self.slope * float(total)
 
     def probability(self, draft: Draft) -> float:
@@ -170,11 +176,11 @@ class PairwiseModel:
         slot is ignored. NaN for a champion visible in another slot. For a red slot a good pick is negative."""
         self._validate(draft)
         s = self.slot(slot)
-        out = (1.0 if s < 5 else -1.0) * self._S[draft.patch, s % 5]
+        out, T = (1.0 if s < 5 else -1.0) * self._S[draft.patch, s % 5], self._at(self._T, draft.patch)
         for other, g, sign, row in self._partners[s]:
             who = draft.picks[other]
             if who is not None:
-                out = out + sign * (self._T[g, :, who] if row else self._T[g, who])
+                out = out + sign * (T[g, :, who] if row else T[g, who])
         out = self.slope * out
         out[[c for j, c in enumerate(draft.picks) if j != s and c is not None]] = np.nan
         return out
@@ -200,6 +206,7 @@ class PairwiseModel:
         log_odds(draft)."""
         self._validate(draft)
         c, names = draft.picks, self.champions
+        T, shared = self._at(self._T, draft.patch), self._at(self._shared, draft.patch)
         out = [Term("baseline", (), (), self.baseline(draft.server))]
         for s, who in enumerate(c):
             if who is not None:
@@ -210,9 +217,9 @@ class PairwiseModel:
             if c[i] is not None and c[j] is not None:
                 n = int(self._NT[g, c[i], c[j]])
                 k = self.slope * sign
-                out.append(Term("pair", (SLOTS[i], SLOTS[j]), (names[c[i]], names[c[j]]), float(k * self._T[g, c[i], c[j]]), n,
+                out.append(Term("pair", (SLOTS[i], SLOTS[j]), (names[c[i]], names[c[j]]), float(k * T[g, c[i], c[j]]), n,
                                 self.slope * float(n / 4 + self._lambda_t[g]) ** -0.5,
-                                None if self._shared is None else float(k * self._shared[g, c[i], c[j]])))
+                                None if shared is None else float(k * shared[g, c[i], c[j]])))
         return out
 
     def log_odds_many(self, picks: np.ndarray, patch: np.ndarray, server: np.ndarray) -> np.ndarray:
@@ -222,7 +229,7 @@ class PairwiseModel:
         for s in range(N_SLOTS):
             total += (1.0 if s < 5 else -1.0) * self._S[p, s % 5, c[:, s]]
         for i, j, g, sign in self._pairs:
-            total += sign * self._T[g, c[:, i], c[:, j]]
+            total += sign * (self._T[g, c[:, i], c[:, j]] if self._T.ndim == 3 else self._T[p, g, c[:, i], c[:, j]])
         return self._baseline[np.asarray(server, dtype=np.intp)] + self.slope * total
 
 

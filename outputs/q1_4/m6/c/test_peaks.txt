@@ -1,0 +1,17 @@
+Peak private memory of one test process after each module, run in suite order by a probe that loads each tests/test_*.py
+module in turn (2026-12-25, project machine, OPENBLAS_NUM_THREADS=1). Columns: module, tests, failures, peaks after it.
+Modules before test_m5_t are omitted; the peak there stays at or below 1,186 MB. Some tests start child processes that
+re-ran the probe; their lines are dropped here.
+test_m5_t 36 0 {'peak_working_set_mb': 760, 'peak_private_mb': 1186}
+test_m5_torch 2 0 {'peak_working_set_mb': 760, 'peak_private_mb': 1186}
+test_m6 18 0 {'peak_working_set_mb': 760, 'peak_private_mb': 1186}
+test_m6b 9 0 {'peak_working_set_mb': 760, 'peak_private_mb': 1186}
+test_m6b_export 4 0 {'peak_working_set_mb': 760, 'peak_private_mb': 1186}
+test_m6c 10 0 {'peak_working_set_mb': 760, 'peak_private_mb': 1186}
+test_pooled 4 0 {'peak_working_set_mb': 760, 'peak_private_mb': 1186}
+test_q1_3_reports 14 0 {'peak_working_set_mb': 1075, 'peak_private_mb': 1501}
+test_real_data 2 0 {'peak_working_set_mb': 1129, 'peak_private_mb': 1501}
+test_selection 25 0 {'peak_working_set_mb': 1334, 'peak_private_mb': 1501}
+test_splits 26 0 {'peak_working_set_mb': 1334, 'peak_private_mb': 1501}
+test_svd 20 0 {'peak_working_set_mb': 1334, 'peak_private_mb': 1501}
+test_synthetic 11 0 {'peak_working_set_mb': 1334, 'peak_private_mb': 1501}

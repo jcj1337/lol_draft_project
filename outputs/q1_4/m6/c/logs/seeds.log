@@ -1,0 +1,17 @@
+2026-12-25T11:40:16 [peak 3341 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 4: held-out gain 11.4467e-3, training gain 15.1689e-3, 77 s, 145,088 parameters
+2026-12-25T11:41:33 [peak 3408 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 5: held-out gain 11.4915e-3, training gain 15.1044e-3, 76 s, 145,088 parameters
+2026-12-25T11:42:49 [peak 3408 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 6: held-out gain 11.4375e-3, training gain 14.9835e-3, 76 s, 145,088 parameters
+2026-12-25T11:44:15 [peak 3409 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 7: held-out gain 11.4618e-3, training gain 15.0360e-3, 85 s, 145,088 parameters
+2026-12-25T11:45:50 [peak 3410 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 8: held-out gain 11.3575e-3, training gain 15.1377e-3, 94 s, 145,088 parameters
+2026-12-25T11:47:25 [peak 3410 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 9: held-out gain 11.4957e-3, training gain 15.0379e-3, 94 s, 145,088 parameters
+2026-12-25T11:49:00 [peak 3410 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 10: held-out gain 11.4914e-3, training gain 15.0694e-3, 94 s, 145,088 parameters
+2026-12-25T11:50:36 [peak 3411 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 11: held-out gain 11.4449e-3, training gain 14.9986e-3, 94 s, 145,088 parameters
+2026-12-25T11:52:11 [peak 3411 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 12: held-out gain 11.4111e-3, training gain 15.1351e-3, 94 s, 145,088 parameters
+2026-12-25T11:53:42 [peak 3411 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 13: held-out gain 11.4054e-3, training gain 15.1188e-3, 91 s, 145,088 parameters
+2026-12-25T11:55:06 [peak 3411 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 14: held-out gain 11.4784e-3, training gain 15.1145e-3, 82 s, 145,088 parameters
+2026-12-25T11:56:23 [peak 3412 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 15: held-out gain 11.5087e-3, training gain 14.9773e-3, 76 s, 145,088 parameters
+2026-12-25T11:57:40 [peak 3412 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 16: held-out gain 11.4153e-3, training gain 15.1051e-3, 76 s, 145,088 parameters
+2026-12-25T11:59:07 [peak 3412 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 17: held-out gain 11.4561e-3, training gain 15.1513e-3, 85 s, 145,088 parameters
+2026-12-25T12:00:44 [peak 3412 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 18: held-out gain 11.4625e-3, training gain 15.1228e-3, 96 s, 145,088 parameters
+2026-12-25T12:02:23 [peak 3412 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 19: held-out gain 11.3814e-3, training gain 15.1652e-3, 98 s, 145,088 parameters
+2026-12-25T12:03:59 [peak 3443 MB] final: P, lr 0.001, decay 0.3, 4 epochs, seed 20: held-out gain 11.4795e-3, training gain 15.0655e-3, 94 s, 145,088 parameters

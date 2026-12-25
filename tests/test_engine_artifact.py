@@ -208,6 +208,82 @@ class Files(unittest.TestCase):
             artifact.write_index(self.root, "gone", "test-1")
 
 
+def per_patch(arrays, seed=5):
+    """Format-2 arrays: the format-1 pair tables plus a different antisymmetric-lane offset on each patch."""
+    rng = np.random.default_rng(seed)
+    lane = np.array([rp["first"] == rp["second"] for rp in ROLE_PAIRS])
+    extra = rng.normal(0, 0.05, (P, len(ROLE_PAIRS), K, K)).astype(np.float32)
+    extra[:, lane] = extra[:, lane] - extra[:, lane].swapaxes(-1, -2)
+    return {**{k: v for k, v in arrays.items() if k != "shared"}, "pairs": arrays["pairs"][None] + extra}
+
+
+class PatchAxis(unittest.TestCase):
+    """Format 2 (docs/research/Q1.4_M6.md §C4): pair tables with a leading patch axis, read at the draft's patch."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.manifest, self.flat = parts(shared=False)
+        self.arrays = per_patch(self.flat)
+        self.rng = np.random.default_rng(3)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def draft(self, open_slots=0):
+        picks = [int(c) for c in self.rng.permutation(K)[:10]]
+        for s in self.rng.permutation(10)[:open_slots]:
+            picks[s] = None
+        return value.Draft(tuple(picks), int(self.rng.integers(P)), int(self.rng.integers(2)))
+
+    def test_each_patch_reads_its_own_pair_tables(self):
+        folder = artifact.save(self.root, self.manifest, self.arrays, {})
+        self.assertEqual(artifact.load(folder).manifest["format"], 2)
+        model = value.PairwiseModel(artifact.load(folder))
+        for open_slots in (0, 4):
+            for _ in range(30):
+                d = self.draft(open_slots)
+                at_patch = {**self.arrays, "pairs": self.arrays["pairs"][d.patch]}
+                self.assertAlmostEqual(model.log_odds(d), by_hand(at_patch, d.picks, d.patch, model.baseline(d.server), 0.95), places=9)
+                self.assertAlmostEqual(sum(x.value for x in model.terms(d)), model.log_odds(d), places=9)
+        d = self.draft()
+        other = d._replace(patch=1 - d.patch)
+        self.assertNotAlmostEqual(model.log_odds(d) - model.log_odds(other), 0.0, places=6)
+        picks = np.array([self.draft().picks for _ in range(50)])
+        patch, server = self.rng.integers(0, P, 50), self.rng.integers(0, 2, 50)
+        batch = model.log_odds_many(picks, patch, server)
+        for i in range(50):
+            self.assertAlmostEqual(batch[i], model.log_odds(value.Draft(tuple(int(c) for c in picks[i]), int(patch[i]), int(server[i]))), places=9)
+
+    def test_format_1_is_still_written_and_scores_as_the_same_table_on_every_patch(self):
+        flat = artifact.load(artifact.save(self.root, self.manifest, self.flat, {}))
+        self.assertEqual(flat.manifest["format"], 1)
+        self.assertEqual(flat.pairs.shape, (len(ROLE_PAIRS), K, K))
+        repeated = {**self.flat, "pairs": np.repeat(self.flat["pairs"][None], P, 0)}
+        tiled = artifact.load(artifact.save(self.root, {**self.manifest, "version": "test-tiled"}, repeated, {}))
+        a, b = value.PairwiseModel(flat), value.PairwiseModel(tiled)
+        for _ in range(20):
+            d = self.draft(open_slots=3)
+            self.assertEqual(a.log_odds(d), b.log_odds(d))
+            np.testing.assert_array_equal(a.candidates(d, 7), b.candidates(d, 7))
+            self.assertEqual(a.terms(d), b.terms(d))
+
+    def test_a_lane_that_is_not_antisymmetric_on_one_patch_is_refused(self):
+        crooked = self.arrays["pairs"].copy()
+        crooked[1, 0, 1, 2] += 1
+        with self.assertRaisesRegex(ArtifactError, "antisymmetric"):
+            artifact.save(self.root, self.manifest, {**self.arrays, "pairs": crooked}, {})
+
+    def test_a_format_2_manifest_with_flat_pairs_is_refused(self):
+        folder = artifact.save(self.root, self.manifest, self.flat, {})
+        m = json.loads((folder / "manifest.json").read_text())
+        m["format"] = 2
+        m["manifest_sha256"] = artifact.manifest_sha(m)
+        (folder / "manifest.json").write_text(json.dumps(m))
+        with self.assertRaisesRegex(ArtifactError, "shape"):
+            artifact.load(folder)
+
+
 class Independence(unittest.TestCase):
     def test_the_engine_imports_numpy_the_standard_library_and_itself(self):
         folder = Path(value.__file__).parent

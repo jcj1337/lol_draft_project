@@ -107,6 +107,14 @@ One folder per version, `outputs/models/<version>/`. [`src/engine/artifact.py`](
 - **Tables are stored in the pick-weighted gauge** (`logistic.gauge_fix`). It changes no forecast, and §6 and §7 depend on it.
 - **Strengths are separate from pair tables.** Strength is 4,325 numbers per patch set. Pair tables are pooled across patches and change more slowly (hypothesis). A later update could refresh strengths alone.
 
+**Format 2: pair tables per patch** (2026-12-25, M6 checkpoint C, [§C4](research/Q1.4_M6.md#c4-the-export)). A model whose pair effects change by patch, such as the neural pair networks of M6, needs one pair table per patch. Format 2 gives `pairs.f32`, and `shared.f32` when present, a leading patch axis, `(5 patches, 25 role pairs, 173, 173)`, 15.0 MB instead of 3.0 MB. Nothing else changes: the support counts stay pooled, and the strengths already had a patch axis.
+
+- `artifact.save()` writes format 1 whenever the pairs have no patch axis, so every format-1 artifact and every exporter that writes one is unchanged byte for byte.
+- `artifact.load()` reads both formats, with the same hash, shape, finiteness and antisymmetry checks, lane by lane on every patch.
+- `value.PairwiseModel` reads the pair tables at the draft's patch. A format-1 artifact keeps its one table in memory, so its scores, explanations and memory use do not change.
+- A format-2 artifact stays in the pick-weighted gauge, patch by patch, with the pooled pair counts. An open slot still means an average pick, and a pair term still means the pair beyond its champions' averages.
+- Scoring cost is the same as format 1: one extra index per lookup.
+
 To rebuild the artifacts, run the `t_export` stage of [`plans/t.json`](../scripts/q1_4/plans/t.json), then `python -m scripts.q1_4.m5_engine`. The order matters, because both write `index.json` and the second names the engine's model.
 
 ## 4. Incremental scoring

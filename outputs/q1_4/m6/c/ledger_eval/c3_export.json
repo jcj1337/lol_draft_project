@@ -1,0 +1,42 @@
+{
+ "id": "c3_export",
+ "state": "completed",
+ "fingerprint": {
+  "entry_sha256": "38a4d4a4e6909fe1c6a8104aacc7b425b2c9781bab8844e6fc605ecf8fcd896d",
+  "code_sha256": "4236964795c9064b05031f4254ff019141858831c429a1ae45eef755c5e5851e",
+  "data": {
+   "data/arrays/manifest.json": "994fe2ae4126c1b40458d191b03ec86d6d2973b16b35c115eb77a5ac76193286",
+   "outputs/q1_2/selection.json": "f61dc507d29050f57f9dc2a93a0299b32bd8a0fd49d3b35e393ab3bd50878bea",
+   "outputs/q1_3/splits.json": "fb574e14867b5f938c7b3919465feb0ab2221f62dc1fb3f99182c6ee238cb4b8",
+   "outputs/models/index.json": "c2e67d16fe7c6d1935e87c4ff84e235bd92f1d7e028b0097404aca9b91b6a162",
+   "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json": "25fd71d7b6809d237372240fc59a0331142151b89608012aebe4a06572cfc980",
+   "outputs/q1_4/m5/t/t3_tune.json": "28f2e5895be7a4651336c33934f0476cb02b1cb1c13f4d19fea489008bfa825a",
+   "outputs/q1_4/m6/bench.json": "7977b2d5bf1f33912a310e616b8932383b986865c65643f17503bcd71601fc60",
+   "outputs/q1_4/m5/t/t2_penalty.json": "96d070b1209b68413d31ca1165f90ceae87f874d8b6d36e0eb8eab692f331ddb",
+   "outputs/q1_4/full_run.json": "5bf02b4c271fd53e4bf7e0a508cb6ef2904c6569b3a96e1ad045ff25860822f3",
+   "outputs/q1_4/tuning.json": "14cc8bd15c6bfbe54d13c0888503ba783590d60000f99182785d660a3158eab4",
+   "outputs/q1_4/m6/b/folds.json": "4aeb3adccea744358170e6bf5f2d0e85071ca6155eeb4ebadbcde75d65beccdf",
+   "outputs/q1_4/m6/b/networks.json": "cee5b3f64e818843de0eefb092e1ed9764df1b4b3976bee889c25159c2200631",
+   "outputs/q1_4/m6/b/residual.json": "77b3a16c7fc1dd96b5612c34944e54fbf022f5f9efc4e1400960e0a7dfe70e27",
+   "outputs/q1_4/m6/c/seeds.json": "22903433443b3f372b4e6ab2a5388ec754ababb0a94d8f6775356e81eb28ada7"
+  },
+  "requires": {
+   "c2_evaluate": "fcf8bc89e1e34c64bd2ecaab97cce834b832eaded7d20b104e0cca9d949a4979"
+  }
+ },
+ "pid": 19824,
+ "argv": [
+  "--stage",
+  "export",
+  "--plan",
+  "scripts/q1_4/plans/m6c_eval.json",
+  "--experiment",
+  "c3_export"
+ ],
+ "started_at": "2026-12-25T12:08:52",
+ "finished_at": "2026-12-25T12:09:12",
+ "exit_code": 0,
+ "failed_checks": [],
+ "reason": null,
+ "history": []
+}
