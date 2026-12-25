@@ -1,0 +1,59 @@
+{
+ "name": "m6c",
+ "description": "M6 checkpoint C, GPU stage (docs/research/Q1.4_M6.md, checkpoint C): checkpoint B's chosen M6-P configuration with seeds 1 to 20 on every training game; seeds 1 to 3 are B's fits, reused by fingerprint. The stage keeps the budget of outputs/q1_4/m6/c/gpu_budget/. src/engine is left out of the code list: training reads only the selected artifact's baseline, whose values the offsets' hash in every fit fingerprint already covers, and checkpoint C changes src/engine for the format-2 export.",
+ "ledger": "outputs/q1_4/m6/c/ledger",
+ "code": [
+  "scripts/q1_4/m6c.py",
+  "scripts/q1_4/gpu_meter.py",
+  "scripts/q1_4/m6b.py",
+  "scripts/q1_4/m6b_folds.py",
+  "src/transformer.py",
+  "scripts/q1_4/m6_torch.py",
+  "scripts/q1_4/m6.py",
+  "scripts/q1_4/m6_eval.py",
+  "scripts/q1_4/m5.py",
+  "scripts/q1_4/m5_d.py",
+  "scripts/q1_4/m5_t.py",
+  "scripts/q1_4/m5_torch.py",
+  "scripts/q1_4/m5_engine.py",
+  "scripts/q1_4/m5_t_eval.py",
+  "scripts/q1_4/m5_t_split.py",
+  "scripts/q1_4/m5_guard.py",
+  "scripts/q1_4/tune.py",
+  "scripts/q1_4/spectral.py",
+  "scripts/q1_4/svd.py",
+  "scripts/q1_4/logistic.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_3/counting.py",
+  "src/evaluation.py",
+  "src/logistic.py",
+  "src/lowrank.py",
+  "src/splits.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/models/index.json",
+  "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json",
+  "outputs/q1_4/m5/t/t3_tune.json",
+  "outputs/q1_4/m6/bench.json",
+  "outputs/q1_4/m5/t/t2_penalty.json",
+  "outputs/q1_4/full_run.json",
+  "outputs/q1_4/tuning.json"
+ ],
+ "experiments": [
+  {
+   "id": "c1_seeds",
+   "module": "scripts.q1_4.m6c",
+   "args": [
+    "--stage",
+    "seeds",
+    "--device",
+    "cuda"
+   ],
+   "estimate_hours": 0.6,
+   "purpose": "seventeen more seeds of M6-P's chosen configuration on all 8,013,207 training games; seeds 1 to 3 reused from checkpoint B"
+  }
+ ]
+}

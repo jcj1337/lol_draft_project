@@ -1,0 +1,81 @@
+{
+ "name": "m6c_eval",
+ "description": "M6 checkpoint C, CPU stages (docs/research/Q1.4_M6.md \u00a7C3 and \u00a7C4): the ensemble-size curve and the selection, then the selected candidate's format-2 export and its checks. Each stage refuses to run unless plans/m6c.json's ledger records the seeds stage as completed under the current code.",
+ "ledger": "outputs/q1_4/m6/c/ledger_eval",
+ "code": [
+  "scripts/q1_3/benchmark.py",
+  "scripts/q1_3/counting.py",
+  "scripts/q1_3/splits.py",
+  "scripts/q1_4/gpu_meter.py",
+  "scripts/q1_4/logistic.py",
+  "scripts/q1_4/m5.py",
+  "scripts/q1_4/m5_d.py",
+  "scripts/q1_4/m5_engine.py",
+  "scripts/q1_4/m5_eval.py",
+  "scripts/q1_4/m5_guard.py",
+  "scripts/q1_4/m5_t.py",
+  "scripts/q1_4/m5_t_eval.py",
+  "scripts/q1_4/m5_t_split.py",
+  "scripts/q1_4/m5_torch.py",
+  "scripts/q1_4/m6.py",
+  "scripts/q1_4/m6_eval.py",
+  "scripts/q1_4/m6_torch.py",
+  "scripts/q1_4/m6b.py",
+  "scripts/q1_4/m6b_eval.py",
+  "scripts/q1_4/m6b_export.py",
+  "scripts/q1_4/m6b_folds.py",
+  "scripts/q1_4/m6c.py",
+  "scripts/q1_4/m6c_eval.py",
+  "scripts/q1_4/m6c_export.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_4/spectral.py",
+  "scripts/q1_4/svd.py",
+  "scripts/q1_4/tune.py",
+  "src/champion_labels.py",
+  "src/engine/artifact.py",
+  "src/engine/value.py",
+  "src/evaluation.py",
+  "src/logistic.py",
+  "src/lowrank.py",
+  "src/splits.py",
+  "src/transformer.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/models/index.json",
+  "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json",
+  "outputs/q1_4/m5/t/t3_tune.json",
+  "outputs/q1_4/m6/bench.json",
+  "outputs/q1_4/m5/t/t2_penalty.json",
+  "outputs/q1_4/full_run.json",
+  "outputs/q1_4/tuning.json",
+  "outputs/q1_4/m6/b/folds.json",
+  "outputs/q1_4/m6/b/networks.json",
+  "outputs/q1_4/m6/b/residual.json",
+  "outputs/q1_4/m6/c/seeds.json"
+ ],
+ "experiments": [
+  {
+   "id": "c2_evaluate",
+   "module": "scripts.q1_4.m6c",
+   "args": [
+    "--stage",
+    "evaluate"
+   ],
+   "estimate_hours": 0.3,
+   "purpose": "seed averages of 1 to 20 networks, alone and blended with the engine, over reproducible random subsets; comparisons and the rule of \u00a7C3"
+  },
+  {
+   "id": "c3_export",
+   "module": "scripts.q1_4.m6c",
+   "args": [
+    "--stage",
+    "export"
+   ],
+   "estimate_hours": 0.2,
+   "purpose": "the selected candidate as one format-2 artifact, with parity, antisymmetry, explanation, latency, reproducibility and compatibility checks"
+  }
+ ]
+}
