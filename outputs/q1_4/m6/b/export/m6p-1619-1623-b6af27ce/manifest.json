@@ -1,0 +1,1287 @@
+{
+ "format": "2-candidate",
+ "format_note": "pairs.f32 carries a leading patch axis, (patches, role pairs, K, K), that format 1 lacks, so src/engine cannot load this folder yet. Row and column follow format 1 within each patch.",
+ "version": "m6p-1619-1623-b6af27ce",
+ "champions": [
+  {
+   "code": 0,
+   "riot_id": 1,
+   "key": "Annie",
+   "name": "Annie"
+  },
+  {
+   "code": 1,
+   "riot_id": 2,
+   "key": "Olaf",
+   "name": "Olaf"
+  },
+  {
+   "code": 2,
+   "riot_id": 3,
+   "key": "Galio",
+   "name": "Galio"
+  },
+  {
+   "code": 3,
+   "riot_id": 4,
+   "key": "TwistedFate",
+   "name": "Twisted Fate"
+  },
+  {
+   "code": 4,
+   "riot_id": 5,
+   "key": "XinZhao",
+   "name": "Xin Zhao"
+  },
+  {
+   "code": 5,
+   "riot_id": 6,
+   "key": "Urgot",
+   "name": "Urgot"
+  },
+  {
+   "code": 6,
+   "riot_id": 7,
+   "key": "Leblanc",
+   "name": "LeBlanc"
+  },
+  {
+   "code": 7,
+   "riot_id": 8,
+   "key": "Vladimir",
+   "name": "Vladimir"
+  },
+  {
+   "code": 8,
+   "riot_id": 9,
+   "key": "FiddleSticks",
+   "name": "Fiddlesticks"
+  },
+  {
+   "code": 9,
+   "riot_id": 10,
+   "key": "Kayle",
+   "name": "Kayle"
+  },
+  {
+   "code": 10,
+   "riot_id": 11,
+   "key": "MasterYi",
+   "name": "Master Yi"
+  },
+  {
+   "code": 11,
+   "riot_id": 12,
+   "key": "Alistar",
+   "name": "Alistar"
+  },
+  {
+   "code": 12,
+   "riot_id": 13,
+   "key": "Ryze",
+   "name": "Ryze"
+  },
+  {
+   "code": 13,
+   "riot_id": 14,
+   "key": "Sion",
+   "name": "Sion"
+  },
+  {
+   "code": 14,
+   "riot_id": 15,
+   "key": "Sivir",
+   "name": "Sivir"
+  },
+  {
+   "code": 15,
+   "riot_id": 16,
+   "key": "Soraka",
+   "name": "Soraka"
+  },
+  {
+   "code": 16,
+   "riot_id": 17,
+   "key": "Teemo",
+   "name": "Teemo"
+  },
+  {
+   "code": 17,
+   "riot_id": 18,
+   "key": "Tristana",
+   "name": "Tristana"
+  },
+  {
+   "code": 18,
+   "riot_id": 19,
+   "key": "Warwick",
+   "name": "Warwick"
+  },
+  {
+   "code": 19,
+   "riot_id": 20,
+   "key": "Nunu",
+   "name": "Nunu & Willump"
+  },
+  {
+   "code": 20,
+   "riot_id": 21,
+   "key": "MissFortune",
+   "name": "Miss Fortune"
+  },
+  {
+   "code": 21,
+   "riot_id": 22,
+   "key": "Ashe",
+   "name": "Ashe"
+  },
+  {
+   "code": 22,
+   "riot_id": 23,
+   "key": "Tryndamere",
+   "name": "Tryndamere"
+  },
+  {
+   "code": 23,
+   "riot_id": 24,
+   "key": "Jax",
+   "name": "Jax"
+  },
+  {
+   "code": 24,
+   "riot_id": 25,
+   "key": "Morgana",
+   "name": "Morgana"
+  },
+  {
+   "code": 25,
+   "riot_id": 26,
+   "key": "Zilean",
+   "name": "Zilean"
+  },
+  {
+   "code": 26,
+   "riot_id": 27,
+   "key": "Singed",
+   "name": "Singed"
+  },
+  {
+   "code": 27,
+   "riot_id": 28,
+   "key": "Evelynn",
+   "name": "Evelynn"
+  },
+  {
+   "code": 28,
+   "riot_id": 29,
+   "key": "Twitch",
+   "name": "Twitch"
+  },
+  {
+   "code": 29,
+   "riot_id": 30,
+   "key": "Karthus",
+   "name": "Karthus"
+  },
+  {
+   "code": 30,
+   "riot_id": 31,
+   "key": "Chogath",
+   "name": "Cho'Gath"
+  },
+  {
+   "code": 31,
+   "riot_id": 32,
+   "key": "Amumu",
+   "name": "Amumu"
+  },
+  {
+   "code": 32,
+   "riot_id": 33,
+   "key": "Rammus",
+   "name": "Rammus"
+  },
+  {
+   "code": 33,
+   "riot_id": 34,
+   "key": "Anivia",
+   "name": "Anivia"
+  },
+  {
+   "code": 34,
+   "riot_id": 35,
+   "key": "Shaco",
+   "name": "Shaco"
+  },
+  {
+   "code": 35,
+   "riot_id": 36,
+   "key": "DrMundo",
+   "name": "Dr. Mundo"
+  },
+  {
+   "code": 36,
+   "riot_id": 37,
+   "key": "Sona",
+   "name": "Sona"
+  },
+  {
+   "code": 37,
+   "riot_id": 38,
+   "key": "Kassadin",
+   "name": "Kassadin"
+  },
+  {
+   "code": 38,
+   "riot_id": 39,
+   "key": "Irelia",
+   "name": "Irelia"
+  },
+  {
+   "code": 39,
+   "riot_id": 40,
+   "key": "Janna",
+   "name": "Janna"
+  },
+  {
+   "code": 40,
+   "riot_id": 41,
+   "key": "Gangplank",
+   "name": "Gangplank"
+  },
+  {
+   "code": 41,
+   "riot_id": 42,
+   "key": "Corki",
+   "name": "Corki"
+  },
+  {
+   "code": 42,
+   "riot_id": 43,
+   "key": "Karma",
+   "name": "Karma"
+  },
+  {
+   "code": 43,
+   "riot_id": 44,
+   "key": "Taric",
+   "name": "Taric"
+  },
+  {
+   "code": 44,
+   "riot_id": 45,
+   "key": "Veigar",
+   "name": "Veigar"
+  },
+  {
+   "code": 45,
+   "riot_id": 48,
+   "key": "Trundle",
+   "name": "Trundle"
+  },
+  {
+   "code": 46,
+   "riot_id": 50,
+   "key": "Swain",
+   "name": "Swain"
+  },
+  {
+   "code": 47,
+   "riot_id": 51,
+   "key": "Caitlyn",
+   "name": "Caitlyn"
+  },
+  {
+   "code": 48,
+   "riot_id": 53,
+   "key": "Blitzcrank",
+   "name": "Blitzcrank"
+  },
+  {
+   "code": 49,
+   "riot_id": 54,
+   "key": "Malphite",
+   "name": "Malphite"
+  },
+  {
+   "code": 50,
+   "riot_id": 55,
+   "key": "Katarina",
+   "name": "Katarina"
+  },
+  {
+   "code": 51,
+   "riot_id": 56,
+   "key": "Nocturne",
+   "name": "Nocturne"
+  },
+  {
+   "code": 52,
+   "riot_id": 57,
+   "key": "Maokai",
+   "name": "Maokai"
+  },
+  {
+   "code": 53,
+   "riot_id": 58,
+   "key": "Renekton",
+   "name": "Renekton"
+  },
+  {
+   "code": 54,
+   "riot_id": 59,
+   "key": "JarvanIV",
+   "name": "Jarvan IV"
+  },
+  {
+   "code": 55,
+   "riot_id": 60,
+   "key": "Elise",
+   "name": "Elise"
+  },
+  {
+   "code": 56,
+   "riot_id": 61,
+   "key": "Orianna",
+   "name": "Orianna"
+  },
+  {
+   "code": 57,
+   "riot_id": 62,
+   "key": "MonkeyKing",
+   "name": "Wukong"
+  },
+  {
+   "code": 58,
+   "riot_id": 63,
+   "key": "Brand",
+   "name": "Brand"
+  },
+  {
+   "code": 59,
+   "riot_id": 64,
+   "key": "LeeSin",
+   "name": "Lee Sin"
+  },
+  {
+   "code": 60,
+   "riot_id": 67,
+   "key": "Vayne",
+   "name": "Vayne"
+  },
+  {
+   "code": 61,
+   "riot_id": 68,
+   "key": "Rumble",
+   "name": "Rumble"
+  },
+  {
+   "code": 62,
+   "riot_id": 69,
+   "key": "Cassiopeia",
+   "name": "Cassiopeia"
+  },
+  {
+   "code": 63,
+   "riot_id": 72,
+   "key": "Skarner",
+   "name": "Skarner"
+  },
+  {
+   "code": 64,
+   "riot_id": 74,
+   "key": "Heimerdinger",
+   "name": "Heimerdinger"
+  },
+  {
+   "code": 65,
+   "riot_id": 75,
+   "key": "Nasus",
+   "name": "Nasus"
+  },
+  {
+   "code": 66,
+   "riot_id": 76,
+   "key": "Nidalee",
+   "name": "Nidalee"
+  },
+  {
+   "code": 67,
+   "riot_id": 77,
+   "key": "Udyr",
+   "name": "Udyr"
+  },
+  {
+   "code": 68,
+   "riot_id": 78,
+   "key": "Poppy",
+   "name": "Poppy"
+  },
+  {
+   "code": 69,
+   "riot_id": 79,
+   "key": "Gragas",
+   "name": "Gragas"
+  },
+  {
+   "code": 70,
+   "riot_id": 80,
+   "key": "Pantheon",
+   "name": "Pantheon"
+  },
+  {
+   "code": 71,
+   "riot_id": 81,
+   "key": "Ezreal",
+   "name": "Ezreal"
+  },
+  {
+   "code": 72,
+   "riot_id": 82,
+   "key": "Mordekaiser",
+   "name": "Mordekaiser"
+  },
+  {
+   "code": 73,
+   "riot_id": 83,
+   "key": "Yorick",
+   "name": "Yorick"
+  },
+  {
+   "code": 74,
+   "riot_id": 84,
+   "key": "Akali",
+   "name": "Akali"
+  },
+  {
+   "code": 75,
+   "riot_id": 85,
+   "key": "Kennen",
+   "name": "Kennen"
+  },
+  {
+   "code": 76,
+   "riot_id": 86,
+   "key": "Garen",
+   "name": "Garen"
+  },
+  {
+   "code": 77,
+   "riot_id": 89,
+   "key": "Leona",
+   "name": "Leona"
+  },
+  {
+   "code": 78,
+   "riot_id": 90,
+   "key": "Malzahar",
+   "name": "Malzahar"
+  },
+  {
+   "code": 79,
+   "riot_id": 91,
+   "key": "Talon",
+   "name": "Talon"
+  },
+  {
+   "code": 80,
+   "riot_id": 92,
+   "key": "Riven",
+   "name": "Riven"
+  },
+  {
+   "code": 81,
+   "riot_id": 96,
+   "key": "KogMaw",
+   "name": "Kog'Maw"
+  },
+  {
+   "code": 82,
+   "riot_id": 98,
+   "key": "Shen",
+   "name": "Shen"
+  },
+  {
+   "code": 83,
+   "riot_id": 99,
+   "key": "Lux",
+   "name": "Lux"
+  },
+  {
+   "code": 84,
+   "riot_id": 101,
+   "key": "Xerath",
+   "name": "Xerath"
+  },
+  {
+   "code": 85,
+   "riot_id": 102,
+   "key": "Shyvana",
+   "name": "Shyvana"
+  },
+  {
+   "code": 86,
+   "riot_id": 103,
+   "key": "Ahri",
+   "name": "Ahri"
+  },
+  {
+   "code": 87,
+   "riot_id": 104,
+   "key": "Graves",
+   "name": "Graves"
+  },
+  {
+   "code": 88,
+   "riot_id": 105,
+   "key": "Fizz",
+   "name": "Fizz"
+  },
+  {
+   "code": 89,
+   "riot_id": 106,
+   "key": "Volibear",
+   "name": "Volibear"
+  },
+  {
+   "code": 90,
+   "riot_id": 107,
+   "key": "Rengar",
+   "name": "Rengar"
+  },
+  {
+   "code": 91,
+   "riot_id": 110,
+   "key": "Varus",
+   "name": "Varus"
+  },
+  {
+   "code": 92,
+   "riot_id": 111,
+   "key": "Nautilus",
+   "name": "Nautilus"
+  },
+  {
+   "code": 93,
+   "riot_id": 112,
+   "key": "Viktor",
+   "name": "Viktor"
+  },
+  {
+   "code": 94,
+   "riot_id": 113,
+   "key": "Sejuani",
+   "name": "Sejuani"
+  },
+  {
+   "code": 95,
+   "riot_id": 114,
+   "key": "Fiora",
+   "name": "Fiora"
+  },
+  {
+   "code": 96,
+   "riot_id": 115,
+   "key": "Ziggs",
+   "name": "Ziggs"
+  },
+  {
+   "code": 97,
+   "riot_id": 117,
+   "key": "Lulu",
+   "name": "Lulu"
+  },
+  {
+   "code": 98,
+   "riot_id": 119,
+   "key": "Draven",
+   "name": "Draven"
+  },
+  {
+   "code": 99,
+   "riot_id": 120,
+   "key": "Hecarim",
+   "name": "Hecarim"
+  },
+  {
+   "code": 100,
+   "riot_id": 121,
+   "key": "Khazix",
+   "name": "Kha'Zix"
+  },
+  {
+   "code": 101,
+   "riot_id": 122,
+   "key": "Darius",
+   "name": "Darius"
+  },
+  {
+   "code": 102,
+   "riot_id": 126,
+   "key": "Jayce",
+   "name": "Jayce"
+  },
+  {
+   "code": 103,
+   "riot_id": 127,
+   "key": "Lissandra",
+   "name": "Lissandra"
+  },
+  {
+   "code": 104,
+   "riot_id": 131,
+   "key": "Diana",
+   "name": "Diana"
+  },
+  {
+   "code": 105,
+   "riot_id": 133,
+   "key": "Quinn",
+   "name": "Quinn"
+  },
+  {
+   "code": 106,
+   "riot_id": 134,
+   "key": "Syndra",
+   "name": "Syndra"
+  },
+  {
+   "code": 107,
+   "riot_id": 136,
+   "key": "AurelionSol",
+   "name": "Aurelion Sol"
+  },
+  {
+   "code": 108,
+   "riot_id": 141,
+   "key": "Kayn",
+   "name": "Kayn"
+  },
+  {
+   "code": 109,
+   "riot_id": 142,
+   "key": "Zoe",
+   "name": "Zoe"
+  },
+  {
+   "code": 110,
+   "riot_id": 143,
+   "key": "Zyra",
+   "name": "Zyra"
+  },
+  {
+   "code": 111,
+   "riot_id": 145,
+   "key": "Kaisa",
+   "name": "Kai'Sa"
+  },
+  {
+   "code": 112,
+   "riot_id": 147,
+   "key": "Seraphine",
+   "name": "Seraphine"
+  },
+  {
+   "code": 113,
+   "riot_id": 150,
+   "key": "Gnar",
+   "name": "Gnar"
+  },
+  {
+   "code": 114,
+   "riot_id": 154,
+   "key": "Zac",
+   "name": "Zac"
+  },
+  {
+   "code": 115,
+   "riot_id": 157,
+   "key": "Yasuo",
+   "name": "Yasuo"
+  },
+  {
+   "code": 116,
+   "riot_id": 161,
+   "key": "Velkoz",
+   "name": "Vel'Koz"
+  },
+  {
+   "code": 117,
+   "riot_id": 163,
+   "key": "Taliyah",
+   "name": "Taliyah"
+  },
+  {
+   "code": 118,
+   "riot_id": 164,
+   "key": "Camille",
+   "name": "Camille"
+  },
+  {
+   "code": 119,
+   "riot_id": 166,
+   "key": "Akshan",
+   "name": "Akshan"
+  },
+  {
+   "code": 120,
+   "riot_id": 200,
+   "key": "Belveth",
+   "name": "Bel'Veth"
+  },
+  {
+   "code": 121,
+   "riot_id": 201,
+   "key": "Braum",
+   "name": "Braum"
+  },
+  {
+   "code": 122,
+   "riot_id": 202,
+   "key": "Jhin",
+   "name": "Jhin"
+  },
+  {
+   "code": 123,
+   "riot_id": 203,
+   "key": "Kindred",
+   "name": "Kindred"
+  },
+  {
+   "code": 124,
+   "riot_id": 221,
+   "key": "Zeri",
+   "name": "Zeri"
+  },
+  {
+   "code": 125,
+   "riot_id": 222,
+   "key": "Jinx",
+   "name": "Jinx"
+  },
+  {
+   "code": 126,
+   "riot_id": 223,
+   "key": "TahmKench",
+   "name": "Tahm Kench"
+  },
+  {
+   "code": 127,
+   "riot_id": 233,
+   "key": "Briar",
+   "name": "Briar"
+  },
+  {
+   "code": 128,
+   "riot_id": 234,
+   "key": "Viego",
+   "name": "Viego"
+  },
+  {
+   "code": 129,
+   "riot_id": 235,
+   "key": "Senna",
+   "name": "Senna"
+  },
+  {
+   "code": 130,
+   "riot_id": 236,
+   "key": "Lucian",
+   "name": "Lucian"
+  },
+  {
+   "code": 131,
+   "riot_id": 238,
+   "key": "Zed",
+   "name": "Zed"
+  },
+  {
+   "code": 132,
+   "riot_id": 240,
+   "key": "Kled",
+   "name": "Kled"
+  },
+  {
+   "code": 133,
+   "riot_id": 245,
+   "key": "Ekko",
+   "name": "Ekko"
+  },
+  {
+   "code": 134,
+   "riot_id": 246,
+   "key": "Qiyana",
+   "name": "Qiyana"
+  },
+  {
+   "code": 135,
+   "riot_id": 254,
+   "key": "Vi",
+   "name": "Vi"
+  },
+  {
+   "code": 136,
+   "riot_id": 266,
+   "key": "Aatrox",
+   "name": "Aatrox"
+  },
+  {
+   "code": 137,
+   "riot_id": 267,
+   "key": "Nami",
+   "name": "Nami"
+  },
+  {
+   "code": 138,
+   "riot_id": 268,
+   "key": "Azir",
+   "name": "Azir"
+  },
+  {
+   "code": 139,
+   "riot_id": 350,
+   "key": "Yuumi",
+   "name": "Yuumi"
+  },
+  {
+   "code": 140,
+   "riot_id": 360,
+   "key": "Samira",
+   "name": "Samira"
+  },
+  {
+   "code": 141,
+   "riot_id": 412,
+   "key": "Thresh",
+   "name": "Thresh"
+  },
+  {
+   "code": 142,
+   "riot_id": 420,
+   "key": "Illaoi",
+   "name": "Illaoi"
+  },
+  {
+   "code": 143,
+   "riot_id": 421,
+   "key": "RekSai",
+   "name": "Rek'Sai"
+  },
+  {
+   "code": 144,
+   "riot_id": 427,
+   "key": "Ivern",
+   "name": "Ivern"
+  },
+  {
+   "code": 145,
+   "riot_id": 429,
+   "key": "Kalista",
+   "name": "Kalista"
+  },
+  {
+   "code": 146,
+   "riot_id": 432,
+   "key": "Bard",
+   "name": "Bard"
+  },
+  {
+   "code": 147,
+   "riot_id": 497,
+   "key": "Rakan",
+   "name": "Rakan"
+  },
+  {
+   "code": 148,
+   "riot_id": 498,
+   "key": "Xayah",
+   "name": "Xayah"
+  },
+  {
+   "code": 149,
+   "riot_id": 516,
+   "key": "Ornn",
+   "name": "Ornn"
+  },
+  {
+   "code": 150,
+   "riot_id": 517,
+   "key": "Sylas",
+   "name": "Sylas"
+  },
+  {
+   "code": 151,
+   "riot_id": 518,
+   "key": "Neeko",
+   "name": "Neeko"
+  },
+  {
+   "code": 152,
+   "riot_id": 523,
+   "key": "Aphelios",
+   "name": "Aphelios"
+  },
+  {
+   "code": 153,
+   "riot_id": 526,
+   "key": "Rell",
+   "name": "Rell"
+  },
+  {
+   "code": 154,
+   "riot_id": 555,
+   "key": "Pyke",
+   "name": "Pyke"
+  },
+  {
+   "code": 155,
+   "riot_id": 711,
+   "key": "Vex",
+   "name": "Vex"
+  },
+  {
+   "code": 156,
+   "riot_id": 777,
+   "key": "Yone",
+   "name": "Yone"
+  },
+  {
+   "code": 157,
+   "riot_id": 799,
+   "key": "Ambessa",
+   "name": "Ambessa"
+  },
+  {
+   "code": 158,
+   "riot_id": 800,
+   "key": "Mel",
+   "name": "Mel"
+  },
+  {
+   "code": 159,
+   "riot_id": 804,
+   "key": "Yunara",
+   "name": "Yunara"
+  },
+  {
+   "code": 160,
+   "riot_id": 805,
+   "key": "Locke",
+   "name": "Locke"
+  },
+  {
+   "code": 161,
+   "riot_id": 875,
+   "key": "Sett",
+   "name": "Sett"
+  },
+  {
+   "code": 162,
+   "riot_id": 876,
+   "key": "Lillia",
+   "name": "Lillia"
+  },
+  {
+   "code": 163,
+   "riot_id": 887,
+   "key": "Gwen",
+   "name": "Gwen"
+  },
+  {
+   "code": 164,
+   "riot_id": 888,
+   "key": "Renata",
+   "name": "Renata Glasc"
+  },
+  {
+   "code": 165,
+   "riot_id": 893,
+   "key": "Aurora",
+   "name": "Aurora"
+  },
+  {
+   "code": 166,
+   "riot_id": 895,
+   "key": "Nilah",
+   "name": "Nilah"
+  },
+  {
+   "code": 167,
+   "riot_id": 897,
+   "key": "KSante",
+   "name": "K'Sante"
+  },
+  {
+   "code": 168,
+   "riot_id": 901,
+   "key": "Smolder",
+   "name": "Smolder"
+  },
+  {
+   "code": 169,
+   "riot_id": 902,
+   "key": "Milio",
+   "name": "Milio"
+  },
+  {
+   "code": 170,
+   "riot_id": 904,
+   "key": "Zaahen",
+   "name": "Zaahen"
+  },
+  {
+   "code": 171,
+   "riot_id": 910,
+   "key": "Hwei",
+   "name": "Hwei"
+  },
+  {
+   "code": 172,
+   "riot_id": 950,
+   "key": "Naafiri",
+   "name": "Naafiri"
+  }
+ ],
+ "roles": [
+  "top",
+  "jungle",
+  "mid",
+  "adc",
+  "support"
+ ],
+ "patches": [
+  "16.19",
+  "16.20",
+  "16.21",
+  "16.22",
+  "16.23"
+ ],
+ "servers": [
+  "BR1",
+  "EUN1",
+  "EUW1",
+  "JP1",
+  "KR",
+  "LA1",
+  "LA2",
+  "ME1",
+  "NA1",
+  "OC1",
+  "RU",
+  "SG2",
+  "TR1",
+  "TW2",
+  "VN2"
+ ],
+ "role_pairs": [
+  {
+   "first": "top",
+   "second": "top",
+   "enemy": true
+  },
+  {
+   "first": "jungle",
+   "second": "jungle",
+   "enemy": true
+  },
+  {
+   "first": "mid",
+   "second": "mid",
+   "enemy": true
+  },
+  {
+   "first": "adc",
+   "second": "adc",
+   "enemy": true
+  },
+  {
+   "first": "support",
+   "second": "support",
+   "enemy": true
+  },
+  {
+   "first": "top",
+   "second": "jungle",
+   "enemy": true
+  },
+  {
+   "first": "top",
+   "second": "mid",
+   "enemy": true
+  },
+  {
+   "first": "top",
+   "second": "adc",
+   "enemy": true
+  },
+  {
+   "first": "top",
+   "second": "support",
+   "enemy": true
+  },
+  {
+   "first": "jungle",
+   "second": "mid",
+   "enemy": true
+  },
+  {
+   "first": "jungle",
+   "second": "adc",
+   "enemy": true
+  },
+  {
+   "first": "jungle",
+   "second": "support",
+   "enemy": true
+  },
+  {
+   "first": "mid",
+   "second": "adc",
+   "enemy": true
+  },
+  {
+   "first": "mid",
+   "second": "support",
+   "enemy": true
+  },
+  {
+   "first": "adc",
+   "second": "support",
+   "enemy": true
+  },
+  {
+   "first": "top",
+   "second": "jungle",
+   "enemy": false
+  },
+  {
+   "first": "top",
+   "second": "mid",
+   "enemy": false
+  },
+  {
+   "first": "top",
+   "second": "adc",
+   "enemy": false
+  },
+  {
+   "first": "top",
+   "second": "support",
+   "enemy": false
+  },
+  {
+   "first": "jungle",
+   "second": "mid",
+   "enemy": false
+  },
+  {
+   "first": "jungle",
+   "second": "adc",
+   "enemy": false
+  },
+  {
+   "first": "jungle",
+   "second": "support",
+   "enemy": false
+  },
+  {
+   "first": "mid",
+   "second": "adc",
+   "enemy": false
+  },
+  {
+   "first": "mid",
+   "second": "support",
+   "enemy": false
+  },
+  {
+   "first": "adc",
+   "second": "support",
+   "enemy": false
+  }
+ ],
+ "baseline": {
+  "log_odds_by_server": [
+   0.008375223111764798,
+   -0.0002337173359361986,
+   -0.004668311401278833,
+   0.08627301608467557,
+   0.05011038931841665,
+   0.01683359149801216,
+   0.011121376868918944,
+   0.026334377779653577,
+   0.0036359826482885074,
+   0.028588044577311615,
+   0.026334377779653577,
+   0.010685367372820045,
+   0.020509551245339423,
+   0.0026004104294860466,
+   0.07117950929909626
+  ],
+  "unknown_server": 0.026339708641323963,
+  "intercept": 0.015004710255048395,
+  "empirical_log_odds_by_server": [
+   -0.006629487143283597,
+   -0.015238427590984593,
+   -0.019673021656327228,
+   0.07126830582962718,
+   0.035105679063368256,
+   0.0018288812429637646,
+   -0.0038833333861294506,
+   0.01132966752460518,
+   -0.011368727606759887,
+   0.013583334322263219,
+   0.01132966752460518,
+   -0.00431934288222835,
+   0.005504840990291027,
+   -0.012404299825562348,
+   0.056174799044047874
+  ],
+  "meaning": "blue's log-odds by server when the two drafts are even: the empirical log-odds plus the constant `intercept`, which is already added. The empirical values describe average drafts, and red's have been slightly better"
+ },
+ "source_fit": "final: P, lr 0.001, decay 0.3, 4 epochs",
+ "spec": {
+  "champions": 173,
+  "patches": 5,
+  "mixer": "pairs",
+  "dim": 64,
+  "layers": 2,
+  "heads": 4,
+  "ffn": 128
+ },
+ "schedule": {
+  "lr": 0.001,
+  "epochs": 4,
+  "batch": 4096,
+  "weight_decay": 0.3,
+  "seed": 1,
+  "precision": "bf16"
+ },
+ "files": {
+  "strength.f32": {
+   "sha256": "8ac3a959c1677f0ac2b1896d3e43299de7e8c4c165648320b4f26ae85852fb48",
+   "shape": [
+    5,
+    5,
+    173
+   ]
+  },
+  "pairs.f32": {
+   "sha256": "e9af3c42ff0bbec55674272c9c656c4db05a1dd3187f0bb6aea838a2faf87d26",
+   "shape": [
+    5,
+    25,
+    173,
+    173
+   ]
+  }
+ },
+ "parity": {
+  "parity_max_probability": 1.1032720959036624e-08,
+  "parity_max_log_odds": 4.419584814785438e-08,
+  "antisymmetry_max": 6.661338147750939e-16,
+  "bytes": 14981800,
+  "drafts": 10000
+ },
+ "status": "candidate for review; not selected (outputs/models/index.json is unchanged)"
+}

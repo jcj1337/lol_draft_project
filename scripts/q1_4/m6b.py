@@ -8,10 +8,14 @@ r"""M6 checkpoint B, full-scale training of the three networks (docs/research/Q1
     networks    GPU. M6-P and M6-S: settings chosen on DEV_GAMES held-out training games, then SEEDS final fits on every
                 training game.
     residual    GPU. M6-R the same way, on the cross-fitted offsets.
-    evaluate    CPU. Every final fit and every ensemble on the validation fold, the rules of §B3, the test for effects
-                beyond pairs (m6b_eval).
-    export      CPU. M6-P's final fits as per-patch pair tables, with the parity check (m6b_export).
+    edge        GPU. Exploratory, added after the searches: one step past the grid's edge for a standalone network chosen there,
+                with final seeds if it gains more than ADOPT_SE standard errors. The rules of §B4 keep the committed choices.
     latency     CPU. Scoring time and memory on one CPU thread for each final network.
+    export      CPU. M6-P's final fits as per-patch pair tables, with the parity check (m6b_export).
+    beyond      CPU. The test of §6 for effects beyond pairs on M6-S and M6-R.
+    evaluate    CPU. Every final fit and every ensemble on the validation fold, and the rules of §B4 (m6b_eval).
+
+The CPU stages run only when the training plan's ledger records every GPU stage as completed under the current code.
 
 A tuning fit trains on the training games outside the development set and is scored on it, so validation games choose
 nothing. A final fit trains on every training game and its last step is the result; its validation curve is a diagnostic.
@@ -41,8 +45,9 @@ from src.engine import artifact
 from src.transformer import Spec
 
 OUT = Path("outputs/q1_4/m6/b")
-STAGES = ("folds", "networks", "residual", "evaluate", "export", "latency")
-GPU_STAGES = ("folds", "networks", "residual")
+STAGES = ("folds", "networks", "residual", "edge", "latency", "export", "beyond", "evaluate")
+TRAIN_PLAN = Path("scripts/q1_4/plans/m6b.json")
+GPU_STAGES = ("folds", "networks", "residual", "edge")
 GPU_BUDGET = 5.0 * 3600
 SMOKE_GAMES, DEV_GAMES = 8_192, 500_000
 SEEDS = (1, 2, 3)
@@ -75,7 +80,7 @@ FAMILIES = {
     "S": Family(BASE, "attention", GRID, 4, (2, 8), {"dim": 128, "layers": 4, "heads": 8, "ffn": 256}),
     "R": Family(OOF, "attention", ((3e-4, 1.0), (3e-4, 3.0), (3e-4, 10.0), (1e-3, 1.0), (1e-3, 3.0), (1e-3, 10.0)), 2, (1, 4), {}),
 }
-STAGE_FAMILIES = {"networks": ("P", "S"), "residual": ("R",)}
+STAGE_FAMILIES = {"networks": ("P", "S"), "residual": ("R",), "edge": ("P", "S")}
 
 
 class Config(NamedTuple):
@@ -248,9 +253,33 @@ def search(t: Trainer, family: str) -> dict:
             "competitive": [c._asdict() for c in competitive], "_chosen": chosen[0], "_competitive": competitive}
 
 
+def edge(out: Path, t: Trainer) -> dict:
+    """For each standalone family, the committed choice's step size and decay one grid step (a factor of 3) past the grid's edge
+    where the choice sits on it, on the development games; the best gets SEEDS final fits if it beats the choice by more than
+    ADOPT_SE standard errors."""
+    networks, result = json.loads((out / "networks.json").read_text(encoding="utf-8"))["families"], {}
+    for family in STAGE_FAMILIES["edge"]:
+        fam, chosen = FAMILIES[family], Config(**{**networks[family]["chosen_config"], "spec": tuple(map(tuple, networks[family]["chosen_config"]["spec"]))})
+        base = t.fit(chosen, "tune")
+        lrs, decays = sorted({lr for lr, _ in fam.grid}), sorted({d for _, d in fam.grid})
+        tries = [chosen._replace(lr=chosen.lr / 3)] if chosen.lr == lrs[0] else [chosen._replace(lr=chosen.lr * 3)] if chosen.lr == lrs[-1] else []
+        tries += [chosen._replace(decay=chosen.decay / 3)] if chosen.decay == decays[0] else [chosen._replace(decay=chosen.decay * 3)] if chosen.decay == decays[-1] else []
+        rows, best = [], None
+        for c in tries:
+            r = t.fit(c, "tune")
+            diff, se = gain_and_se(t, r, base)
+            rows.append({"name": c.name, "dev_gain": gain_and_se(t, r)[0], "against the choice": diff, "se": se, "seconds": r["seconds"]})
+            if diff > ADOPT_SE * se and (best is None or diff > best[1]):
+                best = (c, diff)
+        finals = {best[0].name: [t.fit(best[0]._replace(seed=seed), "final")["name"] for seed in SEEDS]} if best else {}
+        result[f"{family} edge"] = {"committed_choice": chosen.name, "tries": rows, "chosen": best[0].name if best else None, "finals": finals}
+        t.log(f"{family} edge: {rows}; {'adopted ' + best[0].name if best else 'nothing beats the committed choice'}")
+    return {"families": result, "exploratory": True, "fit_seconds": sum(t.spent), "hard": []}
+
+
 def stage_train(out: Path, data: q14.Data, args, poll, log) -> dict:
     """Search, then SEEDS final fits of the chosen and the competitive configurations, family by family."""
-    if args.stage == "networks":
+    if args.stage in ("networks", "edge"):
         alpha = np.asarray(artifact.load_selected().manifest["baseline"]["log_odds_by_server"])
         offsets = {BASE: alpha[data.train.platform].astype(np.float32), f"v {BASE}": alpha[data.validation.platform]}
         sha = m6_eval.sha(offsets)
@@ -260,6 +289,8 @@ def stage_train(out: Path, data: q14.Data, args, poll, log) -> dict:
         sha = json.loads((out / "folds.json").read_text(encoding="utf-8"))["offsets_sha256"]
     base = json.loads((m6.OUT / "bench.json").read_text(encoding="utf-8"))["choice"]
     t = Trainer(out, data, offsets, sha, base, args.smoke, poll, log)
+    if args.stage == "edge":
+        return edge(out, t)
     found = {family: search(t, family) for family in STAGE_FAMILIES[args.stage]}
     for family, x in found.items():
         log(f"{family}: chose {x['chosen']} (development gain {1e3 * x['chosen_dev_gain']:.4f}e-3)")
@@ -310,8 +341,10 @@ def execute(args, out: Path, policy: m5_guard.Policy) -> dict:
     if gpu:
         r = gpu_stage(out, data, args, watchdog, log)
     else:
-        from scripts.q1_4 import m6b_eval, m6b_export
-        r = {"evaluate": m6b_eval.stage_evaluate, "export": m6b_export.stage_export, "latency": m6b_eval.stage_latency}[args.stage](out, data, args)
+        import importlib
+        module, fn = {"evaluate": ("m6b_eval", "stage_evaluate"), "export": ("m6b_export", "stage_export"), "latency": ("m6b_eval", "stage_latency"),
+                      "beyond": ("m6b_eval", "stage_beyond")}[args.stage]
+        r = getattr(importlib.import_module(f"scripts.q1_4.{module}"), fn)(out, data, args)
     memory = peak_memory_mb()
     r["hard"] = data.hard + r["hard"] + m5.policy_checks(policy, memory, watchdog if gpu else None)
     r["run"] = {"stage": args.stage, "device": args.device, "smoke": args.smoke, "seconds": round(time.time() - t0, 1), "memory": memory,
@@ -354,6 +387,14 @@ def main(argv=None) -> None:
         print(f"gate {exp}: {gate.action}: {gate.reason}", flush=True)
         if gate.action != "run":
             sys.exit(gate.exit_code)
+        if args.stage not in GPU_STAGES:
+            train = m5_guard.load_plan(TRAIN_PLAN)
+            train_ledger, train_fps = m5_guard.Ledger(Path(train["ledger"])), m5_guard.plan_fingerprints(train)
+            for e in train["experiments"]:
+                g = m5_guard.gate(train_ledger, train, e["id"], train_fps)
+                if g.action != "done":
+                    print(f"{exp} reads {e['id']}, which is not completed under the current code: {g.reason}", flush=True)
+                    sys.exit(m5_guard.EXIT_BLOCKED)
     policy = m5_guard.GPU_POLICY if args.stage in GPU_STAGES else m5_guard.CPU_POLICY
     m5_guard.preflight(policy)
     out.mkdir(parents=True, exist_ok=True)

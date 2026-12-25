@@ -1,0 +1,59 @@
+{
+ "plan": "scripts\\q1_4\\plans\\m6b_eval.json",
+ "runner_pid": 18724,
+ "started_at": "2026-12-25T07:18:52",
+ "finished_at": "2026-12-25T07:34:07",
+ "exit_code": 0,
+ "experiments": [
+  {
+   "id": "b4_latency",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-25T07:18:52",
+   "finished_at": "2026-12-25T07:19:13",
+   "elapsed_hours": 0.0059
+  },
+  {
+   "id": "b5_export",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-25T07:19:13",
+   "finished_at": "2026-12-25T07:19:18",
+   "elapsed_hours": 0.0012
+  },
+  {
+   "id": "b6_beyond",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-25T07:19:18",
+   "finished_at": "2026-12-25T07:32:35",
+   "elapsed_hours": 0.2214
+  },
+  {
+   "id": "b7_evaluate",
+   "action": "ran",
+   "exit_code": 0,
+   "state": "completed",
+   "reason": null,
+   "failed_checks": [],
+   "started_at": "2026-12-25T07:32:35",
+   "finished_at": "2026-12-25T07:34:07",
+   "elapsed_hours": 0.0256
+  }
+ ],
+ "updated_at": "2026-12-25T07:34:07",
+ "elapsed_hours": 0.2541,
+ "eta_ratio": 0.363,
+ "eta_hours": 0.0,
+ "remaining": [],
+ "unestimated": 0
+}

@@ -1,0 +1,53 @@
+2026-12-25T04:14:59 [peak 1668 MB] [watchdog] active, enforced True; sample {'t': 634322.0, 'private_mb': 1647, 'peak_private_mb': 1668, 'working_set_mb': 1107, 'peak_working_set_mb': 1264, 'private_working_set_mb': 939, 'system_available_mb': 6994, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 13076, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-25T04:15:18 [peak 2186 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-25T04:15:18 [peak 2186 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-25T04:15:18 [peak 2186 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-25T04:15:18 [peak 2186 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-25T04:15:18 [peak 2186 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-25T04:15:18 [peak 2186 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-25T04:15:18 [peak 2186 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-25T04:15:18 [peak 2186 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-25T04:33:51 [peak 2419 MB] LR3 lr3_full_K0_LR3_S+0_L-1_X-1_A-1_tight: 469 passes, 979.2 s, restart ok [True]
+2026-12-25T04:57:05 [peak 4118 MB] [full_K0] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 345 iterations, 1383.9 s, F/N 0.6789799352, validation 0.6818746087
+2026-12-25T04:57:05 [peak 4118 MB] [progress] full_K0: 1 fits asked for in this process, 0.39 h in fits
+2026-12-25T04:58:07 [peak 4118 MB] [full_K0] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 2.30e-11 over 1 round(s), ok True
+2026-12-25T04:58:07 [peak 4118 MB] fold 0: 6,408,825 games, 361.0 passes, 1384 s, validation 0.681875
+2026-12-25T05:14:47 [peak 4118 MB] LR3 lr3_full_K1_LR3_S+0_L-1_X-1_A-1_tight: 460 passes, 951.9 s, restart ok [True]
+2026-12-25T05:35:39 [peak 4184 MB] [full_K1] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 343 iterations, 1242.9 s, F/N 0.6789683253, validation 0.6818713656
+2026-12-25T05:35:39 [peak 4184 MB] [progress] full_K1: 2 fits asked for in this process, 0.74 h in fits
+2026-12-25T05:38:38 [peak 4184 MB] [full_K1] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 7.06e-11 over 1 round(s), ok True
+2026-12-25T05:38:38 [peak 4184 MB] fold 1: 6,409,636 games, 357.0 passes, 1243 s, validation 0.681871
+2026-12-25T05:54:23 [peak 4184 MB] LR3 lr3_full_K2_LR3_S+0_L-1_X-1_A-1_tight: 470 passes, 903.3 s, restart ok [True]
+2026-12-25T06:04:25 [peak 4184 MB] [full_K2] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 340 iterations, 596.8 s, F/N 0.6790152027, validation 0.6818283219
+2026-12-25T06:04:25 [peak 4184 MB] [progress] full_K2: 3 fits asked for in this process, 0.90 h in fits
+2026-12-25T06:04:55 [peak 4184 MB] [full_K2] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 3.99e-10 over 1 round(s), ok True
+2026-12-25T06:04:55 [peak 4184 MB] fold 2: 6,410,501 games, 360.0 passes, 597 s, validation 0.681828
+2026-12-25T06:20:24 [peak 4184 MB] LR3 lr3_full_K3_LR3_S+0_L-1_X-1_A-1_tight: 473 passes, 883.0 s, restart ok [True]
+2026-12-25T06:30:50 [peak 4188 MB] [full_K3] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 351 iterations, 620.8 s, F/N 0.6789827272, validation 0.6818579710
+2026-12-25T06:30:50 [peak 4188 MB] [progress] full_K3: 4 fits asked for in this process, 1.08 h in fits
+2026-12-25T06:31:32 [peak 4188 MB] [full_K3] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 2.10e-10 over 1 round(s), ok True
+2026-12-25T06:31:32 [peak 4188 MB] fold 3: 6,411,922 games, 370.0 passes, 621 s, validation 0.681858
+2026-12-25T06:47:25 [peak 4188 MB] LR3 lr3_full_K4_LR3_S+0_L-1_X-1_A-1_tight: 499 passes, 931.6 s, restart ok [True]
+2026-12-25T06:57:44 [peak 4188 MB] [full_K4] fit M52F_k0_F+2_R+0_S+0_from_lr3_tight on cuda: 350 iterations, 614.0 s, F/N 0.6790005629, validation 0.6818456861
+2026-12-25T06:57:44 [peak 4188 MB] [progress] full_K4: 5 fits asked for in this process, 1.25 h in fits
+2026-12-25T06:57:56 [peak 4188 MB] [full_K4] restart check of M52F_k0_F+2_R+0_S+0_from_lr3_tight: validation moved 1.67e-11 over 1 round(s), ok True
+2026-12-25T06:57:56 [peak 4188 MB] fold 4: 6,411,944 games, 366.0 passes, 614 s, validation 0.681846
+2026-12-25T06:59:35 [peak 1655 MB] [watchdog] active, enforced True; sample {'t': 644196.7, 'private_mb': 1649, 'peak_private_mb': 1655, 'working_set_mb': 1107, 'peak_working_set_mb': 1254, 'private_working_set_mb': 940, 'system_available_mb': 7379, 'system_total_mb': 16253, 'system_commit_limit_mb': 26493, 'system_commit_mb': 12928, 'gpu': {'dedicated_mb': 111, 'shared_mb': 76}, 'device_free_mb': 11237}
+2026-12-25T06:59:53 [peak 2187 MB] residual diagnostic: largest relative change of mu^EB 0.005; linear prediction adopted; median share 0.441 (supported)
+2026-12-25T06:59:53 [peak 2187 MB] [full] M52F: early-stop probe on M52F_k0_F+2_R+0_S+0 failed (F gap 2.0e-09, validation gap 1.1e-07); tuning fits tight
+2026-12-25T06:59:53 [peak 2187 MB] [full] decide M5.2F kappa_R: neighbours: M52F_k0_F+2_R+1_S+0 (margin 1.1e-06)
+2026-12-25T06:59:53 [peak 2187 MB] [full] adopt M5.2F kappa_R: M52F_k0_F+2_R+1_S+0 gains 2.68e-06, adopted False
+2026-12-25T06:59:53 [peak 2187 MB] [full] decide M5.2F kappa_F: neighbours: M52F_k0_F+3_R+0_S+0 (margin 1.1e-06)
+2026-12-25T06:59:53 [peak 2187 MB] [full] adopt M5.2F kappa_F: M52F_k0_F+3_R+0_S+0 gains -2.11e-05, adopted False
+2026-12-25T06:59:53 [peak 2187 MB] [full] decide M5.2F kappa_S: neighbours: M52F_k0_F+2_R+0_S-2 (margin 1.1e-06)
+2026-12-25T06:59:53 [peak 2187 MB] [full] adopt M5.2F kappa_S: M52F_k0_F+2_R+0_S-2 gains -1.06e-05, adopted False
+2026-12-25T07:00:02 [peak 2187 MB] lr3_full_K0_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-25T07:00:02 [peak 2187 MB] fold 0: 6,408,825 games, 361.0 passes, 1384 s, validation 0.681875
+2026-12-25T07:00:11 [peak 2187 MB] lr3_full_K1_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-25T07:00:12 [peak 2187 MB] fold 1: 6,409,636 games, 357.0 passes, 1243 s, validation 0.681871
+2026-12-25T07:00:21 [peak 2187 MB] lr3_full_K2_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-25T07:00:21 [peak 2187 MB] fold 2: 6,410,501 games, 360.0 passes, 597 s, validation 0.681828
+2026-12-25T07:00:30 [peak 2187 MB] lr3_full_K3_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-25T07:00:30 [peak 2187 MB] fold 3: 6,411,922 games, 370.0 passes, 621 s, validation 0.681858
+2026-12-25T07:00:39 [peak 2187 MB] lr3_full_K4_LR3_S+0_L-1_X-1_A-1_tight: reused, fingerprint matches
+2026-12-25T07:00:39 [peak 2187 MB] fold 4: 6,411,944 games, 366.0 passes, 614 s, validation 0.681846

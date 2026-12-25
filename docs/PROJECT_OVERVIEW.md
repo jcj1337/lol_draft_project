@@ -118,12 +118,13 @@ M5T, the targeted hybrid study ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md), 
 
 The engine loads M5.2F without its residual part and with a constant on the baseline (D-153). [`scripts/q1_4/m5_engine.py`](../scripts/q1_4/m5_engine.py) explains the blue-side offset, builds that artifact from M5.2F's, checks it and names it in `outputs/models/index.json`. Its record and report are in `outputs/q1_4/m5/engine/`, and the write-up is [`research/Q1.4_engine_model.md`](research/Q1.4_engine_model.md).
 
-M6, the transformer study ([`research/Q1.4_M6.md`](research/Q1.4_M6.md), D-158), stands at checkpoint A. It has trained nothing at full scale and changes nothing in the engine:
+M6, the transformer study ([`research/Q1.4_M6.md`](research/Q1.4_M6.md), D-158), stands at checkpoint B (D-165 to D-174). It trained all three networks at full scale, and it changes nothing in the engine: no network replaces the engine's model, and the candidate it proposes for the acceptance look, the engine blended with neural pairs, is not exported yet (OD-67). Its files:
 
 - [`src/transformer.py`](../src/transformer.py) holds the networks, their parameters and a numpy forward pass, without torch. One mixer is attention, the other is limited to pairs of champions.
 - [`scripts/q1_4/m6_torch.py`](../scripts/q1_4/m6_torch.py) is the torch pass and training loop, with checkpoints that resume to the same bits, and the meter that limits GPU time across processes.
 - [`scripts/q1_4/m6.py`](../scripts/q1_4/m6.py) lists every fit and runs the stages. [`scripts/q1_4/m6_eval.py`](../scripts/q1_4/m6_eval.py) holds the statistics, and [`scripts/q1_4/m6_report.py`](../scripts/q1_4/m6_report.py) renders the records in `outputs/q1_4/m6/`.
 - [`scripts/q1_4/plans/m6a.json`](../scripts/q1_4/plans/m6a.json) is its plan. The fits and offsets are git-ignored.
+- Checkpoint B (2026-12-25) trains all three networks on the full training fold. [`scripts/q1_4/m6b.py`](../scripts/q1_4/m6b.py) runs its stages: the search on held-out training games and the final seeds. [`m6b_folds.py`](../scripts/q1_4/m6b_folds.py) makes M6-R's five-fold offsets from M5T's own fitting code. [`m6b_eval.py`](../scripts/q1_4/m6b_eval.py) scores every fit and ensemble and measures scoring cost. [`m6b_export.py`](../scripts/q1_4/m6b_export.py) writes M6-P as per-patch pair tables with a parity check. [`m6b_report.py`](../scripts/q1_4/m6b_report.py) renders `outputs/q1_4/m6/b/report.md`. The plans are [`m6b.json`](../scripts/q1_4/plans/m6b.json) for the GPU stages and [`m6b_eval.json`](../scripts/q1_4/plans/m6b_eval.json) for the CPU stages.
 
 The engine's first code is in [`src/engine/`](../src/engine/) and imports only numpy and the standard library. [`artifact.py`](../src/engine/artifact.py) saves, loads and checks a versioned value-model artifact. [`value.py`](../src/engine/value.py) answers questions from one: a draft's log-odds, every candidate for an open slot, the additive breakdown and the support counts. [`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md) describes both.
 
@@ -181,6 +182,8 @@ py -3.13 -m venv .venv
 | Stage 1.4: the blue-side offset and the engine's model, after the M5T plan (2 minutes, 1.2 GB, no model fit; `--report` rewrites the report in seconds) | `$env:OPENBLAS_NUM_THREADS = "1"; .venv\Scripts\python -m scripts.q1_4.m5_engine` |
 | Stage 1.4, M6 checkpoint A: every stage in order; stored fits are reused and take no GPU time (about 25 minutes on the CPU, and 28 on the GPU from scratch) | `$env:OPENBLAS_NUM_THREADS = "1"; $env:PYTHONHASHSEED = "0"; .venv\Scripts\python -m scripts.q1_4.m5_queue --plan scripts/q1_4/plans/m6a.json` |
 | Stage 1.4, M6: the report and figure from the records (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.m6 --stage report` |
+| Stage 1.4, M6 checkpoint B: the GPU stages, then the CPU stages; stored fits and fold fits are reused (about 4 hours from scratch, of which 2.5 for the five fold fits) | `$env:OPENBLAS_NUM_THREADS = "1"; $env:PYTHONHASHSEED = "0"; .venv\Scripts\python -m scripts.q1_4.m5_queue --plan scripts/q1_4/plans/m6b.json`, then the same with `plans/m6b_eval.json` |
+| Stage 1.4, M6 checkpoint B: the report and figures from the records (seconds, reads no data) | `.venv\Scripts\python -m scripts.q1_4.m6b --stage report` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
 

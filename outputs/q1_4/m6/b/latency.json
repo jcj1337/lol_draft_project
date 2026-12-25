@@ -1,0 +1,134 @@
+{
+ "numpy_one_thread": {
+  "the engine's pairwise model, one slot": {
+   "median_ms": 0.021649932023137808,
+   "p95_ms": 0.028379983268678178,
+   "runs": 60
+  }
+ },
+ "networks": {
+  "P, lr 0.001, decay 0.3, 4 epochs": {
+   "one slot": {
+    "median_ms": 2.0391999860294163,
+    "p95_ms": 2.522699983092025,
+    "runs": 60
+   },
+   "ten slots": {
+    "median_ms": 24.76115000899881,
+    "p95_ms": 26.02154991473071,
+    "runs": 60
+   },
+   "parameters": 145088,
+   "parameter_bytes_float32": 580352,
+   "tables": {
+    "median_ms": 0.21989998640492558,
+    "p95_ms": 0.2553199708927423,
+    "runs": 60
+   },
+   "table_bytes_float32": 14981800
+  },
+  "S, lr 0.001, decay 0.3, 4 epochs": {
+   "one slot": {
+    "median_ms": 8.869850018527359,
+    "p95_ms": 9.195785038173199,
+    "runs": 60
+   },
+   "ten slots": {
+    "median_ms": 125.2144500031136,
+    "p95_ms": 138.1299399945419,
+    "runs": 60
+   },
+   "parameters": 189008,
+   "parameter_bytes_float32": 756032
+  },
+  "R, lr 0.0003, decay 10, 4 epochs": {
+   "one slot": {
+    "median_ms": 8.94525001058355,
+    "p95_ms": 9.755520010367036,
+    "runs": 60
+   },
+   "ten slots": {
+    "median_ms": 123.79119993420318,
+    "p95_ms": 134.03768494608812,
+    "runs": 60
+   },
+   "parameters": 189008,
+   "parameter_bytes_float32": 756032
+  }
+ },
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "peak private commit under 1,500 MB (cpu policy, D-121)",
+   "value": 695,
+   "expected": "under 1,500",
+   "ok": true
+  },
+  {
+   "check": "peak private working set under 1,200 MB, sampled (cpu policy, D-121)",
+   "value": null,
+   "expected": "under 1,200",
+   "ok": true
+  }
+ ],
+ "run": {
+  "stage": "latency",
+  "device": "cpu",
+  "smoke": false,
+  "seconds": 20.1,
+  "memory": {
+   "peak_working_set_mb": 930,
+   "peak_private_mb": 695
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 0,
+   "complete_gpu_samples": 0,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "cpu",
+    "private_commit_mb": 1500,
+    "private_ws_mb": 1200,
+    "gpu_dedicated_mb": null,
+    "gpu_shared_mb": null,
+    "device_free_mb": null,
+    "start_available_mb": 3000,
+    "run_available_mb": 2000
+   },
+   "peak": {
+    "private_working_set_mb": 0,
+    "gpu_dedicated_mb": 0,
+    "gpu_shared_mb": 0
+   },
+   "lowest_available_mb": null,
+   "last": null
+  },
+  "commit": "6071b51185398ad5f0bb6d56cd29f7c3735e9a4c",
+  "code": {
+   "scripts/q1_4/m6b.py": "001b5a9370d953271e5bc619b350ed961bfe80a08d060f69e5cd75b7c21d8adf",
+   "scripts/q1_4/m6b_eval.py": "6e7c2c97b69ed9539579b86ad9279a583a19dc9a04be60c07372bc7bac257312",
+   "scripts/q1_4/m6b_export.py": "71630c84a0273b587b48c6b4b7204f3d208c3622f675eb7745b98db418c4abf2",
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3"
+  }
+ }
+}

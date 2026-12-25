@@ -1,0 +1,215 @@
+{
+ "families": {
+  "R": {
+   "steps": [
+    {
+     "step": "grid of step size and decay",
+     "fits": [
+      {
+       "name": "R, lr 0.0003, decay 1, 2 epochs",
+       "dev_gain": -2.1601561036354337e-06,
+       "seconds": 61.43237150006462
+      },
+      {
+       "name": "R, lr 0.0003, decay 3, 2 epochs",
+       "dev_gain": 7.301944591296747e-07,
+       "seconds": 60.94531460001599
+      },
+      {
+       "name": "R, lr 0.0003, decay 10, 2 epochs",
+       "dev_gain": 1.0054338744812617e-06,
+       "seconds": 60.93951920000836
+      },
+      {
+       "name": "R, lr 0.001, decay 1, 2 epochs",
+       "dev_gain": 6.095821049888745e-07,
+       "seconds": 60.94663440005388
+      },
+      {
+       "name": "R, lr 0.001, decay 3, 2 epochs",
+       "dev_gain": -2.713258610961459e-07,
+       "seconds": 60.26828790002037
+      },
+      {
+       "name": "R, lr 0.001, decay 10, 2 epochs",
+       "dev_gain": 3.26769105693081e-08,
+       "seconds": 58.31069800001569
+      }
+     ]
+    },
+    {
+     "step": "training length at the best of the grid",
+     "fits": [
+      {
+       "name": "R, lr 0.0003, decay 10, 1 epochs",
+       "dev_gain": -8.493812323684225e-07,
+       "seconds": 31.5045527999755
+      },
+      {
+       "name": "R, lr 0.0003, decay 10, 4 epochs",
+       "dev_gain": 2.03170009356007e-06,
+       "seconds": 119.90621359995566
+      }
+     ]
+    }
+   ],
+   "chosen": "R, lr 0.0003, decay 10, 4 epochs",
+   "chosen_config": {
+    "family": "R",
+    "lr": 0.0003,
+    "decay": 10.0,
+    "epochs": 4,
+    "spec": [],
+    "seed": 1
+   },
+   "chosen_dev_gain": 2.03170009356007e-06,
+   "competitive": [],
+   "finals": {
+    "R, lr 0.0003, decay 10, 4 epochs": [
+     "final: R, lr 0.0003, decay 10, 4 epochs",
+     "final: R, lr 0.0003, decay 10, 4 epochs, seed 2",
+     "final: R, lr 0.0003, decay 10, 4 epochs, seed 3"
+    ]
+   }
+  }
+ },
+ "development_games": 500000,
+ "tuning_games": 7513207,
+ "batch_and_precision": {
+  "precision": "bf16",
+  "batch": 4096
+ },
+ "fit_seconds": 946.8021883999463,
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "peak private commit under 4,600 MB (gpu policy, D-121)",
+   "value": 4012,
+   "expected": "under 4,600",
+   "ok": true
+  },
+  {
+   "check": "peak private working set under 2,600 MB, sampled (gpu policy, D-121)",
+   "value": 1963,
+   "expected": "under 2,600",
+   "ok": true
+  },
+  {
+   "check": "peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",
+   "value": 1005,
+   "expected": "under 3,000",
+   "ok": true
+  },
+  {
+   "check": "peak shared GPU memory under 256 MB, sampled (gpu policy, D-121)",
+   "value": 76,
+   "expected": "under 256",
+   "ok": true
+  }
+ ],
+ "gpu_seconds": {
+  "total": 10993.6,
+  "budget": 18000.0,
+  "sessions": [
+   {
+    "what": "networks (smoke)",
+    "started": "2026-12-25T04:11:42",
+    "seconds": 62.2,
+    "closed": true
+   },
+   {
+    "what": "folds",
+    "started": "2026-12-25T04:14:46",
+    "seconds": 9825.9,
+    "closed": true
+   },
+   {
+    "what": "folds",
+    "started": "2026-12-25T06:59:22",
+    "seconds": 113.7,
+    "closed": true
+   },
+   {
+    "what": "residual",
+    "started": "2026-12-25T07:01:20",
+    "seconds": 991.8,
+    "closed": true
+   }
+  ]
+ },
+ "run": {
+  "stage": "residual",
+  "device": "cuda",
+  "smoke": false,
+  "seconds": 994.0,
+  "memory": {
+   "peak_working_set_mb": 2436,
+   "peak_private_mb": 4012
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 94,
+   "complete_gpu_samples": 17,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "gpu",
+    "private_commit_mb": 4600,
+    "private_ws_mb": 2600,
+    "gpu_dedicated_mb": 3000,
+    "gpu_shared_mb": 256,
+    "device_free_mb": 2000,
+    "start_available_mb": 5000,
+    "run_available_mb": 3000
+   },
+   "peak": {
+    "private_working_set_mb": 1963,
+    "gpu_dedicated_mb": 1005,
+    "gpu_shared_mb": 76
+   },
+   "lowest_available_mb": 6406,
+   "last": {
+    "t": 645293.5,
+    "private_mb": 3183,
+    "peak_private_mb": 4012,
+    "working_set_mb": 1721,
+    "peak_working_set_mb": 2436,
+    "private_working_set_mb": 1423,
+    "system_available_mb": 6993,
+    "system_total_mb": 16253,
+    "system_commit_limit_mb": 26493,
+    "system_commit_mb": 14353,
+    "gpu": {
+     "dedicated_mb": 495,
+     "shared_mb": 76
+    },
+    "device_free_mb": 10853
+   }
+  },
+  "commit": "6071b51185398ad5f0bb6d56cd29f7c3735e9a4c",
+  "code": {
+   "scripts/q1_4/m6b.py": "001b5a9370d953271e5bc619b350ed961bfe80a08d060f69e5cd75b7c21d8adf",
+   "scripts/q1_4/m6b_folds.py": "91bebf572df936f0a7134714f4e7c884a27d2d25d9447a8222fb66f2649f79bb",
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3"
+  }
+ }
+}

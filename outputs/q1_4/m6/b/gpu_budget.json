@@ -1,0 +1,30 @@
+{
+ "limit_seconds": 18000.0,
+ "used_seconds": 10993.6,
+ "sessions": [
+  {
+   "what": "networks (smoke)",
+   "started": "2026-12-25T04:11:42",
+   "seconds": 62.2,
+   "closed": true
+  },
+  {
+   "what": "folds",
+   "started": "2026-12-25T04:14:46",
+   "seconds": 9825.9,
+   "closed": true
+  },
+  {
+   "what": "folds",
+   "started": "2026-12-25T06:59:22",
+   "seconds": 113.7,
+   "closed": true
+  },
+  {
+   "what": "residual",
+   "started": "2026-12-25T07:01:20",
+   "seconds": 991.8,
+   "closed": true
+  }
+ ]
+}

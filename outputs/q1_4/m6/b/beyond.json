@@ -1,0 +1,153 @@
+{
+ "families": {
+  "S": {
+   "iterations": 415,
+   "last_decrease": 9.956742932573113e-08,
+   "converged": true,
+   "share_of_variance": 0.031864037214207684,
+   "rms_rest": 0.05951972726532679,
+   "multiplier_pairs": {
+    "value": 0.10626645002832358,
+    "se": 0.006364424564830186,
+    "low": 0.09379240709893441,
+    "high": 0.11874049295771275,
+    "inflation": 1.0084603154807439,
+    "n": 1146704
+   },
+   "multiplier_rest": {
+    "value": 0.14265247619659222,
+    "se": 0.0319275467931538,
+    "low": 0.08007563436729348,
+    "high": 0.20522931802589095,
+    "inflation": 1.0004212607394993,
+    "n": 1146704
+   },
+   "gain_of_rest": {
+    "value": 6.925010575120743e-06,
+    "se": 4.070713537385642e-06,
+    "low": -1.0534413495347564e-06,
+    "high": 1.4903462499776242e-05,
+    "inflation": 1.0109159127424876,
+    "n": 1146704
+   }
+  },
+  "R": {
+   "iterations": 261,
+   "last_decrease": 9.436543592574041e-08,
+   "converged": true,
+   "share_of_variance": 0.0001932510884635312,
+   "rms_rest": 3.3830682748607927e-06,
+   "multiplier_pairs": {
+    "value": -3.2644066374482894,
+    "se": 7.805458656231085,
+    "low": -18.56282448647762,
+    "high": 12.034011211581042,
+    "inflation": 1.0097426064962536,
+    "n": 1146704
+   },
+   "multiplier_rest": {
+    "value": 540.5640482174786,
+    "se": 558.0764883843528,
+    "low": -553.2457696344386,
+    "high": 1634.3738660693957,
+    "inflation": 0.9782918326263673,
+    "n": 1146704
+   },
+   "gain_of_rest": {
+    "value": -3.8401620690016375e-07,
+    "se": 1.0869235504328203e-06,
+    "low": -2.514347219696896e-06,
+    "high": 1.7463148058965686e-06,
+    "inflation": 1.0073252458693558,
+    "n": 1146704
+   }
+  }
+ },
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "S: the pair projection converged",
+   "value": 9.956742932573113e-08,
+   "expected": "at most 1e-7 of the sum of squares per step",
+   "ok": true
+  },
+  {
+   "check": "R: the pair projection converged",
+   "value": 9.436543592574041e-08,
+   "expected": "at most 1e-7 of the sum of squares per step",
+   "ok": true
+  },
+  {
+   "check": "peak private commit under 1,500 MB (cpu policy, D-121)",
+   "value": 796,
+   "expected": "under 1,500",
+   "ok": true
+  },
+  {
+   "check": "peak private working set under 1,200 MB, sampled (cpu policy, D-121)",
+   "value": null,
+   "expected": "under 1,200",
+   "ok": true
+  }
+ ],
+ "run": {
+  "stage": "beyond",
+  "device": "cpu",
+  "smoke": false,
+  "seconds": 795.8,
+  "memory": {
+   "peak_working_set_mb": 930,
+   "peak_private_mb": 796
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 0,
+   "complete_gpu_samples": 0,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "cpu",
+    "private_commit_mb": 1500,
+    "private_ws_mb": 1200,
+    "gpu_dedicated_mb": null,
+    "gpu_shared_mb": null,
+    "device_free_mb": null,
+    "start_available_mb": 3000,
+    "run_available_mb": 2000
+   },
+   "peak": {
+    "private_working_set_mb": 0,
+    "gpu_dedicated_mb": 0,
+    "gpu_shared_mb": 0
+   },
+   "lowest_available_mb": null,
+   "last": null
+  },
+  "commit": "6071b51185398ad5f0bb6d56cd29f7c3735e9a4c",
+  "code": {
+   "scripts/q1_4/m6b.py": "001b5a9370d953271e5bc619b350ed961bfe80a08d060f69e5cd75b7c21d8adf",
+   "scripts/q1_4/m6b_eval.py": "6e7c2c97b69ed9539579b86ad9279a583a19dc9a04be60c07372bc7bac257312",
+   "scripts/q1_4/m6b_export.py": "71630c84a0273b587b48c6b4b7204f3d208c3622f675eb7745b98db418c4abf2",
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3"
+  }
+ }
+}

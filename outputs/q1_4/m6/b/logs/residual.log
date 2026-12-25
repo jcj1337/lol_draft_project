@@ -1,0 +1,12 @@
+2026-12-25T07:02:35 [peak 3572 MB] tune: R, lr 0.0003, decay 1, 2 epochs: held-out gain -0.0022e-3, training gain -0.0006e-3, 61 s, 189,008 parameters
+2026-12-25T07:03:38 [peak 3590 MB] tune: R, lr 0.0003, decay 3, 2 epochs: held-out gain 0.0007e-3, training gain 0.0011e-3, 61 s, 189,008 parameters
+2026-12-25T07:04:40 [peak 3590 MB] tune: R, lr 0.0003, decay 10, 2 epochs: held-out gain 0.0010e-3, training gain 0.0002e-3, 61 s, 189,008 parameters
+2026-12-25T07:05:42 [peak 3590 MB] tune: R, lr 0.001, decay 1, 2 epochs: held-out gain 0.0006e-3, training gain 0.0007e-3, 61 s, 189,008 parameters
+2026-12-25T07:06:43 [peak 3590 MB] tune: R, lr 0.001, decay 3, 2 epochs: held-out gain -0.0003e-3, training gain -0.0051e-3, 60 s, 189,008 parameters
+2026-12-25T07:07:42 [peak 3590 MB] tune: R, lr 0.001, decay 10, 2 epochs: held-out gain 0.0000e-3, training gain -0.0011e-3, 58 s, 189,008 parameters
+2026-12-25T07:08:15 [peak 3590 MB] tune: R, lr 0.0003, decay 10, 1 epochs: held-out gain -0.0008e-3, training gain -0.0007e-3, 32 s, 189,008 parameters
+2026-12-25T07:10:16 [peak 3598 MB] tune: R, lr 0.0003, decay 10, 4 epochs: held-out gain 0.0020e-3, training gain -0.0008e-3, 120 s, 189,008 parameters
+2026-12-25T07:10:16 [peak 3598 MB] R: chose R, lr 0.0003, decay 10, 4 epochs (development gain 0.0020e-3)
+2026-12-25T07:12:49 [peak 4009 MB] final: R, lr 0.0003, decay 10, 4 epochs: held-out gain -0.0003e-3, training gain -0.0001e-3, 144 s, 189,008 parameters
+2026-12-25T07:15:20 [peak 4012 MB] final: R, lr 0.0003, decay 10, 4 epochs, seed 2: held-out gain -0.0000e-3, training gain -0.0002e-3, 144 s, 189,008 parameters
+2026-12-25T07:17:51 [peak 4012 MB] final: R, lr 0.0003, decay 10, 4 epochs, seed 3: held-out gain 0.0001e-3, training gain -0.0003e-3, 144 s, 189,008 parameters

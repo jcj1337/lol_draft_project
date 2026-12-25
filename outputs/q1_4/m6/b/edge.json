@@ -1,0 +1,186 @@
+{
+ "families": {
+  "P edge": {
+   "committed_choice": "P, lr 0.001, decay 0.3, 4 epochs",
+   "tries": [
+    {
+     "name": "P, lr 0.000333333, decay 0.3, 4 epochs",
+     "dev_gain": 0.011380218927683608,
+     "against the choice": -0.00032707250617365396,
+     "se": 7.315542455693442e-05,
+     "seconds": 209.53306170005817
+    },
+    {
+     "name": "P, lr 0.001, decay 0.1, 4 epochs",
+     "dev_gain": 0.011487813693342341,
+     "against the choice": -0.00021947774051492093,
+     "se": 2.886104245267755e-05,
+     "seconds": 132.88837439997587
+    }
+   ],
+   "chosen": null,
+   "finals": {}
+  },
+  "S edge": {
+   "committed_choice": "S, lr 0.001, decay 0.3, 4 epochs",
+   "tries": [
+    {
+     "name": "S, lr 0.000333333, decay 0.3, 4 epochs",
+     "dev_gain": 0.010765400967506961,
+     "against the choice": -0.00038567920322373617,
+     "se": 9.295424564362265e-05,
+     "seconds": 125.60936110001057
+    },
+    {
+     "name": "S, lr 0.001, decay 0.1, 4 epochs",
+     "dev_gain": 0.01089216732971466,
+     "against the choice": -0.00025891284101603836,
+     "se": 4.9877141382133814e-05,
+     "seconds": 126.209840000025
+    }
+   ],
+   "chosen": null,
+   "finals": {}
+  }
+ },
+ "exploratory": true,
+ "fit_seconds": 594.2406372000696,
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "peak private commit under 4,600 MB (gpu policy, D-121)",
+   "value": 3584,
+   "expected": "under 4,600",
+   "ok": true
+  },
+  {
+   "check": "peak private working set under 2,600 MB, sampled (gpu policy, D-121)",
+   "value": 1839,
+   "expected": "under 2,600",
+   "ok": true
+  },
+  {
+   "check": "peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",
+   "value": 987,
+   "expected": "under 3,000",
+   "ok": true
+  },
+  {
+   "check": "peak shared GPU memory under 256 MB, sampled (gpu policy, D-121)",
+   "value": 76,
+   "expected": "under 256",
+   "ok": true
+  }
+ ],
+ "gpu_seconds": {
+  "total": 5299.1,
+  "budget": 18000.0,
+  "sessions": [
+   {
+    "what": "networks (smoke)",
+    "started": "2026-12-25T04:11:42",
+    "seconds": 62.2,
+    "closed": true
+   },
+   {
+    "what": "folds",
+    "started": "2026-12-25T04:14:46",
+    "seconds": 5.0,
+    "closed": false
+   },
+   {
+    "what": "networks",
+    "started": "2026-12-25T04:15:28",
+    "seconds": 4603.8,
+    "closed": true
+   },
+   {
+    "what": "networks",
+    "started": "2026-12-25T05:33:08",
+    "seconds": 15.1,
+    "closed": true
+   },
+   {
+    "what": "edge",
+    "started": "2026-12-25T05:33:27",
+    "seconds": 613.0,
+    "closed": true
+   }
+  ]
+ },
+ "run": {
+  "stage": "edge",
+  "device": "cuda",
+  "smoke": false,
+  "seconds": 615.2,
+  "memory": {
+   "peak_working_set_mb": 2127,
+   "peak_private_mb": 3584
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 61,
+   "complete_gpu_samples": 11,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "gpu",
+    "private_commit_mb": 4600,
+    "private_ws_mb": 2600,
+    "gpu_dedicated_mb": 3000,
+    "gpu_shared_mb": 256,
+    "device_free_mb": 2000,
+    "start_available_mb": 5000,
+    "run_available_mb": 3000
+   },
+   "peak": {
+    "private_working_set_mb": 1839,
+    "gpu_dedicated_mb": 987,
+    "gpu_shared_mb": 76
+   },
+   "lowest_available_mb": 5047,
+   "last": {
+    "t": 639643.0,
+    "private_mb": 3286,
+    "peak_private_mb": 3584,
+    "working_set_mb": 1916,
+    "peak_working_set_mb": 2127,
+    "private_working_set_mb": 1726,
+    "system_available_mb": 5190,
+    "system_total_mb": 16253,
+    "system_commit_limit_mb": 26493,
+    "system_commit_mb": 17502,
+    "gpu": {
+     "dedicated_mb": 567,
+     "shared_mb": 76
+    },
+    "device_free_mb": 10781
+   }
+  },
+  "commit": "6071b51185398ad5f0bb6d56cd29f7c3735e9a4c",
+  "code": {
+   "scripts/q1_4/m6b.py": "001b5a9370d953271e5bc619b350ed961bfe80a08d060f69e5cd75b7c21d8adf",
+   "scripts/q1_4/m6b_folds.py": "91bebf572df936f0a7134714f4e7c884a27d2d25d9447a8222fb66f2649f79bb",
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3"
+  }
+ }
+}

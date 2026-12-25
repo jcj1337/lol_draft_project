@@ -84,6 +84,22 @@
    "independent_of": {
     "b2_networks": "M6-R reads only the fold offsets"
    }
+  },
+  {
+   "id": "b3b_edge",
+   "module": "scripts.q1_4.m6b",
+   "args": [
+    "--stage",
+    "edge",
+    "--device",
+    "cuda"
+   ],
+   "estimate_hours": 0.35,
+   "purpose": "exploratory, added after the searches: one grid step past the edge for M6-P and M6-S, three final seeds if it gains more than two standard errors on the development games",
+   "independent_of": {
+    "b1_folds": "the standalone networks train on the server baseline",
+    "b3_residual": "reads only M6-P's and M6-S's search"
+   }
   }
  ]
 }

@@ -1,0 +1,5 @@
+2026-12-25T07:18:52 total elapsed 0:00:00; ETA 0.70 h for 4 experiments not yet current; measured/estimated ratio 1.00; next b4_latency; expected finish 2026-12-25T08:00:52
+2026-12-25T07:19:13 total elapsed 0:00:21; ETA 0.16 h for 3 experiments not yet current; measured/estimated ratio 0.25; next b5_export; expected finish 2026-12-25T07:28:58
+2026-12-25T07:19:18 total elapsed 0:00:26; ETA 0.15 h for 2 experiments not yet current; measured/estimated ratio 0.25; next b6_beyond; expected finish 2026-12-25T07:28:18
+2026-12-25T07:32:35 total elapsed 0:13:43; ETA 0.17 h for 1 experiment not yet current; measured/estimated ratio 0.57; next b7_evaluate; expected finish 2026-12-25T07:42:52
+2026-12-25T07:34:07 total elapsed 0:15:15; ETA 0.00 h for 0 experiments not yet current; measured/estimated ratio 0.36; next none; expected finish 2026-12-25T07:34:07

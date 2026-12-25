@@ -1,0 +1,103 @@
+{
+ "name": "m6b_eval",
+ "description": "M6 checkpoint B, CPU stages (docs/research/Q1.4_M6.md \u00a7B4 to \u00a7B6): scoring cost, M6-P's export, effects beyond pairs, then the evaluation that reads all three. Each stage refuses to run unless plans/m6b.json's ledger records every GPU stage as completed under the current code.",
+ "ledger": "outputs/q1_4/m6/b/ledger_eval",
+ "code": [
+  "scripts/q1_3/benchmark.py",
+  "scripts/q1_3/counting.py",
+  "scripts/q1_3/splits.py",
+  "scripts/q1_4/logistic.py",
+  "scripts/q1_4/m5.py",
+  "scripts/q1_4/m5_d.py",
+  "scripts/q1_4/m5_engine.py",
+  "scripts/q1_4/m5_eval.py",
+  "scripts/q1_4/m5_guard.py",
+  "scripts/q1_4/m5_t.py",
+  "scripts/q1_4/m5_t_eval.py",
+  "scripts/q1_4/m5_t_split.py",
+  "scripts/q1_4/m5_torch.py",
+  "scripts/q1_4/m6.py",
+  "scripts/q1_4/m6_eval.py",
+  "scripts/q1_4/m6_torch.py",
+  "scripts/q1_4/m6b.py",
+  "scripts/q1_4/m6b_eval.py",
+  "scripts/q1_4/m6b_export.py",
+  "scripts/q1_4/m6b_folds.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_4/spectral.py",
+  "scripts/q1_4/svd.py",
+  "scripts/q1_4/tune.py",
+  "src/champion_labels.py",
+  "src/engine/artifact.py",
+  "src/engine/value.py",
+  "src/evaluation.py",
+  "src/logistic.py",
+  "src/lowrank.py",
+  "src/splits.py",
+  "src/transformer.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/models/index.json",
+  "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json",
+  "outputs/q1_4/m5/t/t3_tune.json",
+  "outputs/q1_4/m6/bench.json",
+  "outputs/q1_4/m5/t/t2_penalty.json",
+  "outputs/q1_4/full_run.json",
+  "outputs/q1_4/tuning.json",
+  "outputs/q1_4/m6/b/folds.json",
+  "outputs/q1_4/m6/b/networks.json",
+  "outputs/q1_4/m6/b/residual.json"
+ ],
+ "experiments": [
+  {
+   "id": "b4_latency",
+   "module": "scripts.q1_4.m6b",
+   "args": [
+    "--stage",
+    "latency"
+   ],
+   "estimate_hours": 0.05,
+   "purpose": "scoring time on one CPU thread and memory for each final network, and M6-P as tables"
+  },
+  {
+   "id": "b5_export",
+   "module": "scripts.q1_4.m6b",
+   "args": [
+    "--stage",
+    "export"
+   ],
+   "estimate_hours": 0.05,
+   "purpose": "M6-P's final fits as per-patch pair tables, parity, antisymmetry and size",
+   "independent_of": {
+    "b4_latency": "the export reads only the fits"
+   }
+  },
+  {
+   "id": "b6_beyond",
+   "module": "scripts.q1_4.m6b",
+   "args": [
+    "--stage",
+    "beyond"
+   ],
+   "estimate_hours": 0.3,
+   "purpose": "the test of section 6 for effects beyond pairs on M6-S and M6-R",
+   "independent_of": {
+    "b4_latency": "reads only the fits and offsets",
+    "b5_export": "reads only the fits and offsets"
+   }
+  },
+  {
+   "id": "b7_evaluate",
+   "module": "scripts.q1_4.m6b",
+   "args": [
+    "--stage",
+    "evaluate"
+   ],
+   "estimate_hours": 0.3,
+   "purpose": "every final fit and ensemble on validation, and the rules of section B4"
+  }
+ ]
+}

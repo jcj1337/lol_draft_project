@@ -1,0 +1,60 @@
+{
+ "note": "Readings of the runs that did the work, kept because a replay under the final code rewrites a stage record's run section.",
+ "networks": {
+  "source": "outputs/q1_4/m6/b/networks.json as written at 05:32:59 by the run that trained every fit, read in this session before the replay",
+  "seconds": 4607.2,
+  "fit_seconds": 4494.8,
+  "gpu_meter_total_s": 4671.0,
+  "memory": {
+   "peak_working_set_mb": 1904,
+   "peak_private_mb": 4237
+  },
+  "failed_checks": [],
+  "log": "outputs/q1_4/m6/b/logs/networks.log"
+ },
+ "folds": {
+  "source": "outputs/q1_4/m6/b/folds_computed.json, the record of the run that fitted the five folds, copied before the replay",
+  "seconds": 9829.2,
+  "memory": {
+   "peak_working_set_mb": 2502,
+   "peak_private_mb": 4188
+  },
+  "gpu_meter_total_s": 9888.1,
+  "failed_checks": []
+ },
+ "gpu_meter": {
+  "defect": "m6_torch.Meter writes rows[index:] with the index a process took on entering, so with two processes at once the one that finishes later truncates the sessions of those that started after it. gpu_budget.json lost the networks, networks replay and edge sessions when the folds process ended. The rows below combine that file with the readings taken in this session at 05:49 (before the truncation).",
+  "sessions": [
+   {
+    "what": "networks (smoke)",
+    "seconds": 62.2
+   },
+   {
+    "what": "folds",
+    "seconds": 9825.9
+   },
+   {
+    "what": "networks",
+    "seconds": 4603.8
+   },
+   {
+    "what": "networks, replay",
+    "seconds": 15.1
+   },
+   {
+    "what": "edge",
+    "seconds": 613.0
+   },
+   {
+    "what": "folds, replay",
+    "seconds": 113.7
+   },
+   {
+    "what": "residual",
+    "seconds": 991.8
+   }
+  ],
+  "total_process_seconds": 16225.5,
+  "limit_seconds": 18000.0
+ }
+}
