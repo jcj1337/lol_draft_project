@@ -120,11 +120,11 @@ def write(out: Path) -> None:
         f = r["fits"]
         rows = []
         for k, v in f["configs"].items():
-            trained = len(v["seeds"]) - (len(f["reused_from_c"]) if k == "P" else 0)
-            secs = f["fit_seconds_by_config"][k]
-            rows.append([k, CONFIG_TEXT[k], f"{v['seeds'][0]} to {v['seeds'][-1]}", trained, f"{secs:.0f}", f"{secs / trained:.0f}" if trained else ""])
-        lines += ["## Fits", "", table(["name", "configuration", "seeds", "trained here", "seconds", "seconds per fit"], rows), "",
-                  f"M6-P seeds 1 to 20 are checkpoint C's fits, reused by fingerprint ({len(f['reused_from_c'])} copied, none retrained).", ""]
+            rows.append([k, CONFIG_TEXT[k], f"{v['seeds'][0]} to {v['seeds'][-1]}", f"{f['fit_seconds_by_config'][k]:.0f}"])
+        lines += ["## Fits", "", table(["name", "configuration", "seeds", "training seconds in the stage's last run"], rows), "",
+                  f"M6-P seeds 1 to 20 are checkpoint C's fits, reused by fingerprint ({len(f['reused_from_c'])} copied, none retrained). "
+                  f"The last run trained {f['trained']} fits in {f['fit_seconds']:.0f} s; fits stored by an earlier, interrupted run count 0 here "
+                  "and their seconds are in logs/fits.log.", ""]
     if "evaluate" not in r:
         (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         return
@@ -189,7 +189,7 @@ def write(out: Path) -> None:
     cands = ev["candidates"]
     mix = next(k for k in het["rows"] if k.startswith("Mix"))
     text = {"K1": f"M6-P seeds 1 to {cands['K1']['fits']}", "K2": mix, "K3": f"every fit, {cands['K3']['fits']} members",
-            "K4": f"stacked: {cands['K4']['weights'] - 2} configuration averages"}
+            "K4": f"stacked: {cands['K4']['weights'] - 1} configuration averages"}
     refs = list(next(iter(cands.values()))["against references"])
     rows = [[k, text[k], v["fits"], v["weights"], f"{v['blend']['log_loss']:.6f}", ci(v["improvement"]), f"{v['holm']['adjusted']:.3g}",
              " / ".join(k3(h) for h in v["halves"]), ci(v["engine adds"]), "pass" if v["blend"]["gates"]["passed"] else "FAIL", f"{1e3 * v['rms_logodds_from_c']:.2f}",

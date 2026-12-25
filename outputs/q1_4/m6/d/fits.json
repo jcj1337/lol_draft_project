@@ -1,0 +1,470 @@
+{
+ "configs": {
+  "P32": {
+   "config": {
+    "family": "P",
+    "lr": 0.001,
+    "decay": 0.3,
+    "epochs": 4,
+    "spec": [
+     [
+      "dim",
+      32
+     ],
+     [
+      "ffn",
+      64
+     ]
+    ],
+    "seed": 1
+   },
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  "W1": {
+   "config": {
+    "family": "P",
+    "lr": 0.001,
+    "decay": 0.1,
+    "epochs": 4,
+    "spec": [],
+    "seed": 1
+   },
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+   ]
+  },
+  "W03": {
+   "config": {
+    "family": "P",
+    "lr": 0.001,
+    "decay": 0.03,
+    "epochs": 4,
+    "spec": [],
+    "seed": 1
+   },
+   "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405
+   ]
+  },
+  "P128": {
+   "config": {
+    "family": "P",
+    "lr": 0.001,
+    "decay": 0.3,
+    "epochs": 4,
+    "spec": [
+     [
+      "dim",
+      128
+     ],
+     [
+      "ffn",
+      256
+     ]
+    ],
+    "seed": 1
+   },
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+   ]
+  },
+  "P": {
+   "config": {
+    "family": "P",
+    "lr": 0.001,
+    "decay": 0.3,
+    "epochs": 4,
+    "spec": [],
+    "seed": 1
+   },
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ]
+  }
+ },
+ "fits": {
+  "P32": [
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 101",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 102",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 103",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 104",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 105"
+  ],
+  "W1": [
+   "final: P, lr 0.001, decay 0.1, 4 epochs, seed 301",
+   "final: P, lr 0.001, decay 0.1, 4 epochs, seed 302",
+   "final: P, lr 0.001, decay 0.1, 4 epochs, seed 303",
+   "final: P, lr 0.001, decay 0.1, 4 epochs, seed 304",
+   "final: P, lr 0.001, decay 0.1, 4 epochs, seed 305"
+  ],
+  "W03": [
+   "final: P, lr 0.001, decay 0.03, 4 epochs, seed 401",
+   "final: P, lr 0.001, decay 0.03, 4 epochs, seed 402",
+   "final: P, lr 0.001, decay 0.03, 4 epochs, seed 403",
+   "final: P, lr 0.001, decay 0.03, 4 epochs, seed 404",
+   "final: P, lr 0.001, decay 0.03, 4 epochs, seed 405"
+  ],
+  "P128": [
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 201",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 202",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 203",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 204",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 205"
+  ],
+  "P": [
+   "final: P, lr 0.001, decay 0.3, 4 epochs",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 2",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 3",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 4",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 5",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 6",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 7",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 8",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 9",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 10",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 11",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 12",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 13",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 14",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 15",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 16",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 17",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 18",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 19",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 20",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 21",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 22",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 23",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 24",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 25",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 26",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 27",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 28",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 29",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 30",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 31",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 32",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 33",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 34",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 35",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 36",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 37",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 38",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 39",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 40",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 41",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 42",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 43",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 44",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 45",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 46",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 47",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 48",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 49",
+   "final: P, lr 0.001, decay 0.3, 4 epochs, seed 50"
+  ]
+ },
+ "reused_from_c": [
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs",
+   "fingerprint": "f8b57888e81b6182f181b85e797f9ddb0854708c8a2a84ab8ba00f91e651dd98"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 2",
+   "fingerprint": "a47031a34da9c490105eed09b5fba62a96e2b5af93f5dd8dead53df268f69f97"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 3",
+   "fingerprint": "63c89f45c051e838dec398900f7a21220df0acc73c59bb2702ad6e0b7dff4da5"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 4",
+   "fingerprint": "dae511c1da10e925e68b6deff2de461cccd95461d538f7bf55bcb7bd6b5e6db3"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 5",
+   "fingerprint": "14d339609b7383d39dc494ff5353ba682ce8cecd7c6540a4275debebfdcb3294"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 6",
+   "fingerprint": "ead02a42d4fdc8ba4193246212d2f71034a2b81e05bdcf6e8545a45d47b60c62"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 7",
+   "fingerprint": "178f1b0e171f790be6a046b5befb2a87a1ee0e94662429911e75309a5889419f"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 8",
+   "fingerprint": "4fc4911b0590622161ab5b2a4117715e5aab56fa008b006c6776a590a7e592bf"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 9",
+   "fingerprint": "7168d068599b0ef4ac841cfcb0bcbcf942a5cdc0e315609e59576c2544385bb5"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 10",
+   "fingerprint": "84fd73e8b792821e5c800e2f8d16feb8b840da9efdc4111ebed3eae0d358cd3e"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 11",
+   "fingerprint": "8b999e895ed2ddfcd19509358ed6534367f044bdd88055603e6f0cc2302a5629"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 12",
+   "fingerprint": "9f3ecf6b7e9894755162bd4704c8ac51bdd0c9c16308f7abd75c848b7eac6e55"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 13",
+   "fingerprint": "e4230af635a6b9f47b4ab2814e97c325fd093874320ceb99c8ad84fbd9401ef6"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 14",
+   "fingerprint": "7f021327dfd42a5998ed8b31f033260332f701d72d9b6f09102a19cf6835a2ae"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 15",
+   "fingerprint": "8bd932374901ffcbaa113026ed852dc2df60494febdee2814e9b2a2e3738300b"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 16",
+   "fingerprint": "595cab7a70be0f2433b7f9fc6000a803993fe9f03b9123779b91882bcf363ea2"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 17",
+   "fingerprint": "b3024a573020c585420197816bdfcce83d14b01a14ce8f7494776b6c42f824ae"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 18",
+   "fingerprint": "af8377406a3aeae5b3e16c0c3707bd5dfb3a4c858e9407ab0d41489a750464cc"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 19",
+   "fingerprint": "45b7d9ab5aef7462a557de438a83661944ed78d767b2c6a875b52162e2ed0c65"
+  },
+  {
+   "name": "final: P, lr 0.001, decay 0.3, 4 epochs, seed 20",
+   "fingerprint": "8e1307750553f7c557078c9b3e1063fa1d07b33eaf944af876b49324c01d8d71"
+  }
+ ],
+ "trained": 34,
+ "fit_seconds": 3674.3056143999565,
+ "fit_seconds_by_config": {
+  "P32": 0,
+  "W1": 0,
+  "W03": 0,
+  "P128": 867.0896106999135,
+  "P": 2807.216003700043
+ },
+ "batch_and_precision": {
+  "precision": "bf16",
+  "batch": 4096
+ },
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "M6-P seeds 1 to 20 reused checkpoint C's fits, none retrained",
+   "value": 34,
+   "expected": "50 fits trained",
+   "ok": true
+  },
+  {
+   "check": "peak private commit under 4,600 MB (gpu policy, D-121)",
+   "value": 3426,
+   "expected": "under 4,600",
+   "ok": true
+  },
+  {
+   "check": "peak private working set under 2,600 MB, sampled (gpu policy, D-121)",
+   "value": 1646,
+   "expected": "under 2,600",
+   "ok": true
+  },
+  {
+   "check": "peak dedicated GPU memory under 3,000 MB, sampled (gpu policy, D-121)",
+   "value": 1017,
+   "expected": "under 3,000",
+   "ok": true
+  },
+  {
+   "check": "peak shared GPU memory under 256 MB, sampled (gpu policy, D-121)",
+   "value": 76,
+   "expected": "under 256",
+   "ok": true
+  }
+ ],
+ "gpu_seconds": {
+  "total": 4973.3,
+  "budget": 8100.0,
+  "sessions": [
+   {
+    "what": "fits (smoke)",
+    "started": "2026-12-25T12:44:02",
+    "pid": 25452,
+    "file": "2026-12-25T124402_25452_2a50cd2c590.json",
+    "seconds": 16.4,
+    "closed": true
+   },
+   {
+    "what": "fits",
+    "started": "2026-12-25T12:44:35",
+    "pid": 14680,
+    "file": "2026-12-25T124435_14680_142f33b86e0.json",
+    "seconds": 1275.0,
+    "closed": true
+   },
+   {
+    "what": "fits",
+    "started": "2026-12-25T15:17:40",
+    "pid": 14128,
+    "file": "2026-12-25T151740_14128_1b4ed30c6e0.json",
+    "seconds": 3681.9,
+    "closed": true
+   }
+  ]
+ },
+ "run": {
+  "stage": "fits",
+  "device": "cuda",
+  "smoke": false,
+  "seconds": 3684.1,
+  "memory": {
+   "peak_working_set_mb": 1929,
+   "peak_private_mb": 3426
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 364,
+   "complete_gpu_samples": 62,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "gpu",
+    "private_commit_mb": 4600,
+    "private_ws_mb": 2600,
+    "gpu_dedicated_mb": 3000,
+    "gpu_shared_mb": 256,
+    "device_free_mb": 2000,
+    "start_available_mb": 5000,
+    "run_available_mb": 3000
+   },
+   "peak": {
+    "private_working_set_mb": 1646,
+    "gpu_dedicated_mb": 1017,
+    "gpu_shared_mb": 76
+   },
+   "lowest_available_mb": 5172,
+   "last": {
+    "t": 677764.0,
+    "private_mb": 2900,
+    "peak_private_mb": 3426,
+    "working_set_mb": 920,
+    "peak_working_set_mb": 1929,
+    "private_working_set_mb": 679,
+    "system_available_mb": 5952,
+    "system_total_mb": 16253,
+    "system_commit_limit_mb": 26493,
+    "system_commit_mb": 17041,
+    "gpu": {
+     "dedicated_mb": 505,
+     "shared_mb": 76
+    },
+    "device_free_mb": 10843
+   }
+  },
+  "commit": "6dd5b5f824c87a9754502ed70d351164c7878552",
+  "code": {
+   "scripts/q1_4/m6d.py": "2bffe1a3aaa5c216343a86bbfbaf46296340bf797cf2e1adbf60fbb46114a0dc",
+   "scripts/q1_4/m6c.py": "dc031a312a5b9287b51214d3bb67204dd272b2e0da503201a2700389bf9c692f",
+   "scripts/q1_4/gpu_meter.py": "5c3ebcfc83e5927f29735a050b6904910c55efedd63920fdf93e1d55f90e24d4",
+   "scripts/q1_4/m6b.py": "001b5a9370d953271e5bc619b350ed961bfe80a08d060f69e5cd75b7c21d8adf",
+   "scripts/q1_4/m6b_folds.py": "91bebf572df936f0a7134714f4e7c884a27d2d25d9447a8222fb66f2649f79bb",
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3"
+  }
+ }
+}

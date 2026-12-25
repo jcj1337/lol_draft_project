@@ -1,0 +1,405 @@
+{
+ "version": "m6stack70-1619-1623-cdc26f8d",
+ "folder": "outputs\\models\\m6stack70-1619-1623-cdc26f8d",
+ "weights": {
+  "c": 0.0005998773837759255,
+  "w_e": 0.34920902134896264,
+  "w_groups": {
+   "P": -0.03065076245917487,
+   "P32": 0.11546236020368737,
+   "P128": 0.33468666217000353,
+   "W1": 0.12350786499604287,
+   "W03": 0.0925032578431866
+  }
+ },
+ "candidate": {
+  "candidate": "K4",
+  "n": 70,
+  "form": "blend",
+  "groups": {
+   "P": 50,
+   "P32": 5,
+   "P128": 5,
+   "W1": 5,
+   "W03": 5
+  },
+  "members": {
+   "P": [
+    "final: P, lr 0.001, decay 0.3, 4 epochs",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 2",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 3",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 4",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 5",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 6",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 7",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 8",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 9",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 10",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 11",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 12",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 13",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 14",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 15",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 16",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 17",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 18",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 19",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 20",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 21",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 22",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 23",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 24",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 25",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 26",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 27",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 28",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 29",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 30",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 31",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 32",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 33",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 34",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 35",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 36",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 37",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 38",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 39",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 40",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 41",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 42",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 43",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 44",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 45",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 46",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 47",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 48",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 49",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 50"
+   ],
+   "P32": [
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 101",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 102",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 103",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 104",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 105"
+   ],
+   "P128": [
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 201",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 202",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 203",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 204",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 205"
+   ],
+   "W1": [
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 301",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 302",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 303",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 304",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 305"
+   ],
+   "W03": [
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 401",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 402",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 403",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 404",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 405"
+   ]
+  }
+ },
+ "metrics": {
+  "log_loss": 0.6806621799594841,
+  "accuracy": 0.562292448617952,
+  "brier": 0.24383951592575767,
+  "auc": 0.5884886800058692,
+  "against_stored_gpu_effects": {
+   "max_abs_log_odds": 8.566295983669647e-08,
+   "mean_abs_log_odds": 1.1219660756564582e-08,
+   "log_loss_from_gpu_effects": 0.6806621799686515
+  }
+ },
+ "checks": {
+  "version": "m6stack70-1619-1623-cdc26f8d",
+  "format": 2,
+  "parity": 9.035062642492875e-09,
+  "parity_log_odds": 4.114794138754263e-08,
+  "swap": 1.1102230246251565e-16,
+  "worst": {
+   "incremental": 1.3877787807814457e-17,
+   "terms": 0.0,
+   "partial terms": 0.0,
+   "single": 0.0,
+   "baseline": 0.0
+  },
+  "speed": {
+   "candidates": {
+    "median_ms": 0.02729997504502535,
+    "p95_ms": 0.038835057057440246,
+    "max_ms": 0.11829996947199106,
+    "runs": 500
+   },
+   "log_odds": {
+    "median_ms": 0.019700033590197563,
+    "p95_ms": 0.027929979842156144,
+    "max_ms": 0.11209992226213217,
+    "runs": 500
+   },
+   "terms": {
+    "median_ms": 0.05615007830783725,
+    "p95_ms": 0.07650500047020614,
+    "max_ms": 0.2221000613644719,
+    "runs": 500
+   },
+   "all ten slots": {
+    "median_ms": 0.24434999795630574,
+    "p95_ms": 0.34208004362881167,
+    "max_ms": 0.43599994387477636,
+    "runs": 500
+   },
+   "engine candidates": {
+    "median_ms": 0.02535001840442419,
+    "p95_ms": 0.04160008393228054,
+    "max_ms": 0.14100002590566874,
+    "runs": 500
+   }
+  },
+  "load_ms": 23.811799939721823,
+  "table_bytes": 14981800,
+  "folder_bytes": 18045793,
+  "vectors": 7.353393338682679e-09
+ },
+ "uncompressed_one_slot_ms": {
+  "median_ms": 333.78365001408383,
+  "p95_ms": 353.099449997535,
+  "max_ms": 358.4868999896571,
+  "runs": 20
+ },
+ "compatibility": [
+  {
+   "version": "control-1619-1623-d6391a6c",
+   "format": 1,
+   "self_check": 6.652467354761882e-09
+  },
+  {
+   "version": "lr3-1619-1623-aeafc9cd",
+   "format": 1,
+   "self_check": 6.631739379869828e-09
+  },
+  {
+   "version": "m52f-1619-1623-5700af57",
+   "format": 1,
+   "self_check": 6.617885239812438e-09
+  },
+  {
+   "version": "m52f-shared-1619-1623-0bdbd875",
+   "format": 1,
+   "self_check": 6.219965542619832e-09
+  },
+  {
+   "version": "m6blend20-1619-1623-699dae9d",
+   "format": 2,
+   "self_check": 5.120323831597773e-09
+  },
+  {
+   "version": "m6stack70-1619-1623-cdc26f8d",
+   "format": 2,
+   "self_check": 7.353393338682679e-09
+  }
+ ],
+ "hard": [
+  {
+   "check": "arrays whose SHA-256 differs from the P0 manifest",
+   "value": [],
+   "expected": [],
+   "ok": true
+  },
+  {
+   "check": "selection mask SHA-256 equals the Q1.2 selection manifest",
+   "value": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "expected": "e4a347907d65c2cb974841d5d9be447fd91f89b5358a17793d17b0867ed3f091",
+   "ok": true
+  },
+  {
+   "check": "test-fold games among the rows read for blue_win",
+   "value": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: largest probability difference from the uncompressed ensemble on 10,000 validation drafts",
+   "value": 9.035062642492875e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: team-swap antisymmetry of the draft part",
+   "value": 1.1102230246251565e-16,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: strength and pair tables in bytes",
+   "value": 14981800,
+   "expected": "at most 2e+07",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: all candidates for a slot, 95th percentile in ms on one thread",
+   "value": 0.038835057057440246,
+   "expected": "at most 5",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: incremental scores against full rescoring",
+   "value": 1.3877787807814457e-17,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: terms add up to the log-odds, complete drafts",
+   "value": 0.0,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: terms add up to the log-odds, partial drafts",
+   "value": 0.0,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: one draft against the batch path",
+   "value": 0.0,
+   "expected": "at most 1e-09",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: an empty draft gives the server's baseline",
+   "value": 0.0,
+   "expected": "at most 1e-12",
+   "ok": true
+  },
+  {
+   "check": "artifact m6stack70-1619-1623-cdc26f8d: its own test vectors",
+   "value": 7.353393338682679e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "exporting twice gives the same tables and version, and save() returns the same folder",
+   "value": [
+    true,
+    true
+   ],
+   "expected": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "control-1619-1623-d6391a6c loads under the new code and matches its own test vectors",
+   "value": 6.652467354761882e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "lr3-1619-1623-aeafc9cd loads under the new code and matches its own test vectors",
+   "value": 6.631739379869828e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "m52f-1619-1623-5700af57 loads under the new code and matches its own test vectors",
+   "value": 6.617885239812438e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "m52f-shared-1619-1623-0bdbd875 loads under the new code and matches its own test vectors",
+   "value": 6.219965542619832e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "m6blend20-1619-1623-699dae9d loads under the new code and matches its own test vectors",
+   "value": 5.120323831597773e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "m6stack70-1619-1623-cdc26f8d loads under the new code and matches its own test vectors",
+   "value": 7.353393338682679e-09,
+   "expected": "at most 1e-06",
+   "ok": true
+  },
+  {
+   "check": "outputs/models/index.json still selects the engine's model",
+   "value": "m52f-shared-1619-1623-0bdbd875",
+   "expected": "m52f-shared-1619-1623-0bdbd875",
+   "ok": true
+  },
+  {
+   "check": "peak private commit under 1,500 MB (cpu policy, D-121)",
+   "value": 1426,
+   "expected": "under 1,500",
+   "ok": true
+  },
+  {
+   "check": "peak private working set under 1,200 MB, sampled (cpu policy, D-121)",
+   "value": null,
+   "expected": "under 1,200",
+   "ok": true
+  }
+ ],
+ "run": {
+  "stage": "export",
+  "device": "cpu",
+  "smoke": false,
+  "seconds": 52.6,
+  "memory": {
+   "peak_working_set_mb": 1415,
+   "peak_private_mb": 1426
+  },
+  "watchdog": {
+   "enforced": true,
+   "complete_samples": 0,
+   "complete_gpu_samples": 0,
+   "missing_reading_retries": 0,
+   "policy": {
+    "name": "cpu",
+    "private_commit_mb": 1500,
+    "private_ws_mb": 1200,
+    "gpu_dedicated_mb": null,
+    "gpu_shared_mb": null,
+    "device_free_mb": null,
+    "start_available_mb": 3000,
+    "run_available_mb": 2000
+   },
+   "peak": {
+    "private_working_set_mb": 0,
+    "gpu_dedicated_mb": 0,
+    "gpu_shared_mb": 0
+   },
+   "lowest_available_mb": null,
+   "last": null
+  },
+  "commit": "6dd5b5f824c87a9754502ed70d351164c7878552",
+  "code": {
+   "scripts/q1_4/m6d.py": "2bffe1a3aaa5c216343a86bbfbaf46296340bf797cf2e1adbf60fbb46114a0dc",
+   "scripts/q1_4/m6d_eval.py": "6b82c4e48862788220f6c545efe28c513ed4e54d2e9a7ac3528fdef3fd4be20c",
+   "scripts/q1_4/m6c.py": "dc031a312a5b9287b51214d3bb67204dd272b2e0da503201a2700389bf9c692f",
+   "scripts/q1_4/m6c_eval.py": "d82d33d7eb3ec78d168f280df61e9bd8ef3edb480cdcfc18be9b01d603726ad9",
+   "scripts/q1_4/m6c_export.py": "2af49dcc6740e6a8c9ebd019cc351d425abb6b89eee3c050a940a94b7043b357",
+   "src/engine/artifact.py": "88877aca079aa9e3539eb22021d4c1007fe0a8e385d716360d50b173cca3396b",
+   "src/engine/value.py": "6fa8d095b59b2c93af54374bd56eafbd547c08efb175df1967a44f768b0f21c3",
+   "scripts/q1_4/m6b.py": "001b5a9370d953271e5bc619b350ed961bfe80a08d060f69e5cd75b7c21d8adf",
+   "scripts/q1_4/m6b_eval.py": "6e7c2c97b69ed9539579b86ad9279a583a19dc9a04be60c07372bc7bac257312",
+   "scripts/q1_4/m6b_export.py": "71630c84a0273b587b48c6b4b7204f3d208c3622f675eb7745b98db418c4abf2",
+   "src/transformer.py": "c486f29ab7d3b2465e68e093a402584ce35e8db0ceba569ccd297e9d60f93b18",
+   "scripts/q1_4/m6_torch.py": "b5b1fb75d34e9ab34b8ceb1ef95ee6b4b00daf37e9273e7b52572e933f3aa9e8",
+   "scripts/q1_4/m6.py": "7fc33e9dbf15509df47788c20a9f4f206852d92f59891548cbd2ab5fdb4c8210",
+   "scripts/q1_4/m6_eval.py": "a4a79ccc4b7faff5e3287b65577ceeb8b967310f5a11446b78177e20620fb9b3",
+   "scripts/q1_4/m6d_export.py": "af6c2107d1a09aa4bf72556bc90113ce7d7b4024933b02fed31b8423c2365d86"
+  }
+ }
+}

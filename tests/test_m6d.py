@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.q1_4 import m6b, m6c, m6d, m6d_eval, m6d_interim
+from scripts.q1_4 import m6b, m6c, m6d, m6d_eval, m6d_export, m6d_interim
 from src.transformer import Spec
 
 REPO = Path(__file__).resolve().parents[1]
@@ -53,6 +53,11 @@ class Configurations(unittest.TestCase):
         self.assertTrue(set(m6d.files("fits")) <= set(train["code"]))
         self.assertTrue(set(m6d.files("evaluate")) <= set(ev["code"]))
         self.assertIn("scripts/q1_4/m6d_export.py", m6d.files("export"))
+
+    def test_the_export_plan_lists_the_export_stage_s_files_and_reads_the_evaluation(self):
+        plan = json.loads((REPO / "scripts/q1_4/plans/m6d_export.json").read_text(encoding="utf-8"))
+        self.assertTrue(set(m6d.files("export")) <= set(plan["code"]))
+        self.assertIn("outputs/q1_4/m6/d/evaluate.json", plan["data"])
 
     def test_the_interim_reading_lists_its_code_and_never_reads_the_fits_stage_record(self):
         plan = json.loads((REPO / "scripts/q1_4/plans/m6d_interim.json").read_text(encoding="utf-8"))
@@ -99,6 +104,21 @@ class Rules(unittest.TestCase):
     def test_nothing_is_selected_when_nothing_qualifies(self):
         rows = {"K1": {"improvement": {"value": 1.0}, "qualifies": False}}
         self.assertIsNone(m6d_eval.select(rows, {"K1": 1}, {"K1": 1}))
+
+
+class ExportGroups(unittest.TestCase):
+    ev = {"fits": {"P32": ["a1", "a2"], "W1": ["b1"], "W03": ["c1"], "P128": ["d1"], "P": ["p1", "p2", "p3"]},
+          "heterogeneous": {"sets": {"Mix25": [["P", 0], ["P32", 1], ["P128", 0]], "P25": [["P", 0], ["P", 1]]}}}
+
+    def test_the_stack_has_one_group_per_configuration_in_the_order_of_its_weights(self):
+        g = m6d_export.groups(self.ev, "K4")
+        self.assertEqual(list(g), ["P", *m6d_eval.DIVERSE])
+        self.assertEqual(g["P"], ["p1", "p2", "p3"])
+
+    def test_single_average_candidates_have_one_group_of_their_members(self):
+        self.assertEqual(m6d_export.groups(self.ev, "K1"), {"P": ["p1", "p2", "p3"]})
+        self.assertEqual(m6d_export.groups(self.ev, "K2"), {"Mix25": ["p1", "a2", "d1"]})
+        self.assertEqual(sorted(m6d_export.groups(self.ev, "K3")["all"]), sorted(n for v in self.ev["fits"].values() for n in v))
 
 
 class Members(unittest.TestCase):
