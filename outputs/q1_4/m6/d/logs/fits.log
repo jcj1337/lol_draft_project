@@ -1,0 +1,19 @@
+2026-12-25T12:45:45 [peak 3341 MB] final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 101: held-out gain 11.1947e-3, training gain 13.6651e-3, 56 s, 68,448 parameters
+2026-12-25T12:46:32 [peak 3406 MB] final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 102: held-out gain 11.1477e-3, training gain 13.5701e-3, 46 s, 68,448 parameters
+2026-12-25T12:47:15 [peak 3406 MB] final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 103: held-out gain 11.1801e-3, training gain 13.5915e-3, 42 s, 68,448 parameters
+2026-12-25T12:47:59 [peak 3410 MB] final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 104: held-out gain 11.1946e-3, training gain 13.5139e-3, 44 s, 68,448 parameters
+2026-12-25T12:48:51 [peak 3410 MB] final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 105: held-out gain 11.1281e-3, training gain 13.5689e-3, 52 s, 68,448 parameters
+2026-12-25T12:48:51 [peak 3410 MB] P32: 5 fits, 5 trained in 240 s
+2026-12-25T12:50:18 [peak 3410 MB] final: P, lr 0.001, decay 0.1, 4 epochs, seed 301: held-out gain 11.2087e-3, training gain 15.5916e-3, 86 s, 145,088 parameters
+2026-12-25T12:51:35 [peak 3410 MB] final: P, lr 0.001, decay 0.1, 4 epochs, seed 302: held-out gain 11.2253e-3, training gain 15.4934e-3, 76 s, 145,088 parameters
+2026-12-25T12:52:53 [peak 3411 MB] final: P, lr 0.001, decay 0.1, 4 epochs, seed 303: held-out gain 11.1887e-3, training gain 15.5424e-3, 77 s, 145,088 parameters
+2026-12-25T12:54:09 [peak 3411 MB] final: P, lr 0.001, decay 0.1, 4 epochs, seed 304: held-out gain 11.2539e-3, training gain 15.5677e-3, 75 s, 145,088 parameters
+2026-12-25T12:55:24 [peak 3411 MB] final: P, lr 0.001, decay 0.1, 4 epochs, seed 305: held-out gain 11.2139e-3, training gain 15.5881e-3, 75 s, 145,088 parameters
+2026-12-25T12:55:24 [peak 3411 MB] W1: 5 fits, 5 trained in 389 s
+2026-12-25T12:56:40 [peak 3411 MB] final: P, lr 0.001, decay 0.03, 4 epochs, seed 401: held-out gain 11.0649e-3, training gain 15.6158e-3, 75 s, 145,088 parameters
+2026-12-25T12:57:56 [peak 3411 MB] final: P, lr 0.001, decay 0.03, 4 epochs, seed 402: held-out gain 11.0966e-3, training gain 15.5748e-3, 75 s, 145,088 parameters
+2026-12-25T12:59:12 [peak 3411 MB] final: P, lr 0.001, decay 0.03, 4 epochs, seed 403: held-out gain 11.1783e-3, training gain 15.6637e-3, 75 s, 145,088 parameters
+2026-12-25T13:00:28 [peak 3411 MB] final: P, lr 0.001, decay 0.03, 4 epochs, seed 404: held-out gain 11.0365e-3, training gain 15.5725e-3, 75 s, 145,088 parameters
+2026-12-25T13:01:43 [peak 3411 MB] final: P, lr 0.001, decay 0.03, 4 epochs, seed 405: held-out gain 11.0569e-3, training gain 15.6217e-3, 75 s, 145,088 parameters
+2026-12-25T13:01:43 [peak 3411 MB] W03: 5 fits, 5 trained in 374 s
+2026-12-25T13:04:57 [peak 3423 MB] final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 201: held-out gain 11.4621e-3, training gain 16.2195e-3, 192 s, 322,944 parameters
