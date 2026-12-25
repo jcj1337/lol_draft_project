@@ -1,0 +1,61 @@
+{
+ "name": "m6d",
+ "description": "M6 checkpoint D, GPU stage (docs/research/Q1.4_M6.md, checkpoint D): four diversity configurations of M6-P with five seeds each (widths 32 and 128, decays 0.1 and 0.03), then M6-P seeds 21 to 50, on every training game; M6-P seeds 1 to 20 are checkpoint C's fits, reused by fingerprint. src/engine is left out of the code list for checkpoint C's reason: training reads only the selected artifact's baseline, whose values the offsets' hash in every fit fingerprint covers.",
+ "ledger": "outputs/q1_4/m6/d/ledger",
+ "code": [
+  "scripts/q1_4/m6d.py",
+  "scripts/q1_4/m6c.py",
+  "scripts/q1_4/gpu_meter.py",
+  "scripts/q1_4/m6b.py",
+  "scripts/q1_4/m6b_folds.py",
+  "src/transformer.py",
+  "scripts/q1_4/m6_torch.py",
+  "scripts/q1_4/m6.py",
+  "scripts/q1_4/m6_eval.py",
+  "scripts/q1_4/m5.py",
+  "scripts/q1_4/m5_d.py",
+  "scripts/q1_4/m5_t.py",
+  "scripts/q1_4/m5_torch.py",
+  "scripts/q1_4/m5_engine.py",
+  "scripts/q1_4/m5_t_eval.py",
+  "scripts/q1_4/m5_t_split.py",
+  "scripts/q1_4/m5_guard.py",
+  "scripts/q1_4/tune.py",
+  "scripts/q1_4/spectral.py",
+  "scripts/q1_4/svd.py",
+  "scripts/q1_4/logistic.py",
+  "scripts/q1_4/pooled.py",
+  "scripts/q1_3/counting.py",
+  "src/evaluation.py",
+  "src/logistic.py",
+  "src/lowrank.py",
+  "src/splits.py"
+ ],
+ "data": [
+  "data/arrays/manifest.json",
+  "outputs/q1_2/selection.json",
+  "outputs/q1_3/splits.json",
+  "outputs/models/index.json",
+  "outputs/models/m52f-shared-1619-1623-0bdbd875/manifest.json",
+  "outputs/q1_4/m5/t/t3_tune.json",
+  "outputs/q1_4/m6/bench.json",
+  "outputs/q1_4/m5/t/t2_penalty.json",
+  "outputs/q1_4/full_run.json",
+  "outputs/q1_4/tuning.json",
+  "outputs/q1_4/m6/c/seeds.json"
+ ],
+ "experiments": [
+  {
+   "id": "d1_fits",
+   "module": "scripts.q1_4.m6d",
+   "args": [
+    "--stage",
+    "fits",
+    "--device",
+    "cuda"
+   ],
+   "estimate_hours": 1.6,
+   "purpose": "20 diversity fits (P32, W1, W03, P128, five seeds each) and M6-P seeds 21 to 50 on all 8,013,207 training games; seeds 1 to 20 reused from checkpoint C"
+  }
+ ]
+}
