@@ -99,12 +99,13 @@ class Subsets(unittest.TestCase):
         self.assertEqual(m6c_eval.choose_size({1: 0.1, 10: 0.5, 20: 0.5 + 1e-12}), 10)
 
     def test_diminishing_returns_recover_an_exact_curve(self):
-        g = {n: 0.6e-3 - 0.2e-3 / n for n in m6c_eval.SIZES}
+        g = {n: 0.6e-3 - 0.3e-3 / n for n in m6c_eval.SIZES}
         d = m6c_eval.diminishing(g)
         self.assertAlmostEqual(d["g_inf"], 0.6e-3, places=12)
-        self.assertAlmostEqual(d["b"], 0.2e-3, places=12)
-        self.assertAlmostEqual(d["left_after_20"], 0.01e-3, places=12)
+        self.assertAlmostEqual(d["b"], 0.3e-3, places=12)
+        self.assertAlmostEqual(d["left_after_20"], 0.015e-3, places=12)
         self.assertTrue(d["worth_more_seeds"])
+        self.assertFalse(m6c_eval.diminishing({n: 0.6e-3 - 0.1e-3 / n for n in m6c_eval.SIZES})["worth_more_seeds"])
 
 
 def engine_like() -> artifact.Artifact:
