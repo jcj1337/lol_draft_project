@@ -1,0 +1,285 @@
+{
+ "model": "K4T",
+ "components": [
+  "E",
+  "P50",
+  "P32",
+  "P128",
+  "W1",
+  "W03",
+  "S3"
+ ],
+ "parts": {
+  "E": {
+   "artifact": "outputs/models/m52f-shared-1619-1623-0bdbd875",
+   "offsets": "outputs/q1_4/m6/b/offsets.npz",
+   "offsets_sha256": "275fe7854e4aad5e6f9fc91aba301b3215e32f4c96babd331b853b3d74375b3d"
+  },
+  "P50": {
+   "store": "outputs/q1_4/m6/d/fits",
+   "members": [
+    "final: P, lr 0.001, decay 0.3, 4 epochs",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 2",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 3",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 4",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 5",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 6",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 7",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 8",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 9",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 10",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 11",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 12",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 13",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 14",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 15",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 16",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 17",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 18",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 19",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 20",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 21",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 22",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 23",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 24",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 25",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 26",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 27",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 28",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 29",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 30",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 31",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 32",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 33",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 34",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 35",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 36",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 37",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 38",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 39",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 40",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 41",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 42",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 43",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 44",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 45",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 46",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 47",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 48",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 49",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 50"
+   ],
+   "weighting": "equal",
+   "fingerprints": {
+    "final: P, lr 0.001, decay 0.3, 4 epochs": "f8b57888e81b6182f181b85e797f9ddb0854708c8a2a84ab8ba00f91e651dd98",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 2": "a47031a34da9c490105eed09b5fba62a96e2b5af93f5dd8dead53df268f69f97",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 3": "63c89f45c051e838dec398900f7a21220df0acc73c59bb2702ad6e0b7dff4da5",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 4": "dae511c1da10e925e68b6deff2de461cccd95461d538f7bf55bcb7bd6b5e6db3",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 5": "14d339609b7383d39dc494ff5353ba682ce8cecd7c6540a4275debebfdcb3294",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 6": "ead02a42d4fdc8ba4193246212d2f71034a2b81e05bdcf6e8545a45d47b60c62",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 7": "178f1b0e171f790be6a046b5befb2a87a1ee0e94662429911e75309a5889419f",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 8": "4fc4911b0590622161ab5b2a4117715e5aab56fa008b006c6776a590a7e592bf",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 9": "7168d068599b0ef4ac841cfcb0bcbcf942a5cdc0e315609e59576c2544385bb5",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 10": "84fd73e8b792821e5c800e2f8d16feb8b840da9efdc4111ebed3eae0d358cd3e",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 11": "8b999e895ed2ddfcd19509358ed6534367f044bdd88055603e6f0cc2302a5629",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 12": "9f3ecf6b7e9894755162bd4704c8ac51bdd0c9c16308f7abd75c848b7eac6e55",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 13": "e4230af635a6b9f47b4ab2814e97c325fd093874320ceb99c8ad84fbd9401ef6",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 14": "7f021327dfd42a5998ed8b31f033260332f701d72d9b6f09102a19cf6835a2ae",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 15": "8bd932374901ffcbaa113026ed852dc2df60494febdee2814e9b2a2e3738300b",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 16": "595cab7a70be0f2433b7f9fc6000a803993fe9f03b9123779b91882bcf363ea2",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 17": "b3024a573020c585420197816bdfcce83d14b01a14ce8f7494776b6c42f824ae",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 18": "af8377406a3aeae5b3e16c0c3707bd5dfb3a4c858e9407ab0d41489a750464cc",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 19": "45b7d9ab5aef7462a557de438a83661944ed78d767b2c6a875b52162e2ed0c65",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 20": "8e1307750553f7c557078c9b3e1063fa1d07b33eaf944af876b49324c01d8d71",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 21": "abe8e3f2330776795d3228138437a1b017c0b418fa9764fb9d61947b74b31dbb",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 22": "b66e4851dd5d6201780baa50fc890fbcb1ad27bca68bf4395a215b674ca34175",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 23": "12d796a49a0c37a47557b7867793159eb8fb963e838f58f4470798923d695625",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 24": "a5b5b4012688d16de92bc8d58b6977e2a36b8eea95ca5446838a505d649cd537",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 25": "761ad450984157519b61afe0d3d55185b645439ae475ffc53507ee553172dc29",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 26": "d63fc4f49c985c1db434f823ad9cd98a0cb89342e8a1f63660efa5caa91d80a6",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 27": "95aed75cd0e81f6d4830d5c13c429bad72db73a17f29ed6acf38c1343d9edef3",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 28": "648e48db88b977a194de9748f118ead5d6e8e118f8113c755c3f802db3cd04ef",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 29": "6f1e16f7caad6ab56396e46ce8b3fd37f5d458fc563f6b1414dc6f5d6fef17a7",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 30": "8ac0040841896286c9866bc3080be39c0b8e5900ceab10c8685ba94b06d6ed63",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 31": "0940c5ab9e11aabf9388f1a0f1d5877fc395e1079880fde5b589e11adc7316d6",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 32": "02b9cd0605ea7345d4fd6918a06422bd234df03ba13d9b31ae0c54ab0a96bc48",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 33": "198c5b01a7cb19f72c288b2032d8fdb52d3a421b609c4ad3f002cd05f21aefc4",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 34": "99de7e3e641b115406cba88d56c8df582b3f80e5f9bc45f031ae4874b758ae4a",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 35": "525b9f4504a343808d2cd10adb69db2072acb41d20f42d70048653c48786f0e0",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 36": "7e49b6c36868d002db6bbcac83060493e9069880bc11ad33ab4777b0cfb8631a",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 37": "89458f97d979d849c3c88e2d1c9a499e4d6a72008b6dd3ec3a72ea15b73b02e0",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 38": "0fa089564971e255a45f209a3a983d4debd16a4e3ee6b0283a9d4bd9734a986c",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 39": "ab13f09f6116d7b06aa056d0f59faff35be43cb26033366f151988051320202c",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 40": "77948cf25923f798fa267a0d23727812908a41999d89cdde783ed270020ccbd9",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 41": "fa90d5ce65abe3f4dfe753660c158584043f015251e07770c21e67c9ef564439",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 42": "dc1d78913762d4e4d8ab19bcc9b2671da0135ab9857afd56c5995eb29e9d34fc",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 43": "f59e7483b30060010677458a551d70739667f95866d7b8d264f74b14dee53c54",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 44": "effae5bcb5ddf24ea7ab0deb8b94f26c863baa72c7e8bebefd89d5dee4e987ba",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 45": "76d3b2727e687ac827e7244a4b4e898334eb54e2ba20472d5d32ba61bd70a6da",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 46": "9a89f760f53dfbbc7a10ccf8226821af23e4a27ec5e73e1e9f79564d8bfa6692",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 47": "52865da17e787b1665cc9a167d6294ca705030e886a0ad3960f9797bbee7516d",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 48": "550e76bb7604a9d41146a1513f0ecdbf0086bf47c0bb3e1f5ac4d9dab00917e1",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 49": "506d7872d24ad729d36397f126692e23b84ef07fd85f9f0ea53f61c82e19b52f",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, seed 50": "8cef5844e1d4f8e8adf2f88590f8f7b4fa5dea9bcb5d864fbe3dadb7e380351d"
+   }
+  },
+  "P32": {
+   "store": "outputs/q1_4/m6/d/fits",
+   "members": [
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 101",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 102",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 103",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 104",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 105"
+   ],
+   "weighting": "equal",
+   "fingerprints": {
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 101": "ea2c51919c58ac1c1b103c57a8400dac1cbf11a25f9effcc128a815f152f6ba8",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 102": "e67dd3d6bd7dd402f4c9576ce09f444d143d7991f9092a39a8b990fc3ba4a421",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 103": "42cacfe31f32ff92ef655e0abf058ae34396dfa00e92dd495ce27786bd467b61",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 104": "ae09b26ab675a46789de2986ced8350cee440d1b34cdaf2953e28b3fdf8f9782",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 32, ffn 64, seed 105": "f3d26db2731c4a5ae7b39a64b1f525b3431494b353a487cd57921345d97d0126"
+   }
+  },
+  "P128": {
+   "store": "outputs/q1_4/m6/d/fits",
+   "members": [
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 201",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 202",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 203",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 204",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 205"
+   ],
+   "weighting": "equal",
+   "fingerprints": {
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 201": "747fdf599f812e5e149984c73d9f4b0668d7bc1bf51086b4a35fb87a66f84057",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 202": "e3f1bf62950c81522c3299e3d272ac06907bffcbb53c66bc29d12f2c9f6ed7b8",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 203": "dd29ac9f013f78b7fc7e1645666b6f666e8a3ed209bed71d8e2fe70394dd1bdb",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 204": "bc991d40f7c9a25648c6570e07c569e8f663591948361ee4b845212f22576615",
+    "final: P, lr 0.001, decay 0.3, 4 epochs, dim 128, ffn 256, seed 205": "8b01e3724484ee1e6f6cb8ccf2360b9b976861504408dd3387ab256743fbab7c"
+   }
+  },
+  "W1": {
+   "store": "outputs/q1_4/m6/d/fits",
+   "members": [
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 301",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 302",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 303",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 304",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 305"
+   ],
+   "weighting": "equal",
+   "fingerprints": {
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 301": "bdb555e51afd4b99e6a59c4a370d997140545840f1be043f098f64e96c89509e",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 302": "4ebae309b3fbbdddb955e55315e2bc2d86726515ed3cb6ecf5e33b0eb4fbb7ef",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 303": "3762e3addeaf5e0d530d6a4c7a5f061d45527345ca084902d8d198d311cc50aa",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 304": "6bdaccc1aa536d4ba3026ead4874646e418058aa65e49c5a7a5366312f034bac",
+    "final: P, lr 0.001, decay 0.1, 4 epochs, seed 305": "425eb56ce22c3b7e984a2f6aeac96149898686c708cc6eaa2e72ce3e00d7b5e1"
+   }
+  },
+  "W03": {
+   "store": "outputs/q1_4/m6/d/fits",
+   "members": [
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 401",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 402",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 403",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 404",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 405"
+   ],
+   "weighting": "equal",
+   "fingerprints": {
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 401": "04de264fc217db81402403659c1d87162be06a014b010862ddf2578724d9b3cb",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 402": "36a6b6702723a4a2a422616d5f76b470a4390d2d41a8f68ad55b8d27c743520c",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 403": "e88c1b1f28b836b400b5bc97aa634153562a1afcb0056f22ef89292ba5729d22",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 404": "e1f1fc55506b34bc4b9d47af59b247e77d46254013773242ffad5eb771b18e8b",
+    "final: P, lr 0.001, decay 0.03, 4 epochs, seed 405": "8c6a5e7edde31928e43ababaa199f419aeabcd570894bcceaa2c3242c991238e"
+   }
+  },
+  "S3": {
+   "store": "outputs/q1_4/m6/b/fits",
+   "members": [
+    "final: S, lr 0.001, decay 0.3, 4 epochs",
+    "final: S, lr 0.001, decay 0.3, 4 epochs, seed 2",
+    "final: S, lr 0.001, decay 0.3, 4 epochs, seed 3"
+   ],
+   "weighting": "equal",
+   "fingerprints": {
+    "final: S, lr 0.001, decay 0.3, 4 epochs": "e9c3e55a7099d405e4cb8051508624bee9add6fe4846ecf54f3fac1dd837c071",
+    "final: S, lr 0.001, decay 0.3, 4 epochs, seed 2": "85116ffcd2112b1bedd926f216195033d91add7611bc63b7d345711bc3f979d4",
+    "final: S, lr 0.001, decay 0.3, 4 epochs, seed 3": "db99cdd5c1ae36ed7ecb3cdda5de283adf96a8be208142c18bfdf09206302ca9"
+   }
+  }
+ },
+ "constant_whole_fold": {
+  "value": 0.0005696520895267287,
+  "se": 0.001928110213492021,
+  "low": -0.003209374487141466,
+  "high": 0.004348678666194924,
+  "inflation": 1.0362086863378241,
+  "n": 1146704
+ },
+ "weights_whole_fold": {
+  "E": {
+   "value": 0.31950508419190987,
+   "se": 0.01782614380154626,
+   "low": 0.2845664843576473,
+   "high": 0.35444368402617243,
+   "inflation": 0.9692290861185049,
+   "n": 1146704
+  },
+  "P50": {
+   "value": -0.16469997267427974,
+   "se": 0.08001921917368782,
+   "low": -0.3215347603257248,
+   "high": -0.007865185022834703,
+   "inflation": 1.016278068089366,
+   "n": 1146704
+  },
+  "P32": {
+   "value": -0.05816700279804112,
+   "se": 0.03732865700764099,
+   "low": -0.13132982612426616,
+   "high": 0.014995820528183913,
+   "inflation": 1.019504597003467,
+   "n": 1146704
+  },
+  "P128": {
+   "value": 0.3653880621008233,
+   "se": 0.04333483162899669,
+   "low": 0.2804533528318826,
+   "high": 0.450322771369764,
+   "inflation": 0.9908435983460367,
+   "n": 1146704
+  },
+  "W1": {
+   "value": 0.09755898886264575,
+   "se": 0.04529852941833189,
+   "low": 0.008775502650087141,
+   "high": 0.18634247507520435,
+   "inflation": 1.0174339368078493,
+   "n": 1146704
+  },
+  "W03": {
+   "value": 0.06909482894257175,
+   "se": 0.041172246530377626,
+   "low": -0.01160129141957257,
+   "high": 0.1497909493047161,
+   "inflation": 1.0130929978827867,
+   "n": 1146704
+  },
+  "S3": {
+   "value": 0.35833731599617225,
+   "se": 0.021487812291155664,
+   "low": 0.31622197779895006,
+   "high": 0.40045265419339443,
+   "inflation": 0.9873275875431304,
+   "n": 1146704
+  }
+ },
+ "validation_log_loss_cross_fitted": 0.6805533177045335,
+ "scoring": "logit P(blue wins) = server baseline + constant + the sum of weight x component; each component is the equal-weight mean of its members' validation effects, and E is the engine's draft log-odds minus the baseline",
+ "production_candidate": {
+  "model": "K4",
+  "artifact": "outputs/models/m6stack70-1619-1623-cdc26f8d"
+ }
+}
