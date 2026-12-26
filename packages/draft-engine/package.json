@@ -1,0 +1,31 @@
+{
+  "name": "@lol-draft/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-independent drafting-engine inference for browsers, Web Workers and Node.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "node --test \"test/*.test.ts\"",
+    "bench:node": "node --expose-gc bench/node.ts",
+    "bench:browser": "tsc -p tsconfig.bench.json && node bench/serve.ts --runs 5",
+    "bench:report": "node bench/summarize.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  }
+}

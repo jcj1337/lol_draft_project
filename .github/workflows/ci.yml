@@ -57,3 +57,32 @@ jobs:
 
       - name: Run the torch cases
         run: python -m unittest -v tests.m5_torch_cases tests.m6_torch_cases
+
+  # The TypeScript inference library (packages/draft-engine): type-check, build, and its tests against the committed
+  # synthetic bundles, whose Python answers tests/test_engine_bundle.py regenerates in the job above.
+  engine-ts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/draft-engine
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: packages/draft-engine/package-lock.json
+
+      - name: Install the compiler and Node's types
+        run: npm ci
+
+      - name: Type-check the library, tests and benchmarks
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Run the tests
+        run: npm test

@@ -1,0 +1,61 @@
+{
+ "version": "m6stack70-1619-1623-cdc26f8d",
+ "bundle": "m6stack70-1619-1623-cdc26f8d.bin",
+ "bytes": 18005536,
+ "sha256": "e560ae0b476191e6668cc1a1f64b803bd9f3e5ae9c8cbd5bbbfdcf84747fe1d5",
+ "container": 1,
+ "source_manifest_sha256": "2ed122389d5765bc4c5efb4f7ed0ff3c45fee1cdf3cb844a5d445ca8aef7d568",
+ "source_format": 2,
+ "header_bytes": 13261,
+ "sections": [
+  {
+   "dtype": "f32",
+   "length": 17300,
+   "name": "strength",
+   "offset": 0,
+   "shape": [
+    5,
+    5,
+    173
+   ]
+  },
+  {
+   "dtype": "f32",
+   "length": 14964500,
+   "name": "pairs",
+   "offset": 17344,
+   "shape": [
+    5,
+    25,
+    173,
+    173
+   ]
+  },
+  {
+   "dtype": "u32",
+   "length": 17300,
+   "name": "strength_support",
+   "offset": 14981888,
+   "shape": [
+    5,
+    5,
+    173
+   ]
+  },
+  {
+   "dtype": "u32",
+   "length": 2992900,
+   "name": "support",
+   "offset": 14999232,
+   "shape": [
+    25,
+    173,
+    173
+   ]
+  }
+ ],
+ "arrays_equal_to_artifact": true,
+ "python_self_check_max_abs_probability": 7.353393338682679e-09,
+ "parity_cases": 400,
+ "command": "python -m scripts.phase2.export_bundle --version m6stack70-1619-1623-cdc26f8d"
+}

@@ -1,0 +1,2509 @@
+{
+ "environment": {
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "platform": "win32 10.0.26300",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz",
+  "cores": 12,
+  "totalMemory": 17042558976,
+  "freeMemoryAtEnd": 6520438784,
+  "loadAverage": [
+   0,
+   0,
+   0
+  ]
+ },
+ "command": "node bench/serve.ts --runs 5",
+ "date": "2026-12-26T02:39:16.533Z",
+ "runs": [
+  {
+   "version": "m6stack70-1619-1623-cdc26f8d",
+   "run": 1,
+   "bundleBytes": 18005536,
+   "tableBytes": 17998920,
+   "format": 2,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 25.289999961853027,
+    "firstVerifyMs": 13.664999961853027,
+    "decodeMs": 2.8700000047683716,
+    "coldCandidatesMs": 0.33000004291534424,
+    "verifyMs": [
+     13.429999947547913,
+     13.820000052452087,
+     14.065000057220459,
+     14.394999980926514,
+     14.715000033378601
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468809,
+     "jsHeapUsed": 523844
+    },
+    "after": {
+     "uaBytes": 18580853,
+     "jsHeapUsed": 18635020
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 5.551115123125783e-17,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.947591559721019e-8,
+     "maxAbsProbability": 7.353393338682679e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 37.25,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.08671875111758709,
+    "p95": 0.1035937499254942,
+    "min": 0.07515624910593033,
+    "max": 0.1035937499254942,
+    "samples": 15,
+    "opsPerSample": 64
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0012109375093132257,
+     "p95": 0.001708984375,
+     "min": 0.0010644531575962901,
+     "max": 0.0025048828683793545,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.000735473629902117,
+     "p95": 0.0008233642583945766,
+     "min": 0.000682373036397621,
+     "max": 0.0009088134684134275,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0009777832019608468,
+     "p95": 0.0014111328055150807,
+     "min": 0.0008325195231009275,
+     "max": 0.0015783691487740725,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.012177734402939677,
+     "p95": 0.019736328162252903,
+     "min": 0.007910156389698386,
+     "max": 0.020605468656867743,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.005375976674258709,
+     "p95": 0.007167968666180968,
+     "min": 0.004443359328433871,
+     "max": 0.007187500013969839,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.09742187522351742,
+     "p95": 0.16249999962747097,
+     "min": 0.08187500014901161,
+     "max": 0.16296874918043613,
+     "samples": 25,
+     "opsPerSample": 64
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.015234374906867743,
+     "p95": 0.021660156548023224,
+     "min": 0.012324218638241291,
+     "max": 0.02244140626862645,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.020781250204890966,
+     "p95": 0.02746093738824129,
+     "min": 0.014687499962747097,
+     "max": 0.029492187779396772,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.00627929694019258,
+     "p95": 0.009716796921566129,
+     "min": 0.005820312537252903,
+     "max": 0.011083984281867743,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.01116210944019258,
+     "p95": 0.013964843703433871,
+     "min": 0.009521484375,
+     "max": 0.017900390783324838,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 17280348415.610924,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m52f-shared-1619-1623-0bdbd875",
+   "run": 1,
+   "bundleBytes": 6033824,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 11.179999947547913,
+    "firstVerifyMs": 4.825000047683716,
+    "decodeMs": 1.684999942779541,
+    "coldCandidatesMs": 0.2049999237060547,
+    "verifyMs": [
+     4.424999952316284,
+     4.445000052452087,
+     4.489999890327454,
+     4.590000033378601,
+     4.645000100135803
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468811,
+     "jsHeapUsed": 523848
+    },
+    "after": {
+     "uaBytes": 6609039,
+     "jsHeapUsed": 523848
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.532752524375681e-8,
+     "maxAbsProbability": 6.219965542619832e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 16.835000038146973,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.08953125029802322,
+    "p95": 0.11234374716877937,
+    "min": 0.07609374821186066,
+    "max": 0.11234374716877937,
+    "samples": 15,
+    "opsPerSample": 32
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0009118652378674597,
+     "p95": 0.0010729980422183871,
+     "min": 0.0008605957118561491,
+     "max": 0.0013342285092221573,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0006878662097733468,
+     "p95": 0.0009484863257966936,
+     "min": 0.000659179684589617,
+     "max": 0.0009497070277575403,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.000988769534160383,
+     "p95": 0.001455688470741734,
+     "min": 0.0008074951183516532,
+     "max": 0.001548461921629496,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.0059179686941206455,
+     "p95": 0.008852539001964033,
+     "min": 0.004223632859066129,
+     "max": 0.009526367182843387,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.0052294922061264515,
+     "p95": 0.007539062527939677,
+     "min": 0.004389648442156613,
+     "max": 0.008579101646319032,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.05062500014901161,
+     "p95": 0.07972656283527613,
+     "min": 0.04410156235098839,
+     "max": 0.07980468682944775,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.009257812518626451,
+     "p95": 0.011542968917638063,
+     "min": 0.008818359347060323,
+     "max": 0.012558593647554517,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.015351562527939677,
+     "p95": 0.01911132805980742,
+     "min": 0.012167968787252903,
+     "max": 0.020175781100988388,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.002851562574505806,
+     "p95": 0.0039257812313735485,
+     "min": 0.002597656100988388,
+     "max": 0.006210937164723873,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.008398437639698386,
+     "p95": 0.012490234337747097,
+     "min": 0.0071875001303851604,
+     "max": 0.013681640615686774,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 2894877634.59123,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "lr3-1619-1623-aeafc9cd",
+   "run": 1,
+   "bundleBytes": 6033760,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 9.409999966621399,
+    "firstVerifyMs": 4.679999947547913,
+    "decodeMs": 1.8600000143051147,
+    "coldCandidatesMs": 0.21999990940093994,
+    "verifyMs": [
+     4.394999980926514,
+     4.4049999713897705,
+     4.4100000858306885,
+     4.434999942779541,
+     4.480000019073486
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468803,
+     "jsHeapUsed": 523832
+    },
+    "after": {
+     "uaBytes": 6608823,
+     "jsHeapUsed": 523832
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.6786085266516935e-8,
+     "maxAbsProbability": 6.631739379869828e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 20.384999990463257,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.08085937611758709,
+    "p95": 0.09624999947845936,
+    "min": 0.07398437522351742,
+    "max": 0.09624999947845936,
+    "samples": 15,
+    "opsPerSample": 64
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0010430908296257257,
+     "p95": 0.0018084716866724193,
+     "min": 0.000918579098652117,
+     "max": 0.002362060535233468,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0009887695487122983,
+     "p95": 0.0013098144554533064,
+     "min": 0.0007238769321702421,
+     "max": 0.0013220215041656047,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.001015625020954758,
+     "p95": 0.0013781738234683871,
+     "min": 0.0009057617280632257,
+     "max": 0.0019287109607830644,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.00556152337230742,
+     "p95": 0.007661132840439677,
+     "min": 0.004965820233337581,
+     "max": 0.007773437420837581,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.0054296874441206455,
+     "p95": 0.011337890638969839,
+     "min": 0.004750976571813226,
+     "max": 0.012402343796566129,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.061445312574505806,
+     "p95": 0.08671874925494194,
+     "min": 0.05324218701571226,
+     "max": 0.0985546875745058,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.014931640587747097,
+     "p95": 0.02177734370343387,
+     "min": 0.01140625006519258,
+     "max": 0.02334960945881903,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.020683593582361937,
+     "p95": 0.02953125024214387,
+     "min": 0.01707031251862645,
+     "max": 0.032304687425494194,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.005722655914723873,
+     "p95": 0.008105468936264515,
+     "min": 0.004257812164723873,
+     "max": 0.019980468787252903,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.011035155970603228,
+     "p95": 0.01734374975785613,
+     "min": 0.010039062704890966,
+     "max": 0.018691406585276127,
+     "samples": 25,
+     "opsPerSample": 256
+    }
+   ],
+   "checksum": 5787838764.065049,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m6stack70-1619-1623-cdc26f8d",
+   "run": 2,
+   "bundleBytes": 18005536,
+   "tableBytes": 17998920,
+   "format": 2,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 28.68999993801117,
+    "firstVerifyMs": 15.175000071525574,
+    "decodeMs": 2.059999942779541,
+    "coldCandidatesMs": 0.20500004291534424,
+    "verifyMs": [
+     14.215000033378601,
+     14.56499993801117,
+     16.020000100135803,
+     17.18999993801117,
+     18.425000071525574
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468809,
+     "jsHeapUsed": 523868
+    },
+    "after": {
+     "uaBytes": 18580853,
+     "jsHeapUsed": 18635020
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 5.551115123125783e-17,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.947591559721019e-8,
+     "maxAbsProbability": 7.353393338682679e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 49.94500005245209,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.10851562395691872,
+    "p95": 0.14992187544703484,
+    "min": 0.08421874977648258,
+    "max": 0.14992187544703484,
+    "samples": 15,
+    "opsPerSample": 64
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0012158203171566129,
+     "p95": 0.003800048812991008,
+     "min": 0.001062011724570766,
+     "max": 0.004313964833272621,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0007238769612740725,
+     "p95": 0.0007952880841912702,
+     "min": 0.0007055664027575403,
+     "max": 0.0010235595691483468,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0009692382882349193,
+     "p95": 0.0014172363153193146,
+     "min": 0.0008288574172183871,
+     "max": 0.0015551757824141532,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.009199218824505806,
+     "p95": 0.015537109458819032,
+     "min": 0.007958984468132257,
+     "max": 0.016542968805879354,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.00533691409509629,
+     "p95": 0.006591796875,
+     "min": 0.004624023451469839,
+     "max": 0.007314453134313226,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.08242187462747097,
+     "p95": 0.140625,
+     "min": 0.07796875014901161,
+     "max": 0.14789062552154064,
+     "samples": 25,
+     "opsPerSample": 64
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.012421875027939677,
+     "p95": 0.015195312444120646,
+     "min": 0.01123046875,
+     "max": 0.01544921868480742,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.015332031296566129,
+     "p95": 0.017080078134313226,
+     "min": 0.012499999953433871,
+     "max": 0.01875000004656613,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.0030664061196148396,
+     "p95": 0.005097656277939677,
+     "min": 0.002871093573048711,
+     "max": 0.005615234375,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.008525390643626451,
+     "p95": 0.011660156305879354,
+     "min": 0.007871093694120646,
+     "max": 0.015937500167638063,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 17281018874.999676,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m52f-shared-1619-1623-0bdbd875",
+   "run": 2,
+   "bundleBytes": 6033824,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 9.224999904632568,
+    "firstVerifyMs": 4.865000009536743,
+    "decodeMs": 1.9550000429153442,
+    "coldCandidatesMs": 0.2250000238418579,
+    "verifyMs": [
+     4.389999985694885,
+     4.409999966621399,
+     4.455000042915344,
+     4.490000009536743,
+     4.860000014305115
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468811,
+     "jsHeapUsed": 523848
+    },
+    "after": {
+     "uaBytes": 6609039,
+     "jsHeapUsed": 523848
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.532752524375681e-8,
+     "maxAbsProbability": 6.219965542619832e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 16.4650000333786,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.08624999970197678,
+    "p95": 0.14781250059604645,
+    "min": 0.07609374821186066,
+    "max": 0.14781250059604645,
+    "samples": 15,
+    "opsPerSample": 32
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0009289550653193146,
+     "p95": 0.0010876464657485485,
+     "min": 0.0008874511695466936,
+     "max": 0.001184082037070766,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0007275390671566129,
+     "p95": 0.0010797119175549597,
+     "min": 0.0006671142618870363,
+     "max": 0.0011492919875308871,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.000843505869852379,
+     "p95": 0.0010644531284924597,
+     "min": 0.0007836914155632257,
+     "max": 0.001092529302695766,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.0053515625186264515,
+     "p95": 0.005922851501964033,
+     "min": 0.004125976585783064,
+     "max": 0.008974609314464033,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.004526367294602096,
+     "p95": 0.005322265671566129,
+     "min": 0.00437499990221113,
+     "max": 0.00872070319019258,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.049726562574505806,
+     "p95": 0.057343749329447746,
+     "min": 0.046562500298023224,
+     "max": 0.05789062473922968,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.010341797024011612,
+     "p95": 0.01374023430980742,
+     "min": 0.009150390513241291,
+     "max": 0.018281250027939677,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.015664062928408384,
+     "p95": 0.01904296875,
+     "min": 0.013984375167638063,
+     "max": 0.02392578125,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.0029101562686264515,
+     "p95": 0.014111328171566129,
+     "min": 0.0026269531808793545,
+     "max": 0.020029296865686774,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.00732421875,
+     "p95": 0.009443359449505806,
+     "min": 0.006962890736758709,
+     "max": 0.010292968712747097,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 2895040389.0788755,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "lr3-1619-1623-aeafc9cd",
+   "run": 2,
+   "bundleBytes": 6033760,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 9.169999957084656,
+    "firstVerifyMs": 4.784999966621399,
+    "decodeMs": 1.774999976158142,
+    "coldCandidatesMs": 0.2049999237060547,
+    "verifyMs": [
+     4.429999947547913,
+     4.435000061988831,
+     4.46999990940094,
+     4.485000014305115,
+     4.640000104904175
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468803,
+     "jsHeapUsed": 523832
+    },
+    "after": {
+     "uaBytes": 6608823,
+     "jsHeapUsed": 523832
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.6786085266516935e-8,
+     "maxAbsProbability": 6.631739379869828e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 15.77999997138977,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.10132812522351742,
+    "p95": 0.1560937501490116,
+    "min": 0.07859374955296516,
+    "max": 0.1560937501490116,
+    "samples": 15,
+    "opsPerSample": 64
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0009338378731627017,
+     "p95": 0.0011193847749382257,
+     "min": 0.0008972167852334678,
+     "max": 0.0018359374953433871,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0007165527349570766,
+     "p95": 0.0008355712925549597,
+     "min": 0.0006762695265933871,
+     "max": 0.0008764648373471573,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0010766601481009275,
+     "p95": 0.0014526367303915322,
+     "min": 0.0008032226469367743,
+     "max": 0.0017724609351716936,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.006464843638241291,
+     "p95": 0.010712890420109034,
+     "min": 0.005859375,
+     "max": 0.013749999925494194,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.005097656277939677,
+     "p95": 0.007368164137005806,
+     "min": 0.004228515550494194,
+     "max": 0.009565429645590484,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.05894531309604645,
+     "p95": 0.0996484374627471,
+     "min": 0.04546875040978193,
+     "max": 0.1083984375,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.014472656417638063,
+     "p95": 0.01791015616618097,
+     "min": 0.010576172033324838,
+     "max": 0.02525390638038516,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.01853515626862645,
+     "p95": 0.02175781223922968,
+     "min": 0.013632812537252903,
+     "max": 0.02781250001862645,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.0062109376303851604,
+     "p95": 0.008544921875,
+     "min": 0.005322265671566129,
+     "max": 0.011728515848517418,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.01227539055980742,
+     "p95": 0.014921874972060323,
+     "min": 0.01039062486961484,
+     "max": 0.015595703152939677,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 5788209957.007549,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m6stack70-1619-1623-cdc26f8d",
+   "run": 3,
+   "bundleBytes": 18005536,
+   "tableBytes": 17998920,
+   "format": 2,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 29.9650000333786,
+    "firstVerifyMs": 16.480000019073486,
+    "decodeMs": 2.7100000381469727,
+    "coldCandidatesMs": 0.3299999237060547,
+    "verifyMs": [
+     13.120000004768372,
+     13.47000002861023,
+     13.524999976158142,
+     14.34500002861023,
+     15.139999985694885
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468809,
+     "jsHeapUsed": 523844
+    },
+    "after": {
+     "uaBytes": 18580853,
+     "jsHeapUsed": 18635020
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 5.551115123125783e-17,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.947591559721019e-8,
+     "maxAbsProbability": 7.353393338682679e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 39.74500000476837,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.08437500149011612,
+    "p95": 0.1288281250745058,
+    "min": 0.07695312611758709,
+    "max": 0.1288281250745058,
+    "samples": 15,
+    "opsPerSample": 64
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.001018066395772621,
+     "p95": 0.0011035156203433871,
+     "min": 0.000982666009804234,
+     "max": 0.0011206054768990725,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.000704956051777117,
+     "p95": 0.0008142089791363105,
+     "min": 0.0006494140689028427,
+     "max": 0.0008825683617033064,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0010449218971189111,
+     "p95": 0.0014721679617650807,
+     "min": 0.000762939453125,
+     "max": 0.0015063476748764515,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.009482421912252903,
+     "p95": 0.015395507798530161,
+     "min": 0.008139648358337581,
+     "max": 0.015512695303186774,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.004501953022554517,
+     "p95": 0.006459960946813226,
+     "min": 0.004379882826469839,
+     "max": 0.00709960947278887,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.078125,
+     "p95": 0.09171874821186066,
+     "min": 0.0676562488079071,
+     "max": 0.09679687581956387,
+     "samples": 25,
+     "opsPerSample": 64
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.011474609375,
+     "p95": 0.013164062518626451,
+     "min": 0.010048828087747097,
+     "max": 0.013847656082361937,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.014843750046566129,
+     "p95": 0.01717773429118097,
+     "min": 0.01216796855442226,
+     "max": 0.01820312486961484,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.003056640736758709,
+     "p95": 0.004804687341675162,
+     "min": 0.002822265727445483,
+     "max": 0.005253906361758709,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.008984375046566129,
+     "p95": 0.01349609368480742,
+     "min": 0.0075097656808793545,
+     "max": 0.014082031324505806,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 17280998213.257275,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m52f-shared-1619-1623-0bdbd875",
+   "run": 3,
+   "bundleBytes": 6033824,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 8.995000004768372,
+    "firstVerifyMs": 4.7200000286102295,
+    "decodeMs": 1.715000033378601,
+    "coldCandidatesMs": 0.20500004291534424,
+    "verifyMs": [
+     4.519999980926514,
+     4.5299999713897705,
+     4.590000033378601,
+     4.610000014305115,
+     4.804999947547913
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468811,
+     "jsHeapUsed": 523848
+    },
+    "after": {
+     "uaBytes": 6609039,
+     "jsHeapUsed": 523848
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.532752524375681e-8,
+     "maxAbsProbability": 6.219965542619832e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 19.49500000476837,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.11406249925494194,
+    "p95": 0.1954687498509884,
+    "min": 0.0885937474668026,
+    "max": 0.1954687498509884,
+    "samples": 15,
+    "opsPerSample": 32
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0009509277297183871,
+     "p95": 0.0011083984572906047,
+     "min": 0.0008947754104156047,
+     "max": 0.0011254882847424597,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0006964111380511895,
+     "p95": 0.0007672119099879637,
+     "min": 0.0006573486316483468,
+     "max": 0.0007745361217530444,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0008312988502439111,
+     "p95": 0.0009973144624382257,
+     "min": 0.000762939453125,
+     "max": 0.0010278320405632257,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.005532226525247097,
+     "p95": 0.006591796875,
+     "min": 0.004643554799258709,
+     "max": 0.006665039109066129,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.0046582031063735485,
+     "p95": 0.005214843666180968,
+     "min": 0.004257812513969839,
+     "max": 0.007871093694120646,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.05230468697845936,
+     "p95": 0.0742578124627471,
+     "min": 0.04699218738824129,
+     "max": 0.08507812488824129,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.011386718600988388,
+     "p95": 0.02857421850785613,
+     "min": 0.010136718396097422,
+     "max": 0.033007812686264515,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.016406249720603228,
+     "p95": 0.019882812164723873,
+     "min": 0.013203124981373549,
+     "max": 0.025214843917638063,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.004277343861758709,
+     "p95": 0.018769531045109034,
+     "min": 0.002714843489229679,
+     "max": 0.03117187460884452,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.007597656454890966,
+     "p95": 0.00983398430980742,
+     "min": 0.007041015429422259,
+     "max": 0.010791015578433871,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 2894148015.495921,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "lr3-1619-1623-aeafc9cd",
+   "run": 3,
+   "bundleBytes": 6033760,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 11.40500009059906,
+    "firstVerifyMs": 5.059999942779541,
+    "decodeMs": 2,
+    "coldCandidatesMs": 0.2099999189376831,
+    "verifyMs": [
+     4.684999942779541,
+     4.919999957084656,
+     5.324999928474426,
+     5.420000076293945,
+     5.75
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468803,
+     "jsHeapUsed": 523832
+    },
+    "after": {
+     "uaBytes": 6608823,
+     "jsHeapUsed": 523832
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.6786085266516935e-8,
+     "maxAbsProbability": 6.631739379869828e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 18.9650000333786,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.11703125014901161,
+    "p95": 0.18687500059604645,
+    "min": 0.0924999974668026,
+    "max": 0.18687500059604645,
+    "samples": 15,
+    "opsPerSample": 32
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0016516113537363708,
+     "p95": 0.003433837875491008,
+     "min": 0.0010656738304533064,
+     "max": 0.0035485839762259275,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0008337402250617743,
+     "p95": 0.001087646494852379,
+     "min": 0.0007531738374382257,
+     "max": 0.0011022949183825403,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.000987548817647621,
+     "p95": 0.0013208007731009275,
+     "min": 0.0008789062558207661,
+     "max": 0.0015136718866415322,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.006445312523283064,
+     "p95": 0.009106445359066129,
+     "min": 0.004921874962747097,
+     "max": 0.011337890638969839,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.006611328339204192,
+     "p95": 0.010341796791180968,
+     "min": 0.005576171679422259,
+     "max": 0.012216796865686774,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.06773437466472387,
+     "p95": 0.0801562499254942,
+     "min": 0.061992187052965164,
+     "max": 0.09632812533527613,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.011455078143626451,
+     "p95": 0.01815429679118097,
+     "min": 0.009189453208819032,
+     "max": 0.021376953227445483,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.016298828180879354,
+     "p95": 0.02186523424461484,
+     "min": 0.01262695319019258,
+     "max": 0.029619140783324838,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.004609375027939677,
+     "p95": 0.0057617188431322575,
+     "min": 0.0033984375186264515,
+     "max": 0.005859375,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.009619140764698386,
+     "p95": 0.01220703125,
+     "min": 0.008310546865686774,
+     "max": 0.012392578180879354,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 2895280891.516616,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m6stack70-1619-1623-cdc26f8d",
+   "run": 4,
+   "bundleBytes": 18005536,
+   "tableBytes": 17998920,
+   "format": 2,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 45.71000003814697,
+    "firstVerifyMs": 13.495000004768372,
+    "decodeMs": 1.7899999618530273,
+    "coldCandidatesMs": 0.21499991416931152,
+    "verifyMs": [
+     13.585000038146973,
+     13.829999923706055,
+     14.339999914169312,
+     14.634999990463257,
+     14.790000081062317
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468917,
+     "jsHeapUsed": 523844
+    },
+    "after": {
+     "uaBytes": 18580853,
+     "jsHeapUsed": 18635020
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 5.551115123125783e-17,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.947591559721019e-8,
+     "maxAbsProbability": 7.353393338682679e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 43.09499990940094,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.10562499985098839,
+    "p95": 0.14031250029802322,
+    "min": 0.08374999836087227,
+    "max": 0.14031250029802322,
+    "samples": 15,
+    "opsPerSample": 32
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0010937500046566129,
+     "p95": 0.001676025363849476,
+     "min": 0.0009863281447906047,
+     "max": 0.0018481445440556854,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0007727050833636895,
+     "p95": 0.0008966064488049597,
+     "min": 0.0007006835949141532,
+     "max": 0.001025390622089617,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0008642578322906047,
+     "p95": 0.00115966796875,
+     "min": 0.0007885742234066129,
+     "max": 0.001367187505820766,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.008730468805879354,
+     "p95": 0.009765625,
+     "min": 0.007656249916180968,
+     "max": 0.01409179694019258,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.0051464843563735485,
+     "p95": 0.0058349608443677425,
+     "min": 0.004477538983337581,
+     "max": 0.005917968810535967,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.07703124918043613,
+     "p95": 0.13000000081956387,
+     "min": 0.0723437499254942,
+     "max": 0.14148437604308128,
+     "samples": 25,
+     "opsPerSample": 64
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.012480468954890966,
+     "p95": 0.01416015625,
+     "min": 0.011093749897554517,
+     "max": 0.01759765623137355,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.015332031529396772,
+     "p95": 0.029941406100988388,
+     "min": 0.012128906324505806,
+     "max": 0.03150390647351742,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.0029199218843132257,
+     "p95": 0.003662109375,
+     "min": 0.0026660156436264515,
+     "max": 0.0036914062220603228,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.00836914055980742,
+     "p95": 0.010527343722060323,
+     "min": 0.007128906203433871,
+     "max": 0.011679687537252903,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 8641397635.583746,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m52f-shared-1619-1623-0bdbd875",
+   "run": 4,
+   "bundleBytes": 6033824,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 9.210000038146973,
+    "firstVerifyMs": 4.824999928474426,
+    "decodeMs": 1.7300000190734863,
+    "coldCandidatesMs": 0.19999992847442627,
+    "verifyMs": [
+     4.365000009536743,
+     4.400000095367432,
+     4.40500009059906,
+     4.434999942779541,
+     4.484999895095825
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468811,
+     "jsHeapUsed": 523848
+    },
+    "after": {
+     "uaBytes": 6609039,
+     "jsHeapUsed": 523848
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.532752524375681e-8,
+     "maxAbsProbability": 6.219965542619832e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 16.610000014305115,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.08296874910593033,
+    "p95": 0.18296875059604645,
+    "min": 0.07515624910593033,
+    "max": 0.18296875059604645,
+    "samples": 15,
+    "opsPerSample": 32
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0009039306605700403,
+     "p95": 0.0010638427775120363,
+     "min": 0.0008587646443629637,
+     "max": 0.0013171386672183871,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0007147216820158064,
+     "p95": 0.0007830810500308871,
+     "min": 0.0006695556658087298,
+     "max": 0.0008459472592221573,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0008325195231009275,
+     "p95": 0.001165771478554234,
+     "min": 0.0007775879057589918,
+     "max": 0.0014208984503056854,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.005532226525247097,
+     "p95": 0.008413085946813226,
+     "min": 0.00409667962230742,
+     "max": 0.010913085890933871,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.004667968722060323,
+     "p95": 0.007363281329162419,
+     "min": 0.004301757784560323,
+     "max": 0.007553710951469839,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.049023437313735485,
+     "p95": 0.05621093697845936,
+     "min": 0.04605468735098839,
+     "max": 0.06390625052154064,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.01132812537252903,
+     "p95": 0.015800781082361937,
+     "min": 0.010097656399011612,
+     "max": 0.020292968954890966,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.016435547033324838,
+     "p95": 0.019277343759313226,
+     "min": 0.012265624944120646,
+     "max": 0.022275390569120646,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.0039648436941206455,
+     "p95": 0.005683593917638063,
+     "min": 0.002695312723517418,
+     "max": 0.0059570311568677425,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.0087890625,
+     "p95": 0.011162109207361937,
+     "min": 0.0071386718191206455,
+     "max": 0.012753906194120646,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 2894291662.2585425,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "lr3-1619-1623-aeafc9cd",
+   "run": 4,
+   "bundleBytes": 6033760,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 15.080000042915344,
+    "firstVerifyMs": 5.534999966621399,
+    "decodeMs": 2.375,
+    "coldCandidatesMs": 0.24500000476837158,
+    "verifyMs": [
+     4.840000033378601,
+     5.044999957084656,
+     5.525000095367432,
+     5.625,
+     6.0950000286102295
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468911,
+     "jsHeapUsed": 523832
+    },
+    "after": {
+     "uaBytes": 6608823,
+     "jsHeapUsed": 523832
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.6786085266516935e-8,
+     "maxAbsProbability": 6.631739379869828e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 28.62000000476837,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.08999999985098839,
+    "p95": 0.18468749895691872,
+    "min": 0.08140625059604645,
+    "max": 0.18468749895691872,
+    "samples": 15,
+    "opsPerSample": 32
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0009753417980391532,
+     "p95": 0.0010949707066174597,
+     "min": 0.0009228515555150807,
+     "max": 0.0012292480387259275,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0007452392601408064,
+     "p95": 0.0008453369082417339,
+     "min": 0.0007208251918200403,
+     "max": 0.000912475588847883,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0009289550653193146,
+     "p95": 0.0012744140403810889,
+     "min": 0.0008459472446702421,
+     "max": 0.0016015625151339918,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.0070605468936264515,
+     "p95": 0.009736328152939677,
+     "min": 0.005439453292638063,
+     "max": 0.010927734430879354,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.006591796875,
+     "p95": 0.009160156361758709,
+     "min": 0.005693359300494194,
+     "max": 0.012041015550494194,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.058906249701976776,
+     "p95": 0.08230468817055225,
+     "min": 0.049609375186264515,
+     "max": 0.09828125033527613,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.013164062518626451,
+     "p95": 0.01714843767695129,
+     "min": 0.01123046875,
+     "max": 0.017519531305879354,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.01781250024214387,
+     "p95": 0.022070312406867743,
+     "min": 0.013300781138241291,
+     "max": 0.024941406678408384,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.003945312462747097,
+     "p95": 0.00537109375,
+     "min": 0.0033398435916751623,
+     "max": 0.006054687546566129,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.009580078069120646,
+     "p95": 0.01056640618480742,
+     "min": 0.009111328050494194,
+     "max": 0.011708984384313226,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 2895108252.357795,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m6stack70-1619-1623-cdc26f8d",
+   "run": 5,
+   "bundleBytes": 18005536,
+   "tableBytes": 17998920,
+   "format": 2,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 26.105000019073486,
+    "firstVerifyMs": 14.215000033378601,
+    "decodeMs": 1.815000057220459,
+    "coldCandidatesMs": 0.23000001907348633,
+    "verifyMs": [
+     13.399999976158142,
+     13.514999985694885,
+     14.020000100135803,
+     16.09499990940094,
+     17.800000071525574
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468809,
+     "jsHeapUsed": 523868
+    },
+    "after": {
+     "uaBytes": 18580853,
+     "jsHeapUsed": 18635020
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 5.551115123125783e-17,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.947591559721019e-8,
+     "maxAbsProbability": 7.353393338682679e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 41.514999985694885,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.08320312574505806,
+    "p95": 0.10695312544703484,
+    "min": 0.07679687440395355,
+    "max": 0.10695312544703484,
+    "samples": 15,
+    "opsPerSample": 64
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0010803222539834678,
+     "p95": 0.0022253417992033064,
+     "min": 0.0010192871268372983,
+     "max": 0.0022485351655632257,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.0009295654308516532,
+     "p95": 0.0012585449148900807,
+     "min": 0.0007580566452816129,
+     "max": 0.0012597656168509275,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0008837890636641532,
+     "p95": 0.0014526367303915322,
+     "min": 0.0008288574172183871,
+     "max": 0.0014855956833343953,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.009746093768626451,
+     "p95": 0.011767578078433871,
+     "min": 0.009199218824505806,
+     "max": 0.011982422089204192,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.004951171926222742,
+     "p95": 0.00653808587230742,
+     "min": 0.00442871090490371,
+     "max": 0.007368164137005806,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.08812500163912773,
+     "p95": 0.1301562488079071,
+     "min": 0.08218749985098839,
+     "max": 0.2032812498509884,
+     "samples": 25,
+     "opsPerSample": 32
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.01276367180980742,
+     "p95": 0.01496093743480742,
+     "min": 0.011757812462747097,
+     "max": 0.016250000102445483,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.015576171921566129,
+     "p95": 0.01812500017695129,
+     "min": 0.012998046819120646,
+     "max": 0.01820312486961484,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.0053125000558793545,
+     "p95": 0.0059570311568677425,
+     "min": 0.004111328162252903,
+     "max": 0.0060058594681322575,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.010683593805879354,
+     "p95": 0.012910156277939677,
+     "min": 0.009833984542638063,
+     "max": 0.012958984356373549,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 17281019733.242203,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "m52f-shared-1619-1623-0bdbd875",
+   "run": 5,
+   "bundleBytes": 6033824,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 11.649999976158142,
+    "firstVerifyMs": 5.254999995231628,
+    "decodeMs": 1.7999999523162842,
+    "coldCandidatesMs": 0.2049999237060547,
+    "verifyMs": [
+     4.625,
+     4.684999942779541,
+     4.7149999141693115,
+     4.765000104904175,
+     4.884999990463257
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468811,
+     "jsHeapUsed": 523848
+    },
+    "after": {
+     "uaBytes": 6609039,
+     "jsHeapUsed": 523848
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.532752524375681e-8,
+     "maxAbsProbability": 6.219965542619832e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 18.5349999666214,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.09210937470197678,
+    "p95": 0.12257812544703484,
+    "min": 0.08414062485098839,
+    "max": 0.12257812544703484,
+    "samples": 15,
+    "opsPerSample": 64
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.001220703125,
+     "p95": 0.0024755860213190317,
+     "min": 0.000932617112994194,
+     "max": 0.0029150390764698386,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.000823974609375,
+     "p95": 0.0009710693411761895,
+     "min": 0.000748901380575262,
+     "max": 0.0010308837954653427,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0010693359363358468,
+     "p95": 0.001329345686826855,
+     "min": 0.0008740234188735485,
+     "max": 0.0014550781343132257,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.0073046875186264515,
+     "p95": 0.014941406203433871,
+     "min": 0.005791015457361937,
+     "max": 0.01735351560637355,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.005615234375,
+     "p95": 0.007724609458819032,
+     "min": 0.005253906128928065,
+     "max": 0.008251952938735485,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.05937500111758709,
+     "p95": 0.0742968749254942,
+     "min": 0.05039062537252903,
+     "max": 0.0860156249254942,
+     "samples": 25,
+     "opsPerSample": 64
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.01287109381519258,
+     "p95": 0.015625,
+     "min": 0.010986328125,
+     "max": 0.01833007810637355,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.01781250024214387,
+     "p95": 0.01980468723922968,
+     "min": 0.013886718545109034,
+     "max": 0.021289062220603228,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.0047753904946148396,
+     "p95": 0.005781249841675162,
+     "min": 0.004296874860301614,
+     "max": 0.006669922033324838,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.00958984368480742,
+     "p95": 0.011416015680879354,
+     "min": 0.009218750055879354,
+     "max": 0.014062500093132257,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 5788180789.543592,
+   "nonFinite": 0,
+   "keepAlive": true
+  },
+  {
+   "version": "lr3-1619-1623-aeafc9cd",
+   "run": 5,
+   "bundleBytes": 6033760,
+   "tableBytes": 6027320,
+   "format": 1,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+   },
+   "load": {
+    "fetchMs": 12.599999904632568,
+    "firstVerifyMs": 5.175000071525574,
+    "decodeMs": 2.1999999284744263,
+    "coldCandidatesMs": 0.25,
+    "verifyMs": [
+     4.699999928474426,
+     5.399999976158142,
+     5.585000038146973,
+     5.875,
+     6.205000042915344
+    ]
+   },
+   "memory": {
+    "before": {
+     "uaBytes": 468803,
+     "jsHeapUsed": 523832
+    },
+    "after": {
+     "uaBytes": 6608823,
+     "jsHeapUsed": 523832
+    }
+   },
+   "parity": {
+    "cases": 400,
+    "drafts": {
+     "complete": 36,
+     "partial": 364
+    },
+    "maxAbs": {
+     "logOdds": 0,
+     "probability": 1.1102230246251565e-16,
+     "termValue": 0,
+     "termSE": 0,
+     "candidates": 0,
+     "supportSE": 0
+    },
+    "countMismatches": 0,
+    "nanMismatches": 0,
+    "termMismatches": 0,
+    "vectors": {
+     "n": 200,
+     "maxAbsLogOdds": 2.6786085266516935e-8,
+     "maxAbsProbability": 6.631739379869828e-9
+    }
+   },
+   "worker": {
+    "loadMsIncludingFetchAndVerify": 17.509999990463257,
+    "identicalToMainThread": true
+   },
+   "decode": {
+    "op": "decode bundle and build the model",
+    "median": 0.0925000011920929,
+    "p95": 0.12249999865889549,
+    "min": 0.0793749988079071,
+    "max": 0.12249999865889549,
+    "samples": 15,
+    "opsPerSample": 32
+   },
+   "ops": [
+    {
+     "op": "logOdds, complete draft",
+     "median": 0.0009863281156867743,
+     "p95": 0.0019506835960783064,
+     "min": 0.0008996581891551614,
+     "max": 0.002113037131493911,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "logOdds, 4 visible picks",
+     "median": 0.00079345703125,
+     "p95": 0.0010321044828742743,
+     "min": 0.0007305908220587298,
+     "max": 0.0012475585972424597,
+     "samples": 25,
+     "opsPerSample": 8192
+    },
+    {
+     "op": "scoreDraft, 4 visible picks",
+     "median": 0.0008935547084547579,
+     "p95": 0.001348876947304234,
+     "min": 0.0008264160132966936,
+     "max": 0.001641845708945766,
+     "samples": 25,
+     "opsPerSample": 4096
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks",
+     "median": 0.0057568359188735485,
+     "p95": 0.0076904296875,
+     "min": 0.0049853515811264515,
+     "max": 0.00796874996740371,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, one open slot, 9 visible picks, one patch",
+     "median": 0.005561523488722742,
+     "p95": 0.010390624986030161,
+     "min": 0.004667968722060323,
+     "max": 0.013437499990686774,
+     "samples": 25,
+     "opsPerSample": 1024
+    },
+    {
+     "op": "candidates, all 10 slots, complete draft",
+     "median": 0.052070312201976776,
+     "p95": 0.07015625014901161,
+     "min": 0.04859375022351742,
+     "max": 0.08117187581956387,
+     "samples": 25,
+     "opsPerSample": 128
+    },
+    {
+     "op": "substitutions, one slot, complete draft",
+     "median": 0.012783203274011612,
+     "p95": 0.01630859379656613,
+     "min": 0.010732421884313226,
+     "max": 0.01691406243480742,
+     "samples": 25,
+     "opsPerSample": 512
+    },
+    {
+     "op": "support, one open slot, 9 visible picks",
+     "median": 0.01816406287252903,
+     "p95": 0.02257812488824129,
+     "min": 0.01402343763038516,
+     "max": 0.022753905970603228,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "terms, complete draft",
+     "median": 0.009492187760770321,
+     "p95": 0.019863281399011612,
+     "min": 0.003828125074505806,
+     "max": 0.03593749972060323,
+     "samples": 25,
+     "opsPerSample": 256
+    },
+    {
+     "op": "decompose, complete draft",
+     "median": 0.010957031277939677,
+     "p95": 0.01238281256519258,
+     "min": 0.009433593833819032,
+     "max": 0.012568359263241291,
+     "samples": 25,
+     "opsPerSample": 512
+    }
+   ],
+   "checksum": 2894724605.3035517,
+   "nonFinite": 0,
+   "keepAlive": true
+  }
+ ]
+}

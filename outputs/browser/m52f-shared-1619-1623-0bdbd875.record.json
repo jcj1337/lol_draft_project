@@ -1,0 +1,60 @@
+{
+ "version": "m52f-shared-1619-1623-0bdbd875",
+ "bundle": "m52f-shared-1619-1623-0bdbd875.bin",
+ "bytes": 6033824,
+ "sha256": "fe658f84f47334b7ff3eda4313102c3bb3eb3339fe3fa227690dfac0903da5b7",
+ "container": 1,
+ "source_manifest_sha256": "f76af7b5ef6fbaa57dcb9ad6f0294f2edaef2a608a28055b81a84700177e2f10",
+ "source_format": 1,
+ "header_bytes": 13158,
+ "sections": [
+  {
+   "dtype": "f32",
+   "length": 17300,
+   "name": "strength",
+   "offset": 0,
+   "shape": [
+    5,
+    5,
+    173
+   ]
+  },
+  {
+   "dtype": "f32",
+   "length": 2992900,
+   "name": "pairs",
+   "offset": 17344,
+   "shape": [
+    25,
+    173,
+    173
+   ]
+  },
+  {
+   "dtype": "u32",
+   "length": 17300,
+   "name": "strength_support",
+   "offset": 3010304,
+   "shape": [
+    5,
+    5,
+    173
+   ]
+  },
+  {
+   "dtype": "u32",
+   "length": 2992900,
+   "name": "support",
+   "offset": 3027648,
+   "shape": [
+    25,
+    173,
+    173
+   ]
+  }
+ ],
+ "arrays_equal_to_artifact": true,
+ "python_self_check_max_abs_probability": 6.219965542619832e-09,
+ "parity_cases": 400,
+ "command": "python -m scripts.phase2.export_bundle --version m52f-shared-1619-1623-0bdbd875"
+}

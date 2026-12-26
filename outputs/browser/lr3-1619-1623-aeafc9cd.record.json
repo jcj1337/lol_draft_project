@@ -1,0 +1,60 @@
+{
+ "version": "lr3-1619-1623-aeafc9cd",
+ "bundle": "lr3-1619-1623-aeafc9cd.bin",
+ "bytes": 6033760,
+ "sha256": "9115efe3424902cadf879e8b21b5b9cb8acd4456120aaff810c009623e32535c",
+ "container": 1,
+ "source_manifest_sha256": "e00f86b02f1ea31c1735c3bf3cbb3e40a75e2fa8b669ea853386d15ce1454b00",
+ "source_format": 1,
+ "header_bytes": 13043,
+ "sections": [
+  {
+   "dtype": "f32",
+   "length": 17300,
+   "name": "strength",
+   "offset": 0,
+   "shape": [
+    5,
+    5,
+    173
+   ]
+  },
+  {
+   "dtype": "f32",
+   "length": 2992900,
+   "name": "pairs",
+   "offset": 17344,
+   "shape": [
+    25,
+    173,
+    173
+   ]
+  },
+  {
+   "dtype": "u32",
+   "length": 17300,
+   "name": "strength_support",
+   "offset": 3010304,
+   "shape": [
+    5,
+    5,
+    173
+   ]
+  },
+  {
+   "dtype": "u32",
+   "length": 2992900,
+   "name": "support",
+   "offset": 3027648,
+   "shape": [
+    25,
+    173,
+    173
+   ]
+  }
+ ],
+ "arrays_equal_to_artifact": true,
+ "python_self_check_max_abs_probability": 6.631739379869828e-09,
+ "parity_cases": 400,
+ "command": "python -m scripts.phase2.export_bundle --version lr3-1619-1623-aeafc9cd"
+}
