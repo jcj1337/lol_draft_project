@@ -1,6 +1,6 @@
 # Project overview
 
-*Last updated 2026-12-25, after M6 checkpoint E closed the ML investigation (roadmap D-192 to D-196). The engine's value model exists. Its draft logic and interface do not. This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
+*Last updated 2026-12-25, after Phase 2A (roadmap D-197 to D-202), which made the engine's value model run in a browser and documented the architecture in [`architecture/`](architecture/README.md). The ML investigation closed after M6 checkpoint E (D-192 to D-196). The engine's value model exists in Python and in TypeScript. Its draft logic and interface do not. This file describes the code and data in use now. The earlier models, the retired collector and the overview that described them are in [`legacy/README.md`](../legacy/README.md). Where `docs/FEASIBILITY_STUDY.md` or an older roadmap entry cites "overview §N", it means a section of that archived overview.*
 
 ## 1. What we are building
 
@@ -131,6 +131,16 @@ M6, the transformer study ([`research/Q1.4_M6.md`](research/Q1.4_M6.md), D-158),
 
 The engine's first code is in [`src/engine/`](../src/engine/) and imports only numpy and the standard library. [`artifact.py`](../src/engine/artifact.py) saves, loads and checks a versioned value-model artifact, in format 1 or, with pair tables per patch, format 2. [`value.py`](../src/engine/value.py) answers questions from one: a draft's log-odds, every candidate for an open slot, the additive breakdown and the support counts. [`ENGINE_ARCHITECTURE.md`](ENGINE_ARCHITECTURE.md) describes both.
 
+## 5a. Phase 2A: the engine in the browser
+
+Phase 2A (D-197 to D-202) made the value model run client-side, with no server. [`architecture/08-browser-inference.md`](architecture/08-browser-inference.md) is the full description, and [`architecture/README.md`](architecture/README.md) the overview of the whole system.
+
+- [`src/engine/bundle.py`](../src/engine/bundle.py) writes an artifact's scoring tables as one binary bundle: magic bytes, a container version, a JSON header, 64-byte-aligned little-endian tables byte for byte, and a trailing SHA-256. Encoding is deterministic.
+- [`scripts/phase2/export_bundle.py`](../scripts/phase2/export_bundle.py) exports a model to `outputs/browser/<version>.bin` (git-ignored), with `value.py`'s answers on 400 generated drafts in `<version>.parity.json` (git-ignored) and a committed record of sizes and hashes. `--fixtures` writes two small synthetic bundles and their parity files into the library's tests.
+- [`packages/draft-engine/`](../packages/draft-engine/) is the TypeScript library: `decodeBundle` and `verifyBundle` read the file into typed-array views, `PairwiseModel` ports `value.py` operation for operation, and `scoreDraft`, `decompose` and `substitutions` build on its `ValueModel` interface. It has no runtime dependencies and no framework. Partial-draft scores carry `provisional: true`, and the error scale is typed `HeuristicSE`.
+- Its tests compare every output with Python's: exact (0) for log-odds, terms and candidates on K4, the engine's model and LR3, and within 1.1 × 10⁻¹⁶ for probabilities. [`bench/`](../packages/draft-engine/bench/) measures loading, memory and scoring in Node and headless Edge; results are in [`outputs/browser/bench/report.md`](../outputs/browser/bench/report.md).
+- [`tests/test_engine_bundle.py`](../tests/test_engine_bundle.py) checks the bundle from Python, and [`tests/test_docs.py`](../tests/test_docs.py) checks the architecture documents' links, anchors, diagrams and diagram index.
+
 The results are in [`research/Q1.4.md`](research/Q1.4.md) (final report). On the validation fold, LR3 improves on the side-and-server baseline by 11.05 × 10⁻³ nats, against 10.62 for the pooled control and 8.61 for `count_pairs`. Every model selected the empirical-Bayes strength penalty and half the empirical-Bayes interaction penalties. These are validation numbers from models tuned on the same games; stage 1.5 takes the frozen test-fold look. In M5T, M5.2F reaches 11.59 after calibration, against 11.07 for calibrated LR3 ([`research/Q1.4_M5T.md`](research/Q1.4_M5T.md), report).
 
 ## 6. How to run everything
@@ -194,6 +204,11 @@ py -3.13 -m venv .venv
 | Stage 1.4, M6 checkpoint D: the exploratory reading of the stored fits, then its report (about 6 minutes, then seconds) | `$env:OPENBLAS_NUM_THREADS = "1"; $env:PYTHONHASHSEED = "0"; .venv\Scripts\python -m scripts.q1_4.m5_queue --plan scripts/q1_4/plans/m6d_interim.json`, then `.venv\Scripts\python -m scripts.q1_4.m6d_report outputs/q1_4/m6/d/interim` |
 | Stage 1.4, M6 checkpoint E: K4 and the transformer from stored effects, then the report (about 1 minute, then seconds) | `$env:OPENBLAS_NUM_THREADS = "1"; $env:PYTHONHASHSEED = "0"; .venv\Scripts\python -m scripts.q1_4.m6e --plan scripts/q1_4/plans/m6e.json --experiment e1_evaluate`, then `.venv\Scripts\python -m scripts.q1_4.m6e --report` |
 | Run the tests, as CI does ([`CI.md`](CI.md)) | `.venv\Scripts\python -m unittest discover -s tests -t .` |
+| Phase 2A: export a model as a browser bundle with its parity file (seconds, reads no data) | `.venv\Scripts\python -m scripts.phase2.export_bundle --version m6stack70-1619-1623-cdc26f8d` |
+| Phase 2A: rewrite the library's synthetic test bundles (seconds) | `.venv\Scripts\python -m scripts.phase2.export_bundle --fixtures` |
+| Phase 2A: the TypeScript library's type check, tests and build, from `packages/draft-engine/` | `npm ci`, then `npm run typecheck`, `npm test`, `npm run build` |
+| Phase 2A: the benchmarks, from `packages/draft-engine/` (about 1 minute for 5 Edge runs of 3 models) | `npm run bench:node`, `npm run bench:browser`, then `npm run bench:report` |
+| Phase 2A: regenerate the architecture overview's diagram index | `.venv\Scripts\python -m tests.test_docs --index` |
 | Rerun the feasibility audit | `$env:PYTHONHASHSEED = "0"; .venv\Scripts\python scripts\feasibility_audit\extract.py data\collector\drafts.sqlite <outdir>`, then `analyze_games.py <outdir>` and the other analyses ([`FEASIBILITY_STUDY.md`](FEASIBILITY_STUDY.md) §2) |
 
 ## 7. Repository map
@@ -206,7 +221,9 @@ py -3.13 -m venv .venv
 | `src/splits.py` | Q1's folds, reserved ids, nested subsamples and fitting designs (§4). |
 | `src/evaluation.py` | Q1's losses, estimates, clustered intervals, metrics, leakage checks and test log (§4). |
 | `src/champion_labels.py` | Hand-made champion labels: class, damage type, range and scaling. Q2 uses them only as a held-out probe (roadmap §8). |
-| `src/engine/` | The engine's value-model artifact and inference, with no dependency on training code (§5). |
+| `src/engine/` | The engine's value-model artifact and inference, and the browser bundle's export, with no dependency on training code (§5, §5a). |
+| `packages/draft-engine/` | The TypeScript inference library for browsers, Web Workers and Node, with its parity tests and benchmarks (§5a). The future website goes in `apps/web/`, not yet created (D-202). |
+| `scripts/phase2/` | The bundle exporter and the parity files (§5a). |
 | `scripts/` | Entry points, one folder per stage, run as `python -m scripts.<stage>.<name>`. |
 | `scripts/p0/` | Build, verify and audit the P0 arrays, and print one game. The P0 manifest records the hash of `build.py`. |
 | `scripts/q1_2/` | Write the Q1 selection manifest. |
@@ -217,9 +234,10 @@ py -3.13 -m venv .venv
 | `tests/` | Unit and integration tests on synthetic data, local-only checks against the real data, and the check that active code never imports `legacy/` ([`CI.md`](CI.md)). |
 | `outputs/p0/`, `outputs/q1_2/`, `outputs/q1_3/`, `outputs/q1_4/`, `outputs/feasibility_audit/` | Generated reports, manifests and logs. `outputs/q1_4/fits/` holds the fitted LR coefficients and is git-ignored, as are `outputs/q1_4/m5/fits/`, `outputs/q1_4/m5/artifacts/`, `outputs/q1_4/m5/c2/fits/`, `outputs/q1_4/m5/d/fits/` and `outputs/q1_4/m5/t/fits/`. `outputs/q1_3/test_plan.json` is the test plan, written by hand, with the benchmark's frozen evaluations added by `scripts/q1_3/benchmark.py --freeze`. `outputs/q1_3/test_log.jsonl` is the append-only log of every test-fold evaluation. |
 | `outputs/models/` | Exported value models, one folder per version, and `index.json`, which names the engine's model and its fallback. The weight files are git-ignored; the manifests, which hold their hashes, are committed. |
+| `outputs/browser/` | Browser bundles and their parity files (git-ignored), the export records, and `bench/` with the benchmark results and report (committed). |
 | `data/collector/` | The fixed dataset `drafts.sqlite` (read-only), the collector log and old CSV exports. Git-ignored. |
 | `data/arrays/` | The P0 arrays and their manifest. Git-ignored. |
-| `docs/` | The product vision, the roadmap, the engine architecture, this overview, the frozen feasibility study, the CI guide, and `research/`, which holds one brief and report per stage. |
+| `docs/` | The product vision, the roadmap, the engine architecture, this overview, the frozen feasibility study, the CI guide, `research/`, which holds one brief and report per stage, and `architecture/`, the system's diagrams from the data to the browser. |
 | `.github/workflows/ci.yml`, `requirements-ci.txt`, `requirements-ci-torch.txt` | Continuous integration and the packages its two jobs install. |
 | `.claude/skills/verify-lol-draft/` | Drives the command-line tools end to end against scratch data. |
 | `legacy/` | Archived v1 and v2 models and the retired collector ([`legacy/README.md`](../legacy/README.md)). Active code never imports it. |

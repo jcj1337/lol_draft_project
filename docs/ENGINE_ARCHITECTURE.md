@@ -1,11 +1,11 @@
 # Drafting engine: architecture
 
-*Accepted for the prototype on 2026-12-21 (D-146). The model artifact and the value model exist, in [`src/engine/`](../src/engine/). Everything from the draft state upward is still a design. Labels follow [`CLAUDE.md`](../CLAUDE.md): established numbers were measured in this project, and the design itself is proposed. Timings come from `python -m scripts.q1_4.m5_replan --part engine` on the selected full-scale LR3, one CPU thread, 200 runs each, with other programs open ([record](../outputs/q1_4/m5/replan/engine.json)).*
+*Accepted for the prototype on 2026-12-21 (D-146). The model artifact and the value model exist, in [`src/engine/`](../src/engine/). Since Phase 2A (2026-12-25, D-197 to D-202) the value model also runs in the browser: [`src/engine/bundle.py`](../src/engine/bundle.py) exports a bundle and [`packages/draft-engine/`](../packages/draft-engine/) scores it, equal to the Python engine ([`architecture/08-browser-inference.md`](architecture/08-browser-inference.md)). Everything from the draft state upward is still a design. Labels follow [`CLAUDE.md`](../CLAUDE.md): established numbers were measured in this project, and the design itself is proposed. Timings come from `python -m scripts.q1_4.m5_replan --part engine` on the selected full-scale LR3, one CPU thread, 200 runs each, with other programs open ([record](../outputs/q1_4/m5/replan/engine.json)).*
 
 ## Summary
 
 1. Every pairwise model we have (LR3, M5.1, M5.2 and M5.2F) exports to the same artifact: one strength table and 25 pair tables, 752,550 numbers, 3 MB. The engine changes model by changing a version string. It loads `m52f-shared-1619-1623-0bdbd875` today, M5.2F without its residual part and with a baseline constant, with LR3 as the fallback (D-153). That model is provisional until the acceptance look (OD-58).
-2. Scoring all 173 champions for a slot takes 0.03 ms. Speed does not limit the design, and the whole engine could later run in a browser with no server.
+2. Scoring all 173 champions for a slot takes 0.03 ms. Speed does not limit the design. Since Phase 2A the value model runs in a browser with no server, and scores a slot in about 9.5 µs there (D-197).
 3. A partial draft has a simple first answer. Score the visible picks in the gauge we already use, where an average open slot contributes almost nothing.
 4. Predicting a partial draft and advising a pick are different problems. The first can be tested on our data. The second needs assumptions about players that the data cannot check.
 
@@ -102,7 +102,7 @@ One folder per version, `outputs/models/<version>/`. [`src/engine/artifact.py`](
 
 - **Export is parity-checked.** 10,000 validation drafts must give the training code's probability within 10⁻⁶.
 - **Loading refuses a damaged folder.** `load()` checks every hash and shape, that all values are finite, and that lane tables are antisymmetric.
-- **A version is never overwritten.** Its name ends in a hash of the coefficients and the slope. Saving the same content again returns the existing folder, and other content under the same name raises an error.
+- **A version is never overwritten.** A format-1 name ends in a hash of the coefficients and the slope, and a format-2 name in a hash of the float32 strength and pair tables ([07](architecture/07-compression-and-export.md)). Saving the same content again returns the existing folder, and other content under the same name raises an error.
 - **Calibration is two numbers beside the tables.** The slope multiplies strengths and pairs, never the baseline. The engine's model has slope 1. Its constant, 0.0150, is already added to `baseline.log_odds_by_server`, so a reader needs no extra step. The manifest also keeps the constant and the empirical values. The constant turns "blue's win rate over average drafts" into "blue's win rate for even drafts" ([why](research/Q1.4_engine_model.md#1-the-blue-side-offset)).
 - **Tables are stored in the pick-weighted gauge** (`logistic.gauge_fix`). It changes no forecast, and §6 and §7 depend on it.
 - **Strengths are separate from pair tables.** Strength is 4,325 numbers per patch set. Pair tables are pooled across patches and change more slowly (hypothesis). A later update could refresh strengths alone.
@@ -146,11 +146,11 @@ At this size Python call overhead probably dominates the first row, so these are
 
 | Option | For | Against | Use |
 |---|---|---|---|
-| **Python process serving one local page** | Reuses tested code, no second implementation | Needs Python on the machine | **The prototype** |
-| **In the browser**, tables downloaded once | No server, no cost per user, works offline, instant | A second implementation of about 100 lines, kept honest by shared test vectors | The likely public version |
+| Python process serving one local page | Reuses tested code, no second implementation | Needs Python on the machine | Superseded by D-197. `src/engine/value.py` stays the reference implementation |
+| **In the browser**, tables downloaded once | No server, no cost per user, works offline, instant | A second implementation, kept exact by parity files ([08](architecture/08-browser-inference.md#6-training-vs-inference-and-parity)) | **The product, built in Phase 2A** (D-197) |
 | Hosted Python backend | One implementation | Hosting, latency and uptime for work a phone can do | Only if a later model is too large for a browser |
 
-*Recommended:* the first now, with Python's standard library server and a plain HTML page, so no dependency is added. Port the scorer to the browser when someone else needs to use it. No database, accounts, queue or container before then.
+*Decided 2026-12-25 (D-197):* inference runs in the browser. The earlier recommendation, a Python page first and a browser port later, was overtaken when the product became a client-side website. The port took one TypeScript library with no runtime dependencies, and its answers equal Python's to the last bit of `exp`. No database, accounts, queue, container or inference server.
 
 ## 6. Explanations
 
@@ -249,10 +249,10 @@ Advice calibration is the check I care about most. Rankings pick the largest of 
 Each step ends in something you can run.
 
 1. `src/engine/artifact.py`: export and load, with the parity check. **Done.**
-2. `src/engine/value.py`: scoring, terms and support. **Done.** `src/engine/draft.py`: bans, open slots, legality and undo.
-3. `src/engine/recommend.py` and `explain.py`, with a small command-line view.
+2. `src/engine/value.py`: scoring, terms and support. **Done.** The browser bundle and the TypeScript library, with exact parity and benchmarks (Phase 2A). **Done.** `src/engine/draft.py`: bans, open slots, legality and undo.
+3. The recommendation and explanation layers, with a small command-line view. The product needs them in the TypeScript library; the Phase 2B brief decides whether Python keeps a copy for the validation tests or reads the library's answers through fixtures.
 4. The hidden-slot and advice-calibration tests on validation, which decide what the page may claim.
-5. `app/`: the local page.
+5. `apps/web/`: the local website on the TypeScript library (Phase 2D).
 6. Swap in another artifact by changing `outputs/models/index.json`.
 
 [`tests/test_engine_artifact.py`](../tests/test_engine_artifact.py) checks that `src/engine/` imports nothing outside itself, numpy and the standard library.

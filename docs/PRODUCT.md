@@ -8,6 +8,15 @@ A drafting engine for League of Legends. During champion select, a player enters
 
 It should do for a draft what a chess engine does for a position, with one honest difference. A chess engine can prove its evaluation by playing on. Ours rests on what happened in 11.6 million past games, so it reports how sure it is.
 
+## How it is delivered (decided 2026-12-25, D-197)
+
+A website that runs the engine in the visitor's browser, with no inference server. The model is a set of lookup tables, about 18 MB, downloaded once and scored locally in microseconds ([`architecture/08-browser-inference.md`](architecture/08-browser-inference.md)). The site will have two parts:
+
+- **Interactive drafting tools,** built on the framework-independent library in [`packages/draft-engine/`](../packages/draft-engine/).
+- **A research section,** articles drawn from [`docs/research/`](research/) and [`docs/architecture/`](architecture/), with their committed figures and records.
+
+No website code exists yet, and nothing is deployed. Hosting and the public release stay later decisions ([OD-9](ROADMAP.md#13-open-decisions), [OD-70](ROADMAP.md#13-open-decisions)), and a public tool still depends on D-006.
+
 ## Who it is for
 
 | Player | What they ask in champion select | What the engine answers |
